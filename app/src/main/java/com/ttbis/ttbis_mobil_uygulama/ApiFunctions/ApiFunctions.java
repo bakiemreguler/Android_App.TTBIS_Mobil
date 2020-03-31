@@ -1,0 +1,95 @@
+package com.ttbis.ttbis_mobil_uygulama.ApiFunctions;
+
+import android.content.Context;
+
+import com.ttbis.ttbis_mobil_uygulama.Helper.ApiHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
+import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
+import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.Login_PostModel;
+
+import org.apache.http.HttpResponse;
+import org.apache.http.NameValuePair;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.impl.client.DefaultHttpClient;
+import org.apache.http.params.BasicHttpParams;
+import org.apache.http.params.HttpConnectionParams;
+import org.apache.http.params.HttpParams;
+
+import java.util.List;
+
+public class ApiFunctions {
+
+    /**
+     * Http Post İşlemini Yapan Metottur.
+     * @param context ApplicationContext
+     * @param url Url
+     * @param requestBody_PostModel Json Body İçerisindeki Model
+     * @return ApiResult Sınıfı
+     */
+    public static ApiResult DoHttpPost(Context context, String url, Object requestBody_PostModel){
+
+        if(!ValidationHelper.IsInternetConnectionExist(context)){
+            return ApiHelper.GetNoInternetResult(context);
+        }
+
+        try{
+            HttpPost httpPost = ApiHelper.GetDefaultHttpPostObject(url, requestBody_PostModel);
+            HttpParams httpParams = ApiHelper.GetTimeoutParameters();
+            HttpClient httpclient = new DefaultHttpClient(httpParams);
+            HttpResponse httpResponse = httpclient.execute(httpPost);
+            int statusCode = httpResponse.getStatusLine().getStatusCode();
+
+            if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
+                return ApiHelper.GetSuccessfulResult(context, statusCode, StringHelper.ConvertInputStreamToString(httpResponse.getEntity().getContent()));
+            }
+            else{
+                return ApiHelper.GetErrorResult(context, statusCode);
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return ApiHelper.GetInternalErrorResult(context);
+        }
+
+    }
+
+    /**
+     * Http Get İşlemini Yapan Metottur.
+     * @param context ApplicationContext
+     * @param url Url
+     * @param getParams Get Metoduna Ait Parametreler
+     * @return ApiResult Sınıfı
+     */
+    public static ApiResult DoHttpGet(Context context, String url, List<NameValuePair> getParams){
+
+        if(!ValidationHelper.IsInternetConnectionExist(context)){
+            return ApiHelper.GetNoInternetResult(context);
+        }
+
+        try{
+            HttpGet httpGet = ApiHelper.GetDefaultHttpGetObject(url, getParams);
+            HttpParams httpParams = ApiHelper.GetTimeoutParameters();
+            HttpClient httpclient = new DefaultHttpClient(httpParams);
+            HttpResponse httpResponse = httpclient.execute(httpGet);
+            int statusCode = httpResponse.getStatusLine().getStatusCode();
+
+            if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
+                return ApiHelper.GetSuccessfulResult(context, statusCode, StringHelper.ConvertInputStreamToString(httpResponse.getEntity().getContent()));
+            }
+            else{
+                return ApiHelper.GetErrorResult(context, statusCode);
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return ApiHelper.GetInternalErrorResult(context);
+        }
+
+    }
+
+}

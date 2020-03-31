@@ -1,0 +1,71 @@
+<resources>
+    <string name="app_name">Ttbis_Mobil_Uygulama</string>
+
+    <string name="no_internet_connection">Lütfen İnternet Bağlantınızı Kontrol Ediniz!</string>
+    <string name="bir_hata_olustu">Bir Şeyler Ters Gitti, Lütfen Tekrar Deneyiniz!</string>
+    <string name="loading_text">Yükleniyor..</string>
+    <string name="kullanici_bilgileri_hatali">Giriş Bilgileri Hatalı, Lütfen Kontrol Ediniz!</string>
+    <string name="aktarim_hatasi">Aktarım Esnasında Hata Oluştu, Lütfen Tekrar Deneyiniz!</string>
+    <string name="dosya_aktarimi_basarili">Aktarım Başarıyla Tamamlandı, Lütfen Bekleyiniz!</string>
+
+    <!--region Dialog Mesajları-->
+
+    <string name="dialogMesaj_basariliIslem">Başarılı İşlem</string>
+    <string name="dialogMesaj_basarisizIslem">Başarısız İşlem</string>
+    <string name="dialogMesaj_uyari">Uyarı</string>
+    <string name="dialogMesaj_bilgilendirme">Bilgilendirme</string>
+
+    <!--endregion Activity Login-->
+
+    <!--region Activity Login-->
+
+    <string name="actLogin_secenek_kontrolor">KONTROLÖR</string>
+    <string name="actLogin_secenek_sektor_temsilcisi">SEKTÖR TEMSİLCİSİ</string>
+    <string name="actLogin_edittext_kullanici_adi">Kullanıcı Adı</string>
+    <string name="actLogin_edittext_sifre">Şifre</string>
+    <string name="actLogin_edittext_mail">E-Mail Adresi</string>
+    <string name="actLogin_edittext_tesis_kodu">Tesis Kodu</string>
+    <string name="actLogin_button_giris_yap">GİRİŞ YAP</string>
+    <string name="actLogin_bottom_aciklama">2020 | T.C. Kültür ve Turizm Bakanlığı. Tüm Hakları Saklıdır.</string>
+    <string name="actLogin_loading_giris_yapiliyor">Giriş Yapılıyor..</string>
+    <string name="actLogin_loading_bilgiler_aliniyor">Bilgileriniz Alınıyor..</string>
+
+    <!--endregion Activity Login-->
+
+    <!--region Activity TesisDetay-->
+
+    <string name="actTesisDetay_txt_tesisAdi">Tesis Adı</string>
+    <string name="actTesisDetay_txt_belgeNo">Belge No</string>
+    <string name="actTesisDetay_txt_dosyaTuru">Dosya Türü</string>
+    <string name="actTesisDetay_txt_turSinif">Tür ve Sınıf</string>
+    <string name="actTesisDetay_txt_belgeSahibi">Belge Sahibi</string>
+    <string name="actTesisDetay_txt_Il">İl</string>
+    <string name="actTesisDetay_txt_Ilce">İlçe</string>
+    <string name="actTesisDetay_txt_Adres">Adres</string>
+    <string name="actTesisDetay_txt_Isletmeci">İşletmeci</string>
+    <string name="actTesisDetay_txt_SureYil">Yat. Tam. Süresi</string>
+    <string name="actTesisDetay_txt_MalSahibi">Mal Sahibi</string>
+    <string name="actTesisDetay_txt_RuhsatBilgisi">Ruhsat Bilgisi</string>
+    <string name="actTesisDetay_txt_BelgeSahibi">Belge Sahibi</string>
+    <string name="actTesisDetay_button_senkronizeEt">SENKRONİZE ET</string>
+    <string name="actTesisDetay_button_dosyaArsivi">TESİS DOSYA ARŞİVİ</string>
+    <string name="actTesisDetay_button_kapasiteBilgileri">KAPASİTE BİLGİLERİ</string>
+    <string name="actTesisDetay_button_siniflandirmayaBasla">SINIFLANDIRMA İŞLEMİNE BAŞLA</string>
+    <string name="title_activity_main_navigator">ActivityMainNavigator</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+    <string name="menu_tools">Tools</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_send">Send</string>
+
+    <!--endregion Activity Login-->
+
+</resources>

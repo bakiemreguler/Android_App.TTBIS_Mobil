@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ActivityIlkAktarim"
+    android:background="@drawable/bg">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:paddingBottom="100dp">
+
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_account_circle"
+            android:layout_centerHorizontal="true"
+            android:id="@+id/imgAccountIcon"></ImageView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="@color/colorBlack"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:layout_marginTop="10dp"
+            android:id="@+id/txtWelcome"
+            android:layout_below="@+id/imgAccountIcon"
+            android:textSize="@dimen/text_ex_large"></TextView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="@color/colorPrimaryDark"
+            android:gravity="center"
+            android:layout_marginTop="60dp"
+            android:layout_below="@+id/txtWelcome"
+            android:id="@+id/txtOnemli"
+            android:textSize="@dimen/text_ex_large"></TextView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="@color/colorBlack"
+            android:layout_marginTop="10dp"
+            android:layout_below="@+id/txtOnemli"
+            android:id="@+id/txtAciklama"
+            android:textSize="@dimen/text_ex_large"
+            android:paddingLeft="30dp"
+            android:paddingRight="30dp"
+            android:gravity="center"></TextView>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:background="@drawable/button_primary_bold"
+            android:text="Aktarım İşlemine Başla"
+            android:textColor="@color/colorWhite"
+            android:id="@+id/btnAktarimaBasla"
+            android:layout_below="@+id/txtAciklama"
+            android:layout_marginTop="60dp"
+            android:layout_marginLeft="30dp"
+            android:layout_marginRight="30dp"
+            android:textSize="@dimen/text_ex_large"
+            android:textStyle="bold"
+            android:onClick="AktarimaBasla"
+            android:textAllCaps="false"></Button>
+
+        <RelativeLayout
+            android:id="@+id/layoutAktarimLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/btnAktarimaBasla"
+            android:layout_marginTop="20dp"
+            android:layout_marginLeft="30dp"
+            android:layout_marginRight="30dp"
+            android:visibility="invisible">
+
+            <ProgressBar
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:id="@+id/progressAktarim"
+                android:progressDrawable="@drawable/progressdrawable"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Veriler İndiriliyor, Lütfen Programı Kapatmayınız..."
+                android:textColor="@color/colorBlack"
+                android:layout_marginTop="10dp"
+                android:layout_below="@+id/progressAktarim"
+                android:id="@+id/txtProgress"
+                android:textSize="@dimen/text_ex_large"
+                android:layout_alignLeft="@+id/progressAktarim"></TextView>
+
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+
+
+</RelativeLayout>

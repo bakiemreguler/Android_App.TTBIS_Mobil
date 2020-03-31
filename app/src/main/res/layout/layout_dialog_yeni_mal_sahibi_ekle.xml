@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/dialog_background">
+
+    <TextView
+        android:id="@+id/textViewBaslikDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:text="Yeni Mal Sahibi Ekle"
+        android:textColor="@color/colorPrimaryDark"
+        android:textSize="@dimen/text_small"
+        android:paddingLeft="20dp"
+        android:textStyle="bold"
+        />
+
+    <View android:id="@+id/separator"
+        android:background="@color/colorPrimaryDark"
+        android:layout_width = "match_parent"
+        android:layout_height="2dip"
+        android:layout_below="@+id/textViewBaslikDialog"/>
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/edtMalSahibi"
+        android:textSize="@dimen/text_small"
+        android:background="@drawable/edittext_input_active"
+        android:textColor="@color/colorBlack"
+        android:layout_below="@+id/separator"
+        android:layout_marginTop="30dp"
+        android:layout_alignStart="@+id/btnKaydet"
+        android:layout_alignEnd="@+id/btnKaydet"
+        android:hint="Mal Sahibi"
+        />
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/edtMalSahibi"
+        android:text="Bilgileri Kaydet"
+        android:background="@drawable/button_primary_bold"
+        android:textColor="@color/colorWhite"
+        android:textStyle="bold"
+        android:layout_marginRight="20dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="10dp"
+        android:id="@+id/btnKaydet"
+        android:paddingLeft="10dp"
+        android:layout_marginBottom="20dp"
+        android:textSize="@dimen/text_small"
+        android:textAllCaps="false"
+        />
+
+</RelativeLayout>

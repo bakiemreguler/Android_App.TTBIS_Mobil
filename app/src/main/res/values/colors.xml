@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="colorPrimary">#EF5350</color>
+    <color name="colorPrimaryDark">#F44336</color>
+
+    <color name="colorSecondary">#2196F3</color>
+    <color name="colorSecondaryDark">#0288D1</color>
+
+    <color name="colorSoruArkaplan">#DDDDDD</color>
+    <color name="colorSoruCardBorder">#0288D1</color>
+
+    <color name="colorSoruCevaplanmis">#00C853</color>
+
+    <color name="colorAccent">#c71918</color>
+
+    <color name="colorWhite">#FFFFFF</color>
+    <color name="colorIconTint">#BBBBBB</color>
+    <color name="colorInputBorder">#BBBBBB</color>
+    <color name="colorInputBorderError">#D21F3C</color>
+    <color name="colorBlack">#000000</color>
+    <color name="colorGraySoft">#DDDDDD</color>
+    <color name="colorGrayBold">#AAAAAA</color>
+    <color name="colorGrayLight">#EEEEEE</color>
+
+    <color name="colorSuccessText">#2b851d</color>
+    <color name="colorSuccessBackground">#baeeb2</color>
+    <color name="colorErrorText">#a6231b</color>
+    <color name="colorErrorBackground">#f1b0ac</color>
+    <color name="colorSelectedTab">#2192f7</color>
+    <color name="colorInfoBackground">#b4dafc</color>
+    <color name="colorWarningText">#c96800</color>
+    <color name="colorWarningBackground">#ffd4a7</color>
+
+    <color name="colorInfoText">#0288D1</color>
+
+</resources>

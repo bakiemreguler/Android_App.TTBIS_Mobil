@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/transparent"
+    >
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/loading_shape_bordered_radius"
+        android:layout_centerHorizontal="true"
+        android:paddingTop="10dp"
+        android:paddingBottom="20dp"
+        android:paddingLeft="80dp"
+        android:paddingRight="80dp"
+        >
+
+        <ProgressBar
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:id="@+id/circular_progress_bar_login"
+            android:progressDrawable="@drawable/loading_circular"
+            android:layout_centerHorizontal="true"
+            android:indeterminate="true"
+            android:indeterminateTintMode="src_atop"
+            android:indeterminateTint="@color/colorPrimaryDark"
+            android:layout_marginTop="10dp"
+
+            />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_below="@+id/circular_progress_bar_login"
+            android:layout_centerHorizontal="true"
+            android:text="@string/loading_text"
+            android:textSize="@dimen/text_ex_small"
+            android:id="@+id/txtProgress_login"
+            android:textStyle="bold"
+            android:textColor="@color/colorPrimaryDark"
+            />
+    </RelativeLayout>
+
+
+</RelativeLayout>

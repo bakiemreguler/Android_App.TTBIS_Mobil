@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_anasayfa"
+            android:icon="@drawable/ic_nav_menu_home"
+            android:title="Anasayfa"/>
+        <item
+            android:id="@+id/nav_tesisler"
+            android:icon="@drawable/ic_nav_menu_tesisler"
+            android:title="Tesisler"/>
+        <item
+            android:id="@+id/nav_duyurular"
+            android:icon="@drawable/ic_nav_menu_duyurular"
+            android:title="Duyurular" />
+        <item
+            android:id="@+id/nav_ayarlar"
+            android:icon="@drawable/ic_nav_menu_ayarlar"
+            android:title="Ayarlar" />
+    </group>
+
+    <item android:title="Bilgilendirme">
+        <menu>
+            <item
+                android:id="@+id/nav_yardim"
+                android:icon="@drawable/ic_nav_menu_yardim"
+                android:title="Yardım" />
+            <item
+                android:id="@+id/nav_hakkinda"
+                android:icon="@drawable/ic_nav_menu_hakkinda"
+                android:title="Hakkında" />
+            <item
+                android:id="@+id/nav_cikis_yap"
+                android:icon="@drawable/ic_nav_menu_cikis_yap"
+                android:title="Çıkış Yap" />
+        </menu>
+    </item>
+
+</menu>

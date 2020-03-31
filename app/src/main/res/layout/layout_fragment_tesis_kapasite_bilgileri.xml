@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorWhite"
+    android:paddingTop="100dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/layoutListe"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorSelectedTab"
+            android:text=""
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp"
+            android:textSize="@dimen/text_medium"
+            android:textColor="@color/colorWhite"
+            android:textStyle="bold"
+            android:id="@+id/txtTesisAdiBaslik"></TextView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/colorInfoText"
+            android:text="Tesise Ait Belge Kapasitesi"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp"
+            android:textSize="@dimen/text_small"
+            android:textColor="@color/colorWhite"
+            android:textStyle="bold"
+            android:id="@+id/txtAciklamaBaslik"
+            android:layout_below="@+id/txtTesisAdiBaslik"></TextView>
+
+        <ListView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:persistentDrawingCache="animation|scrolling"
+            android:layoutAnimation="@anim/list_anim"
+            android:id="@+id/listKapasite"
+            android:layout_below="@+id/txtAciklamaBaslik"
+            android:layout_marginTop="10dp"
+            />
+
+    </RelativeLayout>
+
+</RelativeLayout>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal" >
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:weightSum="4"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:background="@color/colorGraySoft">
+
+        <LinearLayout
+            android:layout_width="0dip"
+            android:layout_height="match_parent"
+            android:layout_weight="0.5"
+            android:orientation="horizontal"
+            android:gravity="center|left">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Belge No"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/text_medium"
+                android:textStyle="bold"
+                android:layout_marginLeft="10dp"
+                />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dip"
+            android:layout_height="match_parent"
+            android:layout_weight="1.6"
+            android:orientation="horizontal"
+            android:gravity="center|left">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tesis Bilgisi"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/text_medium"
+                android:textStyle="bold"
+                android:layout_marginLeft="5dp"
+                />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dip"
+            android:layout_height="match_parent"
+            android:layout_weight="0.8"
+            android:orientation="horizontal"
+            android:gravity="center|left">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tür / Sınıf"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/text_medium"
+                android:textStyle="bold"
+                android:layout_marginLeft="5dp"
+                />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dip"
+            android:layout_height="match_parent"
+            android:layout_weight="1.1"
+            android:orientation="horizontal"
+            android:gravity="center|left">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Öncelik Durumu"
+                android:paddingBottom="2dp"
+                android:paddingTop="2dp"
+                android:textColor="@color/colorPrimary"
+                android:textSize="@dimen/text_medium"
+                android:textStyle="bold"
+                android:layout_marginLeft="5dp"
+                />
+
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+</LinearLayout>

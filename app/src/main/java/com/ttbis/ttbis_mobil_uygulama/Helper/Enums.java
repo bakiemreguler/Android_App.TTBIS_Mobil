@@ -1,0 +1,91 @@
+package com.ttbis.ttbis_mobil_uygulama.Helper;
+
+import java.io.File;
+
+public class Enums {
+
+    //region Api Sabitleri
+
+    private static String API_ROOT_URL = "http://ttbistest.turizm.gov.tr:82/api/";
+    public static String AUTHENTICATION_LOGIN_URL = API_ROOT_URL + "Authentication/authentication/login";
+    public static String USER_GET_KULLANICI_BILGILERI_URL = API_ROOT_URL + "User/getKullaniciBilgileri";
+    public static String KODYONETIM_GET_KOD_KATEGORI_URL = API_ROOT_URL + "KodYonetim/getKategori";
+    public static String KODYONETIM_GET_KOD_ALANLARI_URL = API_ROOT_URL + "KodYonetim/getKodluDeger";
+    public static String OTEL_GET_TESIS_BILGILERI_URL = API_ROOT_URL + "Otel/getOtelBilgileriGenel";
+    public static String VARAKA_GET_TESIS_DOSYALARI_URL = API_ROOT_URL + "Varaka/getOteleAitVarakaBilgileri";
+    public static String VARAKA_GET_EVRAK_LISTESI_ICERIKSIZ_URL = API_ROOT_URL + "Varaka/getOteleAitVarakaListesiIcereksiz";
+    public static String VARAKA_POST_EVRAK_LISTESI_URL = API_ROOT_URL + "Varaka/postOteleAitVarakaListesi";
+    public static String FORM_GET_VERSIYON_NUMARALARI = API_ROOT_URL + "Form/getFormVersiyonSelect";
+    public static String FORM_POST_FORM_BILGILERI = API_ROOT_URL + "Form/postFormSelect";
+    public static String FORM_POST_KATEGORI_SELECT = API_ROOT_URL + "Form/postFormKategoriSelect";
+    public static String FORM_POST_SINIF_SELECT = API_ROOT_URL + "Form/postKategoriSinifSelect";
+    public static String FORM_POST_SORU_SELECT = API_ROOT_URL + "Form/postSoruSelect";
+    public static String FORM_POST_SORU_KAPASITE_SELECT = API_ROOT_URL + "Form/postSoruKapasiteSelect";
+    public static String FORM_POST_SINIF_PUAN_SELECT = API_ROOT_URL + "Form/postSinifPuanSelect";
+
+    //endregion
+
+    //region Result Enums
+
+    public enum APP_RESULT_CODES{
+        SUCCESSFUL,
+        ERROR,
+        INTERNAL_ERROR,
+        NO_INTERNET
+    };
+
+    //endregion
+
+    //region Uyarı Mesajları Tipleri
+
+    public enum DIALOG_MESSAGE_TYPES{
+        SUCCESS,
+        WARNING,
+        ERROR,
+        INFO
+    };
+
+    //endregion
+
+    //region Giriş Tipleri
+
+    public enum GIRIS_TIPLERI{
+        KONTROLOR,
+        SEKTOR_TEMSILCISI
+    };
+
+    //endregion
+
+    //region Kod Alanları Sabitleri
+
+    public static int KOD_KATEGORI_IL = 11;
+    public static int KOD_KATEGORI_DOSYA_TURLERI = 14;
+    public static int KOD_KATEGORI_OZELLIK_TURLERI = 15;
+    public static int KOD_KATEGORI_OZELLIK_ALT_TURLERI = 16;
+    public static int KOD_KATEGORI_OZELLIK_SINIFLARI = 17;
+    public static int KOD_KATEGORI_KAPASITE_TURLERI = 58;
+    public static int KOD_ALANLARI_DOSYA_TURU_TIB = 7144;
+    public static int KOD_ALANLARI_DOSYA_TURU_KTIB = 7145;
+    public static int KOD_ALANLARI_DOSYA_TURU_TYB = 7146;
+    public static int KOD_ALANLARI_KISMI_DURUM_ISLETMEDE = 11004;
+    public static int KOD_ALANLARI_KISMI_DURUM_YATIRIMDA = 11005;
+
+    //endregion
+
+    //region Dosya Yolu Sabitleri
+
+    public static String EVRAK_FILE_PATH = "Dosyalar" + File.separator + "Evraklar";
+    public static String LOG_FILE_PATH = "Dosyalar" + File.separator + "Logs";
+    public static String LOG_FILE_NAME = "logs.txt";
+    public static String LOG_ZIP_NAME = "logZipped.zip";
+
+    //endregion
+
+    //region Mail Sabitleri
+
+    public static String MAIL_USERNAME = "bakiemreguler@hotmail.com";
+    public static String MAIL_PASSWORD = "xxxxx";
+
+    //endregion
+
+}

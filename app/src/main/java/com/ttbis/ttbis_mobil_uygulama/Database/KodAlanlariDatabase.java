@@ -1,0 +1,131 @@
+package com.ttbis.ttbis_mobil_uygulama.Database;
+
+import android.content.Context;
+
+import com.ttbis.ttbis_mobil_uygulama.Dao.KodAlanlariDao;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
+import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+
+import java.util.List;
+
+public class KodAlanlariDatabase {
+
+    Context context;
+    DatabaseContext dbContext;
+    KodAlanlariDao kodAlanlariDao;
+
+    public KodAlanlariDatabase(Context context) {
+        this.context = context;
+        dbContext = DatabaseHelper.GetDbContext(context);
+        kodAlanlariDao = dbContext.kodAlanlariDao();
+    }
+
+    public boolean KodKategoriEkle(List<KodKategori> kodKategoriListesi){
+
+        try{
+            kodAlanlariDao.InsertKodKategori(kodKategoriListesi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean KodAlanlariEkle(List<KodAlanlari> kodAlanlariListesi){
+
+        try{
+            kodAlanlariDao.InsertKodAlanlari(kodAlanlariListesi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TumKodAlanlariniTemizle(){
+
+        try{
+            kodAlanlariDao.DeleteAllKodAlanlari();
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TumKodKategorileriTemizle(){
+
+        try{
+            kodAlanlariDao.DeleteAllKodKategori();
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public KodAlanlari GetKodAlanlariById(int kodAlanlariId){
+        try{
+            KodAlanlari kodAlanlari = kodAlanlariDao.GetKodAlanlariByKodAlanlariId(kodAlanlariId);
+            return kodAlanlari;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public List<KodAlanlari> GetKodAlanlariByKategoriId(int kodKategoriId){
+        try{
+            List<KodAlanlari> kodAlanlari = kodAlanlariDao.GetKodAlanlariByKodKategoriId(kodKategoriId);
+            return kodAlanlari;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public List<KodAlanlari> GetKodAlanlariByParentId(int parentId){
+        try{
+            List<KodAlanlari> kodAlanlari = kodAlanlariDao.GetKodAlanlariByParentId(parentId);
+            return kodAlanlari;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public List<KodAlanlari> GetKodAlanlariByKategoriAndParentId(int kodKategoriId, int parentId){
+        try{
+            List<KodAlanlari> kodAlanlari = kodAlanlariDao.GetKodAlanlariByKategoriAndParentId(kodKategoriId, parentId);
+            return kodAlanlari;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public KodAlanlari GetKodAlanlariByKategoriAndEkKod(int kategoriId, String ekKod){
+        try{
+            KodAlanlari kodAlanlari = kodAlanlariDao.GetKodAlanlariByKategoriAndEkKod(kategoriId, ekKod).get(0);
+            return kodAlanlari;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+}

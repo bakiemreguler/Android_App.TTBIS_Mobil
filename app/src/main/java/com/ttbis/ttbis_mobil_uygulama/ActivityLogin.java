@@ -1,0 +1,267 @@
+package com.ttbis.ttbis_mobil_uygulama;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
+import android.os.AsyncTask;
+import android.os.Bundle;
+import android.os.Handler;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.AuthenticationFunctions;
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.UserFunctions;
+import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Database.KullaniciDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
+import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
+import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.Login_PostModel;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
+
+import org.apache.http.NameValuePair;
+import org.apache.http.message.BasicNameValuePair;
+import org.apache.http.params.BasicHttpParams;
+import org.apache.http.params.HttpParams;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ActivityLogin extends Activity {
+
+    //region View ve Değişken Tanımlamaları
+
+    Button selectKontrolorGirisi;
+    Button selectSektorTemsilcisiGirisi;
+    EditText edtLoginKullaniciAd;
+    EditText edtLoginSifre;
+    AlertDialog dialogLoading = null;
+    View progressView = null;
+    KullaniciDatabase kullaniciDatabase;
+    KodAlanlariDatabase kodAlanlariDatabase;
+    Enum girisTipiSecimi;
+
+    //endregion
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_login);
+
+        InitializeComponents();
+    }
+
+    //region View ve Değişkenlere Atama Yapılıyor
+
+    public void InitializeComponents(){
+
+        selectKontrolorGirisi = findViewById(R.id.selectKontrolorGirisi);
+        selectSektorTemsilcisiGirisi = findViewById(R.id.selectSektorTemsilcisiGirisi);
+        selectSektorTemsilcisiGirisi = findViewById(R.id.selectSektorTemsilcisiGirisi);
+        selectSektorTemsilcisiGirisi = findViewById(R.id.selectSektorTemsilcisiGirisi);
+        edtLoginKullaniciAd = findViewById(R.id.edtLoginKullaniciAd);
+        edtLoginSifre = findViewById(R.id.edtLoginSifre);
+        kullaniciDatabase = new KullaniciDatabase(getApplicationContext());
+        kodAlanlariDatabase = new KodAlanlariDatabase(getApplicationContext());
+
+        edtLoginKullaniciAd.setText("48070922372");
+        edtLoginSifre.setText("Passw1rd");
+
+        girisTipiSecimi = Enums.GIRIS_TIPLERI.KONTROLOR;
+
+    }
+
+    //endregion
+
+    //region XML Tasarımda Tanımlanan Butonların Tetiklendiği Metotlar
+
+    public void KontrolorSecimi(View view) {
+        girisTipiSecimi = Enums.GIRIS_TIPLERI.KONTROLOR;
+        SecimeGoreIslemYap(girisTipiSecimi);
+    }
+
+    public void SektorTemsilcisiSecimi(View view) {
+        girisTipiSecimi = Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI;
+        SecimeGoreIslemYap(girisTipiSecimi);
+    }
+
+    public void GirisYap(View view) {
+
+        if(girisTipiSecimi == Enums.GIRIS_TIPLERI.KONTROLOR){
+            new KontrolorLoginTask().execute();
+        }
+        else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+            //Sektör Temsilcisi Login Islemi
+        }
+
+    }
+
+    //endregion
+
+    //region Giriş Tipine Göre İşlemler Yapılacak
+
+    public void SecimeGoreIslemYap(Enum secimTipi){
+
+        if(secimTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+
+            selectSektorTemsilcisiGirisi.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_radio_passive, 0, 0, 0);
+            selectKontrolorGirisi.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_radio_active, 0, 0, 0);
+
+            selectSektorTemsilcisiGirisi.setBackground(getResources().getDrawable(R.drawable.button_passive_light));
+            selectSektorTemsilcisiGirisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
+
+            selectKontrolorGirisi.setBackground(getResources().getDrawable(R.drawable.button_primary_light));
+            selectKontrolorGirisi.setTextColor(getResources().getColor(R.color.colorPrimary));
+
+            edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_kullanici_adi));
+            edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_sifre));
+
+            edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_user, 0, 0, 0);
+            edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_password, 0, 0, 0);
+
+        }
+        else if(secimTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+
+            selectSektorTemsilcisiGirisi.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_radio_active, 0, 0, 0);
+            selectKontrolorGirisi.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_radio_passive, 0, 0, 0);
+
+            selectSektorTemsilcisiGirisi.setBackground(getResources().getDrawable(R.drawable.button_primary_light));
+            selectSektorTemsilcisiGirisi.setTextColor(getResources().getColor(R.color.colorPrimary));
+
+            selectKontrolorGirisi.setBackground(getResources().getDrawable(R.drawable.button_passive_light));
+            selectKontrolorGirisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
+
+            edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_mail));
+            edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_tesis_kodu));
+
+            edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_mail, 0, 0, 0);
+            edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_input, 0, 0, 0);
+
+        }
+
+    }
+
+    //endregion
+
+    //region Loading Metotları
+
+    public void LoadingStart(String text){
+        dialogLoading = new AlertDialog.Builder(this).create();
+        LayoutInflater layoutInflater = getLayoutInflater();
+        progressView = layoutInflater.inflate(R.layout.layout_dialog_loading, null);
+
+        if(!text.trim().isEmpty()){
+            TextView txtInfo = (TextView) progressView.findViewById(R.id.txtProgress_login);
+            txtInfo.setText(text);
+        }
+
+        dialogLoading.setView(progressView);
+        dialogLoading.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        dialogLoading.setCancelable(false);
+        dialogLoading.setCanceledOnTouchOutside(false);
+        dialogLoading.show();
+    }
+
+    public void LoadingEnd(){
+        if(progressView != null){
+            dialogLoading.dismiss();
+        }
+    }
+
+    //endregion
+
+    //region Kontrolor Login Metotları
+
+    class KontrolorLoginTask extends AsyncTask<Void, Void, ApiResult>{
+
+        Login_PostModel model = null;
+
+        @Override
+        protected void onPreExecute() {
+            LoadingStart(getResources().getString(R.string.actLogin_loading_giris_yapiliyor));
+
+            model = new Login_PostModel();
+            model.userName = edtLoginKullaniciAd.getText().toString().trim();
+            model.password = edtLoginSifre.getText().toString().trim();
+        }
+
+        @Override
+        protected ApiResult doInBackground(Void... voids) {
+            return ApiFunctions.DoHttpPost(getApplicationContext(), Enums.AUTHENTICATION_LOGIN_URL, model);
+        }
+
+        @Override
+        protected void onPostExecute(ApiResult apiResult) {
+
+            if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                AuthenticationFunctions.SetSessionUserToken(getApplicationContext(), apiResult.jsonObject);
+                new GetKontrolorBilgileriTask().execute();
+            }
+            else{
+                LoadingEnd();
+                GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+            }
+
+        }
+
+    }
+
+    class GetKontrolorBilgileriTask extends AsyncTask<Void, Void, ApiResult>{
+
+        List<NameValuePair> params = new ArrayList<>();
+
+        @Override
+        protected void onPreExecute() {
+            params.add(new BasicNameValuePair("user", String.valueOf(SessionUser.kullaniciBilgisi.getKullaniciId())));
+        }
+
+        @Override
+        protected ApiResult doInBackground(Void... voids) {
+            return ApiFunctions.DoHttpGet(getApplicationContext(), Enums.USER_GET_KULLANICI_BILGILERI_URL, params);
+        }
+
+        @Override
+        protected void onPostExecute(ApiResult apiResult) {
+
+            try{
+                if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                    Kullanici kullaniciBilgisi = UserFunctions.GetKullaniciFromJson(getApplicationContext(), apiResult.jsonObject);
+                    SessionUser.kullaniciBilgisi = kullaniciBilgisi;
+                    SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
+                    if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
+                        startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
+                    }
+                    else{
+                        GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+                    }
+                }
+                else{
+                    GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+                }
+
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+                GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+            }
+            finally {
+                LoadingEnd();
+            }
+
+        }
+
+    }
+
+    //endregion
+}

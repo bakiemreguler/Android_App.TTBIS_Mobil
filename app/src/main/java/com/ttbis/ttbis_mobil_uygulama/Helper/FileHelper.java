@@ -1,0 +1,124 @@
+package com.ttbis.ttbis_mobil_uygulama.Helper;
+
+import android.content.Context;
+import android.os.Build;
+import android.util.Base64;
+
+import androidx.annotation.RequiresApi;
+
+import net.lingala.zip4j.core.ZipFile;
+import net.lingala.zip4j.model.ZipParameters;
+import net.lingala.zip4j.util.Zip4jConstants;
+
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+
+public class FileHelper {
+
+    public static String DosyaYukle(Context context, String base64File){
+
+        try{
+            String p = StringHelper.GenerateGuid() + ".pdf";
+            byte[] inputData = Base64.decode(base64File, Base64.DEFAULT);
+
+            File path = new File(context.getFilesDir(), Enums.EVRAK_FILE_PATH);
+            if(!path.exists()){
+                path.mkdirs();
+            }
+            File outFile = new File(path, p);
+            FileOutputStream outputStream = new FileOutputStream(outFile);
+            outputStream.write(inputData);
+            outputStream.close();
+
+            return p;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return "";
+        }
+
+    }
+
+    public static void ZipLogFile(Context context){
+
+        try{
+            int BUFFER_SIZE = 6 * 1024;
+
+            File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
+            File logZipFile = new File(folderApp, Enums.LOG_ZIP_NAME);
+            File logFile = new File(folderApp, Enums.LOG_FILE_NAME);
+
+            BufferedInputStream origin = null;
+            ZipOutputStream out = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(logZipFile.getAbsolutePath())));
+
+            try {
+                byte data[] = new byte[BUFFER_SIZE];
+
+                FileInputStream fi = new FileInputStream(logFile.getAbsolutePath());
+                origin = new BufferedInputStream(fi, BUFFER_SIZE);
+                try {
+                    ZipEntry entry = new ZipEntry(logFile.getAbsolutePath().substring(logFile.getAbsolutePath().lastIndexOf("/") + 1));
+                    out.putNextEntry(entry);
+                    int count;
+                    while ((count = origin.read(data, 0, BUFFER_SIZE)) != -1) {
+                        out.write(data, 0, count);
+                    }
+                }
+                catch (Exception ex){
+                    LogHelper.WriteLog_Exception(context, ex);
+                }
+                finally {
+                    origin.close();
+                }
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_Exception(context, ex);
+            }
+            finally {
+                out.close();
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+        }
+
+    }
+
+    public static void ZipLogFileWithPassword(Context context){
+
+        try{
+            File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
+            File logZipFile = new File(folderApp, Enums.LOG_ZIP_NAME);
+            File logFile = new File(folderApp, Enums.LOG_FILE_NAME);
+
+            ZipFile zipFile = new ZipFile(logZipFile.getAbsolutePath());
+
+            ArrayList<File> filesToAdd = new ArrayList<File>();
+            filesToAdd.add(new File(logFile.getAbsolutePath()));
+
+            ZipParameters parameters = new ZipParameters();
+            parameters.setCompressionMethod(Zip4jConstants.COMP_DEFLATE);
+            parameters.setCompressionLevel(Zip4jConstants.DEFLATE_LEVEL_NORMAL);
+            parameters.setEncryptFiles(true);
+            parameters.setEncryptionMethod(Zip4jConstants.ENC_METHOD_AES);
+            parameters.setAesKeyStrength(Zip4jConstants.AES_STRENGTH_256);
+            parameters.setPassword("baki");
+
+            zipFile.addFiles(filesToAdd, parameters);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+        }
+
+    }
+
+}

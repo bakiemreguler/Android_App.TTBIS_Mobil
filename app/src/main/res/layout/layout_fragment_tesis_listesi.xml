@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg"
+    android:paddingTop="10dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/layoutListe"
+        android:visibility="visible">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_alignParentLeft="true"
+            android:text="Görevlendirildiğiniz Tesis Listesi"
+            android:textColor="@color/colorBlack"
+            android:textSize="@dimen/text_medium"
+            android:textStyle="bold"
+            android:layout_marginLeft="10dp"
+            android:gravity="center"
+            android:id="@+id/txtTesisAciklama"></TextView>
+
+        <ListView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:persistentDrawingCache="animation|scrolling"
+            android:layoutAnimation="@anim/list_anim"
+            android:id="@+id/listTesisler"
+            android:layout_below="@+id/txtTesisAciklama"
+            android:layout_marginTop="10dp"
+            />
+
+    </RelativeLayout>
+
+</RelativeLayout>
