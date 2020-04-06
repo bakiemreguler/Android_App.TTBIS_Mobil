@@ -26,6 +26,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
+import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.LoginSektorTemsilcisi_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.Login_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
@@ -102,10 +103,13 @@ public class ActivityLogin extends Activity {
             new KontrolorLoginTask().execute();
         }
         else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
-            //Sektör Temsilcisi Login Islemi
+            LoginSektorTemsilcisi_PostModel sektorTemsilcisi = SektorTemsilcisiBilgileriniEdittexttenCek();
+            new SektorTemsilcisiLoginTask().execute(sektorTemsilcisi);
         }
 
     }
+
+
 
     //endregion
 
@@ -144,6 +148,9 @@ public class ActivityLogin extends Activity {
 
             edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_mail));
             edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_tesis_kodu));
+
+            edtLoginKullaniciAd.setText("");
+            edtLoginSifre.setText("");
 
             edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_mail, 0, 0, 0);
             edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_input, 0, 0, 0);
@@ -234,22 +241,48 @@ public class ActivityLogin extends Activity {
         @Override
         protected void onPostExecute(ApiResult apiResult) {
 
-            try{
+
                 if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
                     Kullanici kullaniciBilgisi = UserFunctions.GetKullaniciFromJson(getApplicationContext(), apiResult.jsonObject);
                     SessionUser.kullaniciBilgisi = kullaniciBilgisi;
-                    SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
-                    if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
+                    SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI;
                         startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
                     }
-                    else{
-                        GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
-                    }
-                }
                 else{
                     GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
                 }
+                LoadingEnd();
 
+
+        }
+
+    }
+
+    //endregion
+
+    //region Sektor Temsilcisi Login Metotları
+    class SektorTemsilcisiLoginTask extends AsyncTask<LoginSektorTemsilcisi_PostModel,Void,ApiResult>{
+        @Override
+        protected void onPreExecute() {
+            LoadingStart(getResources().getString(R.string.actLogin_loading_giris_yapiliyor));
+
+        }
+
+        @Override
+        protected ApiResult doInBackground(LoginSektorTemsilcisi_PostModel... loginSektorTemsilcisi_postModels) {
+            if(loginSektorTemsilcisi_postModels.length>0)
+            return ApiFunctions.DoHttpPost(getApplicationContext(),Enums.AUTHENTICATION_LOGIN_SEKTOR_TEMSILCISI_URL,loginSektorTemsilcisi_postModels[0]);
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(ApiResult apiResult) {
+            try{
+                if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL) {
+
+                    startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
+                }
+                    else  GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
             }
             catch (Exception ex){
                 LogHelper.WriteLog_Exception(getApplicationContext(), ex);
@@ -258,10 +291,18 @@ public class ActivityLogin extends Activity {
             finally {
                 LoadingEnd();
             }
-
         }
 
     }
 
+    //endregion
+
+    //region Yardımcı Methodlar
+    private LoginSektorTemsilcisi_PostModel SektorTemsilcisiBilgileriniEdittexttenCek() {
+        String  emailAdresi = edtLoginKullaniciAd.getText().toString().trim();
+        String otelKodu = edtLoginSifre.getText().toString().trim();
+        return new LoginSektorTemsilcisi_PostModel(emailAdresi,otelKodu);
+
+    }
     //endregion
 }
