@@ -6,100 +6,100 @@
 6
 7    <uses-sdk
 8        android:minSdkVersion="21"
-8-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml
+8-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml
 9        android:targetSdkVersion="29" />
-9-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml
+9-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml
 10
 11    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-11-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:5:5-79
-11-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:5:22-76
+11-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:5:5-79
+11-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:5:22-76
 12    <uses-permission android:name="android.permission.INTERNET" />
-12-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:6:5-67
-12-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:6:22-64
+12-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:6:5-67
+12-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:6:22-64
 13    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-13-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:7:5-80
-13-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:7:22-77
+13-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:7:5-80
+13-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:7:22-77
 14    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-14-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:8:5-81
-14-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:8:22-78
+14-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:8:5-81
+14-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:8:22-78
 15
 16    <application
-16-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:10:5-40:19
+16-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:10:5-40:19
 17        android:allowBackup="true"
-17-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:11:9-35
+17-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:11:9-35
 18        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-18-->[androidx.core:core:1.1.0] C:\Users\LenovoDogruBilgi\.gradle\caches\transforms-2\files-2.1\c527b78844be871c44103f6f45a963fb\core-1.1.0\AndroidManifest.xml:24:18-86
+18-->[androidx.core:core:1.1.0] C:\Users\Cuhadar\.gradle\caches\transforms-2\files-2.1\c527b78844be871c44103f6f45a963fb\core-1.1.0\AndroidManifest.xml:24:18-86
 19        android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
-19-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:12:9-102
+19-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:12:9-102
 20        android:debuggable="true"
 21        android:icon="@mipmap/ic_launcher"
-21-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:13:9-43
+21-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:13:9-43
 22        android:label="@string/app_name"
-22-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:14:9-41
+22-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:14:9-41
 23        android:roundIcon="@mipmap/ic_launcher_round"
-23-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:15:9-54
+23-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:15:9-54
 24        android:supportsRtl="true"
-24-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:16:9-35
+24-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:16:9-35
 25        android:testOnly="true"
 26        android:theme="@style/AppTheme"
-26-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:17:9-40
+26-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:17:9-40
 27        android:usesCleartextTraffic="true" >
-27-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:18:9-44
+27-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:18:9-44
 28        <activity android:name="com.ttbis.ttbis_mobil_uygulama.ActivitySoruDeneme" />
-28-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:19:9-56
-28-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:19:19-53
+28-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:19:9-56
+28-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:19:19-53
 29        <activity
-29-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:20:9-23:59
+29-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:20:9-23:59
 30            android:name="com.ttbis.ttbis_mobil_uygulama.ActivityMainNavigator"
-30-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:21:13-50
+30-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:21:13-50
 31            android:label="@string/title_activity_main_navigator"
-31-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:22:13-66
+31-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:22:13-66
 32            android:theme="@style/AppTheme.NoActionBar" />
-32-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:23:13-56
+32-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:23:13-56
 33        <activity
-33-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:24:9-26:109
+33-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:24:9-26:109
 34            android:name="com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetay"
-34-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:25:13-47
+34-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:25:13-47
 35            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
-35-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:26:13-106
+35-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:26:13-106
 36        <activity android:name="com.ttbis.ttbis_mobil_uygulama.ActivityIlkAktarim" />
-36-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:27:9-56
-36-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:27:19-53
+36-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:27:9-56
+36-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:27:19-53
 37        <activity android:name="com.ttbis.ttbis_mobil_uygulama.ActivityLogin" />
-37-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:28:9-51
-37-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:28:19-48
+37-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:28:9-51
+37-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:28:19-48
 38        <activity android:name="com.ttbis.ttbis_mobil_uygulama.ActivitySplash" >
-38-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:29:9-35:20
-38-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:29:19-49
+38-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:29:9-35:20
+38-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:29:19-49
 39            <intent-filter>
-39-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:30:13-34:29
+39-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:30:13-34:29
 40                <action android:name="android.intent.action.MAIN" />
-40-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:31:17-69
-40-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:31:25-66
+40-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:31:17-69
+40-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:31:25-66
 41
 42                <category android:name="android.intent.category.LAUNCHER" />
-42-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:33:17-77
-42-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:33:27-74
+42-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:33:17-77
+42-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:33:27-74
 43            </intent-filter>
 44        </activity>
 45
 46        <uses-library
-46-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:37:9-39:40
+46-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:37:9-39:40
 47            android:name="org.apache.http.legacy"
-47-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:38:13-50
+47-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:38:13-50
 48            android:required="false" />
-48-->C:\Users\LenovoDogruBilgi\AndroidStudioProjects\Ttbis_Mobil_Uygulama\app\src\main\AndroidManifest.xml:39:13-37
+48-->D:\ttbis-android\ttbis-mobil\app\src\main\AndroidManifest.xml:39:13-37
 49
 50        <provider
-50-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\LenovoDogruBilgi\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:23:9-27:43
+50-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\Cuhadar\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:23:9-27:43
 51            android:name="androidx.lifecycle.ProcessLifecycleOwnerInitializer"
-51-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\LenovoDogruBilgi\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:24:13-79
+51-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\Cuhadar\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:24:13-79
 52            android:authorities="com.ttbis.ttbis_mobil_uygulama.lifecycle-process"
-52-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\LenovoDogruBilgi\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:25:13-69
+52-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\Cuhadar\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:25:13-69
 53            android:exported="false"
-53-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\LenovoDogruBilgi\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:26:13-37
+53-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\Cuhadar\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:26:13-37
 54            android:multiprocess="true" />
-54-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\LenovoDogruBilgi\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:27:13-40
+54-->[androidx.lifecycle:lifecycle-process:2.0.0] C:\Users\Cuhadar\.gradle\caches\transforms-2\files-2.1\bba9e662e9f4bf0da774229f97b853fc\lifecycle-process-2.0.0\AndroidManifest.xml:27:13-40
 55    </application>
 56
 57</manifest>
