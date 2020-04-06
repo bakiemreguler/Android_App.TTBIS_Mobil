@@ -60,6 +60,60 @@ public class SoruDatabase {
 
     }
 
+    public List<Soru> SorulariGetirByKategoriId(int kategoriId, int formBilgileriId){
+
+        try{
+            return soruDao.GetAllSorularByKategoriId(kategoriId, formBilgileriId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public int SoruGetirByKategoriIdAndSiraNo(int kategoriId, String sira, int formBilgileriId){
+
+        try{
+            List<Soru> sorular = soruDao.GetAllSorularByKategoriId(kategoriId, formBilgileriId);
+            int i = 0;
+            for(Soru soru:sorular){
+                if(soru.getSira() == Integer.parseInt(sira)){
+                    return i;
+                }
+                i++;
+            }
+
+            return 0;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
+    public int SoruGetirByKategoriIdAndTebligNo(int kategoriId, String tebligNo, int formBilgileriId){
+
+        try{
+            List<Soru> sorular = soruDao.GetAllSorularByKategoriId(kategoriId, formBilgileriId);
+            int i = 0;
+            for(Soru soru:sorular){
+                if(soru.getTebligNo().equals(tebligNo)){
+                    return i;
+                }
+                i++;
+            }
+
+            return 0;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
     public Cevap GetCevapBySoruId(int soruId){
 
         try{
@@ -70,6 +124,16 @@ public class SoruDatabase {
             return null;
         }
 
+    }
+
+    public List<Cevap> GetAllCevaplarByKategoriId(int kategoriId){
+        try{
+            return soruDao.GetAllCevaplarByKategoriId(kategoriId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
     }
 
     public boolean CevapEkle(Cevap cevap){
@@ -89,6 +153,19 @@ public class SoruDatabase {
 
         try{
             soruDao.UpdateCevap(cevap);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean DeleteCevap(Cevap cevap){
+
+        try{
+            soruDao.DeleteCevap(cevap);
             return true;
         }
         catch (Exception ex){

@@ -1,6 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama.Dao;
 
 import androidx.room.Dao;
+import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
@@ -25,11 +26,26 @@ public interface SoruDao {
     @Update
     void UpdateCevap(Cevap data);
 
+    @Delete
+    void DeleteCevap(Cevap data);
+
     @Query("SELECT * FROM Soru ORDER BY sira")
     List<Soru> GetAllSorular();
 
+    @Query("SELECT s.SoruId, s.Sira, s.SoruAdi, s.Aciklama, s.ArtisMiktari, s.MaxDeger, s.MinDeger, s.SoruTipiId, s.TebligNo, s.FormKategoriId, s.FormKategoriIliskiId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId ORDER BY s.Sira")
+    List<Soru> GetAllSorularByKategoriId(int kategoriId, int formBilgileriId);
+
+    @Query("SELECT s.SoruId, s.Sira, s.SoruAdi, s.Aciklama, s.ArtisMiktari, s.MaxDeger, s.MinDeger, s.SoruTipiId, s.TebligNo, s.FormKategoriId, s.FormKategoriIliskiId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId AND s.Sira =:sira ORDER BY s.Sira")
+    List<Soru> GetAllSorularByKategoriIdAndSiraNo(int kategoriId, int sira, int formBilgileriId);
+
+    @Query("SELECT s.SoruId, s.Sira, s.SoruAdi, s.Aciklama, s.ArtisMiktari, s.MaxDeger, s.MinDeger, s.SoruTipiId, s.TebligNo, s.FormKategoriId, s.FormKategoriIliskiId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId AND s.TebligNo =:tebligNo ORDER BY s.Sira")
+    List<Soru> GetAllSorularByKategoriIdAndTebligNo(int kategoriId, String tebligNo, int formBilgileriId);
+
     @Query("SELECT * FROM Cevap")
     List<Cevap> GetAllCevaplar();
+
+    @Query("SELECT * FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE fk.KodAlanlariId =:kategoriId")
+    List<Cevap> GetAllCevaplarByKategoriId(int kategoriId);
 
     @Query("SELECT * FROM Cevap WHERE SoruId =:soruId")
     Cevap GetCevapBySoruId(int soruId);

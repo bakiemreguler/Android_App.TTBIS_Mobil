@@ -109,8 +109,6 @@ public class ActivityLogin extends Activity {
 
     }
 
-
-
     //endregion
 
     //region Giriş Tipine Göre İşlemler Yapılacak
@@ -241,18 +239,30 @@ public class ActivityLogin extends Activity {
         @Override
         protected void onPostExecute(ApiResult apiResult) {
 
-
+            try{
                 if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
                     Kullanici kullaniciBilgisi = UserFunctions.GetKullaniciFromJson(getApplicationContext(), apiResult.jsonObject);
                     SessionUser.kullaniciBilgisi = kullaniciBilgisi;
-                    SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI;
+                    SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
+                    if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
                         startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
                     }
+                    else{
+                        GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+                    }
+                }
                 else{
                     GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
                 }
-                LoadingEnd();
 
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+                GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+            }
+            finally {
+                LoadingEnd();
+            }
 
         }
 
@@ -261,6 +271,7 @@ public class ActivityLogin extends Activity {
     //endregion
 
     //region Sektor Temsilcisi Login Metotları
+
     class SektorTemsilcisiLoginTask extends AsyncTask<LoginSektorTemsilcisi_PostModel,Void,ApiResult>{
         @Override
         protected void onPreExecute() {
@@ -271,7 +282,7 @@ public class ActivityLogin extends Activity {
         @Override
         protected ApiResult doInBackground(LoginSektorTemsilcisi_PostModel... loginSektorTemsilcisi_postModels) {
             if(loginSektorTemsilcisi_postModels.length>0)
-            return ApiFunctions.DoHttpPost(getApplicationContext(),Enums.AUTHENTICATION_LOGIN_SEKTOR_TEMSILCISI_URL,loginSektorTemsilcisi_postModels[0]);
+                return ApiFunctions.DoHttpPost(getApplicationContext(),Enums.AUTHENTICATION_LOGIN_SEKTOR_TEMSILCISI_URL,loginSektorTemsilcisi_postModels[0]);
             return null;
         }
 
@@ -282,7 +293,7 @@ public class ActivityLogin extends Activity {
 
                     startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
                 }
-                    else  GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+                else  GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
             }
             catch (Exception ex){
                 LogHelper.WriteLog_Exception(getApplicationContext(), ex);

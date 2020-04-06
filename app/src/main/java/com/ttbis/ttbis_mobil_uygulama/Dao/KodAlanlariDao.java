@@ -15,9 +15,6 @@ public interface KodAlanlariDao {
     //region KodAlanları İşlemleri
 
     @Insert
-    void InsertKodAlanlari(KodAlanlari data);
-
-    @Insert
     void InsertKodAlanlari(List<KodAlanlari> data);
 
     @Query("SELECT * FROM KodAlanlari ORDER BY KodAlanlariId")
@@ -38,24 +35,15 @@ public interface KodAlanlariDao {
     @Query("SELECT * FROM KodAlanlari WHERE KodKategoriId = :kodKategoriId AND EkKod = :ekKod")
     List<KodAlanlari> GetKodAlanlariByKategoriAndEkKod(int kodKategoriId, String ekKod);
 
-    @Query("DELETE FROM KodAlanlari")
-    void DeleteAllKodAlanlari();
-
     //endregion
 
     //region KodKategori İşlemleri
-
-    @Insert
-    void InsertKodKategori(KodKategori data);
 
     @Insert
     void InsertKodKategori(List<KodKategori> data);
 
     @Query("SELECT * FROM KodKategori ORDER BY KodKategoriId")
     List<KodKategori> GetAllKodKategori();
-
-    @Query("DELETE FROM KodKategori")
-    void DeleteAllKodKategori();
 
     //endregion
 

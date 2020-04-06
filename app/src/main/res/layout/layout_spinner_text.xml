@@ -8,5 +8,5 @@
     android:layout_height="wrap_content"
     android:ellipsize="marquee"
     android:padding="5dp"
-    android:textSize="@dimen/text_ex_large"
+    android:textSize="@dimen/text_small"
     />

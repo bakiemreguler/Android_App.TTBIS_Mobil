@@ -86,9 +86,9 @@ public class AdapterOzellik extends ArrayAdapter<TesisOzellik> {
             imgOzellikSil.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    tesisDatabase.TesisOzellikSil(ozellik);
+                    /*tesisDatabase.TesisOzellikSil(ozellik);
                     ozellikListesi.remove(position);
-                    notifyDataSetChanged();
+                    notifyDataSetChanged();*/
                 }
             });
 

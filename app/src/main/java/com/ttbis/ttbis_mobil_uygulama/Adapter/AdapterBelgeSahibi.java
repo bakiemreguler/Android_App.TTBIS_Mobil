@@ -111,9 +111,9 @@ public class AdapterBelgeSahibi extends ArrayAdapter<TesisBelgeSahibi> {
             imgSil.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    tesisDatabase.TesisBelgeSahibiSil(belgeSahibi);
+                    /*tesisDatabase.TesisBelgeSahibiSil(belgeSahibi);
                     belgeSahibiListesi.remove(position);
-                    notifyDataSetChanged();
+                    notifyDataSetChanged();*/
                 }
             });
 

@@ -13,564 +13,842 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/colorSelectedTab"
-                android:text=""
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:textSize="@dimen/text_medium"
-                android:textColor="@color/colorWhite"
-                android:textStyle="bold"
-                android:id="@+id/txtTesisAdiBaslik"></TextView>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/colorInfoText"
-                android:text="Tesise Ait Künye Bilgilerini Uygulamada Olarak Güncelleyebilirsiniz."
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:paddingTop="5dp"
-                android:paddingBottom="5dp"
-                android:textSize="@dimen/text_small"
-                android:textColor="@color/colorWhite"
-                android:textStyle="bold"
-                android:id="@+id/txtAciklamaBaslik"
-                android:layout_below="@+id/txtTesisAdiBaslik"></TextView>
-
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/layoutTesisAdi"
-                android:layout_below="@+id/txtAciklamaBaslik"
-                android:paddingLeft="20dp"
-                android:paddingBottom="20dp"
-                android:layout_marginTop="20dp">
+                android:id="@+id/layoutBilgiler">
 
-                <LinearLayout
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/btnSenkronizeEt"
+                    android:text="Belge Verilerini Senkronize Et"
+                    android:background="@drawable/button_yellow_bold"
+                    android:textAllCaps="false"
+                    android:layout_alignParentLeft="true"
+                    android:layout_marginLeft="10dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:textColor="@color/colorWhite"
+                    android:textStyle="bold"
+                    android:drawableLeft="@drawable/ic_button_senkronize"
+                    android:textSize="@dimen/text_small"/>
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/btnSiniflandirmayaGit"
+                    android:text="Sınıflandırmaya Git!"
+                    android:background="@drawable/button_primary_bold"
+                    android:textAllCaps="false"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginRight="10dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:textColor="@color/colorWhite"
+                    android:textStyle="bold"
+                    android:drawableLeft="@drawable/ic_button_siniflandirma"
+                    android:textSize="@dimen/text_small" />
+
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:weightSum="3"
-                    android:orientation="horizontal">
+                    android:background="@color/colorSelectedTab"
+                    android:text=""
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:textSize="@dimen/text_medium"
+                    android:textColor="@color/colorWhite"
+                    android:textStyle="bold"
+                    android:id="@+id/txtTesisAdiBaslik"
+                    android:layout_below="@+id/btnSenkronizeEt"
+                    android:layout_marginTop="10dp"></TextView>
 
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.7"
-                        android:gravity="left|center">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorBlack"
-                            android:textStyle="bold"
-                            android:text="@string/actTesisDetay_txt_tesisAdi"
-                            android:textSize="@dimen/text_small"></TextView>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.8"
-                        android:focusable="true" android:focusableInTouchMode="true">
-
-                        <EditText
-                            android:id="@+id/edtAd"
-                            android:layout_width="match_parent"
-                            android:layout_height="40dp"
-                            android:background="@drawable/edittext_input_passive"
-                            android:enabled="false"
-                            android:textColor="@color/colorBlack"
-                            android:textSize="@dimen/text_small"
-                            android:focusedByDefault="false"></EditText>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5">
-
-                        <ImageView
-                            android:id="@+id/duzenleAd"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:layout_marginLeft="10dp"
-                            android:adjustViewBounds="true"
-                            android:background="@drawable/bordered_background_error"
-                            android:onClick="AktifPasifYap"
-                            android:src="@drawable/ic_edit_primary"
-                            android:tag="duzenleAd"></ImageView>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutDosyaTuru"
-                android:paddingLeft="20dp"
-                android:paddingBottom="20dp"
-                android:layout_below="@+id/layoutTesisAdi">
-
-                <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:weightSum="3"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.7"
-                        android:gravity="left|center">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorBlack"
-                            android:textStyle="bold"
-                            android:text="@string/actTesisDetay_txt_dosyaTuru"
-                            android:textSize="@dimen/text_small"></TextView>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.8"
-                        android:focusable="true" android:focusableInTouchMode="true">
-
-                        <Spinner
-                            android:layout_width="match_parent"
-                            android:layout_height="40dp"
-                            android:id="@+id/spnDosyaTuru"
-                            android:textSize="@dimen/text_small"
-                            android:background="@drawable/spinner_passive"
-                            android:spinnerMode="dropdown"
-                            android:enabled="false"
-                            android:textColor="@color/colorBlack"
-                            />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5">
-
-                        <ImageView
-                            android:id="@+id/duzenleTur"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:layout_marginLeft="10dp"
-                            android:adjustViewBounds="true"
-                            android:background="@drawable/bordered_background_error"
-                            android:onClick="AktifPasifYap"
-                            android:src="@drawable/ic_edit_primary"
-                            android:tag="duzenleTur"></ImageView>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutIl"
-                android:paddingLeft="20dp"
-                android:paddingBottom="20dp"
-                android:layout_below="@+id/layoutDosyaTuru">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:weightSum="3"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.7"
-                        android:gravity="left|center">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorBlack"
-                            android:textStyle="bold"
-                            android:text="@string/actTesisDetay_txt_Il"
-                            android:textSize="@dimen/text_small"></TextView>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.8"
-                        android:focusable="true" android:focusableInTouchMode="true">
-
-                        <Spinner
-                            android:layout_width="match_parent"
-                            android:layout_height="40dp"
-                            android:id="@+id/spnIl"
-                            android:textSize="@dimen/text_small"
-                            android:background="@drawable/spinner_passive"
-                            android:spinnerMode="dropdown"
-                            android:enabled="false"
-                            android:textColor="@color/colorBlack"
-                            />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5">
-
-                        <ImageView
-                            android:id="@+id/duzenleIl"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:layout_marginLeft="10dp"
-                            android:adjustViewBounds="true"
-                            android:background="@drawable/bordered_background_error"
-                            android:onClick="AktifPasifYap"
-                            android:src="@drawable/ic_edit_primary"
-                            android:tag="duzenleIl"></ImageView>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutIlce"
-                android:paddingLeft="20dp"
-                android:paddingBottom="20dp"
-                android:layout_below="@+id/layoutIl">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:weightSum="3"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.7"
-                        android:gravity="left|center">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorBlack"
-                            android:textStyle="bold"
-                            android:text="@string/actTesisDetay_txt_Ilce"
-                            android:textSize="@dimen/text_small"></TextView>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.8"
-                        android:focusable="true" android:focusableInTouchMode="true">
-
-                        <Spinner
-                            android:layout_width="match_parent"
-                            android:layout_height="40dp"
-                            android:id="@+id/spnIlce"
-                            android:textSize="@dimen/text_small"
-                            android:background="@drawable/spinner_passive"
-                            android:spinnerMode="dropdown"
-                            android:enabled="false"
-                            android:textColor="@color/colorBlack"
-                            />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5">
-
-                        <ImageView
-                            android:id="@+id/duzenleIlce"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:layout_marginLeft="10dp"
-                            android:adjustViewBounds="true"
-                            android:background="@drawable/bordered_background_error"
-                            android:onClick="AktifPasifYap"
-                            android:src="@drawable/ic_edit_primary"
-                            android:tag="duzenleIlce"></ImageView>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutAdres"
-                android:paddingLeft="20dp"
-                android:paddingBottom="20dp"
-                android:layout_below="@+id/layoutIlce">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:weightSum="3"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.7"
-                        android:gravity="left|center">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorBlack"
-                            android:textStyle="bold"
-                            android:text="@string/actTesisDetay_txt_Adres"
-                            android:textSize="@dimen/text_small"></TextView>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.8"
-                        android:focusable="true" android:focusableInTouchMode="true">
-
-                        <EditText
-                            android:id="@+id/edtAdres"
-                            android:layout_width="match_parent"
-                            android:layout_height="40dp"
-                            android:background="@drawable/edittext_input_passive"
-                            android:enabled="false"
-                            android:textColor="@color/colorBlack"
-                            android:textSize="@dimen/text_small"
-                            android:focusedByDefault="false"></EditText>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5">
-
-                        <ImageView
-                            android:id="@+id/duzenleAdres"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:layout_marginLeft="10dp"
-                            android:adjustViewBounds="true"
-                            android:background="@drawable/bordered_background_error"
-                            android:onClick="AktifPasifYap"
-                            android:src="@drawable/ic_edit_primary"
-                            android:tag="duzenleAdres"></ImageView>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutIsletmeci"
-                android:paddingLeft="20dp"
-                android:paddingBottom="20dp"
-                android:layout_below="@+id/layoutAdres">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:weightSum="3"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.7"
-                        android:gravity="left|center">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorBlack"
-                            android:textStyle="bold"
-                            android:text="@string/actTesisDetay_txt_Isletmeci"
-                            android:textSize="@dimen/text_small"></TextView>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.8"
-                        android:focusable="true" android:focusableInTouchMode="true">
-
-                        <EditText
-                            android:id="@+id/edtIsletmeci"
-                            android:layout_width="match_parent"
-                            android:layout_height="40dp"
-                            android:background="@drawable/edittext_input_passive"
-                            android:enabled="false"
-                            android:textColor="@color/colorBlack"
-                            android:textSize="@dimen/text_small"
-                            android:focusedByDefault="false"></EditText>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5">
-
-                        <ImageView
-                            android:id="@+id/duzenleIsletmeci"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:layout_marginLeft="10dp"
-                            android:adjustViewBounds="true"
-                            android:background="@drawable/bordered_background_error"
-                            android:onClick="AktifPasifYap"
-                            android:src="@drawable/ic_edit_primary"
-                            android:tag="duzenleIsletmeci"></ImageView>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutSureYil"
-                android:paddingLeft="20dp"
-                android:paddingBottom="20dp"
-                android:layout_below="@+id/layoutIsletmeci">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:weightSum="3"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.7"
-                        android:gravity="left|center">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorBlack"
-                            android:textStyle="bold"
-                            android:text="@string/actTesisDetay_txt_SureYil"
-                            android:textSize="@dimen/text_small"></TextView>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1.8"
-                        android:focusable="true" android:focusableInTouchMode="true">
-
-                        <EditText
-                            android:id="@+id/edtSureYil"
-                            android:layout_width="match_parent"
-                            android:layout_height="40dp"
-                            android:background="@drawable/edittext_input_passive"
-                            android:enabled="false"
-                            android:textColor="@color/colorBlack"
-                            android:textSize="@dimen/text_small"
-                            android:focusedByDefault="false"
-                            android:inputType="number"></EditText>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5">
-
-                        <ImageView
-                            android:id="@+id/duzenleSureYil"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:layout_marginLeft="10dp"
-                            android:adjustViewBounds="true"
-                            android:background="@drawable/bordered_background_error"
-                            android:onClick="AktifPasifYap"
-                            android:src="@drawable/ic_edit_primary"
-                            android:tag="duzenleSureYil"></ImageView>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutOzellik"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:layout_below="@+id/layoutSureYil"
-                android:layout_marginTop="10dp">
-
-                <ListView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/listOzellikBilgileri"></ListView>
+                    android:background="@color/colorInfoText"
+                    android:text="Tesise Ait Künye Bilgilerini Uygulamada Olarak Güncelleyebilirsiniz."
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:textSize="@dimen/text_small"
+                    android:textColor="@color/colorWhite"
+                    android:textStyle="bold"
+                    android:id="@+id/txtAciklamaBaslik"
+                    android:layout_below="@+id/txtTesisAdiBaslik"></TextView>
 
                 <RelativeLayout
-                    android:id="@+id/emptyOzellik"
-                    android:layout_width="fill_parent"
-                    android:layout_height="fill_parent" >
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutTesisAdi"
+                    android:layout_below="@+id/txtAciklamaBaslik"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_marginTop="20dp">
 
-                    <include
-                        android:layout_width="fill_parent"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        layout="@layout/list_layout_ozellik_header"
-                        android:id="@+id/titleOzellik"/>
+                        android:weightSum="3"
+                        android:orientation="horizontal">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_tesisAdi"
+                                android:textSize="@dimen/text_small"></TextView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <EditText
+                                android:id="@+id/edtAd"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edittext_input_passive"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"></EditText>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/duzenleAd"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:onClick="AktifPasifYap"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleAd"></ImageView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutDosyaTuru"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutTesisAdi">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:textSize="@dimen/text_small"
-                        android:textColor="@color/colorBlack"
-                        android:layout_marginTop="5dp"
-                        android:text="Tür/Sınıf Bilgisi Mevcut Değil"
-                        android:layout_below="@+id/titleOzellik"></TextView>
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_dosyaTuru"
+                                android:textSize="@dimen/text_small"></TextView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <Spinner
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:id="@+id/spnDosyaTuru"
+                                android:textSize="@dimen/text_small"
+                                android:background="@drawable/spinner_passive"
+                                android:spinnerMode="dropdown"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/duzenleTur"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:onClick="AktifPasifYap"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleTur"></ImageView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutIl"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutDosyaTuru">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_Il"
+                                android:textSize="@dimen/text_small"></TextView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <Spinner
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:id="@+id/spnIl"
+                                android:textSize="@dimen/text_small"
+                                android:background="@drawable/spinner_passive"
+                                android:spinnerMode="dropdown"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/duzenleIl"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:onClick="AktifPasifYap"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleIl"></ImageView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutIlce"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutIl">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_Ilce"
+                                android:textSize="@dimen/text_small"></TextView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <Spinner
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:id="@+id/spnIlce"
+                                android:textSize="@dimen/text_small"
+                                android:background="@drawable/spinner_passive"
+                                android:spinnerMode="dropdown"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/duzenleIlce"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:onClick="AktifPasifYap"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleIlce"></ImageView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutAdres"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutIlce">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_Adres"
+                                android:textSize="@dimen/text_small"></TextView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <EditText
+                                android:id="@+id/edtAdres"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edittext_input_passive"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"></EditText>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/duzenleAdres"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:onClick="AktifPasifYap"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleAdres"></ImageView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutIsletmeci"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutAdres">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_Isletmeci"
+                                android:textSize="@dimen/text_small"></TextView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <EditText
+                                android:id="@+id/edtIsletmeci"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edittext_input_passive"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"></EditText>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/duzenleIsletmeci"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:onClick="AktifPasifYap"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleIsletmeci"></ImageView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutSureYil"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutIsletmeci">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_SureYil"
+                                android:textSize="@dimen/text_small"></TextView>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <EditText
+                                android:id="@+id/edtSureYil"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edittext_input_passive"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:inputType="number"></EditText>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/duzenleSureYil"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:onClick="AktifPasifYap"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleSureYil"></ImageView>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutLabelOzellik"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutSureYil">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_turSinif"
+                                android:textSize="@dimen/text_small"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <EditText
+                                android:id="@+id/labelOzellik"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edittext_input_passive"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/imgButtonDuzenleOzellik"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleOzellik"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutLabelBelgeSahibi"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutLabelOzellik">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_belgeSahibi"
+                                android:textSize="@dimen/text_small"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <EditText
+                                android:id="@+id/labelBelgeSahibi"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edittext_input_passive"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/imgButtonDuzenleBelgeSahibi"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleBelgeSahibi"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutLabelMalSahibi"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutLabelBelgeSahibi">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_MalSahibi"
+                                android:textSize="@dimen/text_small"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <EditText
+                                android:id="@+id/labelMalSahibi"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edittext_input_passive"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/imgButtonDuzenleMalSahibi"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleMalSahibi"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutLabelRuhsatBilgisi"
+                    android:paddingLeft="20dp"
+                    android:paddingBottom="20dp"
+                    android:layout_below="@+id/layoutLabelMalSahibi">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.7"
+                            android:gravity="left|center">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/actTesisDetay_txt_RuhsatBilgisi"
+                                android:textSize="@dimen/text_small"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1.8"
+                            android:focusable="true" android:focusableInTouchMode="true">
+
+                            <EditText
+                                android:id="@+id/labelRuhsatBilgisi"
+                                android:layout_width="match_parent"
+                                android:layout_height="40dp"
+                                android:background="@drawable/edittext_input_passive"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dip"
+                            android:layout_height="match_parent"
+                            android:layout_weight="0.5">
+
+                            <ImageView
+                                android:id="@+id/imgButtonDuzenleRuhsatBilgisi"
+                                android:layout_width="wrap_content"
+                                android:layout_height="40dp"
+                                android:layout_marginLeft="10dp"
+                                android:adjustViewBounds="true"
+                                android:background="@drawable/bordered_background_error"
+                                android:src="@drawable/ic_edit_primary"
+                                android:tag="duzenleRuhsatBilgisi"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
 
                 </RelativeLayout>
 
@@ -579,115 +857,162 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/layoutBelgeSahibi"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:layout_below="@+id/layoutOzellik"
-                android:layout_marginTop="10dp">
-
-                <ListView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/listBelgeSahibiBilgileri"></ListView>
+                android:id="@+id/layoutEdit"
+                android:layout_below="@+id/layoutBilgiler">
 
                 <RelativeLayout
-                    android:id="@+id/emptyBelgeSahibi"
-                    android:layout_width="fill_parent"
-                    android:layout_height="fill_parent" >
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutOzellik"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone">
 
-                    <include
+                    <ListView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/listOzellikBilgileri"/>
+
+                    <RelativeLayout
+                        android:id="@+id/emptyOzellik"
                         android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        layout="@layout/list_layout_belge_sahibi_header"
-                        android:id="@+id/titleBelgeSahibi"/>
+                        android:layout_height="fill_parent" >
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:textSize="@dimen/text_small"
-                        android:textColor="@color/colorBlack"
-                        android:layout_marginTop="5dp"
-                        android:text="Belge Sahibi Bilgisi Mevcut Değil"
-                        android:layout_below="@+id/titleBelgeSahibi"></TextView>
+                        <include
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            layout="@layout/list_layout_ozellik_header"
+                            android:id="@+id/titleOzellik"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:textSize="@dimen/text_small"
+                            android:textColor="@color/colorBlack"
+                            android:layout_marginTop="5dp"
+                            android:text="Tür/Sınıf Bilgisi Mevcut Değil"
+                            android:layout_below="@+id/titleOzellik"/>
+
+                    </RelativeLayout>
 
                 </RelativeLayout>
 
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutMalSahibi"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:layout_below="@+id/layoutBelgeSahibi"
-                android:layout_marginTop="10dp">
-
-                <ListView
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:id="@+id/listMalSahibiBilgileri"></ListView>
+                    android:id="@+id/layoutBelgeSahibi"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone">
 
-                <RelativeLayout
-                    android:id="@+id/emptyMalSahibi"
-                    android:layout_width="fill_parent"
-                    android:layout_height="fill_parent" >
+                    <ListView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/listBelgeSahipleri"/>
 
-                    <include
+                    <RelativeLayout
+                        android:id="@+id/emptyBelgeSahipleri"
                         android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        layout="@layout/list_layout_mal_sahibi_header"
-                        android:id="@+id/titleMalSahibi"/>
+                        android:layout_height="fill_parent" >
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:textSize="@dimen/text_small"
-                        android:textColor="@color/colorBlack"
-                        android:layout_marginTop="5dp"
-                        android:text="Mal Sahibi Bilgisi Mevcut Değil"
-                        android:layout_below="@+id/titleMalSahibi"></TextView>
+                        <include
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            layout="@layout/list_layout_belge_sahibi_header"
+                            android:id="@+id/titleBelgeSahibi"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:textSize="@dimen/text_small"
+                            android:textColor="@color/colorBlack"
+                            android:layout_marginTop="5dp"
+                            android:text="Belge Sahibi Bilgisi Mevcut Değil"
+                            android:layout_below="@+id/titleBelgeSahibi"/>
+
+                    </RelativeLayout>
 
                 </RelativeLayout>
 
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:id="@+id/layoutRuhsat"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:layout_below="@+id/layoutMalSahibi"
-                android:layout_marginTop="20dp">
-
-                <ListView
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:id="@+id/listRuhsatBilgileri"></ListView>
+                    android:id="@+id/layoutMalSahibi"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone">
+
+                    <ListView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/listMalSahipleri"/>
+
+                    <RelativeLayout
+                        android:id="@+id/emptyMalSahibi"
+                        android:layout_width="fill_parent"
+                        android:layout_height="fill_parent" >
+
+                        <include
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            layout="@layout/list_layout_mal_sahibi_header"
+                            android:id="@+id/titleMalSahibi"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:textSize="@dimen/text_small"
+                            android:textColor="@color/colorBlack"
+                            android:layout_marginTop="5dp"
+                            android:text="Mal Sahibi Bilgisi Mevcut Değil"
+                            android:layout_below="@+id/titleMalSahibi"/>
+
+                    </RelativeLayout>
+
+                </RelativeLayout>
 
                 <RelativeLayout
-                    android:id="@+id/emptyRuhsat"
-                    android:layout_width="fill_parent"
-                    android:layout_height="fill_parent" >
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutRuhsatBilgileri"
+                    android:paddingLeft="20dp"
+                    android:paddingRight="20dp"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone">
 
-                    <include
+                    <ListView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/listRuhsatBilgileri"/>
+
+                    <RelativeLayout
+                        android:id="@+id/emptyRuhsat"
                         android:layout_width="fill_parent"
-                        android:layout_height="wrap_content"
-                        layout="@layout/list_layout_ruhsat_bilgileri_header"
-                        android:id="@+id/titleRuhsat"/>
+                        android:layout_height="fill_parent" >
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:textSize="@dimen/text_small"
-                        android:textColor="@color/colorBlack"
-                        android:layout_marginTop="5dp"
-                        android:text="Ruhsat Bilgisi Mevcut Değil"
-                        android:layout_below="@+id/titleRuhsat"></TextView>
+                        <include
+                            android:layout_width="fill_parent"
+                            android:layout_height="wrap_content"
+                            layout="@layout/list_layout_ruhsat_bilgileri_header"
+                            android:id="@+id/titleRuhsat"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerHorizontal="true"
+                            android:textSize="@dimen/text_small"
+                            android:textColor="@color/colorBlack"
+                            android:layout_marginTop="5dp"
+                            android:text="Ruhsat Bilgisi Mevcut Değil"
+                            android:layout_below="@+id/titleRuhsat"/>
+
+                    </RelativeLayout>
 
                 </RelativeLayout>
 

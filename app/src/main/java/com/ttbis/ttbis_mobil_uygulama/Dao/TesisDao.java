@@ -4,6 +4,7 @@ import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.TesisDTO;
@@ -23,6 +24,9 @@ public interface TesisDao {
 
     @Insert
     void InsertTesis(Tesis data);
+
+    @Update
+    void UpdateTesis(Tesis data);
 
     @Insert
     void InsertTesisBelgeSahibi(List<TesisBelgeSahibi> data);
@@ -45,41 +49,17 @@ public interface TesisDao {
     @Insert
     void InsertTesisAltIsletici(List<TesisAltIsletici> data);
 
-    @Query("DELETE FROM Tesis")
-    void DeleteAllTesis();
-
-    @Query("DELETE FROM TesisBelgeSahibi")
-    void DeleteAllTesisBelgeSahibi();
-
-    @Query("DELETE FROM TesisOzellik")
-    void DeleteAllTesisOzellik();
-
-    @Query("DELETE FROM TesisKapasite")
-    void DeleteAllTesisKapasite();
-
-    @Query("DELETE FROM TesisMalSahibi")
-    void DeleteAllTesisMalSahibi();
-
-    @Query("DELETE FROM TesisRuhsatBilgileri")
-    void DeleteAllTesisRuhsatBilgileri();
-
-    @Query("DELETE FROM TesisAltIsletici")
-    void DeleteAllTesisAltIsletici();
-
-    @Query("DELETE FROM TesisEkOzellik")
-    void DeleteAllTesisEkOzellik();
-
     @Query("SELECT * FROM Tesis WHERE TesisId = :tesisId")
     Tesis SelectTesisBilgisi(int tesisId);
 
     @Query("SELECT t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, t.DosyaTurId as DosyaTurId,k.KodAlanlariAd as DosyaTuru, t.BelgeTarihi as BelgeTarihi FROM Tesis t JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId")
     List<TesisDTO> SelectTesisDTOListesi();
 
-    @Query("SELECT * FROM TesisBelgeSahibi WHERE TesisId = :tesisId")
-    List<TesisBelgeSahibi> SelectTesisBelgeSahibi(int tesisId);
+    @Query("SELECT * FROM TesisBelgeSahibi WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
+    List<TesisBelgeSahibi> SelectTesisBelgeSahibi(int tesisId, int degisiklikTurId);
 
-    @Query("SELECT * FROM TesisOzellik WHERE TesisId = :tesisId")
-    List<TesisOzellik> SelectTesisOzellik(int tesisId);
+    @Query("SELECT * FROM TesisOzellik WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
+    List<TesisOzellik> SelectTesisOzellik(int tesisId, int degisiklikTurId);
 
     @Query("SELECT * FROM TesisKapasite WHERE TesisId = :tesisId")
     List<TesisKapasite> SelectTesisKapasite(int tesisId);
@@ -87,11 +67,11 @@ public interface TesisDao {
     @Query("SELECT tk.TesisKapasiteId as KapasiteId, tk.TesisId as TesisId, t.DosyaTurId as DosyaTurId, k5.KodAlanlariAd as KapasiteBirimi, k1.KodAlanlariAd as Birim1, tk.Deger1 as Deger1, k2.KodAlanlariAd as Birim2, tk.Deger2 as Deger2, k3.KodAlanlariAd as Birim3, tk.Deger3 as Deger3, k4.KodAlanlariId as DurumId, k4.KodAlanlariAd as Durum FROM TesisKapasite tk JOIN Tesis t ON tk.TesisId == t.TesisId LEFT JOIN KodAlanlari k1 ON tk.Birim1 == k1.KodAlanlariId LEFT JOIN KodAlanlari k2 ON tk.Birim2 == k2.KodAlanlariId LEFT JOIN KodAlanlari k3 ON tk.Birim3 == k3.KodAlanlariId LEFT JOIN KodAlanlari k4 ON tk.KismiDurumId == k4.KodAlanlariId LEFT JOIN KodAlanlari k5 ON tk.KapasiteBirimId == k5.KodAlanlariId WHERE tk.TesisId = :tesisId")
     List<KapasiteDTO> GetKapasiteDtoListesiByTesisId(int tesisId);
 
-    @Query("SELECT * FROM TesisMalSahibi WHERE TesisId = :tesisId")
-    List<TesisMalSahibi> SelectTesisMalSahibi(int tesisId);
+    @Query("SELECT * FROM TesisMalSahibi WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
+    List<TesisMalSahibi> SelectTesisMalSahibi(int tesisId, int degisiklikTurId);
 
-    @Query("SELECT * FROM TesisRuhsatBilgileri WHERE TesisId = :tesisId")
-    List<TesisRuhsatBilgileri> SelectTesisRuhsatBilgileri(int tesisId);
+    @Query("SELECT * FROM TesisRuhsatBilgileri WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
+    List<TesisRuhsatBilgileri> SelectTesisRuhsatBilgileri(int tesisId, int degisiklikTurId);
 
     @Query("SELECT * FROM TesisAltIsletici WHERE TesisId = :tesisId")
     List<TesisAltIsletici> SelectTesisAltIsletici(int tesisId);
@@ -99,17 +79,29 @@ public interface TesisDao {
     @Query("SELECT * FROM TesisEkOzellik WHERE TesisId = :tesisId")
     List<TesisEkOzellik> SelectTesisEkOzellik(int tesisId);
 
-    @Delete
-    void DeleteTesisOzellik(TesisOzellik tesisOzellik);
+    @Query("DELETE FROM TesisOzellik WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
+    void DeleteTesisOzellik(int tesisId, int degisiklikTurId);
 
-    @Delete
-    void DeleteTesisRuhsatBilgileri(TesisRuhsatBilgileri ruhsatBilgileri);
+    @Query("DELETE FROM TesisOzellik WHERE TesisOzellikId = :tesisOzellikId")
+    void DeleteTesisOzellikByTesisOzellikId(int tesisOzellikId);
 
-    @Delete
-    void DeleteTesisMalSahibi(TesisMalSahibi malSahibi);
+    @Query("DELETE FROM TesisRuhsatBilgileri WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
+    void DeleteTesisRuhsatBilgileri(int tesisId, int degisiklikTurId);
 
-    @Delete
-    void DeleteTesisBelgeSahibi(TesisBelgeSahibi belgeSahibi);
+    @Query("DELETE FROM TesisRuhsatBilgileri WHERE TesisRuhsatBilgileriId = :ruhsatId")
+    void DeleteTesisRuhsatBilgileriByRuhsatId(int ruhsatId);
+
+    @Query("DELETE FROM TesisMalSahibi WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
+    void DeleteTesisMalSahibi(int tesisId, int degisiklikTurId);
+
+    @Query("DELETE FROM TesisMalSahibi WHERE TesisMalSahibiId = :malSahibiId")
+    void DeleteTesisMalSahibiByMalSahibiId(int malSahibiId);
+
+    @Query("DELETE FROM TesisBelgeSahibi WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
+    void DeleteTesisBelgeSahibi(int tesisId, int degisiklikTurId);
+
+    @Query("DELETE FROM TesisBelgeSahibi WHERE TesisBelgeSahibiId = :belgeSahibiId")
+    void DeleteTesisBelgeSahibiByBelgeSahibiId(int belgeSahibiId);
 
     @Query("SELECT MAX(TesisOzellikId) FROM TesisOzellik")
     long SelectMaxTesisOzellikId();

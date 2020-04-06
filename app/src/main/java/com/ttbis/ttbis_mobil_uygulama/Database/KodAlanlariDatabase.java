@@ -48,32 +48,6 @@ public class KodAlanlariDatabase {
 
     }
 
-    public boolean TumKodAlanlariniTemizle(){
-
-        try{
-            kodAlanlariDao.DeleteAllKodAlanlari();
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean TumKodKategorileriTemizle(){
-
-        try{
-            kodAlanlariDao.DeleteAllKodKategori();
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
     public KodAlanlari GetKodAlanlariById(int kodAlanlariId){
         try{
             KodAlanlari kodAlanlari = kodAlanlariDao.GetKodAlanlariByKodAlanlariId(kodAlanlariId);
@@ -126,6 +100,21 @@ public class KodAlanlariDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
+        }
+    }
+
+    public boolean VerilerMevcutMu(){
+        try{
+            List<KodAlanlari> kodAlanlariListesi = kodAlanlariDao.GetAllKodAlanlari();
+            List<KodKategori> kodKategoriListesi = kodAlanlariDao.GetAllKodKategori();
+            if(kodKategoriListesi.size() == 0 || kodAlanlariListesi.size() == 0)
+                return false;
+
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
         }
     }
 }

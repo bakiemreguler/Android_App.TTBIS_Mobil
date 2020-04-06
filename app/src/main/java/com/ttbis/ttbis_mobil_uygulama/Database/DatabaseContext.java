@@ -4,16 +4,20 @@ import androidx.room.Database;
 import androidx.room.RoomDatabase;
 
 import com.ttbis.ttbis_mobil_uygulama.Dao.EvrakDao;
+import com.ttbis.ttbis_mobil_uygulama.Dao.FormDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.KodAlanlariDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.KullaniciDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.TesisDao;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Evrak;
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SoruKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
@@ -37,7 +41,10 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
         TesisRuhsatBilgileri.class,
         TesisAltIsletici.class,
         Soru.class,
-        Cevap.class}
+        Cevap.class,
+        FormBilgileri.class,
+        FormKategoriIliski.class,
+        SoruKapasite.class}
         , version = 1, exportSchema = false)
 
 public abstract class DatabaseContext extends RoomDatabase {
@@ -47,5 +54,6 @@ public abstract class DatabaseContext extends RoomDatabase {
     public abstract EvrakDao evrakDao();
     public abstract TesisDao tesisDao();
     public abstract SoruDao soruDao();
+    public abstract FormDao formDao();
 
 }

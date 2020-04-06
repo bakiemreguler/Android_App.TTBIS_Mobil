@@ -82,9 +82,9 @@ public class AdapterRuhsatBilgisi extends ArrayAdapter<TesisRuhsatBilgileri> {
             imgSil.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    tesisDatabase.TesisRuhsatBilgileriSil(ruhsatBilgileri);
+                    /*tesisDatabase.TesisRuhsatBilgileriSil(ruhsatBilgileri);
                     ruhsatBilgileriListesi.remove(position);
-                    notifyDataSetChanged();
+                    notifyDataSetChanged();*/
                 }
             });
 

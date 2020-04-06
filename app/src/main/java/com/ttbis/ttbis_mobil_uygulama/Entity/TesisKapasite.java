@@ -9,7 +9,7 @@ public class TesisKapasite {
 
     //region Tablo Alanları
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "TesisKapasiteId")
     private int TesisKapasiteId;
 
@@ -45,6 +45,9 @@ public class TesisKapasite {
 
     @ColumnInfo(name = "KismiDurumId")
     private int KismiDurumId;
+
+    @ColumnInfo(name = "DegisiklikTurId")
+    private int DegisiklikTurId;
 
     //endregion
 
@@ -146,6 +149,13 @@ public class TesisKapasite {
         KismiDurumId = kismiDurumId;
     }
 
-    //endregion
+    public int getDegisiklikTurId() {
+        return DegisiklikTurId;
+    }
+
+    public void setDegisiklikTurId(int degisiklikTurId) {
+        DegisiklikTurId = degisiklikTurId;
+    }
+//endregion
 
 }

@@ -1,0 +1,34 @@
+package com.ttbis.ttbis_mobil_uygulama.Dao;
+
+import androidx.room.Dao;
+import androidx.room.Insert;
+import androidx.room.Query;
+
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SoruKapasite;
+
+import java.util.List;
+
+@Dao
+public interface FormDao {
+
+    @Insert
+    void InsertFormBilgileri(FormBilgileri data);
+
+    @Insert
+    void InsertFormKategoriBilgileri(List<FormKategoriIliski> data);
+
+    @Insert
+    void InsertSoruKapasiteBilgileri(List<SoruKapasite> data);
+
+    @Query("SELECT * FROM FormBilgileri WHERE TesisTurId =:tesisTurId ORDER BY FormBilgileriId DESC")
+    List<FormBilgileri> GetFormBilgileriByTesisTurId(int tesisTurId);
+
+    @Query("SELECT * FROM FormKategoriIliski WHERE FormBilgileriId =:formBilgileriId")
+    List<FormKategoriIliski> GetFormKategoriBilgileri(int formBilgileriId);
+
+    @Query("SELECT * FROM SoruKapasite WHERE SoruId =:soruId")
+    List<SoruKapasite> GetSoruKapasiteBilgileri(int soruId);
+
+}

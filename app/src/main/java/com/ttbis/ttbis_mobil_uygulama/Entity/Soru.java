@@ -13,6 +13,9 @@ public class Soru {
     @ColumnInfo(name = "SoruId")
     private int SoruId;
 
+    @ColumnInfo(name = "FormKategoriIliskiId")
+    private int FormKategoriIliskiId;
+
     @ColumnInfo(name = "FormKategoriId")
     private int FormKategoriId;
 
@@ -121,5 +124,13 @@ public class Soru {
 
     public void setTebligNo(String tebligNo) {
         TebligNo = tebligNo;
+    }
+
+    public int getFormKategoriIliskiId() {
+        return FormKategoriIliskiId;
+    }
+
+    public void setFormKategoriIliskiId(int formKategoriIliskiId) {
+        FormKategoriIliskiId = formKategoriIliskiId;
     }
 }

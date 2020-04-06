@@ -18,6 +18,7 @@ import android.widget.Toast;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
@@ -89,7 +90,6 @@ public class SoruAdapter extends RecyclerView.Adapter<SoruAdapter.MyViewHolder> 
 
             txtSoruNumarasi = (TextView) itemView.findViewById(R.id.txtSoruNumarasi);
             txtSoruBaslik = (TextView) itemView.findViewById(R.id.txtSoruBaslik);
-            txtTebligNo = (TextView) itemView.findViewById(R.id.txtTebligNo);
             imgNotEkle = (ImageView) itemView.findViewById(R.id.imgNotEkle);
             imgSoruAciklamasi = (ImageView) itemView.findViewById(R.id.imgSoruAciklamasi);
             imgKamera = (ImageView) itemView.findViewById(R.id.imgKamera);

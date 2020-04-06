@@ -9,7 +9,7 @@ public class TesisAltIsletici {
 
     //region Tablo Alanları
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "TesisAltIsleticiId")
     private int TesisAltIsleticiId;
 
@@ -27,6 +27,9 @@ public class TesisAltIsletici {
 
     @ColumnInfo(name = "SerhEdilsinMi")
     private boolean SerhEdilsinMi;
+
+    @ColumnInfo(name = "DegisiklikTurId")
+    private int DegisiklikTurId;
 
     //endregion
 
@@ -78,6 +81,14 @@ public class TesisAltIsletici {
 
     public void setUnvan(String unvan) {
         Unvan = unvan;
+    }
+
+    public int getDegisiklikTurId() {
+        return DegisiklikTurId;
+    }
+
+    public void setDegisiklikTurId(int degisiklikTurId) {
+        DegisiklikTurId = degisiklikTurId;
     }
 
     //endregion

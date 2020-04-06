@@ -66,11 +66,17 @@ public class Enums {
     public static int KOD_KATEGORI_OZELLIK_ALT_TURLERI = 16;
     public static int KOD_KATEGORI_OZELLIK_SINIFLARI = 17;
     public static int KOD_KATEGORI_KAPASITE_TURLERI = 58;
+    public static int KOD_KATEGORI_SORU_KATEGORILERI = 91;
     public static int KOD_ALANLARI_DOSYA_TURU_TIB = 7144;
     public static int KOD_ALANLARI_DOSYA_TURU_KTIB = 7145;
     public static int KOD_ALANLARI_DOSYA_TURU_TYB = 7146;
     public static int KOD_ALANLARI_KISMI_DURUM_ISLETMEDE = 11004;
     public static int KOD_ALANLARI_KISMI_DURUM_YATIRIMDA = 11005;
+    public static int KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE = 7460;
+    public static int KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA = 7457;
+    public static int KOD_ALANLARI_SORU_TIPI_COKTAN_SECMELI = 14227;
+    public static int KOD_ALANLARI_SORU_TIPI_KAPASITE = 14226;
+    public static int KOD_ALANLARI_SORU_TIPI_DIGER = 14228;
 
     //endregion
 

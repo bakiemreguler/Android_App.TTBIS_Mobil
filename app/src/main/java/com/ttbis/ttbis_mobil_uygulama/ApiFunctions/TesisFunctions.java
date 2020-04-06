@@ -10,6 +10,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
 import org.json.JSONArray;
@@ -83,9 +84,9 @@ public class TesisFunctions {
                     tesisBelgeSahibi.setBelgeSahibiAdi(jsonObjectBelgeSahibi.getString("dokumanSahibiAdi"));
                     tesisBelgeSahibi.setBelgeSahibiTc(jsonObjectBelgeSahibi.getString("dokumanSahibiKimlik1"));
                     tesisBelgeSahibi.setBelgeSahibiVkn(jsonObjectBelgeSahibi.getString("dokumanSahibiKimlik2"));
-                    tesisBelgeSahibi.setTesisBelgeSahibiId(jsonObjectBelgeSahibi.getInt("dokumanSahibi"));
                     tesisBelgeSahibi.setTesisId(jsonObjectBelgeSahibi.getInt("otelId"));
                     tesisBelgeSahibi.setVergiDairesi(jsonObjectBelgeSahibi.getString("vergiDairesi"));
+                    tesisBelgeSahibi.setDegisiklikTurId(jsonObjectBelgeSahibi.getInt("degisiklikTalepTuru"));
 
                     belgeSahibiList.add(tesisBelgeSahibi);
                 }
@@ -124,8 +125,8 @@ public class TesisFunctions {
                     tesisOzellik.setAltTurId(jsonObjectOzellik.getInt("otelAltTuru"));
                     tesisOzellik.setSinifId(jsonObjectOzellik.getInt("otelSinifi"));
                     tesisOzellik.setTesisId(jsonObjectOzellik.getInt("otelId"));
-                    tesisOzellik.setTesisOzellikId(jsonObjectOzellik.getInt("otelOzellik"));
                     tesisOzellik.setTurId(jsonObjectOzellik.getInt("otelTuru"));
+                    tesisOzellik.setDegisiklikTurId(jsonObjectOzellik.getInt("degisiklikTalepTuru"));
 
                     ozellikList.add(tesisOzellik);
                 }
@@ -171,8 +172,8 @@ public class TesisFunctions {
                     tesisKapasite.setKapasiteTurId(jsonObjectKapasite.getInt("kapasiteAltTur"));
                     tesisKapasite.setKismiDurumId(jsonObjectKapasite.getInt("kismiDurum"));
                     tesisKapasite.setTesisId(jsonObjectKapasite.getInt("otelId"));
-                    tesisKapasite.setTesisKapasiteId(jsonObjectKapasite.getInt("otelKapasite"));
                     tesisKapasite.setTesisOzellikId(jsonObjectKapasite.getInt("otelOzellik"));
+                    tesisKapasite.setDegisiklikTurId(jsonObjectKapasite.getInt("degisiklikTalepTuru"));
 
                     kapasiteList.add(tesisKapasite);
                 }
@@ -210,7 +211,7 @@ public class TesisFunctions {
                     TesisMalSahibi tesisMalSahibi = new TesisMalSahibi();
                     tesisMalSahibi.setMalSahibiAdi(jsonObjectMalSahibi.getString("mulkSahibiAdi"));
                     tesisMalSahibi.setTesisId(jsonObjectMalSahibi.getInt("otelId"));
-                    tesisMalSahibi.setTesisMalSahibiId(jsonObjectMalSahibi.getInt("mulkSahibi"));
+                    tesisMalSahibi.setDegisiklikTurId(jsonObjectMalSahibi.getInt("degisiklikTalepTuru"));
 
                     malSahibiList.add(tesisMalSahibi);
                 }
@@ -250,7 +251,7 @@ public class TesisFunctions {
                     tesisRuhsatBilgileri.setPafta(jsonObjectRuhsatBilgileri.getString("pafta"));
                     tesisRuhsatBilgileri.setParsel(jsonObjectRuhsatBilgileri.getString("parsel"));
                     tesisRuhsatBilgileri.setTesisId(jsonObjectRuhsatBilgileri.getInt("otelId"));
-                    tesisRuhsatBilgileri.setTesisRuhsatBilgileriId(jsonObjectRuhsatBilgileri.getInt("ruhsat"));
+                    tesisRuhsatBilgileri.setDegisiklikTurId(jsonObjectRuhsatBilgileri.getInt("degisiklikTalepTuru"));
 
                     ruhsatBilgileriList.add(tesisRuhsatBilgileri);
                 }
@@ -287,9 +288,9 @@ public class TesisFunctions {
 
                     TesisEkOzellik tesisEkOzellik = new TesisEkOzellik();
                     tesisEkOzellik.setEkOzellikKodAlanlariId(jsonObjectRuhsatBilgileri.getInt("ekOzellikKodluDeger"));
-                    tesisEkOzellik.setTesisEkOzellikId(jsonObjectRuhsatBilgileri.getInt("otelEkOzellik"));
                     tesisEkOzellik.setTesisOzellikId(jsonObjectRuhsatBilgileri.getInt("otelOzellik"));
                     tesisEkOzellik.setTesisId(jsonObjectRuhsatBilgileri.getInt("otelId"));
+                    tesisEkOzellik.setDegisiklikTurId(jsonObjectRuhsatBilgileri.getInt("degisiklikTalepTuru"));
 
                     ekOzellikList.add(tesisEkOzellik);
                 }
@@ -327,10 +328,10 @@ public class TesisFunctions {
                     TesisAltIsletici tesisAltIsletici = new TesisAltIsletici();
                     tesisAltIsletici.setKapasiteBirimId(jsonObjectAltIsletici.getInt("kapasiteBirimi"));
                     tesisAltIsletici.setSerhEdilsinMi(jsonObjectAltIsletici.getBoolean("serhEdilsinMi"));
-                    tesisAltIsletici.setTesisAltIsleticiId(jsonObjectAltIsletici.getInt("altIsletmeci"));
                     tesisAltIsletici.setTesisId(jsonObjectAltIsletici.getInt("otelId"));
                     tesisAltIsletici.setUnite(jsonObjectAltIsletici.getString("unite"));
                     tesisAltIsletici.setUnvan(jsonObjectAltIsletici.getString("altIsletmeciUnvan"));
+                    tesisAltIsletici.setDegisiklikTurId(jsonObjectAltIsletici.getInt("degisiklikTalepTuru"));
 
                     tesisAltIsleticiList.add(tesisAltIsletici);
                 }

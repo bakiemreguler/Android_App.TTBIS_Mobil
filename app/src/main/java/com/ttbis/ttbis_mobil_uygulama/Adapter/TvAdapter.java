@@ -11,6 +11,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.R;
@@ -50,13 +51,17 @@ public class TvAdapter extends ArrayAdapter<Integer> {
         txtBaslik = (TextView) rowView.findViewById(R.id.txtBaslik);
         txtBaslik.setText(String.valueOf(alinacakDegerler.get(position)));
 
-        int aaa = alinacakDegerler.get(position);
         if(alinacakDegerler.get(position) == 0){
             RelativeLayout.LayoutParams params = (RelativeLayout.LayoutParams) txtBaslik.getLayoutParams();
             params.height = 90;
             params.width = 90;
             txtBaslik.setLayoutParams(params);
-            txtBaslik.setBackground(context.getResources().getDrawable(R.drawable.ic_cevap_sifir));
+
+            if(cevap != null && cevap.getCevapDegeri() == 0)
+                txtBaslik.setBackground(context.getResources().getDrawable(R.drawable.ic_cevap_sifir_aktif));
+            else
+                txtBaslik.setBackground(context.getResources().getDrawable(R.drawable.ic_cevap_sifir));
+
             txtBaslik.setText("");
         }
 
@@ -80,11 +85,24 @@ public class TvAdapter extends ArrayAdapter<Integer> {
                     soruDatabase.CevapEkle(yeniCevapBilgisi);
                 }
                 else{
-                    mevcutCevap.setCevapDegeri(puan);
-                    soruDatabase.UpdateCevap(mevcutCevap);
+                    if(mevcutCevap.getCevapDegeri() == puan){
+                        if(mevcutCevap.getAciklama().isEmpty())
+                            soruDatabase.DeleteCevap(mevcutCevap);
+                        else{
+                            mevcutCevap.setCevapDegeri(0);
+                            soruDatabase.UpdateCevap(mevcutCevap);
+                        }
+                    }
+                    else{
+                        mevcutCevap.setCevapDegeri(puan);
+                        soruDatabase.UpdateCevap(mevcutCevap);
+                    }
                 }
 
-                view.setBackground(context.getResources().getDrawable(R.drawable.background_cevap_buton_cevaplanmis));
+                notifyDataSetChanged();
+                ActivitySiniflandirma activitySiniflandirma = (ActivitySiniflandirma) context;
+                activitySiniflandirma.SoruAciklamasiniGizle();
+                activitySiniflandirma.GuncelleKategoriVerileri();
 
             }
         });
