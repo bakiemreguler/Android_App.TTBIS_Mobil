@@ -7,7 +7,9 @@ public class Enums {
     //region Api Sabitleri
 
     private static String API_ROOT_URL = "http://ttbistest.turizm.gov.tr:82/api/";
-    public static String AUTHENTICATION_LOGIN_URL = API_ROOT_URL + "Authentication/authentication/login";
+    public static  String AUTHENTICATION_LOGIN_URL = API_ROOT_URL + "Authentication/authentication/login";
+    public static  String AUTHENTICATION_LOGIN_SEKTOR_TEMSILCISI_URL = API_ROOT_URL + "Authentication/authentication/loginST";
+
     public static String USER_GET_KULLANICI_BILGILERI_URL = API_ROOT_URL + "User/getKullaniciBilgileri";
     public static String KODYONETIM_GET_KOD_KATEGORI_URL = API_ROOT_URL + "KodYonetim/getKategori";
     public static String KODYONETIM_GET_KOD_ALANLARI_URL = API_ROOT_URL + "KodYonetim/getKodluDeger";
