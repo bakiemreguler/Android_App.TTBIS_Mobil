@@ -65,9 +65,9 @@ public class AdapterMalSahibi extends ArrayAdapter<TesisMalSahibi> {
             imgSil.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    tesisDatabase.TesisMalSahibiSil(malSahibi);
+                    /*tesisDatabase.TesisMalSahibiSil(malSahibi);
                     malSahibiListesi.remove(position);
-                    notifyDataSetChanged();
+                    notifyDataSetChanged();*/
                 }
             });
 

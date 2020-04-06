@@ -9,7 +9,7 @@ public class TesisMalSahibi {
 
     //region Tablo Alanları
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "TesisMalSahibiId")
     private int TesisMalSahibiId;
 
@@ -18,6 +18,9 @@ public class TesisMalSahibi {
 
     @ColumnInfo(name = "MalSahibiAdi")
     private String MalSahibiAdi;
+
+    @ColumnInfo(name = "DegisiklikTurId")
+    private int DegisiklikTurId;
 
     //endregion
 
@@ -47,7 +50,14 @@ public class TesisMalSahibi {
         MalSahibiAdi = malSahibiAdi;
     }
 
+    public int getDegisiklikTurId() {
+        return DegisiklikTurId;
+    }
 
-    //endregion
+    public void setDegisiklikTurId(int degisiklikTurId) {
+        DegisiklikTurId = degisiklikTurId;
+    }
+
+//endregion
 
 }

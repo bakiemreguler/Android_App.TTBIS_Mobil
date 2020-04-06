@@ -2,7 +2,11 @@ package com.ttbis.ttbis_mobil_uygulama.Fragment;
 
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.LayoutInflater;
@@ -23,16 +27,23 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.ttbis.ttbis_mobil_uygulama.ActivityIlkAktarim;
+import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetay;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterBelgeSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterRuhsatBilgisi;
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.TesisFunctions;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
@@ -41,9 +52,12 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import org.apache.commons.text.WordUtils;
+import org.apache.http.NameValuePair;
+import org.apache.http.message.BasicNameValuePair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -52,7 +66,21 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     //region Tanımlamalar
 
+    //region Genel Değişkenler
+
     Tesis tesisBilgisi;
+    TextView txtTesisAdiBaslik;
+    TesisDatabase tesisDatabase;
+    KodAlanlariDatabase kodAlanlariDatabase;
+    View view;
+    Button btnSenkronizeEt;
+    Button btnSiniflandirmayaGit;
+    AlertDialog dialogLoading = null;
+    View progressView = null;
+
+    //endregion
+
+    //region Bilgiler Kısmındaki EditText ve Spinner Tanımlamaları
 
     EditText edtAd;
     EditText edtAdres;
@@ -61,24 +89,48 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
     Spinner spnIl;
     Spinner spnIlce;
     Spinner spnDosyaTuru;
+    EditText labelOzellik;
+    EditText labelBelgeSahibi;
+    EditText labelMalSahibi;
+    EditText labelRuhsatBilgisi;
+
+    //endregion
+
+    //region Ozellik Kayit Popup
 
     Spinner spnOzellikTur;
     Spinner spnOzellikAltTur;
     Spinner spnOzellikSinif;
     Button btnOzellikKaydet;
 
+    //endregion
+
+    //region Belge Sahibi Kayit Popup
+
     EditText edtBelgeSahibiAdi;
     EditText edtBelgeSahibiTcVkn;
     EditText edtVergiDairesi;
     Button btnBelgeSahibiKaydet;
 
+    //endregion
+
+    //region Mal Sahibi Kayit Popup
+
     EditText edtMalSahibi;
     Button btnMalSahibiKaydet;
+
+    //endregion
+
+    //region Ruhsat Bilgileri Kayit Popup
 
     EditText edtAda;
     EditText edtPafta;
     EditText edtParsel;
     Button btnRuhsatBilgisiKaydet;
+
+    //endregion
+
+    //region Dialog Tanımlamaları
 
     AlertDialog dialogYeniOzellikEkle;
     View dialogViewYeniOzellikEkle;
@@ -92,84 +144,237 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
     AlertDialog dialogYeniRuhsatBilgisiEkle;
     View dialogViewYeniRuhsatBilgisiEkle;
 
-    TextView txtTesisAdiBaslik;
+    //endregion
 
-    TesisDatabase tesisDatabase;
-    KodAlanlariDatabase kodAlanlariDatabase;
+    //region Çoklu Tabloların Düzenleme Butonları
 
-    ListView listBelgeSahibiBilgileri;
-    ViewGroup listBelgeSahibiBilgileriHeader;
+    ImageView imgButtonDuzenleOzellik;
+    ImageView imgButtonDuzenleBelgeSahibi;
+    ImageView imgButtonDuzenleMalSahibi;
+    ImageView imgButtonDuzenleRuhsatBilgisi;
+
+    //endregion
+
+    //region Çoklu Listelerin Tanımlanması
 
     ListView listOzellikBilgileri;
     ViewGroup listOzellikBilgileriHeader;
 
-    ListView listMalSahibiBilgileri;
-    ViewGroup listMalSahibiBilgileriHeader;
+    ListView listBelgeSahipleri;
+    ViewGroup listBelgeSahipleriHeader;
+
+    ListView listMalSahipleri;
+    ViewGroup listMalSahipleriHeader;
 
     ListView listRuhsatBilgileri;
     ViewGroup listRuhsatBilgileriHeader;
 
-    View view;
+    //endregion
 
-    RelativeLayout emptyRuhsat;
+    //region Veri Olmayan Durumlarda Çıkacak Olan Layoutların Tanımlanması
+
+    RelativeLayout emptyOzellik;
     RelativeLayout emptyBelgeSahibi;
     RelativeLayout emptyMalSahibi;
-    RelativeLayout emptyOzellik;
+    RelativeLayout emptyRuhsat;
 
     //endregion
+
+    //region Çoklu Listelere Ait Layout Tanımlamaları
+
+    RelativeLayout layoutOzellik;
+    RelativeLayout layoutBelgeSahibi;
+    RelativeLayout layoutMalSahibi;
+    RelativeLayout layoutRuhsatBilgileri;
+
+    //endregion
+
+    //endregion
+
+    //region Sayfa İlk Açıldığında Çalışacak OnCreateView Metodu
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
-        try{
-            view = inflater.inflate(R.layout.layout_fragment_tesis_kunye_bilgileri, container, false);
+        view = inflater.inflate(R.layout.layout_fragment_tesis_kunye_bilgileri, container, false);
 
-            InitializeComponents();
-            if(tesisBilgisi != null){
-                int ilKodAlaniId = kodAlanlariDatabase.GetKodAlanlariByKategoriAndEkKod(Enums.KOD_KATEGORI_IL, tesisBilgisi.getIlKodu()).getKodAlanlariId();
-                DosyaTuruSpinnerDoldur();
-                IlSpinnerDoldur();
-                IlceSpinnerDoldur(ilKodAlaniId, false);
-                DegerleriAta();
-                BelgeSahibiListele();
-                OzellikListele();
-                MalSahibiListele();
-                RuhsatBilgisiListele();
+        InitializeComponents();
+
+        //region Tesis Bilgileri Atama İşlemi
+
+        if(tesisBilgisi != null){
+            int ilKodAlaniId = kodAlanlariDatabase.GetKodAlanlariByKategoriAndEkKod(Enums.KOD_KATEGORI_IL, tesisBilgisi.getIlKodu()).getKodAlanlariId();
+            DosyaTuruSpinnerDoldur();
+            IlSpinnerDoldur();
+            IlceSpinnerDoldur(ilKodAlaniId, false);
+            DegerleriAta();
+        }
+
+        //endregion
+
+        //region İl Combobox Tıklama Eventi
+
+        spnIl.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                String secilenIl = ((KodAlanlari) spnIl.getSelectedItem()).getEkKod();
+                String secilenIlce = ((KodAlanlari) spnIlce.getSelectedItem()).getEkKod();
+                if(!(secilenIl.equals(tesisBilgisi.getIlKodu()) && secilenIlce.equals(tesisBilgisi.getIlceKodu()))){
+                    KodAlanlari selectedIlBilgileri = (KodAlanlari) spnIl.getSelectedItem();
+                    IlceSpinnerDoldur(selectedIlBilgileri.getKodAlanlariId(), true);
+                }
+
             }
 
-            spnIl.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-                @Override
-                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
 
-                    String secilenIl = ((KodAlanlari) spnIl.getSelectedItem()).getEkKod();
-                    String secilenIlce = ((KodAlanlari) spnIlce.getSelectedItem()).getEkKod();
-                    if(!(secilenIl.equals(tesisBilgisi.getIlKodu()) && secilenIlce.equals(tesisBilgisi.getIlceKodu()))){
-                        KodAlanlari selectedIlBilgileri = (KodAlanlari) spnIl.getSelectedItem();
-                        IlceSpinnerDoldur(selectedIlBilgileri.getKodAlanlariId(), true);
-                    }
+            }
+        });
 
+        //endregion
+
+        //region Özellik Düzenleme Butonu
+
+        imgButtonDuzenleOzellik.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if(imgButtonDuzenleOzellik.getBackground().getConstantState().equals(getResources().getDrawable(R.drawable.bordered_background_success).getConstantState())){
+                    tesisDatabase.TesisOzellikSil(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                    layoutOzellik.setVisibility(View.GONE);
+                    imgButtonDuzenleOzellik.setBackground(getResources().getDrawable(R.drawable.bordered_background_error));
+                    imgButtonDuzenleOzellik.setImageDrawable(getResources().getDrawable(R.drawable.ic_edit_primary));
+                    OzellikYazisiniAta();
                 }
-
-                @Override
-                public void onNothingSelected(AdapterView<?> adapterView) {
-
+                else{
+                    UygulamadaOzellikYoksaBelgedekiniUygulamadaOlarakKaydet();
+                    OzellikListele();
+                    LayoutGorunurYap(layoutOzellik);
+                    imgButtonDuzenleOzellik.setBackground(getResources().getDrawable(R.drawable.bordered_background_success));
+                    imgButtonDuzenleOzellik.setImageDrawable(getResources().getDrawable(R.drawable.ic_geridon));
                 }
-            });
+            }
+        });
 
-            return view;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-            return null;
-        }
+        //endregion
+
+        //region Belge Sahibi Düzenleme Butonu
+
+        imgButtonDuzenleBelgeSahibi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if(imgButtonDuzenleBelgeSahibi.getBackground().getConstantState().equals(getResources().getDrawable(R.drawable.bordered_background_success).getConstantState())){
+                    tesisDatabase.TesisBelgeSahibiSil(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                    layoutBelgeSahibi.setVisibility(View.GONE);
+                    imgButtonDuzenleBelgeSahibi.setBackground(getResources().getDrawable(R.drawable.bordered_background_error));
+                    imgButtonDuzenleBelgeSahibi.setImageDrawable(getResources().getDrawable(R.drawable.ic_edit_primary));
+                    BelgeSahibiYazisiniAta();
+                }
+                else{
+                    UygulamadaBelgeSahibiYoksaBelgedekiniUygulamadaOlarakKaydet();
+                    BelgeSahibiListele();
+                    LayoutGorunurYap(layoutBelgeSahibi);
+                    imgButtonDuzenleBelgeSahibi.setBackground(getResources().getDrawable(R.drawable.bordered_background_success));
+                    imgButtonDuzenleBelgeSahibi.setImageDrawable(getResources().getDrawable(R.drawable.ic_geridon));
+                }
+            }
+        });
+
+        //endregion
+
+        //region Mal Sahibi Düzenleme Butonu
+
+        imgButtonDuzenleMalSahibi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if(imgButtonDuzenleMalSahibi.getBackground().getConstantState().equals(getResources().getDrawable(R.drawable.bordered_background_success).getConstantState())){
+                    tesisDatabase.TesisMalSahibiSil(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                    layoutMalSahibi.setVisibility(View.GONE);
+                    imgButtonDuzenleMalSahibi.setBackground(getResources().getDrawable(R.drawable.bordered_background_error));
+                    imgButtonDuzenleMalSahibi.setImageDrawable(getResources().getDrawable(R.drawable.ic_edit_primary));
+                    MalSahibiYazisiniAta();
+                }
+                else{
+                    UygulamadaMalSahibiYoksaBelgedekiniUygulamadaOlarakKaydet();
+                    MalSahibiListele();
+                    LayoutGorunurYap(layoutMalSahibi);
+                    imgButtonDuzenleMalSahibi.setBackground(getResources().getDrawable(R.drawable.bordered_background_success));
+                    imgButtonDuzenleMalSahibi.setImageDrawable(getResources().getDrawable(R.drawable.ic_geridon));
+                }
+            }
+        });
+
+        //endregion
+
+        //region Ruhsat Bilgisi Düzenleme Butonu
+
+        imgButtonDuzenleRuhsatBilgisi.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                if(imgButtonDuzenleRuhsatBilgisi.getBackground().getConstantState().equals(getResources().getDrawable(R.drawable.bordered_background_success).getConstantState())){
+                    tesisDatabase.TesisRuhsatBilgisiSil(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                    layoutRuhsatBilgileri.setVisibility(View.GONE);
+                    imgButtonDuzenleRuhsatBilgisi.setBackground(getResources().getDrawable(R.drawable.bordered_background_error));
+                    imgButtonDuzenleRuhsatBilgisi.setImageDrawable(getResources().getDrawable(R.drawable.ic_edit_primary));
+                    RuhsatBilgisiYazisiniAta();
+                }
+                else{
+                    UygulamadaRuhsatBilgileriYoksaBelgedekiniUygulamadaOlarakKaydet();
+                    RuhsatBilgisiListele();
+                    LayoutGorunurYap(layoutRuhsatBilgileri);
+                    imgButtonDuzenleRuhsatBilgisi.setBackground(getResources().getDrawable(R.drawable.bordered_background_success));
+                    imgButtonDuzenleRuhsatBilgisi.setImageDrawable(getResources().getDrawable(R.drawable.ic_geridon));
+                }
+            }
+        });
+
+        //endregion
+
+        //region Senkronize Et Butonu
+
+        btnSenkronizeEt.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                new TesisBilgileriSenkronizeEt().execute();
+            }
+        });
+
+        //endregion
+
+        //region Sınıflandırmaya Git Butonu
+
+        btnSiniflandirmayaGit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getActivity(), ActivitySiniflandirma.class);
+                intent.putExtra("tesisId", tesisBilgisi.getTesisId());
+                startActivity(intent);
+            }
+        });
+
+        //endregion
+
+        return view;
 
     }
+
+    //endregion
+
+    //region Yardımcı ve Tanımlayıcı Metotlar
 
     private void InitializeComponents(){
 
         try{
             ActivityTesisDetay activityTesisDetay = (ActivityTesisDetay) getActivity();
+
+            btnSenkronizeEt = view.findViewById(R.id.btnSenkronizeEt);
+            btnSiniflandirmayaGit = view.findViewById(R.id.btnSiniflandirmayaGit);
 
             edtAd = (EditText) view.findViewById(R.id.edtAd);
             edtAdres = (EditText) view.findViewById(R.id.edtAdres);
@@ -179,24 +384,40 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
             spnIlce = (Spinner) view.findViewById(R.id.spnIlce);
             spnDosyaTuru = (Spinner) view.findViewById(R.id.spnDosyaTuru);
             txtTesisAdiBaslik = (TextView) view.findViewById(R.id.txtTesisAdiBaslik);
-            listBelgeSahibiBilgileri = (ListView) view.findViewById(R.id.listBelgeSahibiBilgileri);
+
             listOzellikBilgileri = (ListView) view.findViewById(R.id.listOzellikBilgileri);
-            listMalSahibiBilgileri = (ListView) view.findViewById(R.id.listMalSahibiBilgileri);
+            listBelgeSahipleri = (ListView) view.findViewById(R.id.listBelgeSahipleri);
+            listMalSahipleri = (ListView) view.findViewById(R.id.listMalSahipleri);
             listRuhsatBilgileri = (ListView) view.findViewById(R.id.listRuhsatBilgileri);
 
-            emptyRuhsat = (RelativeLayout) view.findViewById(R.id.emptyRuhsat);
-            emptyBelgeSahibi = (RelativeLayout) view.findViewById(R.id.emptyBelgeSahibi);
-            emptyMalSahibi = (RelativeLayout) view.findViewById(R.id.emptyMalSahibi);
             emptyOzellik = (RelativeLayout) view.findViewById(R.id.emptyOzellik);
+            emptyBelgeSahibi = (RelativeLayout) view.findViewById(R.id.emptyBelgeSahipleri);
+            emptyMalSahibi = (RelativeLayout) view.findViewById(R.id.emptyMalSahibi);
+            emptyRuhsat = (RelativeLayout) view.findViewById(R.id.emptyRuhsat);
 
             listRuhsatBilgileri.setEmptyView(emptyRuhsat);
             listOzellikBilgileri.setEmptyView(emptyOzellik);
-            listBelgeSahibiBilgileri.setEmptyView(emptyBelgeSahibi);
-            listMalSahibiBilgileri.setEmptyView(emptyMalSahibi);
+            listBelgeSahipleri.setEmptyView(emptyBelgeSahibi);
+            listMalSahipleri.setEmptyView(emptyMalSahibi);
 
             tesisDatabase = new TesisDatabase(getActivity().getApplicationContext());
             kodAlanlariDatabase = new KodAlanlariDatabase(getActivity().getApplicationContext());
             tesisBilgisi = activityTesisDetay.tesisBilgisi;
+
+            labelOzellik = view.findViewById(R.id.labelOzellik);
+            labelBelgeSahibi = view.findViewById(R.id.labelBelgeSahibi);
+            labelMalSahibi = view.findViewById(R.id.labelMalSahibi);
+            labelRuhsatBilgisi = view.findViewById(R.id.labelRuhsatBilgisi);
+
+            layoutOzellik = view.findViewById(R.id.layoutOzellik);
+            layoutBelgeSahibi = view.findViewById(R.id.layoutBelgeSahibi);
+            layoutMalSahibi = view.findViewById(R.id.layoutMalSahibi);
+            layoutRuhsatBilgileri = view.findViewById(R.id.layoutRuhsatBilgileri);
+
+            imgButtonDuzenleOzellik = view.findViewById(R.id.imgButtonDuzenleOzellik);
+            imgButtonDuzenleBelgeSahibi = view.findViewById(R.id.imgButtonDuzenleBelgeSahibi);
+            imgButtonDuzenleMalSahibi = view.findViewById(R.id.imgButtonDuzenleMalSahibi);
+            imgButtonDuzenleRuhsatBilgisi = view.findViewById(R.id.imgButtonDuzenleRuhsatBilgisi);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
@@ -237,6 +458,67 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                     break;
                 }
             }
+
+            OzellikYazisiniAta();
+            MalSahibiYazisiniAta();
+            BelgeSahibiYazisiniAta();
+            RuhsatBilgisiYazisiniAta();
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
+        }
+
+    }
+
+    private void DegerleriSenkronizeEt(){
+
+        try{
+            if(!edtAd.isEnabled())
+                DegerAta(edtAd, tesisBilgisi.getTesisAdi());
+
+            if(!edtAdres.isEnabled())
+                DegerAta(edtAdres, tesisBilgisi.getAdres());
+
+            if(!edtSureYil.isEnabled())
+                DegerAta(edtSureYil, String.valueOf(tesisBilgisi.getSureYil()));
+
+            if(!edtIsletmeci.isEnabled())
+                DegerAta(edtIsletmeci, tesisBilgisi.getTesisIsletmeci());
+
+            txtTesisAdiBaslik.setText(WordUtils.capitalizeFully(tesisBilgisi.getTesisAdi()) + " (" + tesisBilgisi.getBelgeNo() + ")");
+
+            if(!spnIl.isEnabled() && !spnIlce.isEnabled()){
+                for (int i = 0; i < spnIl.getCount(); i++) {
+                    KodAlanlari kodAlanlari = (KodAlanlari) spnIl.getItemAtPosition(i);
+                    if (kodAlanlari.getEkKod().equals(tesisBilgisi.getIlKodu())) {
+                        spnIl.setSelection(i);
+                        break;
+                    }
+                }
+
+                for (int i = 0; i < spnIlce.getCount(); i++) {
+                    KodAlanlari kodAlanlari = (KodAlanlari) spnIlce.getItemAtPosition(i);
+                    if (kodAlanlari.getEkKod().equals(tesisBilgisi.getIlceKodu())) {
+                        spnIlce.setSelection(i);
+                        break;
+                    }
+                }
+            }
+
+            if(!spnDosyaTuru.isEnabled()){
+                for (int i = 0; i < spnDosyaTuru.getCount(); i++) {
+                    KodAlanlari kodAlanlari = (KodAlanlari) spnDosyaTuru.getItemAtPosition(i);
+                    if (kodAlanlari.getKodAlanlariId() == tesisBilgisi.getDosyaTurId()) {
+                        spnDosyaTuru.setSelection(i);
+                        break;
+                    }
+                }
+            }
+
+            OzellikYazisiniAta();
+            MalSahibiYazisiniAta();
+            BelgeSahibiYazisiniAta();
+            RuhsatBilgisiYazisiniAta();
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
@@ -256,29 +538,6 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
-
-    }
-
-    private View IslemYapilacakEditTextBul(ImageView buttonDuzenle){
-
-        switch (buttonDuzenle.getTag().toString()){
-            case "duzenleAd":
-                return edtAd;
-            case "duzenleTur":
-                return spnDosyaTuru;
-            case "duzenleIl":
-                return spnIl;
-            case "duzenleIlce":
-                return spnIlce;
-            case "duzenleAdres":
-                return edtAdres;
-            case "duzenleIsletmeci":
-                return edtIsletmeci;
-            case "duzenleSureYil":
-                return edtSureYil;
-            default:
-                return null;
         }
 
     }
@@ -326,6 +585,54 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         }
 
     }
+
+    private void ListViewHeightAyarla(){
+        GeneralHelper.SetListViewHeight(listRuhsatBilgileri);
+        GeneralHelper.SetListViewHeight(listMalSahipleri);
+        GeneralHelper.SetListViewHeight(listOzellikBilgileri);
+        GeneralHelper.SetListViewHeight(listBelgeSahipleri);
+    }
+
+    private View IslemYapilacakEditTextBul(ImageView buttonDuzenle){
+
+        switch (buttonDuzenle.getTag().toString()){
+            case "duzenleAd":
+                return edtAd;
+            case "duzenleTur":
+                return spnDosyaTuru;
+            case "duzenleIl":
+                return spnIl;
+            case "duzenleIlce":
+                return spnIlce;
+            case "duzenleAdres":
+                return edtAdres;
+            case "duzenleIsletmeci":
+                return edtIsletmeci;
+            case "duzenleSureYil":
+                return edtSureYil;
+            default:
+                return null;
+        }
+
+    }
+
+    private void LayoutGorunurYap(RelativeLayout gorunecekLayout){
+        List<RelativeLayout> bakilacaklar = new ArrayList<>();
+        bakilacaklar.add(layoutBelgeSahibi);
+        bakilacaklar.add(layoutMalSahibi);
+        bakilacaklar.add(layoutRuhsatBilgileri);
+        bakilacaklar.add(layoutOzellik);
+
+        for(RelativeLayout layout:bakilacaklar){
+            layout.setVisibility(View.GONE);
+        }
+
+        gorunecekLayout.setVisibility(View.VISIBLE);
+    }
+
+    //endregion
+
+    //region Tesis Künye Verilerinin Yanında Bulunan Düzenleme Butonları
 
     private void PasifYap(ImageView buttonDuzenle){
 
@@ -383,7 +690,6 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                 else if(editTextIslemYapilacak instanceof Spinner){
                     editTextIslemYapilacak.setBackground(aktifSpinnerBackground);
                 }
-
             }
         }
         catch (Exception ex){
@@ -409,6 +715,10 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         }
 
     }
+
+    //endregion
+
+    //region İl, İlçe ve Dosya Türü Comboboxlarının Doldurulduğu Metotlar
 
     public void IlSpinnerDoldur(){
 
@@ -461,19 +771,30 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     }
 
-    public void BelgeSahibiListele(){
+    private void KodAlanlariSpinnerDoldur(Spinner spinner, int kodKategoriId, int parentId){
 
         try{
-            List<TesisBelgeSahibi> belgeSahibiListesi = tesisDatabase.GetBelgeSahibiListesi(tesisBilgisi.getTesisId());
-            if(belgeSahibiListesi != null){
-                if(listBelgeSahibiBilgileriHeader == null){
-                    listBelgeSahibiBilgileriHeader = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_belge_sahibi_header, listBelgeSahibiBilgileri, false);
-                    listBelgeSahibiBilgileri.addHeaderView(listBelgeSahibiBilgileriHeader);
-                }
+            List<KodAlanlari> kodAlanlariListesi = new ArrayList<>();
 
-                AdapterBelgeSahibi adapter = new AdapterBelgeSahibi(getActivity(), belgeSahibiListesi);
-                listBelgeSahibiBilgileri.setAdapter(adapter);
-                ListViewHeightAyarla();
+            if(parentId > 0){
+                kodAlanlariListesi = kodAlanlariDatabase.GetKodAlanlariByKategoriAndParentId(kodKategoriId, parentId);
+            }
+            else{
+                kodAlanlariListesi = kodAlanlariDatabase.GetKodAlanlariByKategoriId(kodKategoriId);
+            }
+
+            if(kodAlanlariListesi.size() > 0){
+                ArrayAdapter adapter = new ArrayAdapter(getActivity(), R.layout.layout_spinner_text, kodAlanlariListesi);
+                adapter.setDropDownViewResource(R.layout.layout_spinner_dropdown);
+                spinner.setAdapter(adapter);
+
+                spinner.setEnabled(true);
+                spinner.setBackground(getActivity().getResources().getDrawable(R.drawable.spinner_active));
+            }
+            else{
+                spinner.setAdapter(null);
+                spinner.setEnabled(false);
+                spinner.setBackground(getActivity().getResources().getDrawable(R.drawable.spinner_passive));
             }
         }
         catch (Exception ex){
@@ -482,10 +803,14 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     }
 
+    //endregion
+
+    //region Tesis Özellik İşlemleri
+
     public void OzellikListele(){
 
         try{
-            List<TesisOzellik> ozellikListesi = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId());
+            List<TesisOzellik> ozellikListesi = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
             if(ozellikListesi != null){
                 if(listOzellikBilgileriHeader == null){
                     listOzellikBilgileriHeader = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_ozellik_header, listOzellikBilgileriHeader, false);
@@ -503,46 +828,14 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     }
 
-    public void MalSahibiListele(){
+    private void OzellikYazisiniAta() {
+        List<TesisOzellik> uygulamadaOzellikListesi = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+        List<TesisOzellik> belgedeOzellikListesi = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
 
-        try{
-            List<TesisMalSahibi> malSahibiListesi = tesisDatabase.GetMalSahibiListesi(tesisBilgisi.getTesisId());
-            if(malSahibiListesi != null){
-                if(listMalSahibiBilgileriHeader == null){
-                    listMalSahibiBilgileriHeader = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_mal_sahibi_header, listMalSahibiBilgileriHeader, false);
-                    listMalSahibiBilgileri.addHeaderView(listMalSahibiBilgileriHeader);
-                }
-
-                AdapterMalSahibi adapter = new AdapterMalSahibi(getActivity(), malSahibiListesi);
-                listMalSahibiBilgileri.setAdapter(adapter);
-                ListViewHeightAyarla();
-            }
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
-
-    }
-
-    public void RuhsatBilgisiListele(){
-
-        try{
-            List<TesisRuhsatBilgileri> ruhsatBilgileri = tesisDatabase.GetRuhsatBilgileriListesi(tesisBilgisi.getTesisId());
-            if(ruhsatBilgileri != null){
-                if(listRuhsatBilgileriHeader == null){
-                    listRuhsatBilgileriHeader = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_ruhsat_bilgileri_header, listRuhsatBilgileriHeader, false);
-                    listRuhsatBilgileri.addHeaderView(listRuhsatBilgileriHeader);
-                }
-
-                AdapterRuhsatBilgisi adapter = new AdapterRuhsatBilgisi(getActivity(), ruhsatBilgileri);
-                listRuhsatBilgileri.setAdapter(adapter);
-                ListViewHeightAyarla();
-            }
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
-
+        if(uygulamadaOzellikListesi.size() > 0)
+            DegerAta(labelOzellik, StringHelper.TesisOzellikStringAl(uygulamadaOzellikListesi, getContext()));
+        else
+            DegerAta(labelOzellik, StringHelper.TesisOzellikStringAl(belgedeOzellikListesi, getContext()));
     }
 
     public void OzellikEkleDialogAc(View view){
@@ -600,10 +893,11 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                         tesisOzellik.setSinifId(secilenSinif.getKodAlanlariId());
 
                     tesisOzellik.setTesisId(tesisBilgisi.getTesisId());
-                    tesisOzellik.setTesisOzellikId(tesisDatabase.GetMaxTesisOzellikId() + 1);
+                    tesisOzellik.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
 
                     if(tesisDatabase.TesisOzellikEkle(tesisOzellik)){
                         OzellikListele();
+                        OzellikYazisiniAta();
                         dialogYeniOzellikEkle.dismiss();
                     }
                     else{
@@ -615,6 +909,44 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
             dialogYeniOzellikEkle.setView(dialogViewYeniOzellikEkle);
             dialogYeniOzellikEkle.show();
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
+        }
+
+    }
+
+    private void UygulamadaOzellikYoksaBelgedekiniUygulamadaOlarakKaydet() {
+        List<TesisOzellik> uygulamadaOzellikListesi = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+        List<TesisOzellik> belgedeOzellikListesi = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+
+        if(uygulamadaOzellikListesi.size() == 0){
+            for(TesisOzellik tesisOzellik : belgedeOzellikListesi){
+                tesisOzellik.setTesisOzellikId(0);
+                tesisOzellik.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                tesisDatabase.TesisOzellikEkle(tesisOzellik);
+            }
+        }
+    }
+
+    //endregion
+
+    //region Tesis Belge Sahibi İşlemleri
+
+    public void BelgeSahibiListele(){
+
+        try{
+            List<TesisBelgeSahibi> belgeSahibiListesi = tesisDatabase.GetBelgeSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+            if(belgeSahibiListesi != null){
+                if(listBelgeSahipleriHeader == null){
+                    listBelgeSahipleriHeader = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_belge_sahibi_header, listBelgeSahipleri, false);
+                    listBelgeSahipleri.addHeaderView(listBelgeSahipleriHeader);
+                }
+
+                AdapterBelgeSahibi adapter = new AdapterBelgeSahibi(getActivity(), belgeSahibiListesi);
+                listBelgeSahipleri.setAdapter(adapter);
+                ListViewHeightAyarla();
+            }
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
@@ -640,7 +972,6 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                     if(ValidateBelgeSahibi()){
                         TesisBelgeSahibi tesisBelgeSahibi = new TesisBelgeSahibi();
 
-                        tesisBelgeSahibi.setTesisBelgeSahibiId(tesisDatabase.GetMaxTesisBelgeSahibiId() + 1);
                         tesisBelgeSahibi.setTesisId(tesisBilgisi.getTesisId());
                         tesisBelgeSahibi.setBelgeSahibiAdi(edtBelgeSahibiAdi.getText().toString());
                         tesisBelgeSahibi.setVergiDairesi(edtVergiDairesi.getText().toString());
@@ -651,8 +982,11 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                         else if(kimlikBilgisi.trim().length() == 11)
                             tesisBelgeSahibi.setBelgeSahibiTc(edtBelgeSahibiTcVkn.getText().toString());
 
+                        tesisBelgeSahibi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+
                         if(tesisDatabase.TesisBelgeSahibiEkle(tesisBelgeSahibi)){
                             BelgeSahibiListele();
+                            BelgeSahibiYazisiniAta();
                             GeneralHelper.HideKeyboard(getActivity());
                             dialogYeniBelgeSahibiEkle.dismiss();
                         }
@@ -666,94 +1000,6 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
             dialogYeniBelgeSahibiEkle.setView(dialogViewYeniBelgeSahibiEkle);
             dialogYeniBelgeSahibiEkle.show();
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
-
-    }
-
-    public void MalSahibiEkleDialogAc(View view){
-
-        try{
-            dialogYeniMalSahibiEkle = new AlertDialog.Builder(getActivity()).create();
-            dialogViewYeniMalSahibiEkle = getLayoutInflater().inflate(R.layout.layout_dialog_yeni_mal_sahibi_ekle, null);
-
-            edtMalSahibi = (EditText) dialogViewYeniMalSahibiEkle.findViewById(R.id.edtMalSahibi);
-            btnMalSahibiKaydet = (Button) dialogViewYeniMalSahibiEkle.findViewById(R.id.btnKaydet);
-
-            btnMalSahibiKaydet.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-
-                    if(ValidateMalSahibi()){
-                        TesisMalSahibi tesisMalSahibi = new TesisMalSahibi();
-
-                        tesisMalSahibi.setTesisMalSahibiId(tesisDatabase.GetMaxTesisMalSahibiIdId() + 1);
-                        tesisMalSahibi.setTesisId(tesisBilgisi.getTesisId());
-                        tesisMalSahibi.setMalSahibiAdi(edtMalSahibi.getText().toString());
-
-                        if(tesisDatabase.TesisMalSahibiEkle(tesisMalSahibi)){
-                            MalSahibiListele();
-                            GeneralHelper.HideKeyboard(getActivity());
-                            dialogYeniMalSahibiEkle.dismiss();
-                        }
-                        else{
-                            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), getActivity());
-                        }
-                    }
-
-                }
-            });
-
-            dialogYeniMalSahibiEkle.setView(dialogViewYeniMalSahibiEkle);
-            dialogYeniMalSahibiEkle.show();
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
-
-    }
-
-    public void RuhsatBilgisiEkleDialogAc(View view){
-
-        try{
-            dialogYeniRuhsatBilgisiEkle = new AlertDialog.Builder(getActivity()).create();
-            dialogViewYeniRuhsatBilgisiEkle = getLayoutInflater().inflate(R.layout.layout_dialog_yeni_ruhsat_bilgisi_ekle, null);
-
-            edtAda = (EditText) dialogViewYeniRuhsatBilgisiEkle.findViewById(R.id.edtAda);
-            edtPafta = (EditText) dialogViewYeniRuhsatBilgisiEkle.findViewById(R.id.edtPafta);
-            edtParsel = (EditText) dialogViewYeniRuhsatBilgisiEkle.findViewById(R.id.edtParsel);
-            btnRuhsatBilgisiKaydet = (Button) dialogViewYeniRuhsatBilgisiEkle.findViewById(R.id.btnKaydet);
-
-            btnRuhsatBilgisiKaydet.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-
-                    if(ValidateRuhsatBilgileri()){
-                        TesisRuhsatBilgileri tesisRuhsatBilgileri = new TesisRuhsatBilgileri();
-
-                        tesisRuhsatBilgileri.setTesisRuhsatBilgileriId(tesisDatabase.GetMaxTesisRuhsatBilgileriId() + 1);
-                        tesisRuhsatBilgileri.setTesisId(tesisBilgisi.getTesisId());
-                        tesisRuhsatBilgileri.setAda(edtAda.getText().toString());
-                        tesisRuhsatBilgileri.setPafta(edtPafta.getText().toString());
-                        tesisRuhsatBilgileri.setParsel(edtParsel.getText().toString());
-
-                        if(tesisDatabase.TesisRuhsatBilgileriEkle(tesisRuhsatBilgileri)){
-                            RuhsatBilgisiListele();
-                            GeneralHelper.HideKeyboard(getActivity());
-                            dialogYeniRuhsatBilgisiEkle.dismiss();
-                        }
-                        else{
-                            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), getActivity());
-                        }
-                    }
-
-                }
-            });
-
-            dialogYeniRuhsatBilgisiEkle.setView(dialogViewYeniRuhsatBilgisiEkle);
-            dialogYeniRuhsatBilgisiEkle.show();
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
@@ -792,6 +1038,120 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     }
 
+    private void BelgeSahibiYazisiniAta() {
+        List<TesisBelgeSahibi> uygulamadaBelgeSahipleri = tesisDatabase.GetBelgeSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+        List<TesisBelgeSahibi> belgedeBelgeSahipleri = tesisDatabase.GetBelgeSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+
+        if(uygulamadaBelgeSahipleri.size() > 0)
+            DegerAta(labelBelgeSahibi, StringHelper.TesisBelgeSahibiStringAl(uygulamadaBelgeSahipleri, getContext()));
+        else
+            DegerAta(labelBelgeSahibi, StringHelper.TesisBelgeSahibiStringAl(belgedeBelgeSahipleri, getContext()));
+    }
+
+    private void UygulamadaBelgeSahibiYoksaBelgedekiniUygulamadaOlarakKaydet() {
+        List<TesisBelgeSahibi> uygulamadaBelgeSahipleri = tesisDatabase.GetBelgeSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+        List<TesisBelgeSahibi> belgedeBelgeSahipleri = tesisDatabase.GetBelgeSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+
+        if(uygulamadaBelgeSahipleri.size() == 0){
+            for(TesisBelgeSahibi tesisBelgeSahibi : belgedeBelgeSahipleri){
+                tesisBelgeSahibi.setTesisBelgeSahibiId(0);
+                tesisBelgeSahibi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                tesisDatabase.TesisBelgeSahibiEkle(tesisBelgeSahibi);
+            }
+        }
+    }
+
+    //endregion
+
+    //region Tesis Mal Sahibi İşlemleri
+
+    public void MalSahibiListele(){
+
+        try{
+            List<TesisMalSahibi> malSahibiListesi = tesisDatabase.GetMalSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+            if(malSahibiListesi != null){
+                if(listMalSahipleriHeader == null){
+                    listMalSahipleriHeader = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_mal_sahibi_header, listMalSahipleri, false);
+                    listMalSahipleri.addHeaderView(listMalSahipleriHeader);
+                }
+
+                AdapterMalSahibi adapter = new AdapterMalSahibi(getActivity(), malSahibiListesi);
+                listMalSahipleri.setAdapter(adapter);
+                ListViewHeightAyarla();
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
+        }
+
+    }
+
+    public void MalSahibiEkleDialogAc(View view){
+
+        try{
+            dialogYeniMalSahibiEkle = new AlertDialog.Builder(getActivity()).create();
+            dialogViewYeniMalSahibiEkle = getLayoutInflater().inflate(R.layout.layout_dialog_yeni_mal_sahibi_ekle, null);
+
+            edtMalSahibi = (EditText) dialogViewYeniMalSahibiEkle.findViewById(R.id.edtMalSahibi);
+            btnMalSahibiKaydet = (Button) dialogViewYeniMalSahibiEkle.findViewById(R.id.btnKaydet);
+
+            btnMalSahibiKaydet.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    if(ValidateMalSahibi()){
+                        TesisMalSahibi tesisMalSahibi = new TesisMalSahibi();
+
+                        tesisMalSahibi.setTesisId(tesisBilgisi.getTesisId());
+                        tesisMalSahibi.setMalSahibiAdi(edtMalSahibi.getText().toString());
+                        tesisMalSahibi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+
+                        if(tesisDatabase.TesisMalSahibiEkle(tesisMalSahibi)){
+                            MalSahibiListele();
+                            MalSahibiYazisiniAta();
+                            GeneralHelper.HideKeyboard(getActivity());
+                            dialogYeniMalSahibiEkle.dismiss();
+                        }
+                        else{
+                            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), getActivity());
+                        }
+                    }
+
+                }
+            });
+
+            dialogYeniMalSahibiEkle.setView(dialogViewYeniMalSahibiEkle);
+            dialogYeniMalSahibiEkle.show();
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
+        }
+
+    }
+
+    private void UygulamadaMalSahibiYoksaBelgedekiniUygulamadaOlarakKaydet() {
+        List<TesisMalSahibi> uygulamadaMalSahipleri = tesisDatabase.GetMalSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+        List<TesisMalSahibi> belgedeMalSahipleri = tesisDatabase.GetMalSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+
+        if(uygulamadaMalSahipleri.size() == 0){
+            for(TesisMalSahibi tesisMalSahibi : belgedeMalSahipleri){
+                tesisMalSahibi.setTesisMalSahibiId(0);
+                tesisMalSahibi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                tesisDatabase.TesisMalSahibiEkle(tesisMalSahibi);
+            }
+        }
+    }
+
+    private void MalSahibiYazisiniAta() {
+        List<TesisMalSahibi> uygulamadaMalSahipleri = tesisDatabase.GetMalSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+        List<TesisMalSahibi> belgedeMalSahipleri = tesisDatabase.GetMalSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+
+        if(uygulamadaMalSahipleri.size() > 0)
+            DegerAta(labelMalSahibi, StringHelper.TesisMalSahibiStringAl(uygulamadaMalSahipleri, getContext()));
+        else
+            DegerAta(labelMalSahibi, StringHelper.TesisMalSahibiStringAl(belgedeMalSahipleri, getContext()));
+    }
+
     public boolean ValidateMalSahibi(){
 
         try{
@@ -807,6 +1167,78 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
             return false;
+        }
+
+    }
+
+    //endregion
+
+    //region Tesis Ruhsat Bilgileri İşlemleri
+
+    public void RuhsatBilgisiListele(){
+
+        try{
+            List<TesisRuhsatBilgileri> ruhsatBilgileri = tesisDatabase.GetRuhsatBilgileriListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+            if(ruhsatBilgileri != null){
+                if(listRuhsatBilgileriHeader == null){
+                    listRuhsatBilgileriHeader = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_ruhsat_bilgileri_header, listRuhsatBilgileriHeader, false);
+                    listRuhsatBilgileri.addHeaderView(listRuhsatBilgileriHeader);
+                }
+
+                AdapterRuhsatBilgisi adapter = new AdapterRuhsatBilgisi(getActivity(), ruhsatBilgileri);
+                listRuhsatBilgileri.setAdapter(adapter);
+                ListViewHeightAyarla();
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
+        }
+
+    }
+
+    public void RuhsatBilgisiEkleDialogAc(View view){
+
+        try{
+            dialogYeniRuhsatBilgisiEkle = new AlertDialog.Builder(getActivity()).create();
+            dialogViewYeniRuhsatBilgisiEkle = getLayoutInflater().inflate(R.layout.layout_dialog_yeni_ruhsat_bilgisi_ekle, null);
+
+            edtAda = (EditText) dialogViewYeniRuhsatBilgisiEkle.findViewById(R.id.edtAda);
+            edtPafta = (EditText) dialogViewYeniRuhsatBilgisiEkle.findViewById(R.id.edtPafta);
+            edtParsel = (EditText) dialogViewYeniRuhsatBilgisiEkle.findViewById(R.id.edtParsel);
+            btnRuhsatBilgisiKaydet = (Button) dialogViewYeniRuhsatBilgisiEkle.findViewById(R.id.btnKaydet);
+
+            btnRuhsatBilgisiKaydet.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    if(ValidateRuhsatBilgileri()){
+                        TesisRuhsatBilgileri tesisRuhsatBilgileri = new TesisRuhsatBilgileri();
+
+                        tesisRuhsatBilgileri.setTesisId(tesisBilgisi.getTesisId());
+                        tesisRuhsatBilgileri.setAda(edtAda.getText().toString());
+                        tesisRuhsatBilgileri.setPafta(edtPafta.getText().toString());
+                        tesisRuhsatBilgileri.setParsel(edtParsel.getText().toString());
+                        tesisRuhsatBilgileri.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+
+                        if(tesisDatabase.TesisRuhsatBilgileriEkle(tesisRuhsatBilgileri)){
+                            RuhsatBilgisiListele();
+                            RuhsatBilgisiYazisiniAta();
+                            GeneralHelper.HideKeyboard(getActivity());
+                            dialogYeniRuhsatBilgisiEkle.dismiss();
+                        }
+                        else{
+                            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), getActivity());
+                        }
+                    }
+
+                }
+            });
+
+            dialogYeniRuhsatBilgisiEkle.setView(dialogViewYeniRuhsatBilgisiEkle);
+            dialogYeniRuhsatBilgisiEkle.show();
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
         }
 
     }
@@ -832,43 +1264,132 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     }
 
-    private void KodAlanlariSpinnerDoldur(Spinner spinner, int kodKategoriId, int parentId){
+    private void UygulamadaRuhsatBilgileriYoksaBelgedekiniUygulamadaOlarakKaydet() {
+        List<TesisRuhsatBilgileri> uygulamadaRuhsatBilgileri = tesisDatabase.GetRuhsatBilgileriListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+        List<TesisRuhsatBilgileri> belgedeRuhsatBilgileri = tesisDatabase.GetRuhsatBilgileriListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
 
-        try{
-            List<KodAlanlari> kodAlanlariListesi = new ArrayList<>();
-
-            if(parentId > 0){
-                kodAlanlariListesi = kodAlanlariDatabase.GetKodAlanlariByKategoriAndParentId(kodKategoriId, parentId);
-            }
-            else{
-                kodAlanlariListesi = kodAlanlariDatabase.GetKodAlanlariByKategoriId(kodKategoriId);
-            }
-
-            if(kodAlanlariListesi.size() > 0){
-                ArrayAdapter adapter = new ArrayAdapter(getActivity(), R.layout.layout_spinner_text, kodAlanlariListesi);
-                adapter.setDropDownViewResource(R.layout.layout_spinner_dropdown);
-                spinner.setAdapter(adapter);
-
-                spinner.setEnabled(true);
-                spinner.setBackground(getActivity().getResources().getDrawable(R.drawable.spinner_active));
-            }
-            else{
-                spinner.setAdapter(null);
-                spinner.setEnabled(false);
-                spinner.setBackground(getActivity().getResources().getDrawable(R.drawable.spinner_passive));
+        if(uygulamadaRuhsatBilgileri.size() == 0){
+            for(TesisRuhsatBilgileri tesisRuhsatBilgileri : belgedeRuhsatBilgileri){
+                tesisRuhsatBilgileri.setTesisRuhsatBilgileriId(0);
+                tesisRuhsatBilgileri.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                tesisDatabase.TesisRuhsatBilgileriEkle(tesisRuhsatBilgileri);
             }
         }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
+    }
+
+    private void RuhsatBilgisiYazisiniAta() {
+        List<TesisRuhsatBilgileri> uygulamadaRuhsatBilgileri = tesisDatabase.GetRuhsatBilgileriListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+        List<TesisRuhsatBilgileri> belgedeRuhsatBilgileri = tesisDatabase.GetRuhsatBilgileriListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+
+        if(uygulamadaRuhsatBilgileri.size() > 0)
+            DegerAta(labelRuhsatBilgisi, StringHelper.TesisRuhsatBilgisiStringAl(uygulamadaRuhsatBilgileri, getContext()));
+        else
+            DegerAta(labelRuhsatBilgisi, StringHelper.TesisRuhsatBilgisiStringAl(belgedeRuhsatBilgileri, getContext()));
+    }
+
+    //endregion
+
+    //region Loading Metotları
+
+    public void LoadingStart(String text){
+        dialogLoading = new AlertDialog.Builder(getActivity()).create();
+        LayoutInflater layoutInflater = getLayoutInflater();
+        progressView = layoutInflater.inflate(R.layout.layout_dialog_loading, null);
+
+        if(!text.trim().isEmpty()){
+            TextView txtInfo = (TextView) progressView.findViewById(R.id.txtProgress_login);
+            txtInfo.setText(text);
+        }
+
+        dialogLoading.setView(progressView);
+        dialogLoading.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        dialogLoading.setCancelable(false);
+        dialogLoading.setCanceledOnTouchOutside(false);
+        dialogLoading.show();
+    }
+
+    public void LoadingEnd(){
+        if(progressView != null){
+            dialogLoading.dismiss();
+        }
+    }
+
+    //endregion
+
+    //region Async Api Metotları
+
+    class TesisBilgileriSenkronizeEt extends AsyncTask<Void, Void, Tesis> {
+
+        @Override
+        protected void onPreExecute() {
+            LoadingStart("Bilgiler Güncelleniyor...");
+        }
+
+        @Override
+        protected Tesis doInBackground(Void... voids) {
+
+            try{
+                List<NameValuePair> params = new ArrayList<>();
+                params.add(new BasicNameValuePair("otelId", String.valueOf(tesisBilgisi.getTesisId())));
+                ApiResult apiResult = ApiFunctions.DoHttpGet(getContext(), Enums.OTEL_GET_TESIS_BILGILERI_URL, params);
+
+                if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+
+                    Tesis tesis = TesisFunctions.GetTesisFromJson(getContext(), apiResult.jsonObject);
+                    List<TesisMalSahibi> tesisMalSahipleri = TesisFunctions.GetMalSahibiListFromJson(getContext(), apiResult.jsonObject);
+                    List<TesisBelgeSahibi> tesisBelgeSahipleri = TesisFunctions.GetTesisBelgeSahibiListFromJson(getContext(), apiResult.jsonObject);
+                    List<TesisOzellik> tesisOzellikleri = TesisFunctions.GetTesisOzellikListFromJson(getContext(), apiResult.jsonObject);
+                    List<TesisRuhsatBilgileri> tesisRuhsatBilgileri = TesisFunctions.GetRuhsatBilgileriListFromJson(getContext(), apiResult.jsonObject);
+
+                    if(tesisDatabase.TesisBelgeBilgileriGuncelle(tesis) &&
+                            tesisDatabase.BelgedekiMalSahipleriniGuncelle(tesisMalSahipleri, tesis.getTesisId()) &&
+                            tesisDatabase.BelgedekiBelgeSahipleriniGuncelle(tesisBelgeSahipleri, tesis.getTesisId()) &&
+                            tesisDatabase.BelgedekiOzellikBilgileriniGuncelle(tesisOzellikleri, tesis.getTesisId()) &&
+                            tesisDatabase.BelgedekiRuhsatBilgisiniGuncelle(tesisRuhsatBilgileri, tesis.getTesisId())){
+
+                        return tesis;
+
+                    }
+
+                }
+
+                return null;
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_Exception(getContext(), ex);
+                return null;
+            }
+
+        }
+
+        @Override
+        protected void onPostExecute(Tesis tesis) {
+
+            if(tesis != null){
+                tesisBilgisi = tesis;
+
+                if(!spnIl.isEnabled() && !spnIlce.isEnabled()){
+                    int ilKodAlaniId = kodAlanlariDatabase.GetKodAlanlariByKategoriAndEkKod(Enums.KOD_KATEGORI_IL, tesisBilgisi.getIlKodu()).getKodAlanlariId();
+                    IlSpinnerDoldur();
+                    IlceSpinnerDoldur(ilKodAlaniId, false);
+                }
+
+                if(!spnDosyaTuru.isEnabled()){
+                    DosyaTuruSpinnerDoldur();
+                }
+
+                DegerleriSenkronizeEt();
+            }
+            else{
+                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.aktarim_hatasi), getActivity());
+            }
+
+            LoadingEnd();
+
         }
 
     }
 
-    private void ListViewHeightAyarla(){
-        GeneralHelper.SetListViewHeight(listRuhsatBilgileri);
-        GeneralHelper.SetListViewHeight(listMalSahibiBilgileri);
-        GeneralHelper.SetListViewHeight(listOzellikBilgileri);
-        GeneralHelper.SetListViewHeight(listBelgeSahibiBilgileri);
-    }
+    //endregion
 
 }

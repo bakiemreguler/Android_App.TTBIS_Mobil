@@ -12,6 +12,9 @@
 
     <color name="colorSoruCevaplanmis">#00C853</color>
 
+    <color name="colorSelectedSoruBold">#EC407A</color>
+    <color name="colorSelectedSoruLight">#FCE4EC</color>
+
     <color name="colorAccent">#c71918</color>
 
     <color name="colorWhite">#FFFFFF</color>
@@ -31,6 +34,9 @@
     <color name="colorInfoBackground">#b4dafc</color>
     <color name="colorWarningText">#c96800</color>
     <color name="colorWarningBackground">#ffd4a7</color>
+
+    <color name="colorYellowDark">#827717</color>
+    <color name="colorYellow">#AFB42B</color>
 
     <color name="colorInfoText">#0288D1</color>
 

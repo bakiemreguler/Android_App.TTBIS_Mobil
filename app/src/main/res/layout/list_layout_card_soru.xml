@@ -6,13 +6,14 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardCornerRadius="5dp"
-    android:layout_margin="10dp"
+    android:layout_margin="5dp"
     app:cardBackgroundColor="@color/colorSoruCardBorder"
     app:contentPadding="2dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:id="@+id/layoutSoruContainer">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -25,8 +26,8 @@
                 android:id="@+id/txtSoruNumarasi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="S:4"
-                android:textSize="22sp"
+                android:text=""
+                android:textSize="@dimen/text_ex_large"
                 android:textStyle="bold"
                 android:textColor="@color/colorWhite"
                 android:singleLine="false"
@@ -35,23 +36,6 @@
                 android:paddingBottom="5dp"
                 android:paddingLeft="10dp"
                 android:paddingRight="10dp"/>
-
-            <TextView
-                android:id="@+id/txtTebligNo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:textColor="@color/colorBlack"
-                android:singleLine="false"
-                android:background="@color/colorInfoBackground"
-                android:layout_toRightOf="@id/txtSoruNumarasi"
-                android:paddingTop="5dp"
-                android:paddingBottom="5dp"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
-                android:layout_marginLeft="40dp"/>
 
             <ImageView
                 android:layout_width="30dp"
@@ -104,7 +88,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=""
-                android:textSize="22sp"
+                android:textSize="@dimen/text_ex_large"
                 android:textColor="@color/colorBlack"
                 android:singleLine="false" />
 

@@ -240,7 +240,10 @@ public class ActivityLogin extends Activity {
                     SessionUser.kullaniciBilgisi = kullaniciBilgisi;
                     SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
                     if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
-                        startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
+                        if(kodAlanlariDatabase.VerilerMevcutMu())
+                            startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
+                        else
+                            startActivity(new Intent(ActivityLogin.this, ActivityIlkAktarim.class));
                     }
                     else{
                         GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);

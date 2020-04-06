@@ -10,4 +10,4 @@
     android:paddingRight="10dp"
     android:paddingTop="10dp"
     android:singleLine="true"
-    android:textSize="@dimen/text_ex_large" />
+    android:textSize="@dimen/text_small" />

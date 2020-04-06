@@ -9,7 +9,7 @@ public class TesisBelgeSahibi {
 
     //region Tablo Alanları
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "TesisBelgeSahibiId")
     private int TesisBelgeSahibiId;
 
@@ -27,6 +27,9 @@ public class TesisBelgeSahibi {
 
     @ColumnInfo(name = "VergiDairesi")
     private String VergiDairesi;
+
+    @ColumnInfo(name = "DegisiklikTurId")
+    private int DegisiklikTurId;
 
     //endregion
 
@@ -80,7 +83,14 @@ public class TesisBelgeSahibi {
         VergiDairesi = vergiDairesi;
     }
 
+    public int getDegisiklikTurId() {
+        return DegisiklikTurId;
+    }
 
-    //endregion
+    public void setDegisiklikTurId(int degisiklikTurId) {
+        DegisiklikTurId = degisiklikTurId;
+    }
+
+//endregion
 
 }

@@ -9,7 +9,7 @@ public class TesisRuhsatBilgileri {
 
     //region Tablo Alanları
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "TesisRuhsatBilgileriId")
     private int TesisRuhsatBilgileriId;
 
@@ -24,6 +24,9 @@ public class TesisRuhsatBilgileri {
 
     @ColumnInfo(name = "Parsel")
     private String Parsel;
+
+    @ColumnInfo(name = "DegisiklikTurId")
+    private int DegisiklikTurId;
 
     //endregion
 
@@ -69,7 +72,14 @@ public class TesisRuhsatBilgileri {
         Parsel = parsel;
     }
 
+    public int getDegisiklikTurId() {
+        return DegisiklikTurId;
+    }
 
-    //endregion
+    public void setDegisiklikTurId(int degisiklikTurId) {
+        DegisiklikTurId = degisiklikTurId;
+    }
+
+//endregion
 
 }
