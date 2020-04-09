@@ -1,0 +1,42 @@
+package com.ttbis.ttbis_mobil_uygulama.Dto;
+
+public class NotDTO {
+
+    private int soruNo;
+
+    private String aciklama;
+
+    private String tebligNo;
+
+    public NotDTO(int soruNo, String aciklama, String tebligNo) {
+        this.soruNo = soruNo;
+        this.aciklama = aciklama;
+        this.tebligNo = tebligNo;
+    }
+
+    public int getSoruNo() {
+        return soruNo;
+    }
+
+    public void setSoruNo(int soruNo) {
+        this.soruNo = soruNo;
+    }
+
+    public String getAciklama() {
+        return aciklama;
+    }
+
+    public void setAciklama(String aciklama) {
+        this.aciklama = aciklama;
+    }
+
+    public String getTebligNo() {
+        return tebligNo;
+    }
+
+    public void setTebligNo(String tebligNo) {
+        this.tebligNo = tebligNo;
+    }
+
+
+}
