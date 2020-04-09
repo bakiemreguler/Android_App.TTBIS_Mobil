@@ -37,6 +37,7 @@
 
     <color name="colorYellowDark">#827717</color>
     <color name="colorYellow">#AFB42B</color>
+    <color name="colorYellowBg">#F0F1EC</color>
 
     <color name="colorInfoText">#0288D1</color>
 

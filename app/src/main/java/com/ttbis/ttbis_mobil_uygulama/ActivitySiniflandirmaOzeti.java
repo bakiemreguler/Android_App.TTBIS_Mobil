@@ -1,0 +1,122 @@
+package com.ttbis.ttbis_mobil_uygulama;
+
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentStatePagerAdapter;
+import androidx.viewpager.widget.ViewPager;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Toolbar;
+
+import com.google.android.material.tabs.TabLayout;
+import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiKapasite;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiKunye;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiSorular;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisDosyaArsivi;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisKapasiteBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisKunyeBilgileri;
+
+public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
+
+    TabLayout tabLayout;
+    ViewPager viewPager;
+
+    FragmentSiniflandirmaOzetiKapasite fragmentSiniflandirmaOzetiKapasite;
+    FragmentSiniflandirmaOzetiKunye fragmentSiniflandirmaOzetiKunye;
+    FragmentSiniflandirmaOzetiSorular fragmentSiniflandirmaOzetiSorular;
+
+    public int tesisId = 0;
+    public Tesis tesisBilgisi;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_siniflandirma_ozeti);
+
+        InitializeComponents();
+
+        TabsAdapter tabsAdapter = new TabsAdapter(getSupportFragmentManager(), tabLayout.getTabCount());
+
+        viewPager.setAdapter(tabsAdapter);
+        viewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
+        viewPager.setOffscreenPageLimit(3);
+
+        tabLayout.setOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+                viewPager.setCurrentItem(tab.getPosition());
+            }
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+            }
+        });
+
+        getSupportActionBar().setTitle("Sınıflandırma Özeti | Örnek Otel (1058)");
+
+    }
+
+    private void InitializeComponents() {
+
+        tabLayout = (TabLayout) findViewById(R.id.tab_layout);
+        viewPager = (ViewPager) findViewById(R.id.view_pager);
+
+        tabLayout.addTab(tabLayout.newTab().setText("Form Soruları"));
+        tabLayout.addTab(tabLayout.newTab().setText("Künye Bilgileri"));
+        tabLayout.addTab(tabLayout.newTab().setText("Kapasite Bilgileri"));
+
+        tabLayout.getTabAt(0).setIcon(R.drawable.ic_kapasite);
+        tabLayout.getTabAt(1).setIcon(R.drawable.ic_kapasite);
+        tabLayout.getTabAt(2).setIcon(R.drawable.ic_kapasite);
+
+        tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
+
+        fragmentSiniflandirmaOzetiKunye = new FragmentSiniflandirmaOzetiKunye();
+        fragmentSiniflandirmaOzetiSorular = new FragmentSiniflandirmaOzetiSorular();
+        fragmentSiniflandirmaOzetiKapasite = new FragmentSiniflandirmaOzetiKapasite();
+
+        Intent intent = getIntent();
+        tesisId = intent.getIntExtra("tesisId", 0);
+
+        TesisDatabase tesisDatabase = new TesisDatabase(getApplicationContext());
+        tesisBilgisi = tesisDatabase.GetTesisBilgisi(tesisId);
+
+    }
+
+    class TabsAdapter extends FragmentStatePagerAdapter {
+
+        int mNumOfTabs;
+        public TabsAdapter(FragmentManager fm, int NoofTabs){
+            super(fm);
+            this.mNumOfTabs = NoofTabs;
+        }
+        @Override
+        public int getCount() {
+            return mNumOfTabs;
+        }
+        @Override
+        public Fragment getItem(int position){
+            switch (position){
+                case 0:
+                    return fragmentSiniflandirmaOzetiSorular;
+                case 1:
+                    return fragmentSiniflandirmaOzetiKunye;
+                case 2:
+                    return fragmentSiniflandirmaOzetiKapasite;
+                default:
+                    return null;
+            }
+        }
+
+    }
+}

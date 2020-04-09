@@ -64,6 +64,9 @@ public interface TesisDao {
     @Query("SELECT * FROM TesisKapasite WHERE TesisId = :tesisId")
     List<TesisKapasite> SelectTesisKapasite(int tesisId);
 
+    @Query("SELECT * FROM TesisKapasite t JOIN KodAlanlari k ON t.KapasiteBirimId = k.KodAlanlariId WHERE t.TesisId = :tesisId AND k.KodAlanlariParentId =:parentId ORDER BY k.KodAlanlariOrderBy")
+    List<TesisKapasite> SelectTesisKapasiteByKodAlanlariParentId(int tesisId, int parentId);
+
     @Query("SELECT tk.TesisKapasiteId as KapasiteId, tk.TesisId as TesisId, t.DosyaTurId as DosyaTurId, k5.KodAlanlariAd as KapasiteBirimi, k1.KodAlanlariAd as Birim1, tk.Deger1 as Deger1, k2.KodAlanlariAd as Birim2, tk.Deger2 as Deger2, k3.KodAlanlariAd as Birim3, tk.Deger3 as Deger3, k4.KodAlanlariId as DurumId, k4.KodAlanlariAd as Durum FROM TesisKapasite tk JOIN Tesis t ON tk.TesisId == t.TesisId LEFT JOIN KodAlanlari k1 ON tk.Birim1 == k1.KodAlanlariId LEFT JOIN KodAlanlari k2 ON tk.Birim2 == k2.KodAlanlariId LEFT JOIN KodAlanlari k3 ON tk.Birim3 == k3.KodAlanlariId LEFT JOIN KodAlanlari k4 ON tk.KismiDurumId == k4.KodAlanlariId LEFT JOIN KodAlanlari k5 ON tk.KapasiteBirimId == k5.KodAlanlariId WHERE tk.TesisId = :tesisId")
     List<KapasiteDTO> GetKapasiteDtoListesiByTesisId(int tesisId);
 

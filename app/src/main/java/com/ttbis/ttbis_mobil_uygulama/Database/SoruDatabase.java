@@ -6,7 +6,9 @@ import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelAramaSonucu;
 
 import java.util.List;
 
@@ -60,10 +62,72 @@ public class SoruDatabase {
 
     }
 
+    public List<Soru> KapasiteSorulariniGetirByKategoriId(int kategoriId, int formBilgileriId){
+
+        try{
+            return soruDao.GetAllSorularByKategoriIdAndSoruTipi(kategoriId, formBilgileriId, Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
     public List<Soru> SorulariGetirByKategoriId(int kategoriId, int formBilgileriId){
 
         try{
             return soruDao.GetAllSorularByKategoriId(kategoriId, formBilgileriId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public ModelAramaSonucu SoruGetirBySiraNo(int sira, int formBilgileriId){
+
+        try{
+            int kategoriId = soruDao.GetKategoriIdBySiraNo(sira, formBilgileriId);
+            List<Soru> sorular = soruDao.GetAllSorularByKategoriId(kategoriId, formBilgileriId);
+            int i = 0;
+            for(Soru soru:sorular){
+                if(soru.getSira() == sira){
+                    ModelAramaSonucu modelAramaSonucu = new ModelAramaSonucu();
+                    modelAramaSonucu.kategoriId = kategoriId;
+                    modelAramaSonucu.positionSoru = i;
+                    return modelAramaSonucu;
+                }
+                i++;
+            }
+
+            return null;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public ModelAramaSonucu SoruGetirByTebligNo(String tebligNo, int formBilgileriId){
+
+        try{
+            int kategoriId = soruDao.GetKategoriIdByTebligNo(tebligNo, formBilgileriId);
+            List<Soru> sorular = soruDao.GetAllSorularByKategoriId(kategoriId, formBilgileriId);
+            int i = 0;
+            for(Soru soru:sorular){
+                if(soru.getTebligNo().equals(tebligNo)){
+                    ModelAramaSonucu modelAramaSonucu = new ModelAramaSonucu();
+                    modelAramaSonucu.kategoriId = kategoriId;
+                    modelAramaSonucu.positionSoru = i;
+                    return modelAramaSonucu;
+                }
+                i++;
+            }
+
+            return null;
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);

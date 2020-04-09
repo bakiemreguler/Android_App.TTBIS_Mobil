@@ -19,7 +19,7 @@
             android:layout_weight="2.4"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
+            android:paddingLeft="10dp"
             android:paddingRight="5dp">
 
             <TextView
@@ -29,7 +29,7 @@
                 android:paddingBottom="2dp"
                 android:paddingTop="2dp"
                 android:textColor="@color/colorPrimaryDark"
-                android:textSize="@dimen/text_ex_large"
+                android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
                 />
 
@@ -41,17 +41,18 @@
             android:layout_weight="0.7"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
+            android:paddingLeft="10dp"
             android:paddingRight="5dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:id="@+id/txtBirim1"
                 android:text="Birim 1"
                 android:paddingBottom="2dp"
                 android:paddingTop="2dp"
                 android:textColor="@color/colorPrimaryDark"
-                android:textSize="@dimen/text_ex_large"
+                android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
                 />
 
@@ -63,17 +64,18 @@
             android:layout_weight="0.7"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
+            android:paddingLeft="10dp"
             android:paddingRight="5dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Birim 2"
+                android:id="@+id/txtBirim2"
                 android:paddingBottom="2dp"
                 android:paddingTop="2dp"
                 android:textColor="@color/colorPrimaryDark"
-                android:textSize="@dimen/text_ex_large"
+                android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
                 />
 
@@ -85,7 +87,7 @@
             android:layout_weight="0.7"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
+            android:paddingLeft="10dp"
             android:paddingRight="5dp">
 
             <TextView
@@ -95,7 +97,7 @@
                 android:paddingBottom="2dp"
                 android:paddingTop="2dp"
                 android:textColor="@color/colorPrimaryDark"
-                android:textSize="@dimen/text_ex_large"
+                android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
                 />
 

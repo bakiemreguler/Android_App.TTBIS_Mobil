@@ -16,8 +16,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".ActivitySiniflandirma"></activity>
-        <activity android:name=".ActivitySoruDeneme" />
+        <activity android:name=".ActivitySiniflandirmaOzeti"></activity>
+        <activity android:name=".ActivitySiniflandirma" />
         <activity
             android:name=".ActivityMainNavigator"
             android:label="@string/title_activity_main_navigator"

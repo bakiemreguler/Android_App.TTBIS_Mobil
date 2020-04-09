@@ -7,243 +7,207 @@
     tools:context=".ActivitySiniflandirma">
 
     <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/layoutTop"
-            android:background="@color/colorGraySoft"
-            android:paddingLeft="60dp">
+            android:layout_height="wrap_content">
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/layoutIstatistik"
-                android:visibility="visible">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:weightSum="3"
-                    android:orientation="horizontal"
-                    android:id="@+id/layoutSayilar">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:id="@+id/linkToplamSorular"
-                        android:orientation="vertical"
-                        android:paddingTop="20dp"
-                        android:paddingBottom="20dp"
-                        android:onClick="SorulariAyir"
-                        android:background="@color/colorSecondary">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="@dimen/text_large"
-                            android:text="Tüm Sorular"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:id="@+id/lblToplamSorular"/>
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorWhite"
-                            android:textSize="@dimen/text_large"
-                            android:id="@+id/txtToplamSoruSayisi"
-                            android:text="0"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:layout_marginTop="10dp"/>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:id="@+id/linkCevaplananSorular"
-                        android:orientation="vertical"
-                        android:paddingTop="20dp"
-                        android:paddingBottom="20dp"
-                        android:onClick="SorulariAyir">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorSecondary"
-                            android:textSize="@dimen/text_large"
-                            android:text="Cevaplanan Sorular"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:id="@+id/lblCevaplananSorular"/>
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorSecondary"
-                            android:textSize="@dimen/text_large"
-                            android:id="@+id/txtCevaplananSoruSayisi"
-                            android:text="0"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:layout_marginTop="10dp"/>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:id="@+id/linkCevaplanmayanSorular"
-                        android:orientation="vertical"
-                        android:paddingTop="20dp"
-                        android:paddingBottom="20dp"
-                        android:onClick="SorulariAyir">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorSecondary"
-                            android:textSize="@dimen/text_large"
-                            android:text="Cevaplanmayan Sorular"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:id="@+id/lblCevaplanmayanSorular"/>
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/colorSecondary"
-                            android:textSize="@dimen/text_large"
-                            android:id="@+id/txtCevaplanmayanSoruSayisi"
-                            android:text="0"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:layout_marginTop="10dp"/>
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-                <View android:id="@+id/separatorSayilar"
-                    android:background="@color/colorGrayBold"
-                    android:layout_width = "match_parent"
-                    android:layout_height="1dip"
-                    android:layout_below="@+id/layoutSayilar"/>
+                android:id="@+id/layoutTop"
+                android:background="@color/colorGrayLight"
+                android:paddingLeft="60dp">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/separatorSayilar"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="10dp">
+                    android:layout_height="160dp"
+                    android:id="@+id/layoutIstatistik"
+                    android:visibility="visible">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:weightSum="3"
+                        android:orientation="horizontal"
+                        android:id="@+id/layoutSayilar">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:id="@+id/linkToplamSorular"
+                            android:orientation="vertical"
+                            android:paddingTop="20dp"
+                            android:paddingBottom="20dp"
+                            android:onClick="SorulariAyir"
+                            android:background="@color/colorSecondary">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorWhite"
+                                android:textSize="@dimen/text_large"
+                                android:text="Tüm Sorular"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:id="@+id/lblToplamSorular"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorWhite"
+                                android:textSize="@dimen/text_large"
+                                android:id="@+id/txtToplamSoruSayisi"
+                                android:text="0"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:layout_marginTop="10dp"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:id="@+id/linkCevaplananSorular"
+                            android:orientation="vertical"
+                            android:paddingTop="20dp"
+                            android:paddingBottom="20dp"
+                            android:onClick="SorulariAyir">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorSecondary"
+                                android:textSize="@dimen/text_large"
+                                android:text="Cevaplanan Sorular"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:id="@+id/lblCevaplananSorular"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorSecondary"
+                                android:textSize="@dimen/text_large"
+                                android:id="@+id/txtCevaplananSoruSayisi"
+                                android:text="0"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:layout_marginTop="10dp"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:id="@+id/linkCevaplanmayanSorular"
+                            android:orientation="vertical"
+                            android:paddingTop="20dp"
+                            android:paddingBottom="20dp"
+                            android:onClick="SorulariAyir">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorSecondary"
+                                android:textSize="@dimen/text_large"
+                                android:text="Cevaplanmayan Sorular"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:id="@+id/lblCevaplanmayanSorular"/>
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorSecondary"
+                                android:textSize="@dimen/text_large"
+                                android:id="@+id/txtCevaplanmayanSoruSayisi"
+                                android:text="0"
+                                android:gravity="center"
+                                android:textStyle="bold"
+                                android:layout_marginTop="10dp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <View android:id="@+id/separatorSayilar"
+                        android:background="@color/colorGrayBold"
+                        android:layout_width = "match_parent"
+                        android:layout_height="1dip"
+                        android:layout_below="@+id/layoutSayilar"/>
 
                     <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerHorizontal="true"
-                        android:descendantFocusability="beforeDescendants"
-                        android:focusableInTouchMode="true">
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_below="@+id/separatorSayilar"
+                        android:background="@color/colorGrayLight"
+                        >
 
-                        <EditText
+                        <TextView
                             android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:hint="Soru No İle Ara"
-                            android:background="@drawable/edittext_bordered"
-                            android:id="@+id/edtAraSoruNo"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/txtKategoriBasligi"
+                            android:text=""
                             android:textSize="@dimen/text_medium"
-                            android:layout_marginLeft="10dp"
-                            android:drawableLeft="@drawable/ic_search"
-                            android:drawablePadding="12dip"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="15dp"
-                            android:textColor="@color/colorBlack" />
-
-                        <EditText
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:hint="Tebliğ No İle Ara"
-                            android:background="@drawable/edittext_bordered"
-                            android:id="@+id/edtAraTebligNo"
-                            android:textSize="@dimen/text_medium"
-                            android:layout_marginLeft="20dp"
-                            android:drawableLeft="@drawable/ic_search"
-                            android:drawablePadding="12dip"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="15dp"
-                            android:textColor="@color/colorBlack"
-                            android:layout_toRightOf="@id/edtAraSoruNo"/>
-
-                        <Button
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:text="Soruya Git"
-                            android:background="@drawable/button_primary_bold"
                             android:textColor="@color/colorWhite"
                             android:textStyle="bold"
-                            android:layout_marginLeft="20dp"
-                            android:id="@+id/btnAramaYap"
-                            android:layout_toRightOf="@+id/edtAraTebligNo"
-                            android:textAllCaps="false"
-                            android:paddingLeft="20dp"
-                            android:paddingRight="20dp"
-                            android:textSize="@dimen/text_medium"
-                            />
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"
+                            android:background="@drawable/background_kategori_basligi"
+                            android:paddingLeft="30dp"
+                            android:paddingRight="30dp"/>
 
                     </RelativeLayout>
 
                 </RelativeLayout>
 
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp"
+                    android:background="#A6000000"
+                    android:id="@+id/layoutSoruAciklama"
+                    android:visibility="gone"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:id="@+id/txtSoruAciklama"
+                        android:text=""
+                        android:padding="10dp"
+                        android:textSize="@dimen/text_medium"
+                        android:textColor="@color/colorBlack"
+                        android:background="@drawable/background_aciklama"
+                        android:gravity="center"
+                        android:elevation="8dp"/>
+
+                </RelativeLayout>
+
             </RelativeLayout>
+
+            <View android:id="@+id/separator2"
+                android:background="@android:color/transparent"
+                android:layout_width = "match_parent"
+                android:layout_height="1dip"
+                android:layout_below="@+id/layoutTop"/>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listSorular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/colorSoruArkaplan"
+                android:paddingLeft="60dp"
+                android:layout_below="@+id/separator2"/>
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="100dp"
-                android:background="@color/colorInfoBackground"
-                android:id="@+id/layoutSoruAciklama"
-                android:visibility="gone">
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:id="@+id/txtSoruAciklama"
-                    android:text="aaaaaaaaaaaaa"
-                    android:padding="10dp"
-                    android:textSize="@dimen/text_medium"
-                    android:textColor="@color/colorBlack"/>
-
-            </RelativeLayout>
+                android:layout_height="match_parent"
+                android:id="@+id/arkaPlanLayout"
+                android:background="@android:color/transparent"/>
 
         </RelativeLayout>
-
-        <View android:id="@+id/separator2"
-            android:background="@color/colorGrayBold"
-            android:layout_width = "match_parent"
-            android:layout_height="1dip"
-            android:layout_below="@+id/layoutTop"/>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/listSorular"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/colorSoruArkaplan"
-            android:paddingLeft="60dp"
-            android:layout_below="@+id/separator2"/>
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:id="@+id/arkaPlanLayout"
-            android:background="@android:color/transparent"/>
-
-    </RelativeLayout>
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -328,45 +292,476 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="0.5">
+                android:layout_weight="0.4">
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="0.5">
+                android:layout_weight="0.6">
 
                 <RelativeLayout
                     android:id="@+id/layoutFilter"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@color/colorWhite"
+                    android:background="@color/colorYellowBg"
                     android:padding="16dp"
                     android:visibility="gone">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="@dimen/text_medium"
-                        android:textStyle="bold"
-                        android:text="Erbaylar Oteli (1504)"
-                        android:layout_marginTop="40dp"
-                        android:textColor="@color/colorYellowDark"
-                        android:layout_centerHorizontal="true"
-                        android:id="@+id/txtFiltreTesisAdi"/>
+                    <ImageView
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:src="@drawable/kulturlogo"
+                        android:layout_alignParentLeft="true"
+                        android:adjustViewBounds="true"
+                        android:id="@+id/imgFilterLogo"/>
 
                     <TextView
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textSize="@dimen/text_medium"
+                        android:layout_height="100dp"
+                        android:textSize="@dimen/text_large"
                         android:textStyle="bold"
-                        android:text="Soru Arama"
-                        android:layout_marginTop="20dp"
+                        android:text="Erbaylar Oteli"
                         android:textColor="@color/colorYellowDark"
-                        android:layout_alignParentLeft="true"
-                        android:id="@+id/txtFiltreSoruAramaBaslik"
-                        android:layout_below="@+id/txtFiltreTesisAdi"/>
+                        android:layout_centerHorizontal="true"
+                        android:id="@+id/txtFiltreTesisAdi"
+                        android:gravity="center"/>
+
+                    <TextView
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:textSize="@dimen/text_large"
+                        android:textStyle="bold"
+                        android:text="1504"
+                        android:textColor="@color/colorYellowDark"
+                        android:layout_alignParentRight="true"
+                        android:id="@+id/txtFiltreTesisBelgeNo"
+                        android:gravity="center"
+                        android:background="@drawable/background_filter_belge_no"/>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/imgFilterLogo"
+                        android:background="@drawable/background_white_layout"
+                        android:layout_marginTop="20dp"
+                        android:paddingBottom="30dp"
+                        android:id="@+id/layoutArama">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="@dimen/text_medium"
+                            android:textStyle="bold"
+                            android:text="Soru Arama"
+                            android:textColor="@color/colorYellowDark"
+                            android:layout_centerHorizontal="true"
+                            android:id="@+id/txtFiltreSoruAramaBaslik"
+                            android:background="@drawable/background_text_view_yellow"
+                            android:gravity="center"/>
+
+                        <EditText
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Soru No İle Ara"
+                            android:id="@+id/edtAraSoruNo"
+                            android:background="@drawable/background_aciklama"
+                            android:gravity="left"
+                            android:inputType="number"
+                            android:layout_below="@+id/txtFiltreSoruAramaBaslik"
+                            android:layout_marginTop="30dp"
+                            android:layout_marginLeft="30dp"
+                            android:layout_marginRight="30dp"
+                            android:textSize="@dimen/text_medium"
+                            android:paddingLeft="10dp"
+                            />
+
+                        <EditText
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:hint="Tebliğ No İle Ara"
+                            android:id="@+id/edtAraTebligNo"
+                            android:background="@drawable/background_aciklama"
+                            android:gravity="left"
+                            android:inputType="number"
+                            android:layout_below="@+id/edtAraSoruNo"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="30dp"
+                            android:layout_marginRight="30dp"
+                            android:textSize="@dimen/text_medium"
+                            android:paddingLeft="10dp"/>
+
+                        <Button
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:id="@+id/btnAramaYap"
+                            android:text="Soruya Git"
+                            android:background="@drawable/button_yellow_radius"
+                            android:textAllCaps="false"
+                            android:paddingLeft="10dp"
+                            android:paddingRight="10dp"
+                            android:textColor="@color/colorWhite"
+                            android:textStyle="bold"
+                            android:textSize="@dimen/text_medium"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginLeft="30dp"
+                            android:layout_marginRight="30dp"
+                            android:layout_below="@+id/edtAraTebligNo"/>
+
+                    </RelativeLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerHorizontal="true"
+                        android:id="@+id/layoutYildiz"
+                        android:layout_below="@+id/layoutArama"
+                        android:layout_marginTop="30dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_star_dolu"
+                            android:adjustViewBounds="true"/>
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_star_dolu"
+                            android:adjustViewBounds="true"/>
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_star_dolu"
+                            android:adjustViewBounds="true"/>
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_star_dolu"
+                            android:adjustViewBounds="true"/>
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_star_bos"
+                            android:adjustViewBounds="true"/>
+
+                    </LinearLayout>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/layoutYildiz"
+                        android:layout_marginTop="30dp"
+                        app:cardBackgroundColor="@color/colorWhite"
+                        app:cardElevation="4dp"
+                        app:cardCornerRadius="4dp"
+                        android:id="@+id/cardFiltreMaksimumPuan">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/renk1"
+                                android:layout_width="10dp"
+                                android:layout_height="80dp"
+                                android:background="@color/colorWarningBackground"
+                                android:layout_alignParentLeft="true"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="80dp"
+                                android:orientation="vertical"
+                                android:weightSum="2"
+                                android:layout_marginLeft="30dp"
+                                android:layout_toRightOf="@+id/renk1">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:textSize="@dimen/text_medium"
+                                        android:text="320"
+                                        android:textColor="@color/colorBlack"
+                                        android:gravity="bottom|left"/>
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:textSize="@dimen/text_medium"
+                                        android:textStyle="bold"
+                                        android:text="Maksimum Alınabilecek Puan"
+                                        android:textColor="@color/colorBlack"
+                                        android:gravity="center|left"/>
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </RelativeLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/cardFiltreMaksimumPuan"
+                        android:layout_marginTop="10dp"
+                        app:cardBackgroundColor="@color/colorWhite"
+                        app:cardElevation="4dp"
+                        app:cardCornerRadius="4dp"
+                        android:id="@+id/cardFiltreAlinanPuan">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/renk2"
+                                android:layout_width="10dp"
+                                android:layout_height="80dp"
+                                android:background="@color/colorSuccessBackground"
+                                android:layout_alignParentLeft="true"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="80dp"
+                                android:orientation="vertical"
+                                android:weightSum="2"
+                                android:layout_marginLeft="30dp"
+                                android:layout_toRightOf="@+id/renk2">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:textSize="@dimen/text_medium"
+                                        android:text="250"
+                                        android:textColor="@color/colorBlack"
+                                        android:gravity="bottom|left"/>
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:textSize="@dimen/text_medium"
+                                        android:textStyle="bold"
+                                        android:text="Anlık Alınan Puan"
+                                        android:textColor="@color/colorBlack"
+                                        android:gravity="center|left"/>
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </RelativeLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/cardFiltreAlinanPuan"
+                        android:layout_marginTop="10dp"
+                        app:cardBackgroundColor="@color/colorWhite"
+                        app:cardElevation="4dp"
+                        app:cardCornerRadius="4dp"
+                        android:id="@+id/cardFiltreSoruSayilari">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:id="@+id/renk3"
+                                android:layout_width="10dp"
+                                android:layout_height="80dp"
+                                android:background="@color/colorInfoBackground"
+                                android:layout_alignParentLeft="true"/>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="80dp"
+                                android:orientation="vertical"
+                                android:weightSum="2"
+                                android:layout_marginLeft="30dp"
+                                android:layout_toRightOf="@+id/renk3">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:textSize="@dimen/text_medium"
+                                        android:text="70 / 128"
+                                        android:textColor="@color/colorBlack"
+                                        android:gravity="bottom|left"/>
+
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="0dp"
+                                    android:layout_weight="1">
+
+                                    <TextView
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:textSize="@dimen/text_medium"
+                                        android:textStyle="bold"
+                                        android:text="Cevaplanan / Toplam  Soru Sayısı"
+                                        android:textColor="@color/colorBlack"
+                                        android:gravity="center|left"/>
+
+                                </LinearLayout>
+
+                            </LinearLayout>
+
+                        </RelativeLayout>
+
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="2"
+                        android:id="@+id/layoutButtons1"
+                        android:layout_below="@+id/cardFiltreSoruSayilari"
+                        android:layout_marginTop="50dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1">
+
+                            <Button
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/button_radius_yellow"
+                                android:textSize="@dimen/text_medium"
+                                android:text="Künye Bilgileri"
+                                android:textAllCaps="false"
+                                android:textColor="@color/colorWarningText"
+                                android:textStyle="bold"
+                                android:layout_marginRight="5dp"
+                                android:id="@+id/linkKunyeBilgileri"
+                                android:elevation="2dp"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1">
+
+                            <Button
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/button_radius_blue"
+                                android:textSize="@dimen/text_medium"
+                                android:text="Kapasite Bilgileri"
+                                android:textAllCaps="false"
+                                android:textColor="@color/colorInfoText"
+                                android:textStyle="bold"
+                                android:layout_marginLeft="5dp"
+                                android:elevation="2dp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="2"
+                        android:id="@+id/layoutButtons2"
+                        android:layout_below="@+id/layoutButtons1"
+                        android:layout_marginTop="10dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1">
+
+                            <Button
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/button_radius_green"
+                                android:textSize="@dimen/text_medium"
+                                android:text="Notlar"
+                                android:textAllCaps="false"
+                                android:textColor="@color/colorSuccessText"
+                                android:textStyle="bold"
+                                android:layout_marginRight="5dp"
+                                android:elevation="2dp"
+                                android:onClick="NotlaraGit"/>
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1">
+
+                            <Button
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/button_radius_pink"
+                                android:textSize="@dimen/text_medium"
+                                android:text="Fotoğraflar"
+                                android:textAllCaps="false"
+                                android:textColor="@color/colorErrorText"
+                                android:textStyle="bold"
+                                android:layout_marginLeft="5dp"
+                                android:elevation="2dp"/>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <Button
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/button_yellow_bold"
+                        android:textSize="@dimen/text_large"
+                        android:text="Sınıflandırmayı Bitir!"
+                        android:textAllCaps="false"
+                        android:textColor="@color/colorWhite"
+                        android:layout_below="@+id/layoutButtons2"
+                        android:layout_marginTop="20dp"
+                        android:textStyle="bold"
+                        android:onClick="SiniflandirmayiBitir"/>
 
                 </RelativeLayout>
 

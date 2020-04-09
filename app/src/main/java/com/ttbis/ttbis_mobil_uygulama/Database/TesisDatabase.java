@@ -136,6 +136,17 @@ public class TesisDatabase {
         }
     }
 
+    public List<TesisKapasite> GetKapasiteBilgisiByKodAlanlariParentId(int tesisId, int parentId){
+        try{
+            List<TesisKapasite> datas = tesisDao.SelectTesisKapasiteByKodAlanlariParentId(tesisId, parentId);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
     public List<KapasiteDTO> GetKapasiteDTOByTesisId(int tesisId){
         try{
             List<KapasiteDTO> datas = tesisDao.GetKapasiteDtoListesiByTesisId(tesisId);
