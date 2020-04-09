@@ -6,6 +6,7 @@ import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 
+import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
@@ -56,10 +57,15 @@ public interface SoruDao {
     @Query("SELECT * FROM Cevap")
     List<Cevap> GetAllCevaplar();
 
-    @Query("SELECT * FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE fk.KodAlanlariId =:kategoriId")
+    @Query("SELECT * FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId" +
+            " JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE fk.KodAlanlariId =:kategoriId")
     List<Cevap> GetAllCevaplarByKategoriId(int kategoriId);
 
     @Query("SELECT * FROM Cevap WHERE SoruId =:soruId")
     Cevap GetCevapBySoruId(int soruId);
+    @Query("SELECT s.Sira as soruNo, c.Aciklama as aciklama,s.TebligNo as tebligNo  FROM Cevap c" +
+            " JOIN Soru s ON s.SoruId=c.SoruId"+" WHERE c.OlusturanKullaniciId=:kullaniciId")
+    List<NotDTO> GetNotlarByOlusturanKullaniciId(int kullaniciId);
+
 
 }

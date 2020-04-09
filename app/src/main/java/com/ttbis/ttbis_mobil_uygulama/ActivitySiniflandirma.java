@@ -615,6 +615,6 @@ public class ActivitySiniflandirma extends AppCompatActivity {
     }
 
     public void NotlaraGit(View view) {
-        //Actibity Notlara Git
+        startActivity(new Intent(ActivitySiniflandirma.this, ActivityNotlar.class));
     }
 }

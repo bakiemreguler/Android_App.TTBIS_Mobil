@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.Database;
 import android.content.Context;
 
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
+import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
@@ -199,6 +200,19 @@ public class SoruDatabase {
             return null;
         }
     }
+    public List<NotDTO> GetNotlarByOlusturanKullaniciId(int olusturanKullaniciId){
+        try {
+            return soruDao.GetNotlarByOlusturanKullaniciId(olusturanKullaniciId);
+        }
+        catch(Exception ex){
+            LogHelper.WriteLog_Exception(context,ex);
+            return null;
+        }
+    }
+
+
+
+
 
     public boolean CevapEkle(Cevap cevap){
 
