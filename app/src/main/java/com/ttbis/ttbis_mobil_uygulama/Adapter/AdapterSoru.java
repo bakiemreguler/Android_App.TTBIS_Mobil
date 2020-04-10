@@ -23,6 +23,7 @@ import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
+import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SoruKapasite;
@@ -288,11 +289,27 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             }
 
             Cevap cevapBilgisi = soruDatabase.GetCevapBySoruId(selectedData.getSoruId());
-            if(cevapBilgisi != null && !cevapBilgisi.getAciklama().isEmpty()){
-                imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_active));
+            if(cevapBilgisi != null){
+
+                if(cevapBilgisi.getAciklama() != null && !cevapBilgisi.getAciklama().isEmpty()){
+                    imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_active));
+                }
+                else{
+                    imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
+                }
+
+                List<CevapFotografIliski> fotograflar = soruDatabase.GetFotografByCevapId(cevapBilgisi.getCevapId());
+                if(fotograflar!=null && fotograflar.size() > 0){
+                    imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_active));
+                }
+                else{
+                    imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
+                }
+
             }
             else{
                 imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
+                imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
             }
 
             imgNotEkle.setOnClickListener(new View.OnClickListener() {
@@ -314,7 +331,8 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             imgKamera.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_active));
+                    ActivitySiniflandirma activitySiniflandirma = (ActivitySiniflandirma) activity;
+                    activitySiniflandirma.SoruyaFotografGirisi(selectedData);
                 }
             });
 

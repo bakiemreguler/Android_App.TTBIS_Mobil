@@ -2,7 +2,9 @@ package com.ttbis.ttbis_mobil_uygulama;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.AsyncTask;
@@ -14,6 +16,9 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.core.app.ActivityCompat;
 
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.AuthenticationFunctions;
@@ -37,7 +42,9 @@ import org.apache.http.params.HttpParams;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ActivityLogin extends Activity {
 
@@ -99,14 +106,54 @@ public class ActivityLogin extends Activity {
 
     public void GirisYap(View view) {
 
-        if(girisTipiSecimi == Enums.GIRIS_TIPLERI.KONTROLOR){
-            new KontrolorLoginTask().execute();
+        if(!IzinKontroluYap(ActivityLogin.this, Enums.PERMISSIONS)){
+            ActivityCompat.requestPermissions(ActivityLogin.this, Enums.PERMISSIONS, 1);
         }
-        else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
-            LoginSektorTemsilcisi_PostModel sektorTemsilcisi = SektorTemsilcisiBilgileriniEdittexttenCek();
-            new SektorTemsilcisiLoginTask().execute(sektorTemsilcisi);
+        else{
+            if(girisTipiSecimi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                new KontrolorLoginTask().execute();
+            }
+            else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+                LoginSektorTemsilcisi_PostModel sektorTemsilcisi = SektorTemsilcisiBilgileriniEdittexttenCek();
+                new SektorTemsilcisiLoginTask().execute(sektorTemsilcisi);
+            }
         }
 
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        int izinVerilenSayisi = 0;
+        for (int i=0; i<grantResults.length; i++){
+            if(grantResults[i] == getPackageManager().PERMISSION_GRANTED)
+                izinVerilenSayisi++;
+        }
+
+        if(izinVerilenSayisi == permissions.length){
+            if(girisTipiSecimi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                new KontrolorLoginTask().execute();
+            }
+            else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+                LoginSektorTemsilcisi_PostModel sektorTemsilcisi = SektorTemsilcisiBilgileriniEdittexttenCek();
+                new SektorTemsilcisiLoginTask().execute(sektorTemsilcisi);
+            }
+        }
+        else{
+            Toast.makeText(getApplicationContext(), "Uygulama İzinlerini Vermeniz Gerekmektedir!", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    public boolean IzinKontroluYap(Context context, String... permissions) {
+
+        if (context != null && permissions != null) {
+            for (String permission : permissions) {
+                if (ActivityCompat.checkSelfPermission(context, permission) != PackageManager.PERMISSION_GRANTED) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     //endregion
@@ -245,7 +292,7 @@ public class ActivityLogin extends Activity {
                     SessionUser.kullaniciBilgisi = kullaniciBilgisi;
                     SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
                     if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
-                        startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
+                        IlgiliSayfayaYonlendir();
                     }
                     else{
                         GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
@@ -266,6 +313,13 @@ public class ActivityLogin extends Activity {
 
         }
 
+    }
+
+    private void IlgiliSayfayaYonlendir() {
+        if(kodAlanlariDatabase.VerilerMevcutMu())
+            startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
+        else
+            startActivity(new Intent(ActivityLogin.this, ActivityIlkAktarim.class));
     }
 
     //endregion

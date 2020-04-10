@@ -8,6 +8,7 @@ import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
+import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 
@@ -15,8 +16,6 @@ import java.util.List;
 
 @Dao
 public interface SoruDao {
-
-    int kapasiteTipi = Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE;
 
     @Insert
     void InsertSoru(List<Soru> data);
@@ -67,5 +66,14 @@ public interface SoruDao {
             " JOIN Soru s ON s.SoruId=c.SoruId"+" WHERE c.OlusturanKullaniciId=:kullaniciId")
     List<NotDTO> GetNotlarByOlusturanKullaniciId(int kullaniciId);
 
+    //region Fotoğraf İşlemleri
+
+    @Insert
+    void InsertCevapFotograf(CevapFotografIliski data);
+
+    @Query("SELECT * FROM CevapFotografIliski WHERE CevapId =:cevapId")
+    List<CevapFotografIliski> GetFotografByCevapId(int cevapId);
+
+    //endregion
 
 }

@@ -5,6 +5,7 @@ import android.content.Context;
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
+import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
@@ -42,6 +43,19 @@ public class SoruDatabase {
 
         try{
             soruDao.InsertCevap(cevapListesi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean FotografEkle(CevapFotografIliski data){
+
+        try{
+            soruDao.InsertCevapFotograf(data);
             return true;
         }
         catch (Exception ex){
@@ -191,6 +205,18 @@ public class SoruDatabase {
 
     }
 
+    public List<CevapFotografIliski> GetFotografByCevapId(int cevapId){
+
+        try{
+            return soruDao.GetFotografByCevapId(cevapId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
     public List<Cevap> GetAllCevaplarByKategoriId(int kategoriId){
         try{
             return soruDao.GetAllCevaplarByKategoriId(kategoriId);
@@ -200,6 +226,7 @@ public class SoruDatabase {
             return null;
         }
     }
+
     public List<NotDTO> GetNotlarByOlusturanKullaniciId(int olusturanKullaniciId){
         try {
             return soruDao.GetNotlarByOlusturanKullaniciId(olusturanKullaniciId);
@@ -209,10 +236,6 @@ public class SoruDatabase {
             return null;
         }
     }
-
-
-
-
 
     public boolean CevapEkle(Cevap cevap){
 

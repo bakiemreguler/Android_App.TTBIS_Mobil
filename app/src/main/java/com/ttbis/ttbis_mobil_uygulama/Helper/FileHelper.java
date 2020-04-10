@@ -1,6 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama.Helper;
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.os.Build;
 import android.util.Base64;
 
@@ -12,6 +13,7 @@ import net.lingala.zip4j.util.Zip4jConstants;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -37,6 +39,33 @@ public class FileHelper {
             File outFile = new File(path, p);
             FileOutputStream outputStream = new FileOutputStream(outFile);
             outputStream.write(inputData);
+            outputStream.close();
+
+            return p;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return "";
+        }
+
+    }
+
+    public static String FotografYukle(Context context, Bitmap bitmap){
+
+        try{
+            String p = StringHelper.GenerateGuid() + ".jpg";
+
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
+            byte[] byteArray = byteArrayOutputStream .toByteArray();
+
+            File path = new File(context.getFilesDir(), Enums.FOTOGRAF_FILE_PATH);
+            if(!path.exists()){
+                path.mkdirs();
+            }
+            File outFile = new File(path, p);
+            FileOutputStream outputStream = new FileOutputStream(outFile);
+            outputStream.write(byteArray);
             outputStream.close();
 
             return p;

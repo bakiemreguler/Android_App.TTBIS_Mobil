@@ -10,10 +10,16 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.StrictMode;
+import android.provider.MediaStore;
 import android.text.Html;
 import android.view.View;
 import android.view.animation.AlphaAnimation;
@@ -37,6 +43,7 @@ import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
+import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
@@ -44,13 +51,16 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
+import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ItemMoveCallback;
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelAramaSonucu;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import org.apache.commons.text.WordUtils;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -90,6 +100,9 @@ public class ActivitySiniflandirma extends AppCompatActivity {
     AlertDialog dialogNotEkle;
     View dialogViewNotEkle;
 
+    AlertDialog dialogFotografSecimi;
+    View dialogViewFotografSecimi;
+
     EditText edtAraSoruNo;
     EditText edtAraTebligNo;
     Button btnAramaYap;
@@ -100,6 +113,9 @@ public class ActivitySiniflandirma extends AppCompatActivity {
     List<KodAlanlari> kategoriListesi = new ArrayList<>();
 
     Button linkKunyeBilgileri;
+
+    Uri uploadPhotoUri = null;
+    Soru aktifSoru = null;
 
     //endregion
 
@@ -222,8 +238,6 @@ public class ActivitySiniflandirma extends AppCompatActivity {
         txtToplamSoruSayisi.setText(String.valueOf(sorular.size()));
         txtKategoriBasligi.setText(WordUtils.capitalizeFully(kodAlanlari.getKodAlanlariAd()));
 
-
-
         List<Cevap> listeCevaplar = soruDatabase.GetAllCevaplarByKategoriId(currentKategoriId);
         txtCevaplananSoruSayisi.setText(String.valueOf(listeCevaplar.size()));
         txtCevaplanmayanSoruSayisi.setText(String.valueOf(sorular.size() - listeCevaplar.size()));
@@ -276,6 +290,123 @@ public class ActivitySiniflandirma extends AppCompatActivity {
 
         dialogNotEkle.setView(dialogViewNotEkle);
         dialogNotEkle.show();
+
+    }
+
+    public void SoruyaFotografGirisi(Soru selectedSoru){
+
+        aktifSoru = selectedSoru;
+
+        dialogFotografSecimi = new AlertDialog.Builder(this).create();
+        dialogViewFotografSecimi = getLayoutInflater().inflate(R.layout.layout_dialog_kamera_secimi, null);
+
+        LinearLayout layoutSecimKamera = dialogViewFotografSecimi.findViewById(R.id.layoutSecimKamera);
+        LinearLayout layoutSecimGaleri = dialogViewFotografSecimi.findViewById(R.id.layoutSecimGaleri);
+
+        layoutSecimKamera.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                KamerayaBaglan();
+                dialogFotografSecimi.dismiss();
+            }
+        });
+
+        layoutSecimGaleri.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                GaleriyeBaglan();
+                dialogFotografSecimi.dismiss();
+            }
+        });
+
+        dialogFotografSecimi.setView(dialogViewFotografSecimi);
+        dialogFotografSecimi.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        dialogFotografSecimi.show();
+
+    }
+
+    public void KamerayaBaglan(){
+
+        StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
+        StrictMode.setVmPolicy(builder.build());
+
+        Intent cameraIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+        uploadPhotoUri = Uri.fromFile(StringHelper.YeniResimYoluAl());
+        cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, uploadPhotoUri);
+        startActivityForResult(cameraIntent, Enums.INTENT_REQUEST_CAMERA);
+
+    }
+
+    public void GaleriyeBaglan(){
+        Intent intent=new Intent(Intent.ACTION_PICK);
+        intent.setType("image/*");
+        String[] mimeTypes = {"image/jpeg", "image/png"};
+        intent.putExtra(Intent.EXTRA_MIME_TYPES,mimeTypes);
+        startActivityForResult(intent, Enums.INTENT_REQUEST_GALLERY);
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data){
+
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == Enums.INTENT_REQUEST_CAMERA && resultCode == RESULT_OK)
+        {
+            Bitmap photo = null;
+            try {
+                photo = MediaStore.Images.Media.getBitmap(getContentResolver(), uploadPhotoUri);
+                String path = FileHelper.FotografYukle(getApplicationContext(), photo);
+                if(!path.isEmpty() && aktifSoru != null){
+                    Cevap verilenCevap = soruDatabase.GetCevapBySoruId(aktifSoru.getSoruId());
+                    if(verilenCevap == null){
+                        Cevap cevap = new Cevap();
+                        cevap.setSoruId(aktifSoru.getSoruId());
+                        cevap.setCevapDegeri(0);
+                        cevap.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+                        cevap.setTesisKoduId(0);
+                        soruDatabase.CevapEkle(cevap);
+
+                        verilenCevap = soruDatabase.GetCevapBySoruId(aktifSoru.getSoruId());
+                    }
+                    CevapFotografIliski cevapFotografIliski = new CevapFotografIliski();
+                    cevapFotografIliski.setCevapId(verilenCevap.getCevapId());
+                    cevapFotografIliski.setDosyaYolu(path);
+                    soruDatabase.FotografEkle(cevapFotografIliski);
+                    listSorular.getAdapter().notifyDataSetChanged();
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        else if (requestCode == Enums.INTENT_REQUEST_GALLERY && resultCode == RESULT_OK)
+        {
+            Bitmap photo = null;
+            try {
+                Uri selectedImage = data.getData();
+                photo = MediaStore.Images.Media.getBitmap(getContentResolver(), selectedImage);
+                String path = FileHelper.FotografYukle(getApplicationContext(), photo);
+                if(!path.isEmpty() && aktifSoru != null){
+                    Cevap verilenCevap = soruDatabase.GetCevapBySoruId(aktifSoru.getSoruId());
+                    if(verilenCevap == null){
+                        Cevap cevap = new Cevap();
+                        cevap.setSoruId(aktifSoru.getSoruId());
+                        cevap.setCevapDegeri(0);
+                        cevap.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+                        cevap.setTesisKoduId(0);
+                        soruDatabase.CevapEkle(cevap);
+
+                        verilenCevap = soruDatabase.GetCevapBySoruId(aktifSoru.getSoruId());
+                    }
+                    CevapFotografIliski cevapFotografIliski = new CevapFotografIliski();
+                    cevapFotografIliski.setCevapId(verilenCevap.getCevapId());
+                    cevapFotografIliski.setDosyaYolu(path);
+                    soruDatabase.FotografEkle(cevapFotografIliski);
+                    listSorular.getAdapter().notifyDataSetChanged();
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
 
     }
 

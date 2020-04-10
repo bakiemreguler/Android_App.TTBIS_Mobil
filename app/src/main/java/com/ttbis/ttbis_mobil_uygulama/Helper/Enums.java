@@ -83,6 +83,7 @@ public class Enums {
     //region Dosya Yolu Sabitleri
 
     public static String EVRAK_FILE_PATH = "Dosyalar" + File.separator + "Evraklar";
+    public static String FOTOGRAF_FILE_PATH = "Dosyalar" + File.separator + "SiniflandirmaFotograflar";
     public static String LOG_FILE_PATH = "Dosyalar" + File.separator + "Logs";
     public static String LOG_FILE_NAME = "logs.txt";
     public static String LOG_ZIP_NAME = "logZipped.zip";
@@ -93,6 +94,18 @@ public class Enums {
 
     public static String MAIL_USERNAME = "bakiemreguler@hotmail.com";
     public static String MAIL_PASSWORD = "xxxxx";
+
+    //endregion
+
+    public static int INTENT_REQUEST_CAMERA = 201;
+    public static int INTENT_REQUEST_GALLERY = 202;
+
+    //region İzin Sabitleri
+
+    public static String[] PERMISSIONS = {
+            android.Manifest.permission.READ_EXTERNAL_STORAGE,
+            android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+    };
 
     //endregion
 

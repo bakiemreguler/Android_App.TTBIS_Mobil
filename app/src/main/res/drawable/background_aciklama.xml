@@ -3,7 +3,7 @@
         android:width="1dp"
         android:color="@color/colorGrayBold" />
     <solid
-        android:color="#E6FFFFFF"
+        android:color="#FFFFFF"
         android:paddingLeft="10dp"
         android:paddingTop="10dp"/>
     <padding

@@ -1,9 +1,12 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 
@@ -32,10 +35,25 @@ public class ActivitySplash extends Activity {
             @Override
             public void run(){
                 //GenerateDummySoruData();
+
                 startActivity(new Intent(ActivitySplash.this, ActivityLogin.class)); // Diğer Activity Açılıyor.
-                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left); // Geçiş Animasyonu.
+                overridePendingTransition(R.anim.slide_in_right, R.anim.slide_out_left);
+
             }
         }, 2000); // 2 Saniye Delay
+    }
+
+    public boolean IzinKontroluYap(Context context, String... permissions) {
+
+        if (context != null && permissions != null) {
+            for (String permission : permissions) {
+                if (ActivityCompat.checkSelfPermission(context, permission) != PackageManager.PERMISSION_GRANTED) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
     }
 
     public void GenerateDummySoruData(){

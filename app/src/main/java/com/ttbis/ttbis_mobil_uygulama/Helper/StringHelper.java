@@ -1,6 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama.Helper;
 
 import android.content.Context;
+import android.os.Environment;
 
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
@@ -9,6 +10,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -61,6 +63,22 @@ public class StringHelper {
             return dateInput;
         }
 
+    }
+
+    public static File YeniResimYoluAl(){
+
+        String root = Environment.getExternalStorageDirectory().toString();
+        File mediaStorageDir = new File(root);
+
+        if (!mediaStorageDir.exists()){
+            if (!mediaStorageDir.mkdirs()){
+                return null;
+            }
+        }
+
+        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss").format(new Date());
+        return new File(mediaStorageDir.getPath() + File.separator +
+                "IMG_"+ timeStamp + ".jpg");
     }
 
     //region Tesis İle Alakalı Metotlar
