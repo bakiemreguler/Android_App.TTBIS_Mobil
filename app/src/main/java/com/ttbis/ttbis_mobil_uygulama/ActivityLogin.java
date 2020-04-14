@@ -9,7 +9,6 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -27,7 +26,6 @@ import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KullaniciDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
-import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
@@ -37,14 +35,9 @@ import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import org.apache.http.NameValuePair;
 import org.apache.http.message.BasicNameValuePair;
-import org.apache.http.params.BasicHttpParams;
-import org.apache.http.params.HttpParams;
 
-import java.io.File;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class ActivityLogin extends Activity {
 
@@ -317,7 +310,7 @@ public class ActivityLogin extends Activity {
 
     private void IlgiliSayfayaYonlendir() {
         if(kodAlanlariDatabase.VerilerMevcutMu())
-            startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
+            startActivity(new Intent(ActivityLogin.this, ActivitySoruFotograflari  .class));
         else
             startActivity(new Intent(ActivityLogin.this, ActivityIlkAktarim.class));
     }

@@ -6,7 +6,9 @@ import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.CevapVeFotograflar;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SoruVeCevapFotograflari;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
@@ -272,6 +274,19 @@ public class SoruDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return false;
+        }
+
+    }
+
+    public List<SoruVeCevapFotograflari> GetSorularVeFotograflari(){
+
+        try{
+            List<SoruVeCevapFotograflari> sorularVeFotograflar = soruDao.GetSorularVeCevapFotograflari();
+            return sorularVeFotograflar;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
         }
 
     }

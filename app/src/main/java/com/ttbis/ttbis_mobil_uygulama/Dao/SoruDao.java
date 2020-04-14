@@ -4,12 +4,15 @@ import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.CevapVeFotograflar;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SoruVeCevapFotograflari;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 
 import java.util.List;
@@ -73,6 +76,10 @@ public interface SoruDao {
 
     @Query("SELECT * FROM CevapFotografIliski WHERE CevapId =:cevapId")
     List<CevapFotografIliski> GetFotografByCevapId(int cevapId);
+
+    @Transaction
+    @Query("SELECT * FROM  Soru")
+    List<SoruVeCevapFotograflari> GetSorularVeCevapFotograflari();
 
     //endregion
 

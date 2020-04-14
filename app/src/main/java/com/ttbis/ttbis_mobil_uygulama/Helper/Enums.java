@@ -108,5 +108,8 @@ public class Enums {
     };
 
     //endregion
+    public enum  RecyclerViewType {
+        GRID;
+    }
 
 }
