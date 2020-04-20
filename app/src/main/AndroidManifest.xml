@@ -18,7 +18,8 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".ActivitySoruFotograflari"></activity>
+        <activity android:name=".ActivityFullScreenImage"></activity>
+        <activity android:name=".ActivitySoruFotograflari" />
         <activity android:name=".ActivitySiniflandirma" />
         <activity android:name=".ActivitySiniflandirmaOzeti" />
         <activity android:name=".ActivityNotlar" />

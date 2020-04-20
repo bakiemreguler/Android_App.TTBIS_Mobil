@@ -2,13 +2,12 @@ package com.ttbis.ttbis_mobil_uygulama.Database;
 
 import android.content.Context;
 
+import com.ttbis.ttbis_mobil_uygulama.Dao.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
-import com.ttbis.ttbis_mobil_uygulama.Entity.CevapVeFotograflar;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
-import com.ttbis.ttbis_mobil_uygulama.Entity.SoruVeCevapFotograflari;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
@@ -278,10 +277,10 @@ public class SoruDatabase {
 
     }
 
-    public List<SoruVeCevapFotograflari> GetSorularVeFotograflari(){
+    public List<FotografDto> GetSorularVeFotograflari(){
 
         try{
-            List<SoruVeCevapFotograflari> sorularVeFotograflar = soruDao.GetSorularVeCevapFotograflari();
+            List<FotografDto> sorularVeFotograflar = soruDao.GetSorularFotograflari();
             return sorularVeFotograflar;
         }
         catch (Exception ex){
@@ -289,6 +288,15 @@ public class SoruDatabase {
             return null;
         }
 
+    }
+    public void DeleteSoruFotograflari(List<Integer> fotografIdleriList)
+    {
+        try {
+            soruDao.deleteFotograflar(fotografIdleriList);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context,ex);
+        }
     }
 
 }

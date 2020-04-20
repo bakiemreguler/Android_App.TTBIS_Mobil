@@ -76,8 +76,8 @@ public class ActivityLogin extends Activity {
         kullaniciDatabase = new KullaniciDatabase(getApplicationContext());
         kodAlanlariDatabase = new KodAlanlariDatabase(getApplicationContext());
 
-        edtLoginKullaniciAd.setText("48070922372");
-        edtLoginSifre.setText("Passw1rd");
+        edtLoginKullaniciAd.setText("100");
+        edtLoginSifre.setText("1234");
 
         girisTipiSecimi = Enums.GIRIS_TIPLERI.KONTROLOR;
 
@@ -97,7 +97,7 @@ public class ActivityLogin extends Activity {
         SecimeGoreIslemYap(girisTipiSecimi);
     }
 
-    public void GirisYap(View view) {
+        public void GirisYap(View view) {
 
         if(!IzinKontroluYap(ActivityLogin.this, Enums.PERMISSIONS)){
             ActivityCompat.requestPermissions(ActivityLogin.this, Enums.PERMISSIONS, 1);
@@ -310,7 +310,7 @@ public class ActivityLogin extends Activity {
 
     private void IlgiliSayfayaYonlendir() {
         if(kodAlanlariDatabase.VerilerMevcutMu())
-            startActivity(new Intent(ActivityLogin.this, ActivitySoruFotograflari  .class));
+            startActivity(new Intent(ActivityLogin.this, ActivitySoruFotograflari.class));
         else
             startActivity(new Intent(ActivityLogin.this, ActivityIlkAktarim.class));
     }

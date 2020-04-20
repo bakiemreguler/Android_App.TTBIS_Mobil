@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,6 +21,8 @@ import android.widget.TextView;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
+
+import java.io.File;
 
 public class GeneralHelper {
 
@@ -164,4 +168,16 @@ public class GeneralHelper {
         imm.showSoftInput(viewToFocus, InputMethodManager.SHOW_IMPLICIT);
     }
 
+    public static Bitmap getImageBitmap(String imagePath){
+
+        File imgFile = new  File(imagePath);
+
+        if(imgFile.exists()){
+
+            Bitmap myBitmap = BitmapFactory.decodeFile(imgFile.getAbsolutePath());
+            return myBitmap;
+        }
+        return null;
+    }
 }
+

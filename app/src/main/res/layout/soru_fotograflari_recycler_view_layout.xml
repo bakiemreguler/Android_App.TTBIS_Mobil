@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
+
     android:padding="5dp">
 
     <TextView
@@ -11,8 +12,8 @@
         android:layout_height="wrap_content"
         android:layout_alignBaseline="@+id/section_show_all_button"
         android:layout_alignParentLeft="true"
-        android:textColor="@android:color/darker_gray"
-        android:textSize="14sp" />
+        android:textColor="@color/colorBlack"
+        android:textSize="@dimen/text_ex_large" />
 
     <TextView
         android:id="@+id/section_show_all_button"
@@ -27,7 +28,8 @@
         android:text="@string/show_all"
         android:textAllCaps="true"
         android:textColor="@android:color/white"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        android:visibility="invisible"/>
 
     <!--  recycler view for items -->
     <androidx.recyclerview.widget.RecyclerView
