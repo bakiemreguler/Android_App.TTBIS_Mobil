@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/deleteItem"
+        android:icon="@drawable/ic_delete"
+        android:orderInCategory="100"
+        android:title="@string/delete"
+        app:showAsAction="collapseActionView">
+
+    </item>
+    <item
+        android:id="@+id/chooseAllItem"
+        android:orderInCategory="99"
+        android:title="Hepsini seç"
+        android:checkable="true"
+        app:actionViewClass="android.widget.CheckBox"
+        app:showAsAction="collapseActionView">
+    </item>
+</menu>

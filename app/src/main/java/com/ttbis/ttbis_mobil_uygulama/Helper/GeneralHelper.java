@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
 import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
@@ -20,6 +22,8 @@ import android.widget.TextView;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
+
+import java.io.File;
 
 public class GeneralHelper {
 
@@ -163,6 +167,18 @@ public class GeneralHelper {
     public static void OpenKeyboard(Activity activity, View viewToFocus){
         InputMethodManager imm = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
         imm.showSoftInput(viewToFocus, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    public static Bitmap getImageBitmap(String imagePath){
+
+        File imgFile = new  File(imagePath);
+
+        if(imgFile.exists()){
+
+            Bitmap myBitmap = BitmapFactory.decodeFile(imgFile.getAbsolutePath());
+            return myBitmap;
+        }
+        return null;
     }
 
     public static Drawable GetDrawableByName(Context context, String name) {

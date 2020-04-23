@@ -4,6 +4,7 @@ import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
@@ -79,6 +80,13 @@ public interface SoruDao {
 
     @Query("SELECT * FROM CevapFotografIliski WHERE CevapId =:cevapId")
     List<CevapFotografIliski> GetFotografByCevapId(int cevapId);
+
+    @Transaction
+    @Query("SELECT s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId")
+    List<FotografDto> GetSorularFotograflari();
+
+    @Query("delete from CevapFotografIliski  where CevapFotografIliskiId in (:cevapFotografIdList)")
+    void deleteFotograflar(List<Integer> cevapFotografIdList);
 
     //endregion
 

@@ -109,6 +109,9 @@ public class Enums {
     };
 
     //endregion
+    public enum  RecyclerViewType {
+        GRID;
+    }
 
     public enum SORU_GORUNUMLERI{
         CEVAPLANMIS,

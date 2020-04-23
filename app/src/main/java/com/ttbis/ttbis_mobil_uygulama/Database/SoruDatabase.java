@@ -2,6 +2,7 @@ package com.ttbis.ttbis_mobil_uygulama.Database;
 
 import android.content.Context;
 
+import com.ttbis.ttbis_mobil_uygulama.Dao.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
@@ -69,18 +70,6 @@ public class SoruDatabase {
 
         try{
             return soruDao.GetAllSorular();
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
-
-    }
-
-    public List<Soru> SorulariGetirByKelime(String kelime, int formBilgileriId){
-
-        try{
-            return soruDao.GetSorularByKelime("%" + kelime + "%", formBilgileriId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -375,6 +364,28 @@ public class SoruDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return 0;
+        }
+    }
+
+    public List<FotografDto> GetSorularVeFotograflari(){
+
+        try{
+            List<FotografDto> sorularVeFotograflar = soruDao.GetSorularFotograflari();
+            return sorularVeFotograflar;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+    public void DeleteSoruFotograflari(List<Integer> fotografIdleriList)
+    {
+        try {
+            soruDao.deleteFotograflar(fotografIdleriList);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context,ex);
         }
     }
 
