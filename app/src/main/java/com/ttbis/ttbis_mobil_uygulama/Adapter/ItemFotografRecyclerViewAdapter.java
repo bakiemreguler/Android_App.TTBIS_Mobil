@@ -102,11 +102,6 @@ public class ItemFotografRecyclerViewAdapter extends RecyclerView.Adapter<ItemFo
         toggleIcon(holder,fotografDto);
     }
 
-    private void TamEkranFotografGoster(String imagePath) {
-        Intent fullScreenIntent = new Intent(context, ActivityFullScreenImage.class);
-        fullScreenIntent.putExtra("imagePath",imagePath);
-        context.startActivity(fullScreenIntent);
-    }
 
     @Override
     public int getItemCount() {

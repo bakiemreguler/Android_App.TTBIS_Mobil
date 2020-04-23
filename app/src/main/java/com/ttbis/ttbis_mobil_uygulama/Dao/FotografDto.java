@@ -1,6 +1,11 @@
 package com.ttbis.ttbis_mobil_uygulama.Dao;
 
-public class FotografDto {
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import java.io.Serializable;
+
+public class FotografDto implements Parcelable, Serializable {
     private int soruNo;
     private String fotografYolu;
     private int cevapFotografId;
@@ -46,5 +51,44 @@ public class FotografDto {
 
     public void setSeciliMi(boolean seciliMi) {
         this.seciliMi = seciliMi;
+    }
+
+
+
+    protected FotografDto(Parcel in) {
+        soruNo = in.readInt();
+        fotografYolu = in.readString();
+        cevapFotografId = in.readInt();
+        seciliMi = in.readByte() != 0;
+    }
+
+    public static final Creator<FotografDto> CREATOR = new Creator<FotografDto>() {
+        @Override
+        public FotografDto createFromParcel(Parcel in) {
+            return new FotografDto(in);
+        }
+
+        @Override
+        public FotografDto[] newArray(int size) {
+            return new FotografDto[size];
+        }
+    };
+
+
+
+
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+
+        dest.writeInt(soruNo);
+        dest.writeString(fotografYolu);
+        dest.writeInt(cevapFotografId);
+        dest.writeByte((byte) (seciliMi ? 1 : 0));
     }
 }

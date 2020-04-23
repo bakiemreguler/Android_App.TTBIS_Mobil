@@ -1,10 +1,10 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ActionMode;
 import androidx.recyclerview.widget.DividerItemDecoration;
-import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,6 +21,9 @@ import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -28,14 +31,12 @@ import java.util.stream.Collectors;
 public class ActivitySoruFotograflari extends AppCompatActivity {
     protected static final String RECYCLER_VIEW_TYPE = "recycler_view_type";
     private RecyclerView recyclerView;
-
-
-
     private SoruFotograflariRecyclerViewAdapter adapter;
 
     ActionMode actionMode;
     ActionCallback actionCallback;
-
+    private int dX;
+    private int dY;
     private boolean isDeleteMode;
     private Map<Integer, List<FotografDto>> soruVeFotograflar;
     private SoruDatabase soruDatabase;
@@ -95,18 +96,32 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
             public void onItemClick(View view, FotografDto fotografDto, int cevapFotografId,int parentPosition) {
                 if(adapter.selectedItemCount()>0){
                     toggleActionBar(fotografDto,cevapFotografId,parentPosition);
+                    recyclerView.setX(dX);
+                    recyclerView.setY(dY);
                 }
                 else {
                     TamEkranFotografGoster(fotografDto.getFotografYolu());
+
                 }
 
 
             }
-
             @Override
             public void onLongPress(View view, FotografDto fotografDto, int cevapFotografId,int parentPosition) {
                 setDeleteMode(true);
                 toggleActionBar(fotografDto,cevapFotografId,parentPosition);
+            }
+        });
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+            }
+
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                    dX = dx;
+                    dy = dY;
             }
         });
     }
@@ -190,13 +205,27 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         actionMode.invalidate();
     }
     private void TamEkranFotografGoster(String imagePath) {
-        imagePath = getApplicationContext().getFilesDir()+ File.separator+Enums.FOTOGRAF_FILE_PATH+ File.separator+imagePath;
+
         Intent fullScreenIntent = new Intent(getApplicationContext(), ActivityFullScreenImage.class);
-        fullScreenIntent.putExtra("imagePath",imagePath);
+        ArrayList<FotografDto> fotografDtoArrayList = soruVeFotograflar.values()
+                .stream()
+                .flatMap(Collection::parallelStream)
+                .sorted(Comparator.comparing(FotografDto::getSoruNo))
+                .collect(Collectors.toCollection(ArrayList::new));
+        Bundle bundle = new Bundle();
+        bundle.putParcelableArrayList("images",fotografDtoArrayList);
+        bundle.putString("selectedImagePath",imagePath);
+        fullScreenIntent.putExtras(bundle);
         getApplicationContext().startActivity(fullScreenIntent);
     }
+
+
+
+
+
     private void refreshFotograflar(){
         this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari().stream()
                 .collect(Collectors.groupingBy(FotografDto::getSoruNo));
     }
+
 }
