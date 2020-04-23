@@ -10,6 +10,8 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKodu;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
@@ -62,6 +64,45 @@ public class TesisDatabase {
 
         try{
             tesisDao.InsertTesisKapasite(tesisKapasiteList);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public int TesisKapasiteEkle(TesisKapasite tesisKapasite){
+
+        try{
+            int eklenenId = (int)tesisDao.InsertTesisKapasite(tesisKapasite);
+            return eklenenId;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
+    public boolean TesisKapasiteGuncelle(TesisKapasite tesisKapasite){
+
+        try{
+            tesisDao.UpdateTesisKapasite(tesisKapasite);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisKapasiteSil(TesisKapasite data){
+
+        try{
+            tesisDao.DeleteTesisKapasite(data);
             return true;
         }
         catch (Exception ex){
@@ -125,9 +166,9 @@ public class TesisDatabase {
         }
     }
 
-    public List<TesisKapasite> GetKapasiteBilgisi(int tesisId){
+    public List<TesisKapasite> GetKapasiteBilgisi(int tesisId, int degisiklikTurId){
         try{
-            List<TesisKapasite> datas = tesisDao.SelectTesisKapasite(tesisId);
+            List<TesisKapasite> datas = tesisDao.SelectTesisKapasite(tesisId, degisiklikTurId);
             return datas;
         }
         catch (Exception ex){
@@ -441,5 +482,31 @@ public class TesisDatabase {
     }
 
     //endregion
+
+    public boolean TesisKoduEkle(List<TesisKodu> data){
+
+        try{
+           tesisDao.InsertTesisKodu(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisKoduKullaniciIliskiEkle(List<TesisKoduKullaniciIliski> data){
+
+        try{
+            tesisDao.InsertTesisKoduKullaniciIliski(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
 
 }

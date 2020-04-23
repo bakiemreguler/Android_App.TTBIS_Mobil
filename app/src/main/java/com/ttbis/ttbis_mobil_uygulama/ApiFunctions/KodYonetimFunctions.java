@@ -74,6 +74,7 @@ public class KodYonetimFunctions {
                     kodAlanlari.setKodAlanlariAd(jsonKodAlanlari.getString("kodluDegerAdi"));
                     kodAlanlari.setKodKategoriId(jsonKodAlanlari.getInt("kategori"));
                     kodAlanlari.setEkKod(jsonKodAlanlari.getString("ekKod"));
+                    kodAlanlari.setEkKodAciklama(jsonKodAlanlari.getString("ekKodAciklama"));
                     kodAlanlari.setKodAlanlariOrderBy(jsonKodAlanlari.getInt("kodluDegerSira"));
 
                     kodAlanlariList.add(kodAlanlari);

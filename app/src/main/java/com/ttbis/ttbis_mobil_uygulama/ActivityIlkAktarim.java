@@ -43,6 +43,8 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKodu;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
@@ -51,8 +53,10 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKodu;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.FormBilgileri_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.FormKategori_PostModel;
+import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.GorevBilgileri_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.SoruKapasite_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.Soru_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
@@ -114,11 +118,11 @@ public class ActivityIlkAktarim extends Activity {
         layoutAktarimLoading = findViewById(R.id.layoutAktarimLoading);
         kullaniciBilgisi = SessionUser.kullaniciBilgisi;
 
-        gorevliOlunanTesisler.add(15);
+        /*gorevliOlunanTesisler.add(15);
         gorevliOlunanTesisler.add(16);
         gorevliOlunanTesisler.add(17);
         gorevliOlunanTesisler.add(3732);
-        gorevliOlunanTesisler.add(2321);
+        gorevliOlunanTesisler.add(2321);*/
     }
 
     public void AktarimaBasla(View view) {
@@ -236,7 +240,7 @@ public class ActivityIlkAktarim extends Activity {
                 if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
                     List<KodAlanlari> kodAlanlariList = KodYonetimFunctions.GetKodAlanlariListFromJson(getApplicationContext(), apiResult.jsonObject);
                     if(kodAlanlariDatabase.KodAlanlariEkle(kodAlanlariList)){
-                        new GetTesisBilgileriTask().execute();
+                        new GetGorevBilgileriTask().execute();
                     }
                     else{
                         AktarimiDurdur();
@@ -261,6 +265,75 @@ public class ActivityIlkAktarim extends Activity {
 
     }
 
+    class GetGorevBilgileriTask extends AsyncTask<Void, Void, Boolean> {
+
+        GorevBilgileri_PostModel gorevBilgileri_postModel = new GorevBilgileri_PostModel();
+        @Override
+        protected void onPreExecute() {
+            progressAktarim.setProgress(50);
+            txtProgress.setText("Görevli Olunan Tesis Bilgileri Alınıyor...");
+            gorevBilgileri_postModel.gorevliKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
+        }
+
+        @Override
+        protected Boolean doInBackground(Void... voids) {
+
+            try{
+                boolean isSuccess = true;
+
+                ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(), Enums.VARAKA_POST_GOREV_BILGILERI, gorevBilgileri_postModel);
+
+                if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+
+                    List<ModelTesisKodu> modelTesisKoduList = TesisFunctions.GetModelTesisKoduListFromJson(getApplicationContext(), apiResult.jsonObject);
+
+                    if(modelTesisKoduList != null && modelTesisKoduList.size() > 0){
+                        List<TesisKodu> tesisKoduList = new ArrayList<>();
+                        List<TesisKoduKullaniciIliski> tesisKoduKullaniciIliskiList = new ArrayList<>();
+
+                        for(ModelTesisKodu modelTesisKodu : modelTesisKoduList){
+                            tesisKoduList.add(modelTesisKodu.tesisKodu);
+                            tesisKoduKullaniciIliskiList.add(modelTesisKodu.tesisKoduKullaniciIliski);
+                            gorevliOlunanTesisler.add(modelTesisKodu.tesisKodu.getTesisId());
+                        }
+
+                        if(!tesisDatabase.TesisKoduEkle(tesisKoduList) ||
+                           !tesisDatabase.TesisKoduKullaniciIliskiEkle(tesisKoduKullaniciIliskiList)){
+
+                            isSuccess = false;
+
+                        }
+                    }
+
+                }
+                else{
+                    isSuccess = false;
+                }
+
+                return isSuccess;
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+                return false;
+            }
+
+        }
+
+        @Override
+        protected void onPostExecute(Boolean isSuccess) {
+
+            if(isSuccess){
+                new GetTesisBilgileriTask().execute();
+            }
+            else{
+                AktarimiDurdur();
+                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.aktarim_hatasi), ActivityIlkAktarim.this);
+            }
+
+        }
+
+    }
+
     class GetTesisBilgileriTask extends AsyncTask<Void, Void, Boolean> {
 
         @Override
@@ -276,6 +349,9 @@ public class ActivityIlkAktarim extends Activity {
             try{
                 boolean isSuccess = true;
 
+                /*gorevliOlunanTesisler = new ArrayList<>();
+                gorevliOlunanTesisler.add(4941);*/
+
                 for(int i=0; i<gorevliOlunanTesisler.size(); i++){
                     List<NameValuePair> params = new ArrayList<>();
                     params.add(new BasicNameValuePair("otelId", String.valueOf(gorevliOlunanTesisler.get(i))));
@@ -284,6 +360,21 @@ public class ActivityIlkAktarim extends Activity {
                     if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
 
                         Tesis tesis = TesisFunctions.GetTesisFromJson(getApplicationContext(), apiResult.jsonObject);
+
+                        /*Tesis tesis = new Tesis();
+                        tesis.setAdres("PAŞAPINARI MAH. PAŞAPINARI SOK. NO:1");
+                        tesis.setBelgeDurumId(7141);
+                        tesis.setBelgeNo("17633");
+                        tesis.setBelgeTarihi("2017-03-02");
+                        tesis.setDosyaTurId(7146);
+                        tesis.setIlAdi("SAMSUN");
+                        tesis.setIlceAdi("HAVZA");
+                        tesis.setIlceKodu("1386");
+                        tesis.setIlKodu("55");
+                        tesis.setTesisAdi("HAVZA ŞAMDAN TESİSLERİ");
+                        tesis.setTesisId(4941);
+                        tesis.setTesisTipId(7138);*/
+
                         List<TesisMalSahibi> tesisMalSahipleri = TesisFunctions.GetMalSahibiListFromJson(getApplicationContext(), apiResult.jsonObject);
                         List<TesisBelgeSahibi> tesisBelgeSahipleri = TesisFunctions.GetTesisBelgeSahibiListFromJson(getApplicationContext(), apiResult.jsonObject);
                         List<TesisAltIsletici> tesisAltIsletmecileri = TesisFunctions.GetAltIsleticiListFromJson(getApplicationContext(), apiResult.jsonObject);
@@ -326,7 +417,7 @@ public class ActivityIlkAktarim extends Activity {
         protected void onPostExecute(Boolean isSuccess) {
 
             if(isSuccess){
-                new GetTesisDosyalariTask().execute();
+                new GetFormVersiyonlariTask().execute();
             }
             else{
                 AktarimiDurdur();
@@ -351,7 +442,7 @@ public class ActivityIlkAktarim extends Activity {
             try{
                 boolean isSuccess = true;
 
-                /*for(int i=0; i<gorevliOlunanTesisler.size(); i++){
+                for(int i=0; i<gorevliOlunanTesisler.size(); i++){
                     List<NameValuePair> params = new ArrayList<>();
                     params.add(new BasicNameValuePair("otelId", String.valueOf(gorevliOlunanTesisler.get(i))));
                     ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.VARAKA_GET_TESIS_DOSYALARI_URL, params);
@@ -367,7 +458,7 @@ public class ActivityIlkAktarim extends Activity {
                         isSuccess = false;
                         break;
                     }
-                }*/
+                }
 
                 return isSuccess;
 

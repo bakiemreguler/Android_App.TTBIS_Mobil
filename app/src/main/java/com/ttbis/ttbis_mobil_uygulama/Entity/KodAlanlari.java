@@ -27,12 +27,23 @@ public class KodAlanlari {
     @ColumnInfo(name = "EkKod")
     private String EkKod;
 
+    @ColumnInfo(name = "EkKodAciklama")
+    private String EkKodAciklama;
+
     @ColumnInfo(name = "KodAlanlariOrderBy")
     private int KodAlanlariOrderBy;
 
     //endregion
 
     //region Getter & Setter
+
+    public String getEkKodAciklama() {
+        return EkKodAciklama;
+    }
+
+    public void setEkKodAciklama(String ekKodAciklama) {
+        EkKodAciklama = ekKodAciklama;
+    }
 
     public int getKodAlanlariId() {
         return KodAlanlariId;

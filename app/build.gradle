@@ -5,7 +5,7 @@ android {
     buildToolsVersion "29.0.2"
     defaultConfig {
         applicationId "com.ttbis.ttbis_mobil_uygulama"
-        minSdkVersion 21
+        minSdkVersion 24
         targetSdkVersion 29
         versionCode 1
         versionName "1.0"
@@ -21,6 +21,9 @@ android {
     compileOptions {
         sourceCompatibility = 1.8
         targetCompatibility = 1.8
+    }
+    lintOptions {
+        checkReleaseBuilds false
     }
 }
 
@@ -40,8 +43,6 @@ dependencies {
     annotationProcessor "android.arch.persistence.room:compiler:1.1.0"
     implementation 'androidx.recyclerview:recyclerview:1.1.0'
     implementation 'androidx.cardview:cardview:1.0.0'
-    implementation 'com.github.aakira:expandable-layout:1.4.2@aar'
-    implementation 'com.github.florent37:expansionpanel:1.2.2'
     implementation 'org.apache.httpcomponents:httpclient-android:4.3.5.1'
     implementation 'org.apache.httpcomponents:httpmime:4.0-alpha3'
     implementation 'com.google.code.gson:gson:2.8.6'

@@ -25,6 +25,7 @@ import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.AuthenticationFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.UserFunctions;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KullaniciDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
@@ -46,7 +47,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ActivityLogin extends Activity {
+public class ActivityLogin extends ActivityBase {
 
     //region View ve Değişken Tanımlamaları
 
@@ -65,6 +66,7 @@ public class ActivityLogin extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_login);
 
         InitializeComponents();
@@ -83,8 +85,8 @@ public class ActivityLogin extends Activity {
         kullaniciDatabase = new KullaniciDatabase(getApplicationContext());
         kodAlanlariDatabase = new KodAlanlariDatabase(getApplicationContext());
 
-        edtLoginKullaniciAd.setText("48070922372");
-        edtLoginSifre.setText("Passw1rd");
+        edtLoginKullaniciAd.setText("101");
+        edtLoginSifre.setText("1234");
 
         girisTipiSecimi = Enums.GIRIS_TIPLERI.KONTROLOR;
 
@@ -316,6 +318,10 @@ public class ActivityLogin extends Activity {
     }
 
     private void IlgiliSayfayaYonlendir() {
+
+        /*SoruDatabase soruDatabase = new SoruDatabase(getApplicationContext());
+        soruDatabase.DeleteAllCevaplar();*/
+
         if(kodAlanlariDatabase.VerilerMevcutMu())
             startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
         else

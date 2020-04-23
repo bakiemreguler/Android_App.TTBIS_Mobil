@@ -2,6 +2,8 @@ package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.os.AsyncTask;
+import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +12,8 @@ import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.RequiresApi;
 
 import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
@@ -28,6 +32,8 @@ public class TvAdapter extends ArrayAdapter<Integer> {
 
     TextView txtBaslik;
     SoruDatabase soruDatabase;
+    TextView currentCevapTextView = null;
+    View globalView = null;
 
     public TvAdapter(Activity context, List<Integer> alinacakDegerler) {
 
@@ -46,7 +52,7 @@ public class TvAdapter extends ArrayAdapter<Integer> {
 
         MyGridView myGridView = (MyGridView) parent;
         int sId = myGridView.getId();
-        Cevap cevap = soruDatabase.GetCevapBySoruId(sId);
+        int cevapDegeri = (int) myGridView.getTag();
 
         txtBaslik = (TextView) rowView.findViewById(R.id.txtBaslik);
         txtBaslik.setText(String.valueOf(alinacakDegerler.get(position)));
@@ -57,7 +63,7 @@ public class TvAdapter extends ArrayAdapter<Integer> {
             params.width = 90;
             txtBaslik.setLayoutParams(params);
 
-            if(cevap != null && cevap.getCevapDegeri() == 0)
+            if(cevapDegeri == 0)
                 txtBaslik.setBackground(context.getResources().getDrawable(R.drawable.ic_cevap_sifir_aktif));
             else
                 txtBaslik.setBackground(context.getResources().getDrawable(R.drawable.ic_cevap_sifir));
@@ -65,50 +71,96 @@ public class TvAdapter extends ArrayAdapter<Integer> {
             txtBaslik.setText("");
         }
 
-        if(cevap != null && alinacakDegerler.get(position) > 0 && alinacakDegerler.get(position) == cevap.getCevapDegeri()){
+        if(alinacakDegerler.get(position) > 0 && alinacakDegerler.get(position) == cevapDegeri){
             txtBaslik.setBackground(context.getResources().getDrawable(R.drawable.background_cevap_buton_cevaplanmis));
+            txtBaslik.setTextColor(context.getResources().getColor(R.color.colorWhite));
+            currentCevapTextView = txtBaslik;
         }
 
         txtBaslik.setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.N)
             @Override
             public void onClick(View view) {
 
-                int puan = alinacakDegerler.get(position);
+                /*globalView = view;
+                modelCevap mc = new modelCevap();
 
-                Cevap mevcutCevap = soruDatabase.GetCevapBySoruId(sId);
+                mc.pos = position;
+                mc.sId = sId;
 
-                if(mevcutCevap == null){
-                    Cevap yeniCevapBilgisi = new Cevap();
-                    yeniCevapBilgisi.setCevapDegeri(puan);
-                    yeniCevapBilgisi.setAciklama("");
-                    yeniCevapBilgisi.setSoruId(sId);
-                    soruDatabase.CevapEkle(yeniCevapBilgisi);
-                }
-                else{
-                    if(mevcutCevap.getCevapDegeri() == puan){
-                        if(mevcutCevap.getAciklama().isEmpty())
-                            soruDatabase.DeleteCevap(mevcutCevap);
-                        else{
-                            mevcutCevap.setCevapDegeri(0);
-                            soruDatabase.UpdateCevap(mevcutCevap);
-                        }
-                    }
-                    else{
-                        mevcutCevap.setCevapDegeri(puan);
-                        soruDatabase.UpdateCevap(mevcutCevap);
-                    }
-                }
+                new CevapKaydetTask().execute(mc);*/
 
-                notifyDataSetChanged();
                 ActivitySiniflandirma activitySiniflandirma = (ActivitySiniflandirma) context;
-                activitySiniflandirma.SoruAciklamasiniGizle();
-                activitySiniflandirma.GuncelleKategoriVerileri();
+                activitySiniflandirma.CevapKaydet(sId, alinacakDegerler.get(position));
 
             }
         });
 
         return rowView;
 
+    }
+
+    class modelCevap{
+        public int sId;
+        public int pos;
+    }
+
+    class CevapKaydetTask extends AsyncTask<modelCevap, Void, Void>{
+        @RequiresApi(api = Build.VERSION_CODES.N)
+        @Override
+        protected void onPreExecute() {
+            if(currentCevapTextView != null){
+                currentCevapTextView.setBackground(context.getResources().getDrawable(R.drawable.background_cevap_buton));
+                currentCevapTextView.setTextColor(context.getResources().getColor(R.color.colorBlack));
+            }
+
+            ((TextView)globalView).setBackground(context.getResources().getDrawable(R.drawable.background_cevap_buton_cevaplanmis));
+            ((TextView)globalView).setTextColor(context.getResources().getColor(R.color.colorWhite));
+
+            currentCevapTextView = (TextView) globalView;
+        }
+
+        @RequiresApi(api = Build.VERSION_CODES.N)
+        @Override
+        protected void onPostExecute(Void aVoid) {
+            globalView = null;
+            ActivitySiniflandirma activitySiniflandirma = (ActivitySiniflandirma) context;
+            activitySiniflandirma.CevapSonrasiAciklamayiGizle();
+            //activitySiniflandirma.GuncelleKategoriVerileri();
+        }
+
+        @Override
+        protected Void doInBackground(modelCevap... modelCevaps) {
+
+            modelCevap mc = modelCevaps[0];
+            int puan = alinacakDegerler.get(mc.pos);
+
+            Cevap mevcutCevap = soruDatabase.GetCevapBySoruId(mc.sId);
+
+            if(mevcutCevap == null){
+                Cevap yeniCevapBilgisi = new Cevap();
+                yeniCevapBilgisi.setCevapDegeri(puan);
+                yeniCevapBilgisi.setAciklama("");
+                yeniCevapBilgisi.setSoruId(mc.sId);
+                soruDatabase.CevapEkle(yeniCevapBilgisi);
+            }
+            else{
+                if(mevcutCevap.getCevapDegeri() == puan){
+                    if(mevcutCevap.getAciklama() == null || mevcutCevap.getAciklama().isEmpty())
+                        soruDatabase.DeleteCevap(mevcutCevap);
+                    else{
+                        mevcutCevap.setCevapDegeri(0);
+                        soruDatabase.UpdateCevap(mevcutCevap);
+                    }
+                }
+                else{
+                    mevcutCevap.setCevapDegeri(puan);
+                    soruDatabase.UpdateCevap(mevcutCevap);
+                }
+            }
+
+            return null;
+        }
     }
 
 }

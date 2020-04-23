@@ -1390,6 +1390,6 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     }
 
-    //endregion
+    //endregionz
 
 }

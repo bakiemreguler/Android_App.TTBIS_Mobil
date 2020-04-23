@@ -1,0 +1,59 @@
+package com.ttbis.ttbis_mobil_uygulama.Entity;
+
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "TesisKodu")
+public class TesisKodu {
+
+    //region Tablo Alanları
+
+    @PrimaryKey
+    @ColumnInfo(name = "TesisKoduId")
+    private int TesisKoduId;
+
+    @ColumnInfo(name = "TesisKodu")
+    private int TesisKodu;
+
+    @ColumnInfo(name = "TesisId")
+    private int TesisId;
+
+    @ColumnInfo(name = "GorevYazisiEvrakId")
+    private int GorevYazisiEvrakId;
+
+    //endregion
+
+
+    public int getTesisKoduId() {
+        return TesisKoduId;
+    }
+
+    public void setTesisKoduId(int tesisKoduId) {
+        TesisKoduId = tesisKoduId;
+    }
+
+    public int getTesisKodu() {
+        return TesisKodu;
+    }
+
+    public void setTesisKodu(int tesisKodu) {
+        TesisKodu = tesisKodu;
+    }
+
+    public int getTesisId() {
+        return TesisId;
+    }
+
+    public void setTesisId(int tesisId) {
+        TesisId = tesisId;
+    }
+
+    public int getGorevYazisiEvrakId() {
+        return GorevYazisiEvrakId;
+    }
+
+    public void setGorevYazisiEvrakId(int gorevYazisiEvrakId) {
+        GorevYazisiEvrakId = gorevYazisiEvrakId;
+    }
+}

@@ -30,7 +30,8 @@
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_dot_black"
                 android:id="@+id/ikonKategori"
-                android:adjustViewBounds="true"/>
+                android:adjustViewBounds="true"
+                android:padding="5dp"/>
 
         </LinearLayout>
 

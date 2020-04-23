@@ -77,6 +77,18 @@ public class SoruDatabase {
 
     }
 
+    public List<Soru> SorulariGetirByKelime(String kelime, int formBilgileriId){
+
+        try{
+            return soruDao.GetSorularByKelime("%" + kelime + "%", formBilgileriId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
     public List<Soru> KapasiteSorulariniGetirByKategoriId(int kategoriId, int formBilgileriId){
 
         try{
@@ -274,6 +286,96 @@ public class SoruDatabase {
             return false;
         }
 
+    }
+
+    public boolean DeleteAllCevaplar(){
+
+        try{
+            soruDao.DeleteAllCevaplar();
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public int ToplamAlinabilecekPuaniGetir(int formBilgileriId){
+        try{
+            int puan = soruDao.GetAlinabilecekMaksimumPuan(formBilgileriId);
+            return puan;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+    }
+
+    public int ToplamAlinanPuaniGetir(int formBilgileriId){
+        try{
+            int puan = soruDao.GetAlinanToplamPuan(formBilgileriId);
+            return puan;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+    }
+
+    public int ToplamAlinanPuaniGetirByKategoriId(int kategoriId, int formBilgileriId){
+        try{
+            int puan = soruDao.GetAlinanToplamPuanByKategoriId(kategoriId, formBilgileriId);
+            return puan;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+    }
+
+    public int ToplamCevaplananSoruSayisiGetir(int formBilgileriId){
+        try{
+            int puan = soruDao.GetCevaplananSoruSayisi(formBilgileriId);
+            return puan;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+    }
+
+    public int ToplamCevaplananSoruSayisiGetirByKategoriId(int kategoriId, int formBilgileriId){
+        try{
+            int puan = soruDao.GetCevaplananSoruSayisiByKategoriId(kategoriId, formBilgileriId);
+            return puan;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+    }
+
+    public int ToplamSoruSayisiniGetir(int formBilgileriId){
+        try{
+            int puan = soruDao.GetToplamSoruSayisi(formBilgileriId);
+            return puan;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+    }
+
+    public int ToplamSoruSayisiniGetirByKategoriId(int kategoriId, int formBilgileriId){
+        try{
+            int puan = soruDao.GetToplamSoruSayisiByKategoriId(kategoriId, formBilgileriId);
+            return puan;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
     }
 
 }

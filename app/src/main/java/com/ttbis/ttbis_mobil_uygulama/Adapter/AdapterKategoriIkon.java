@@ -2,6 +2,7 @@ package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,20 +11,22 @@ import android.widget.LinearLayout;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ttbis.ttbis_mobil_uygulama.Dto.KategoriDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
+import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.List;
 
 public class AdapterKategoriIkon extends RecyclerView.Adapter<AdapterKategoriIkon.MyViewHolder> {
 
-    List<KodAlanlari> kodAlanlariList;
+    List<KategoriDTO> kategoriListesi;
     LayoutInflater inflater;
     Context context;
 
-    public AdapterKategoriIkon(Context context, List<KodAlanlari> kodAlanlariList) {
+    public AdapterKategoriIkon(Context context, List<KategoriDTO> kategoriListesi) {
         inflater = LayoutInflater.from(context);
-        this.kodAlanlariList = kodAlanlariList;
+        this.kategoriListesi = kategoriListesi;
         this.context = context;
     }
 
@@ -37,14 +40,14 @@ public class AdapterKategoriIkon extends RecyclerView.Adapter<AdapterKategoriIko
     @Override
     public void onBindViewHolder(MyViewHolder holder, int position) {
 
-        KodAlanlari selectedKodAlanlari = kodAlanlariList.get(position);
-        holder.setData(selectedKodAlanlari, position, holder);
+        KategoriDTO selectedKategori = kategoriListesi.get(position);
+        holder.setData(selectedKategori, position, holder);
 
     }
 
     @Override
     public int getItemCount() {
-        return kodAlanlariList.size();
+        return kategoriListesi.size();
     }
 
     class MyViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
@@ -63,13 +66,12 @@ public class AdapterKategoriIkon extends RecyclerView.Adapter<AdapterKategoriIko
 
         }
 
-        public void setData(KodAlanlari selectedData, int position, MyViewHolder holder) {
+        public void setData(KategoriDTO selectedKategori, int position, MyViewHolder holder) {
 
-            this.kategoriIkon.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_dot_black));
-            this.layoutTes.setBackgroundColor(Color.parseColor(selectedData.getEkKod()));
+            this.kategoriIkon.setImageDrawable(selectedKategori.ikon);
+            this.layoutTes.setBackgroundColor(Color.parseColor(selectedKategori.renk));
 
         }
-
 
         @Override
         public void onClick(View v) {

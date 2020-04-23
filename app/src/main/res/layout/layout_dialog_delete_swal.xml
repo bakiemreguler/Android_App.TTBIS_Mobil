@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_aciklama"
+    android:elevation="3dp">
+
+    <TextView
+        android:id="@+id/textViewBaslikDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/colorPrimaryDark"
+        android:textSize="@dimen/text_medium"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:textStyle="bold"
+        android:background="@color/colorRedSoft"
+        />
+
+    <View android:id="@+id/separator"
+        android:background="@color/colorGraySoft"
+        android:layout_width = "match_parent"
+        android:layout_height="2dip"
+        android:layout_below="@+id/textViewBaslikDialog"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/txtUyari"
+        android:textSize="@dimen/text_medium"
+        android:textColor="@color/colorBlack"
+        android:layout_below="@+id/separator"
+        android:layout_marginTop="30dp"
+        android:layout_marginBottom="30dp"
+        android:layout_alignStart="@+id/btnAction"
+        android:layout_alignEnd="@+id/btnAction"
+        android:singleLine="false"
+        android:gravity="top"/>
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/txtUyari"
+        android:text="Kapasiteyi Sil"
+        android:background="@drawable/button_primary_bold"
+        android:textColor="@color/colorWhite"
+        android:textStyle="bold"
+        android:layout_marginRight="20dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="10dp"
+        android:id="@+id/btnAction"
+        android:paddingLeft="10dp"
+        android:textSize="@dimen/text_medium"
+        android:textAllCaps="false"
+        />
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/btnAction"
+        android:text="İptal Et"
+        android:background="@drawable/button_primary_light"
+        android:textColor="@color/colorRedBold"
+        android:textStyle="bold"
+        android:layout_marginRight="20dp"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="10dp"
+        android:id="@+id/btnIptal"
+        android:paddingLeft="10dp"
+        android:layout_marginBottom="20dp"
+        android:textSize="@dimen/text_medium"
+        android:textAllCaps="false"
+        />
+
+</RelativeLayout>

@@ -5,11 +5,13 @@ import android.content.Context;
 import android.graphics.Color;
 import android.os.Build;
 import android.text.Html;
+import android.text.Layout;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.GridView;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -22,6 +24,7 @@ import com.ttbis.ttbis_mobil_uygulama.Database.FormDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Dto.SoruDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
@@ -43,53 +46,41 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
     //region Tanımlamalar
 
-    List<Soru> soruListesi;
+    public List<SoruDTO> soruListesi;
     List<Soru> kapasiteSorulari;
     LayoutInflater inflater;
     Context context;
     ActivitySiniflandirma activity;
+
     SoruDatabase soruDatabase;
-    TesisDatabase tesisDatabase;
     FormDatabase formDatabase;
     KodAlanlariDatabase kodAlanlariDatabase;
+    TesisDatabase tesisDatabase;
 
     //endregion
 
     //region Constructor
 
-    public AdapterSoru(Activity activity, List<Soru> soruListesi) {
+    public AdapterSoru(Activity activity, List<SoruDTO> soruListesi) {
         inflater = LayoutInflater.from(activity.getApplicationContext());
         this.soruListesi = soruListesi;
         this.activity = (ActivitySiniflandirma) activity;
         this.context = activity.getApplicationContext();
-        this.soruDatabase = new SoruDatabase(context);
-        this.tesisDatabase = new TesisDatabase(context);
-        this.formDatabase = new FormDatabase(context);
-        this.kodAlanlariDatabase = new KodAlanlariDatabase(context);
 
-        this.kapasiteSorulari = soruDatabase.KapasiteSorulariniGetirByKategoriId(this.activity.currentKategoriId, this.activity.formBilgileri.getFormBilgileriId());
-        if(kapasiteSorulari.size() > 0){
-            Soru kapasiteSorusu = new Soru();
-            kapasiteSorusu.setSira(0);
-            kapasiteSorusu.setSoruTipiId(Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE);
-            kapasiteSorusu.setSoruId(0);
-            kapasiteSorusu.setSoruAdi("");
-
-            List<Soru> tempSoru = soruListesi;
-            this.soruListesi = new ArrayList<>();
-            this.soruListesi.add(kapasiteSorusu);
-            this.soruListesi.addAll(tempSoru);
-        }
-
+        soruDatabase = new SoruDatabase(context);
+        formDatabase = new FormDatabase(context);
+        kodAlanlariDatabase = new KodAlanlariDatabase(context);
+        tesisDatabase = new TesisDatabase(context);
     }
 
     //endregion
 
     //region Override Metotlar
 
+    @RequiresApi(api = Build.VERSION_CODES.N)
     @Override
     public void onBindViewHolder(MyViewHolder holder, int position) {
-        Soru selectedSoru = soruListesi.get(position);
+        SoruDTO selectedSoru = soruListesi.get(position);
         holder.setData(selectedSoru, position, holder);
         holder.setIsRecyclable(false);
     }
@@ -108,6 +99,10 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
     //endregion
 
+    public SoruDTO getItem(int position) {
+        return soruListesi.get(position);
+    }
+
     public class MyViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
         TextView txtSoruNumarasi;
@@ -116,8 +111,15 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
         ImageView imgSoruAciklamasi;
         ImageView imgKamera;
         RelativeLayout layoutCevap;
+        RelativeLayout layoutSoru;
+        RelativeLayout layoutTop;
+        RelativeLayout layoutAciklama;
         View rowView;
         ViewGroup listKapasiteHeader;
+        LinearLayout rowBG;
+        ImageView imgIsaretle;
+        TextView txtIsaretle;
+        TextView txtAciklama;
 
         String birim1 = "";
         String birim2 = "";
@@ -133,183 +135,81 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             imgSoruAciklamasi = (ImageView) itemView.findViewById(R.id.imgSoruAciklamasi);
             imgKamera = (ImageView) itemView.findViewById(R.id.imgKamera);
             layoutCevap = (RelativeLayout) itemView.findViewById(R.id.layoutCevap);
+            layoutSoru = (RelativeLayout) itemView.findViewById(R.id.layoutSoru);
+            layoutTop = (RelativeLayout) itemView.findViewById(R.id.layoutTop);
+            layoutAciklama = (RelativeLayout) itemView.findViewById(R.id.layoutAciklama);
+            txtAciklama = (TextView) itemView.findViewById(R.id.txtAciklama);
             rowView = itemView;
+            rowBG = (LinearLayout) itemView.findViewById(R.id.rowBG);
+            imgIsaretle = (ImageView) itemView.findViewById(R.id.imgIsaretle);
+            txtIsaretle = (TextView) itemView.findViewById(R.id.txtIsaretle);
 
         }
 
         @RequiresApi(api = Build.VERSION_CODES.N)
-        public void setData(Soru selectedData, int position, MyViewHolder holder) {
-            this.txtSoruNumarasi.setText(String.valueOf(selectedData.getSira()));
-            this.txtSoruBaslik.setText(Html.fromHtml(selectedData.getSoruAdi()));
+        public void setData(SoruDTO selectedData, int position, MyViewHolder holder) {
 
-            int soruTipiId = selectedData.getSoruTipiId();
+            this.txtSoruNumarasi.setText(String.valueOf(selectedData.sira));
+            this.txtSoruBaslik.setText(Html.fromHtml(selectedData.soruAdi));
+
+            imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
+            imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
+
+            int soruTipiId = selectedData.soruTipiId;
             if(soruTipiId == Enums.KOD_ALANLARI_SORU_TIPI_COKTAN_SECMELI){
-                int artisMiktari = selectedData.getArtisMiktari();
-                int minDeger = selectedData.getMinDeger();
-                int maxDeger = selectedData.getMaxDeger();
 
-                RelativeLayout.LayoutParams paramsGridView = new RelativeLayout.LayoutParams(
-                        RelativeLayout.LayoutParams.MATCH_PARENT,
-                        RelativeLayout.LayoutParams.WRAP_CONTENT);
-
-                MyGridView gridView = new MyGridView(context);
-                gridView.setId(selectedData.getSoruId());
-                gridView.setLayoutParams(new GridView.LayoutParams(paramsGridView));
-                gridView.setBackgroundColor(Color.WHITE);
-                gridView.setNumColumns(GridView.AUTO_FIT);
-                gridView.setColumnWidth(100);
-                gridView.setHorizontalSpacing(30);
-                gridView.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
-
-                List<Integer> alinabilecekDegerler = new ArrayList<>();
-
-                try{
-                    if(maxDeger > minDeger && artisMiktari > 0){
-                        for(int i=minDeger; i<=maxDeger; i=i+artisMiktari){
-                            alinabilecekDegerler.add(i);
-                        }
-                    }
-                    else if(maxDeger == minDeger && artisMiktari == 1){
-                        alinabilecekDegerler.add(minDeger);
-                    }
-                    else if(maxDeger == minDeger && artisMiktari == minDeger){
-                        alinabilecekDegerler.add(minDeger);
-                    }
-                    else if(artisMiktari == 0){
-                        alinabilecekDegerler.add(minDeger);
-                        alinabilecekDegerler.add(maxDeger);
-                    }
+                if(selectedData.gridCevapTablosu.getParent() != null) {
+                    ((ViewGroup)selectedData.gridCevapTablosu.getParent()).removeView(selectedData.gridCevapTablosu);
                 }
-                catch (Exception ex){
-                    int i = 2;
-                }
+                layoutCevap.addView(selectedData.gridCevapTablosu);
 
-
-                TvAdapter adapter = new TvAdapter(activity, alinabilecekDegerler);
-                gridView.setAdapter(adapter);
-                layoutCevap.addView(gridView, paramsGridView);
             }
             else if(soruTipiId == Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE){
-                RelativeLayout.LayoutParams paramsListView = new RelativeLayout.LayoutParams(
-                        RelativeLayout.LayoutParams.MATCH_PARENT,
-                        RelativeLayout.LayoutParams.WRAP_CONTENT);
-
-                ListView listView = new ListView(context);
-                listView.setId(selectedData.getSoruId());
-                listView.setLayoutParams(new GridView.LayoutParams(paramsListView));
-                listView.setBackgroundColor(Color.WHITE);
-
-                /*List<TesisKapasite> kapasiteBilgisi = tesisDatabase.GetKapasiteBilgisi(17);
-                AdapterSoruKapasite adapter = new AdapterSoruKapasite(activity, kapasiteBilgisi);
-                listView.setAdapter(adapter);
-                GeneralHelper.SetListViewHeight(listView);*/
-
-                int exKapasiteId = formDatabase.SelectSoruKapasiteBilgileri(kapasiteSorulari.get(0).getSoruId()).getKapasiteId();
-                int parentId = kodAlanlariDatabase.GetKodAlanlariById(exKapasiteId).getKodAlanlariParentId();
-                kapasiteListesi = tesisDatabase.GetKapasiteBilgisiByKodAlanlariParentId(activity.tesisBilgisi.getTesisId(), parentId);
-
-                String belgeKapasitesi = "";
-                for(TesisKapasite tesisKapasite : kapasiteListesi){
-                    if(tesisKapasite.getBirim1() > 0  && tesisKapasite.getDeger1() > 0){
-                        String birim1 = kodAlanlariDatabase.GetKodAlanlariById(tesisKapasite.getBirim1()).getKodAlanlariAd();
-                        String deger1 = String.valueOf(tesisKapasite.getDeger1());
-                        String kapasite = kodAlanlariDatabase.GetKodAlanlariById(tesisKapasite.getKapasiteBirimId()).getKodAlanlariAd();
-                        belgeKapasitesi = belgeKapasitesi + deger1 + " " + birim1 + " " + kapasite;
-
-                        if(tesisKapasite.getBirim2() > 0  && tesisKapasite.getDeger2() > 0){
-                            String birim2 = kodAlanlariDatabase.GetKodAlanlariById(tesisKapasite.getBirim2()).getKodAlanlariAd();
-                            String deger2 = String.valueOf(tesisKapasite.getDeger2());
-                            belgeKapasitesi = belgeKapasitesi + "(" + deger2 + " " + birim2 + ")";
-                        }
-                    }
-
-                    belgeKapasitesi = belgeKapasitesi + ", ";
-                }
-
-
-
-                if(listKapasiteHeader == null){
-                    listKapasiteHeader = (ViewGroup) activity.getLayoutInflater().inflate(R.layout.list_layout_soru_kapasite_bilgileri_header, listKapasiteHeader, false);
-                    ImageView img = listKapasiteHeader.findViewById(R.id.imgYeniKapasiteEkle);
-                    img.setOnClickListener(new View.OnClickListener() {
-                        @Override
-                        public void onClick(View view) {
-                            kapasiteListesi.add(new TesisKapasite());
-                            AdapterSoruKapasite adapter1 = new AdapterSoruKapasite(activity, kapasiteListesi, birim1, birim2, kapasiteSorulari);
-                            listView.setAdapter(adapter1);
-                            GeneralHelper.SetListViewHeight(listView);
-                        }
-                    });
-                    TextView txtBirim1 = listKapasiteHeader.findViewById(R.id.txtBirim1);
-                    TextView txtBirim2 = listKapasiteHeader.findViewById(R.id.txtBirim2);
-
-                    if(kapasiteListesi.size() > 0){
-                        TesisKapasite tk = kapasiteListesi.get(0);
-                        if(tk.getBirim1() > 0){
-                            birim1 = kodAlanlariDatabase.GetKodAlanlariById(tk.getBirim1()).getKodAlanlariAd();
-                            txtBirim1.setText(birim1);
-                        }
-                        if(tk.getBirim2() > 0){
-                            birim2 = kodAlanlariDatabase.GetKodAlanlariById(tk.getBirim2()).getKodAlanlariAd();
-                            txtBirim2.setText(birim2);
-                        }
-                    }
-
-                    listView.addHeaderView(listKapasiteHeader);
-                }
-
                 this.txtSoruNumarasi.setText("Kapasite Bilgisi");
-                this.txtSoruBaslik.setText(Html.fromHtml(belgeKapasitesi.replaceAll(", $", "")));
+                this.txtSoruBaslik.setText(Html.fromHtml(selectedData.belgeKapasitesi.replaceAll(", $", "")));
 
-                List<SoruKapasite> soruKapasiteListesi = new ArrayList<>();
-                for(Soru soru:kapasiteSorulari){
-                    SoruKapasite soruKapasite = formDatabase.SelectSoruKapasiteBilgileri(soru.getSoruId());
-                    soruKapasiteListesi.add(soruKapasite);
+                if(selectedData.listKapasiteTablosu.getParent() != null) {
+                    ((ViewGroup)selectedData.listKapasiteTablosu.getParent()).removeView(selectedData.listKapasiteTablosu);
                 }
 
-                List<Integer> soruKapasiteBirimIds = soruKapasiteListesi.stream().map(SoruKapasite::getKapasiteId).collect(Collectors.toList());
-                List<TesisKapasite> tempTesisKapasite = kapasiteListesi;
-                kapasiteListesi = new ArrayList<>();
-                for(TesisKapasite tk:tempTesisKapasite){
-                    int birimId = tk.getKapasiteBirimId();
-                    if(soruKapasiteBirimIds.contains(birimId)){
-                        kapasiteListesi.add(tk);
-                    }
+                layoutCevap.addView(selectedData.listKapasiteTablosu);
+            }
+
+            if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.CEVAPLANMIS){
+
+                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruTopMenu));
+                txtSoruNumarasi.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslik));
+                rowView.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslik));
+                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruArkaplan));
+                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruArkaplan));
+                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruTopMenu));
+
+                if(selectedData.cevapBilgisi.getCevapDegeri() < 0){
+                    rowBG.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+                    txtIsaretle.setText("Geri Al");
+                    imgIsaretle.setImageDrawable(context.getDrawable(R.drawable.ic_swipe_geri_al));
                 }
 
-                AdapterSoruKapasite soruKapasiteAdapter = new AdapterSoruKapasite(activity, kapasiteListesi, birim1, birim2, kapasiteSorulari);
-                listView.setAdapter(soruKapasiteAdapter);
-
-                layoutCevap.addView(listView, paramsListView);
-
-                GeneralHelper.SetListViewHeight(listView);
-            }
-            else if(soruTipiId == Enums.KOD_ALANLARI_SORU_TIPI_DIGER){
-
-            }
-
-            Cevap cevapBilgisi = soruDatabase.GetCevapBySoruId(selectedData.getSoruId());
-            if(cevapBilgisi != null){
-
-                if(cevapBilgisi.getAciklama() != null && !cevapBilgisi.getAciklama().isEmpty()){
+                if(selectedData.cevapBilgisi.getAciklama() != null && !selectedData.cevapBilgisi.getAciklama().isEmpty())
                     imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_active));
-                }
-                else{
-                    imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
-                }
 
-                List<CevapFotografIliski> fotograflar = soruDatabase.GetFotografByCevapId(cevapBilgisi.getCevapId());
-                if(fotograflar!=null && fotograflar.size() > 0){
+                if(selectedData.fotograflar !=null && selectedData.fotograflar.size() > 0)
                     imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_active));
-                }
-                else{
-                    imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
-                }
 
             }
-            else{
+            else if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.CEVAPLANMAMIS){
+                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruTopMenu));
+                txtSoruNumarasi.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+                rowView.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruArkaplan));
+                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruArkaplan));
+                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruTopMenu));
+
                 imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
                 imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
+                rowBG.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslik));
+                txtIsaretle.setText("Cevaplandı");
+                imgIsaretle.setImageDrawable(context.getDrawable(R.drawable.ic_swipe_cevaplandi));
             }
 
             imgNotEkle.setOnClickListener(new View.OnClickListener() {
@@ -323,8 +223,17 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             imgSoruAciklamasi.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    ActivitySiniflandirma activitySiniflandirma = (ActivitySiniflandirma) activity;
-                    activitySiniflandirma.SoruAciklamasiniGoster(selectedData, position);
+
+                    activity.AciklamayiGizle(position);
+
+                    if(layoutAciklama.getVisibility() == View.VISIBLE){
+                        layoutAciklama.setVisibility(View.GONE);
+                    }
+                    else{
+                        layoutAciklama.setVisibility(View.VISIBLE);
+                        activity.SetAktifAciklamaPosition(position);
+                    }
+
                 }
             });
 
@@ -336,8 +245,11 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
                 }
             });
 
-            if(!StringHelper.IsStringValid(selectedData.getAciklama())){
+            if(!StringHelper.IsStringValid(selectedData.aciklama)){
                 imgSoruAciklamasi.setVisibility(View.INVISIBLE);
+            }
+            else{
+                txtAciklama.setText(Html.fromHtml(selectedData.aciklama));
             }
         }
 

@@ -13,6 +13,8 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKodu;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
@@ -21,6 +23,18 @@ import java.util.List;
 
 @Dao
 public interface TesisDao {
+
+    @Insert
+    void InsertTesisKodu(TesisKodu data);
+
+    @Insert
+    void InsertTesisKodu(List<TesisKodu> data);
+
+    @Insert
+    void InsertTesisKoduKullaniciIliski(TesisKoduKullaniciIliski data);
+
+    @Insert
+    void InsertTesisKoduKullaniciIliski(List<TesisKoduKullaniciIliski> data);
 
     @Insert
     void InsertTesis(Tesis data);
@@ -36,6 +50,15 @@ public interface TesisDao {
 
     @Insert
     void InsertTesisKapasite(List<TesisKapasite> data);
+
+    @Insert
+    long InsertTesisKapasite(TesisKapasite data);
+
+    @Update
+    void UpdateTesisKapasite(TesisKapasite data);
+
+    @Delete
+    void DeleteTesisKapasite(TesisKapasite data);
 
     @Insert
     void InsertTesisMalSahibi(List<TesisMalSahibi> data);
@@ -61,8 +84,8 @@ public interface TesisDao {
     @Query("SELECT * FROM TesisOzellik WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
     List<TesisOzellik> SelectTesisOzellik(int tesisId, int degisiklikTurId);
 
-    @Query("SELECT * FROM TesisKapasite WHERE TesisId = :tesisId")
-    List<TesisKapasite> SelectTesisKapasite(int tesisId);
+    @Query("SELECT * FROM TesisKapasite WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId")
+    List<TesisKapasite> SelectTesisKapasite(int tesisId, int degisiklikTurId);
 
     @Query("SELECT * FROM TesisKapasite t JOIN KodAlanlari k ON t.KapasiteBirimId = k.KodAlanlariId WHERE t.TesisId = :tesisId AND k.KodAlanlariParentId =:parentId ORDER BY k.KodAlanlariOrderBy")
     List<TesisKapasite> SelectTesisKapasiteByKodAlanlariParentId(int tesisId, int parentId);

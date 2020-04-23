@@ -24,6 +24,7 @@ public class Enums {
     public static String FORM_POST_SORU_SELECT = API_ROOT_URL + "Form/postSoruSelect";
     public static String FORM_POST_SORU_KAPASITE_SELECT = API_ROOT_URL + "Form/postSoruKapasiteSelect";
     public static String FORM_POST_SINIF_PUAN_SELECT = API_ROOT_URL + "Form/postSinifPuanSelect";
+    public static String VARAKA_POST_GOREV_BILGILERI = API_ROOT_URL + "Varaka/getGorevliOlduguOtelBilgileri";
 
     //endregion
 
@@ -108,5 +109,11 @@ public class Enums {
     };
 
     //endregion
+
+    public enum SORU_GORUNUMLERI{
+        CEVAPLANMIS,
+        CEVAPLANMAMIS,
+        SECILMIS
+    };
 
 }

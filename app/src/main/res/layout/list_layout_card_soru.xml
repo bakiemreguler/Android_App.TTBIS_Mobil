@@ -8,102 +8,198 @@
     app:cardCornerRadius="5dp"
     android:layout_margin="5dp"
     app:cardBackgroundColor="@color/colorSoruCardBorder"
-    app:contentPadding="2dp">
+    app:contentPadding="2dp"
+    android:animateLayoutChanges="true">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/layoutSoruContainer">
+        android:orientation="vertical"
+        android:animateLayoutChanges="true"
+        android:id="@+id/layoutMain">
+
+        <LinearLayout
+            android:id="@+id/rowBG"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentLeft="true"
+            android:gravity="right"
+            android:padding="10dp"
+            android:background="@color/colorYellow"
+            android:orientation="horizontal">
+
+            <RelativeLayout
+                android:id="@+id/edit_task"
+                android:layout_width="200dp"
+                android:layout_height="match_parent"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageView
+                            android:layout_width="50dp"
+                            android:layout_height="wrap_content"
+                            android:adjustViewBounds="true"
+                            android:src="@drawable/ic_swipe_cevaplandi"
+                            android:id="@+id/imgIsaretle"
+                            android:layout_centerHorizontal="true"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Cevaplandı"
+                            android:textStyle="bold"
+                            android:layout_below="@+id/imgIsaretle"
+                            android:textColor="@color/colorWhite"
+                            android:layout_centerHorizontal="true"
+                            android:textSize="@dimen/text_medium"
+                            android:layout_marginTop="10dp"
+                            android:id="@+id/txtIsaretle"/>
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/rowFG">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/layoutSoruContainer">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutTop"
+                    android:background="@color/colorGrayLight"
+                    >
+
+                    <TextView
+                        android:id="@+id/txtSoruNumarasi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="@dimen/text_large"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorWhite"
+                        android:singleLine="false"
+                        android:background="@color/colorSecondaryDark"
+                        android:paddingTop="5dp"
+                        android:paddingBottom="5dp"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:fontFamily="@font/fontregular"/>
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/ic_soru_yorum_passive"
+                        android:id="@+id/imgNotEkle"
+                        android:layout_toLeftOf="@+id/imgKamera"
+                        android:layout_marginRight="60dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"/>
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/ic_soru_photo_passive"
+                        android:id="@+id/imgKamera"
+                        android:layout_toLeftOf="@+id/imgSoruAciklamasi"
+                        android:layout_marginRight="60dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"/>
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/ic_soru_info_passive"
+                        android:id="@+id/imgSoruAciklamasi"
+                        android:layout_alignParentRight="true"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginBottom="5dp"
+                        android:layout_marginRight="10dp"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutSoru"
+                    android:layout_below="@+id/layoutTop"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:background="@color/cevaplanmisSoruArkaplan">
+
+                    <TextView
+                        android:id="@+id/txtSoruBaslik"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="@dimen/text_large"
+                        android:textColor="@color/colorBlack"
+                        android:singleLine="false"
+                        android:fontFamily="@font/fontregular"/>
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutCevap"
+                    android:layout_below="@+id/layoutSoru"
+                    android:paddingTop="25dp"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:background="@color/cevaplanmisSoruArkaplan"/>
+
+            </RelativeLayout>
+
+        </LinearLayout>
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/layoutTop"
-            android:background="@color/colorGrayLight"
-            >
+            android:id="@+id/layoutAciklama"
+            android:layout_below="@+id/rowFG"
+            android:background="@color/colorYellow"
+            android:animateLayoutChanges="true"
+            android:visibility="gone">
 
             <TextView
-                android:id="@+id/txtSoruNumarasi"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text=""
-                android:textSize="@dimen/text_ex_large"
-                android:textStyle="bold"
-                android:textColor="@color/colorWhite"
-                android:singleLine="false"
-                android:background="@color/colorSecondaryDark"
-                android:paddingTop="5dp"
-                android:paddingBottom="5dp"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"/>
-
-            <ImageView
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:adjustViewBounds="true"
-                android:src="@drawable/ic_soru_yorum_passive"
-                android:id="@+id/imgNotEkle"
-                android:layout_toLeftOf="@+id/imgKamera"
-                android:layout_marginRight="60dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="5dp"/>
-
-            <ImageView
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:adjustViewBounds="true"
-                android:src="@drawable/ic_soru_photo_passive"
-                android:id="@+id/imgKamera"
-                android:layout_toLeftOf="@+id/imgSoruAciklamasi"
-                android:layout_marginRight="60dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="5dp"/>
-
-            <ImageView
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:adjustViewBounds="true"
-                android:src="@drawable/ic_soru_info_passive"
-                android:id="@+id/imgSoruAciklamasi"
-                android:layout_alignParentRight="true"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="5dp"
-                android:layout_marginRight="10dp"/>
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/layoutSoru"
-            android:layout_below="@+id/layoutTop"
-            android:paddingTop="10dp"
-            android:paddingBottom="5dp"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
-            android:background="@color/colorWhite">
-
-            <TextView
-                android:id="@+id/txtSoruBaslik"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="@dimen/text_ex_large"
+                android:textSize="@dimen/text_medium"
+                android:id="@+id/txtAciklama"
                 android:textColor="@color/colorBlack"
-                android:singleLine="false" />
+                android:gravity="center"
+                android:paddingTop="30dp"
+                android:paddingBottom="30dp"/>
 
         </RelativeLayout>
-
-        <RelativeLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/layoutCevap"
-            android:layout_below="@+id/layoutSoru"
-            android:paddingTop="25dp"
-            android:paddingBottom="5dp"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
-            android:background="@color/colorWhite"/>
 
     </RelativeLayout>
 

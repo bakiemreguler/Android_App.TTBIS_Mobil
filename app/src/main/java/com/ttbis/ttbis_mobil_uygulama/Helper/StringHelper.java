@@ -5,6 +5,7 @@ import android.os.Environment;
 
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
@@ -179,6 +180,129 @@ public class StringHelper {
 
                 sonuc += ",";
             }
+            return sonuc.substring(0, sonuc.lastIndexOf(","));
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return "";
+        }
+    }
+
+    public static String KapasiteYazisiGetir(List<TesisKapasite> kapasiteListesi, Context context){
+        try{
+            KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
+            String sonuc = "";
+
+            int toplamOdaSayisi = 0;
+            int toplamYatakSayisi = 0;
+            boolean toplamBilgisiYazildiMi = false;
+
+            for (TesisKapasite item : kapasiteListesi)
+            {
+                int parentIdKapasite = kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariParentId();
+                if (parentIdKapasite == 7921 && item.getKapasiteBirimId() != 8069 && item.getKapasiteBirimId() != 8070)
+                {
+                    int odaSayisiItem = 0;
+
+                    if (item.getBirim1() == 8207)
+                        odaSayisiItem = item.getDeger1();
+
+                    else if (item.getBirim2() == 8207)
+                        odaSayisiItem = item.getDeger2();
+
+                    else if (item.getBirim3() == 8207)
+                        odaSayisiItem = item.getDeger1();
+
+                    if (item.getBirim1() == 8210)
+                        toplamYatakSayisi += item.getDeger1() * odaSayisiItem;
+
+                    else if (item.getBirim2() == 8210)
+                        toplamYatakSayisi += item.getDeger2() * odaSayisiItem;
+
+                    else if (item.getBirim3() == 8210)
+                        toplamYatakSayisi += item.getDeger3() * odaSayisiItem;
+
+                    toplamOdaSayisi += odaSayisiItem;
+                }
+            }
+
+            for (TesisKapasite item : kapasiteListesi)
+            {
+                String eklenecekStr = "";
+
+                if (item.getDeger1() > 0 && item.getBirim1() != 8207 && (item.getDeger2() <= 0))
+                {
+                    int tempBirim1 = item.getBirim1();
+                    int tempDeger1 = item.getDeger1();
+
+                    item.setBirim1(8207);
+                    item.setDeger1(1);
+
+                    item.setBirim2(tempBirim1);
+                    item.setDeger2(tempDeger1);
+                }
+
+                if (item.getDeger1() > 0)
+                {
+                    boolean basaYazildiMi = false;
+
+                    if (item.getBirim1() == 8207 && kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariParentId() != 7921)
+                    {
+                        if (item.getDeger1() <= 1)
+                            eklenecekStr += kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariAd();
+                        else
+                            eklenecekStr += kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariAd() + "(" + item.getDeger1() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim1()).getKodAlanlariAd() + ")";
+                    }
+                    else
+                    {
+                        eklenecekStr += item.getDeger1() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariAd();
+                        basaYazildiMi = true;
+                    }
+
+                    if (item.getDeger2() > 0)
+                    {
+                        if (basaYazildiMi == false)
+                        {
+                            eklenecekStr = item.getDeger2() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim2()).getKodAlanlariAd() + " " + eklenecekStr;
+
+                            if (item.getDeger3() > 0)
+                            {
+                                eklenecekStr += ", ";
+                                eklenecekStr += item.getDeger3() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim3()).getKodAlanlariAd();
+                            }
+                        }
+                        else
+                        {
+                            eklenecekStr += " (";
+                            eklenecekStr += item.getDeger2() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim2()).getKodAlanlariAd();
+
+                            if (item.getDeger3() > 0)
+                            {
+                                eklenecekStr += ", ";
+                                eklenecekStr += item.getDeger3() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim3()).getKodAlanlariAd();
+                            }
+
+                            eklenecekStr += ")";
+                        }
+                    }
+                }
+
+                if (item.getBirim2() != 8210 && toplamBilgisiYazildiMi == false)
+                {
+                    if (toplamOdaSayisi > 0 && toplamYatakSayisi > 0)
+                    {
+                        eklenecekStr = " TOPLAM: " + toplamOdaSayisi + " ODA - " + toplamYatakSayisi + " YATAK, " + eklenecekStr;
+                        toplamBilgisiYazildiMi = true;
+                    }
+                }
+
+                if (eklenecekStr.trim() == "0")
+                    eklenecekStr = "-";
+
+                sonuc += eklenecekStr;
+                sonuc += ", ";
+            }
+
             return sonuc.substring(0, sonuc.lastIndexOf(","));
         }
         catch (Exception ex){

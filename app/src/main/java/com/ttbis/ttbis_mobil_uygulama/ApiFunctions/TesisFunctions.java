@@ -2,16 +2,20 @@ package com.ttbis.ttbis_mobil_uygulama.ApiFunctions;
 
 import android.content.Context;
 
+import com.google.gson.JsonObject;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKodu;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKodu;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -350,4 +354,45 @@ public class TesisFunctions {
 
     }
 
+    public static List<ModelTesisKodu> GetModelTesisKoduListFromJson(Context context, JSONObject jsonObject){
+        try{
+            List<ModelTesisKodu> modelTesisKoduList = new ArrayList<>();
+
+            if(jsonObject.getBoolean("isSuccess")){
+                JSONArray jsonArrayData = jsonObject.getJSONObject("sonuc").getJSONArray("data");
+
+                for(int i=0; i<jsonArrayData.length(); i++){
+                    JSONObject object = jsonArrayData.getJSONObject(i);
+
+                    TesisKodu tesisKodu = new TesisKodu();
+
+                    tesisKodu.setGorevYazisiEvrakId(object.getInt("varakaIdGorevYazisi"));
+                    tesisKodu.setTesisId(object.getInt("otelId"));
+                    tesisKodu.setTesisKodu(object.getInt("kodAciklama"));
+                    tesisKodu.setTesisKoduId(object.getInt("kod"));
+
+                    TesisKoduKullaniciIliski tesisKoduKullaniciIliski = new TesisKoduKullaniciIliski();
+
+                    tesisKoduKullaniciIliski.setGorevOnayiEvrakId(object.getInt("varakaIdGorevOnayi"));
+                    tesisKoduKullaniciIliski.setKullaniciId(object.getInt("kullanici"));
+                    tesisKoduKullaniciIliski.setTesisKoduId(object.getInt("kod"));
+
+                    ModelTesisKodu modelTesisKodu = new ModelTesisKodu();
+                    modelTesisKodu.tesisKodu = tesisKodu;
+                    modelTesisKodu.tesisKoduKullaniciIliski = tesisKoduKullaniciIliski;
+
+                    modelTesisKoduList.add(modelTesisKodu);
+                }
+            }
+            else{
+                return null;
+            }
+
+            return modelTesisKoduList;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
 }

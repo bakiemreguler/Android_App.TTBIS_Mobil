@@ -2,8 +2,8 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android" >
     <stroke
         android:width="2dp"
-        android:color="@color/colorBlack" />
+        android:color="@color/cevaplanmisSoruBaslik" />
 
-    <solid android:color="@color/colorSoruCevaplanmis" />
+    <solid android:color="@color/cevaplanmisSoruBaslik" />
     <corners android:radius="10dp" />
 </shape>

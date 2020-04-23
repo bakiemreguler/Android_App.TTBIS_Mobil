@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.drawable.Drawable;
 import android.preference.PreferenceManager;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -162,6 +163,18 @@ public class GeneralHelper {
     public static void OpenKeyboard(Activity activity, View viewToFocus){
         InputMethodManager imm = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
         imm.showSoftInput(viewToFocus, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    public static Drawable GetDrawableByName(Context context, String name) {
+
+        try{
+            int resourceId = context.getResources().getIdentifier(name, "drawable", context.getPackageName());
+            return context.getResources().getDrawable(resourceId);
+        }
+        catch (Exception ex){
+            return null;
+        }
+
     }
 
 }

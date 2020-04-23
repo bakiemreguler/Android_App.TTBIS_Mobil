@@ -9,6 +9,28 @@
         <item name="android:fontFamily">@font/fontregular</item>
         <item name="fontFamily">@font/fontregular</item>
         <item name="android:activatedBackgroundIndicator">@drawable/drawer_list_selector</item>
+        <!--<item name="android:textSize">?attr/textSize</item>
+        <item name="textSize">?attr/textSize</item>-->
+    </style>
+
+    <style name="ThemeExtraSmall">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="ThemeSmall">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="ThemeMedium">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="ThemeLarge">
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="ThemeExtraLarge">
+        <item name="android:textSize">20sp</item>
     </style>
 
     <style name="DialogSlideAnim">
