@@ -1,0 +1,18 @@
+package com.ttbis.ttbis_mobil_uygulama.Helper;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.preference.PreferenceManager;
+
+public class SharedPreferencesHelper {
+
+    public static void PutIntegerSharedPreferences(Context ctx, String tag, Integer value){
+
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putInt(tag, value);
+        editor.commit();
+
+    }
+
+}
