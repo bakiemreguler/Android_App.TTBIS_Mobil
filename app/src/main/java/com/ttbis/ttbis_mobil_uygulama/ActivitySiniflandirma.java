@@ -359,7 +359,7 @@ public class ActivitySiniflandirma extends AppCompatActivity {
                 else if(!edtAraTebligNo.getText().toString().isEmpty())
                     modelAramaSonucu = soruDatabase.SoruGetirByTebligNo(edtAraTebligNo.getText().toString(), formBilgileri.getFormBilgileriId());
                 else if(!edtAraKelime.getText().toString().isEmpty())
-                    kelimeIleAramaSoruListesi = soruDatabase.SorulariGetirByKelime(edtAraKelime.getText().toString(), formBilgileri.getFormBilgileriId());
+                    //kelimeIleAramaSoruListesi = soruDatabase.SorulariGetirByKelime(edtAraKelime.getText().toString(), formBilgileri.getFormBilgileriId());
 
                 if(modelAramaSonucu != null){
                     ScrollToTopAramaSonucu(modelAramaSonucu);

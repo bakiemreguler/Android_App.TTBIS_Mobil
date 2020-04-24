@@ -54,7 +54,7 @@ public class AdapterImage extends RecyclerView.Adapter<AdapterImage.ViewHolder>{
     }
 
     class ViewHolder extends RecyclerView.ViewHolder {
-        private ZoomableImageView imageView;
+        private ImageView imageView;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);

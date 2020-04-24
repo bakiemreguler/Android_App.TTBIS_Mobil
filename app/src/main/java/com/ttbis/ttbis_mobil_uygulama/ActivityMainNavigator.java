@@ -24,6 +24,7 @@ import androidx.navigation.ui.NavigationUI;
 import com.google.android.material.navigation.NavigationView;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAnasayfa;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAyarlar;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisDosyaArsivi;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentYardim;
@@ -120,6 +121,10 @@ public class ActivityMainNavigator extends AppCompatActivity implements Navigati
         else if (id == R.id.nav_yardim) {
             fragmentToOpen = new FragmentYardim();
         }
+        else if(id== R.id.nav_ayarlar){
+            fragmentToOpen = new FragmentAyarlar();
+        }
+
 
         fragmentToOpen.setEnterTransition(new Slide(Gravity.RIGHT));
         fragmentToOpen.setExitTransition(new Slide(Gravity.LEFT));

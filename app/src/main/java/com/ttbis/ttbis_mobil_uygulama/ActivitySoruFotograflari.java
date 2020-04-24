@@ -2,17 +2,20 @@ package com.ttbis.ttbis_mobil_uygulama;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ActionMode;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Toast;
 
 import com.ttbis.ttbis_mobil_uygulama.Adapter.ItemFotografRecyclerViewAdapter;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.SoruFotograflariRecyclerViewAdapter;
@@ -227,5 +230,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari().stream()
                 .collect(Collectors.groupingBy(FotografDto::getSoruNo));
     }
+
+
 
 }
