@@ -7,7 +7,7 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
-import com.ttbis.ttbis_mobil_uygulama.Dto.TesisDTO;
+import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
@@ -17,10 +17,10 @@ import org.apache.commons.text.WordUtils;
 
 import java.util.List;
 
-public class AdapterTesisListesi extends ArrayAdapter<TesisDTO> {
+public class AdapterTesisListesi extends ArrayAdapter<GorevDTO> {
 
     Activity context;
-    List<TesisDTO> tesisListesi;
+    List<GorevDTO> gorevDTOListesi;
 
     TextView txtBelgeNo;
     TextView txtTesisAdi;
@@ -28,16 +28,17 @@ public class AdapterTesisListesi extends ArrayAdapter<TesisDTO> {
     TextView txtTurSinif;
     TextView txtDosyaTuru;
     TextView txtOncelikDurumu;
+    TextView txtTesisKodu;
 
     View rowView;
     LayoutInflater inflater;
 
-    public AdapterTesisListesi(Activity context, List<TesisDTO> tesisListesi) {
+    public AdapterTesisListesi(Activity context, List<GorevDTO> gorevDTOListesi) {
 
-        super(context, R.layout.list_layout_tesis_listesi, tesisListesi);
+        super(context, R.layout.list_layout_tesis_listesi, gorevDTOListesi);
 
         this.context=context;
-        this.tesisListesi = tesisListesi;
+        this.gorevDTOListesi = gorevDTOListesi;
 
     }
 
@@ -53,24 +54,26 @@ public class AdapterTesisListesi extends ArrayAdapter<TesisDTO> {
             txtTurSinif = (TextView) rowView.findViewById(R.id.txtTurSinif);
             txtDosyaTuru = (TextView) rowView.findViewById(R.id.txtDosyaTuru);
             txtOncelikDurumu = (TextView) rowView.findViewById(R.id.txtOncelikDurumu);
+            txtTesisKodu = (TextView) rowView.findViewById(R.id.txtTesisKodu);
 
-            TesisDTO tesisDTO = tesisListesi.get(position);
+            GorevDTO gorevDTO = gorevDTOListesi.get(position);
 
-            txtBelgeNo.setText(tesisDTO.BelgeNo);
-            txtTesisAdi.setText(WordUtils.capitalizeFully(tesisDTO.TesisAdi));
-            txtTurSinif.setText(WordUtils.capitalizeFully(tesisDTO.TurSinif));
+            txtBelgeNo.setText(gorevDTO.BelgeNo);
+            txtTesisKodu.setText(gorevDTO.TesisKodu);
+            txtTesisAdi.setText(WordUtils.capitalizeFully(gorevDTO.TesisAdi));
+            txtTurSinif.setText(WordUtils.capitalizeFully(gorevDTO.TurSinif));
 
-            if(tesisDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_TIB)
+            if(gorevDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_TIB)
                 txtDosyaTuru.setText("TİB");
-            else if(tesisDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_TYB)
+            else if(gorevDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_TYB)
                 txtDosyaTuru.setText("TYB");
-            else if(tesisDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_KTIB)
+            else if(gorevDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_KTIB)
                 txtDosyaTuru.setText("KTİB");
 
-            if(StringHelper.IsStringValid(tesisDTO.Ilce))
-                txtTesisIlIlce.setText(WordUtils.capitalizeFully(tesisDTO.Ilce) + " / " + WordUtils.capitalizeFully(tesisDTO.Il));
+            if(StringHelper.IsStringValid(gorevDTO.Ilce))
+                txtTesisIlIlce.setText(WordUtils.capitalizeFully(gorevDTO.Ilce) + " / " + WordUtils.capitalizeFully(gorevDTO.Il));
             else
-                txtTesisIlIlce.setText(WordUtils.capitalizeFully(tesisDTO.Il));
+                txtTesisIlIlce.setText(WordUtils.capitalizeFully(gorevDTO.Il));
 
             return rowView;
         }

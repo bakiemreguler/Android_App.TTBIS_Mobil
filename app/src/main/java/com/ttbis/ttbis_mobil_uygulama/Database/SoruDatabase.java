@@ -194,10 +194,10 @@ public class SoruDatabase {
 
     }
 
-    public Cevap GetCevapBySoruId(int soruId){
+    public Cevap GetCevapBySoruId(int soruId, int tesisKoduId){
 
         try{
-            return soruDao.GetCevapBySoruId(soruId);
+            return soruDao.GetCevapBySoruId(soruId, tesisKoduId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -218,9 +218,9 @@ public class SoruDatabase {
 
     }
 
-    public List<Cevap> GetAllCevaplarByKategoriId(int kategoriId){
+    public List<Cevap> GetAllCevaplarByKategoriId(int kategoriId, int tesisKoduId){
         try{
-            return soruDao.GetAllCevaplarByKategoriId(kategoriId);
+            return soruDao.GetAllCevaplarByKategoriId(kategoriId, tesisKoduId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -228,9 +228,9 @@ public class SoruDatabase {
         }
     }
 
-    public List<NotDTO> GetNotlarByOlusturanKullaniciId(int olusturanKullaniciId){
+    public List<NotDTO> GetNotlarByOlusturanKullaniciId(int olusturanKullaniciId, int tesisKoduId){
         try {
-            return soruDao.GetNotlarByOlusturanKullaniciId(olusturanKullaniciId);
+            return soruDao.GetNotlarByOlusturanKullaniciId(olusturanKullaniciId, tesisKoduId);
         }
         catch(Exception ex){
             LogHelper.WriteLog_Exception(context,ex);
@@ -301,9 +301,9 @@ public class SoruDatabase {
         }
     }
 
-    public int ToplamAlinanPuaniGetir(int formBilgileriId){
+    public int ToplamAlinanPuaniGetir(int formBilgileriId, int tesisKoduId){
         try{
-            int puan = soruDao.GetAlinanToplamPuan(formBilgileriId);
+            int puan = soruDao.GetAlinanToplamPuan(formBilgileriId, tesisKoduId);
             return puan;
         }
         catch (Exception ex){
@@ -312,9 +312,9 @@ public class SoruDatabase {
         }
     }
 
-    public int ToplamAlinanPuaniGetirByKategoriId(int kategoriId, int formBilgileriId){
+    public int ToplamAlinanPuaniGetirByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId){
         try{
-            int puan = soruDao.GetAlinanToplamPuanByKategoriId(kategoriId, formBilgileriId);
+            int puan = soruDao.GetAlinanToplamPuanByKategoriId(kategoriId, formBilgileriId, tesisKoduId);
             return puan;
         }
         catch (Exception ex){
@@ -323,9 +323,9 @@ public class SoruDatabase {
         }
     }
 
-    public int ToplamCevaplananSoruSayisiGetir(int formBilgileriId){
+    public int ToplamCevaplananSoruSayisiGetir(int formBilgileriId, int tesisKoduId){
         try{
-            int puan = soruDao.GetCevaplananSoruSayisi(formBilgileriId);
+            int puan = soruDao.GetCevaplananSoruSayisi(formBilgileriId, tesisKoduId);
             return puan;
         }
         catch (Exception ex){
@@ -334,9 +334,9 @@ public class SoruDatabase {
         }
     }
 
-    public int ToplamCevaplananSoruSayisiGetirByKategoriId(int kategoriId, int formBilgileriId){
+    public int ToplamCevaplananSoruSayisiGetirByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId){
         try{
-            int puan = soruDao.GetCevaplananSoruSayisiByKategoriId(kategoriId, formBilgileriId);
+            int puan = soruDao.GetCevaplananSoruSayisiByKategoriId(kategoriId, formBilgileriId, tesisKoduId);
             return puan;
         }
         catch (Exception ex){
@@ -367,10 +367,10 @@ public class SoruDatabase {
         }
     }
 
-    public List<FotografDto> GetSorularVeFotograflari(){
+    public List<FotografDto> GetSorularVeFotograflari(int tesisKoduId){
 
         try{
-            List<FotografDto> sorularVeFotograflar = soruDao.GetSorularFotograflari();
+            List<FotografDto> sorularVeFotograflar = soruDao.GetSorularFotograflari(tesisKoduId);
             return sorularVeFotograflar;
         }
         catch (Exception ex){
@@ -379,6 +379,7 @@ public class SoruDatabase {
         }
 
     }
+
     public void DeleteSoruFotograflari(List<Integer> fotografIdleriList)
     {
         try {
@@ -386,6 +387,29 @@ public class SoruDatabase {
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context,ex);
+        }
+    }
+
+    public List<Soru> SorulariGetirByKelime(String kelime, int formBilgileriId){
+
+        try{
+            return soruDao.GetSorularByKelime("%" + kelime + "%", formBilgileriId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public int GetKategoriIdBySoruId(int soruId){
+        try{
+            int kategoriId = soruDao.GetKategoriIdBySoruId(soruId);
+            return kategoriId;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
         }
     }
 

@@ -368,7 +368,7 @@ public class TesisFunctions {
 
                     tesisKodu.setGorevYazisiEvrakId(object.getInt("varakaIdGorevYazisi"));
                     tesisKodu.setTesisId(object.getInt("otelId"));
-                    tesisKodu.setTesisKodu(object.getInt("kodAciklama"));
+                    tesisKodu.setTesisKodu(object.getString("kodAciklama"));
                     tesisKodu.setTesisKoduId(object.getInt("kod"));
 
                     TesisKoduKullaniciIliski tesisKoduKullaniciIliski = new TesisKoduKullaniciIliski();

@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.Dao;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
@@ -16,6 +17,9 @@ public interface KodAlanlariDao {
 
     @Insert
     void InsertKodAlanlari(List<KodAlanlari> data);
+
+    @Update
+    void UpdateKodAlanlari(KodAlanlari data);
 
     @Query("SELECT * FROM KodAlanlari ORDER BY KodAlanlariId")
     List<KodAlanlari> GetAllKodAlanlari();

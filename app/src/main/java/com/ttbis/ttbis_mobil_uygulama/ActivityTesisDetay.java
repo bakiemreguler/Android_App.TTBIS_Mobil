@@ -34,6 +34,7 @@ public class ActivityTesisDetay extends AppCompatActivity {
     FragmentTesisKapasiteBilgileri fragmentTesisKapasiteBilgileri;
     FragmentTesisDosyaArsivi fragmentTesisDosyaArsivi;
 
+    public int tesisKoduId = 0;
     public int tesisId = 0;
     public Tesis tesisBilgisi;
 
@@ -93,6 +94,7 @@ public class ActivityTesisDetay extends AppCompatActivity {
         fragmentTesisDosyaArsivi = new FragmentTesisDosyaArsivi();
 
         Intent intent = getIntent();
+        tesisKoduId = intent.getIntExtra("tesisKoduId", 0);
         tesisId = intent.getIntExtra("tesisId", 0);
 
         TesisDatabase tesisDatabase = new TesisDatabase(getApplicationContext());

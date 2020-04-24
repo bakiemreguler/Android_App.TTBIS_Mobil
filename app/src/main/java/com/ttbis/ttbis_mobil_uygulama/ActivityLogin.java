@@ -47,7 +47,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ActivityLogin extends ActivityBase {
+public class ActivityLogin extends Activity {
 
     //region View ve Değişken Tanımlamaları
 

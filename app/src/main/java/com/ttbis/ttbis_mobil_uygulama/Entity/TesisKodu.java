@@ -14,7 +14,7 @@ public class TesisKodu {
     private int TesisKoduId;
 
     @ColumnInfo(name = "TesisKodu")
-    private int TesisKodu;
+    private String TesisKodu;
 
     @ColumnInfo(name = "TesisId")
     private int TesisId;
@@ -33,11 +33,11 @@ public class TesisKodu {
         TesisKoduId = tesisKoduId;
     }
 
-    public int getTesisKodu() {
+    public String getTesisKodu() {
         return TesisKodu;
     }
 
-    public void setTesisKodu(int tesisKodu) {
+    public void setTesisKodu(String tesisKodu) {
         TesisKodu = tesisKodu;
     }
 

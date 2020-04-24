@@ -40,6 +40,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
     private boolean isDeleteMode;
     private Map<Integer, List<FotografDto>> soruVeFotograflar;
     private SoruDatabase soruDatabase;
+    public int tesisKoduId = 0;
 
     public SoruFotograflariRecyclerViewAdapter getAdapter() {
         return adapter;
@@ -58,6 +59,8 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_soru_fotograflari);
+
+        tesisKoduId = getIntent().getIntExtra("tesisKoduId", 0);
 
         this.actionCallback = new ActionCallback();
         this.soruDatabase = new SoruDatabase(getApplicationContext());
@@ -224,7 +227,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
 
 
     private void refreshFotograflar(){
-        this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari().stream()
+        this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari(tesisKoduId).stream()
                 .collect(Collectors.groupingBy(FotografDto::getSoruNo));
     }
 

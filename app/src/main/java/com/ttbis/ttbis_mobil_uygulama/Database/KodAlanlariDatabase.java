@@ -117,4 +117,23 @@ public class KodAlanlariDatabase {
             return false;
         }
     }
+
+    public void KategoriSirasiDegistir(int fromKategoriId, int toKategoriId){
+        try {
+            KodAlanlari fromKodAlanlari = GetKodAlanlariById(fromKategoriId);
+            KodAlanlari toKodAlanlari = GetKodAlanlariById(toKategoriId);
+
+            int tempFromKodAlanlariSira = fromKodAlanlari.getKodAlanlariOrderBy();
+            int tempToKodAlanlariSira = toKodAlanlari.getKodAlanlariOrderBy();
+
+            fromKodAlanlari.setKodAlanlariOrderBy(tempToKodAlanlariSira);
+            toKodAlanlari.setKodAlanlariOrderBy(tempFromKodAlanlariSira);
+
+            kodAlanlariDao.UpdateKodAlanlari(fromKodAlanlari);
+            kodAlanlariDao.UpdateKodAlanlari(toKodAlanlari);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context,ex);
+        }
+    }
 }

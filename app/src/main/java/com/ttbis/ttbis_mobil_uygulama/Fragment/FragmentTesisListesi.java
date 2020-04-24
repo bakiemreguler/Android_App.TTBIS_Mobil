@@ -15,12 +15,9 @@ import androidx.fragment.app.Fragment;
 import com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetay;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
-import com.ttbis.ttbis_mobil_uygulama.Dto.TesisDTO;
-import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
+import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
-
-import org.apache.commons.text.WordUtils;
 
 import java.util.List;
 
@@ -46,9 +43,10 @@ public class FragmentTesisListesi extends Fragment {
                 @Override
                 public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
 
-                    TesisDTO selectedTesis = (TesisDTO) listTesisler.getItemAtPosition(i);
+                    GorevDTO selectedGorev = (GorevDTO) listTesisler.getItemAtPosition(i);
                     Intent intent = new Intent(getActivity().getApplicationContext(), ActivityTesisDetay.class);
-                    intent.putExtra("tesisId", selectedTesis.TesisId);
+                    intent.putExtra("tesisKoduId", selectedGorev.TesisKoduId);
+                    intent.putExtra("tesisId", selectedGorev.TesisId);
                     startActivity(intent);
 
                 }
@@ -66,14 +64,14 @@ public class FragmentTesisListesi extends Fragment {
     private void TesisListele() {
 
         try{
-            List<TesisDTO> tesisDTOList = tesisDatabase.GetTesisDTOListesi();
-            if(tesisDTOList != null && tesisDTOList.size() > 0){
+            List<GorevDTO> gorevDTOList = tesisDatabase.SelectGorevDTOListesi();
+            if(gorevDTOList != null && gorevDTOList.size() > 0){
                 if(headerView == null){
                     headerView = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_tesis_listesi_header, listTesisler, false);
                     listTesisler.addHeaderView(headerView);
                 }
 
-                AdapterTesisListesi adapter = new AdapterTesisListesi(getActivity(), tesisDTOList);
+                AdapterTesisListesi adapter = new AdapterTesisListesi(getActivity(), gorevDTOList);
                 listTesisler.setAdapter(adapter);
             }
         }
