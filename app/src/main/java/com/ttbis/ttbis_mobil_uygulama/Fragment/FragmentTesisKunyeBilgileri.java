@@ -354,6 +354,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
             public void onClick(View view) {
                 Intent intent = new Intent(getActivity(), ActivitySiniflandirma.class);
                 intent.putExtra("tesisId", tesisBilgisi.getTesisId());
+                intent.putExtra("tesisKoduId", ((ActivityTesisDetay) getActivity()).tesisKoduId);
                 startActivity(intent);
             }
         });

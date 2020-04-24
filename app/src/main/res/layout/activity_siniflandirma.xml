@@ -499,7 +499,8 @@
                                 android:text="Fotoğraflar"
                                 android:textAllCaps="false"
                                 android:textColor="@color/colorInfoText"
-                                android:textStyle="bold"/>
+                                android:textStyle="bold"
+                                android:onClick="FotograflaraGit"/>
 
                         </LinearLayout>
 
@@ -861,5 +862,12 @@
         </LinearLayout>
 
     </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="visible"
+        android:background="@color/colorWhite"
+        android:id="@+id/layoutWhileLoading"></RelativeLayout>
 
 </RelativeLayout>

@@ -6,8 +6,8 @@ import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 
+import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
-import com.ttbis.ttbis_mobil_uygulama.Dto.TesisDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
@@ -29,6 +29,9 @@ public interface TesisDao {
 
     @Insert
     void InsertTesisKodu(List<TesisKodu> data);
+
+    @Query("SELECT * FROM TesisKodu WHERE TesisKoduId =:tesisKoduId")
+    TesisKodu GetTesisKoduBilgisi(int tesisKoduId);
 
     @Insert
     void InsertTesisKoduKullaniciIliski(TesisKoduKullaniciIliski data);
@@ -75,8 +78,8 @@ public interface TesisDao {
     @Query("SELECT * FROM Tesis WHERE TesisId = :tesisId")
     Tesis SelectTesisBilgisi(int tesisId);
 
-    @Query("SELECT t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, t.DosyaTurId as DosyaTurId,k.KodAlanlariAd as DosyaTuru, t.BelgeTarihi as BelgeTarihi FROM Tesis t JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId")
-    List<TesisDTO> SelectTesisDTOListesi();
+    @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, ki.GorevOnayiEvrakId as GorevOnayiId, ki.KullaniciId as KullaniciId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi FROM TesisKodu tk JOIN TesisKoduKullaniciIliski ki ON tk.TesisKoduId = ki.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId WHERE ki.KullaniciId =:kullaniciId")
+    List<GorevDTO> SelectGorevDTOListesi(int kullaniciId);
 
     @Query("SELECT * FROM TesisBelgeSahibi WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId")
     List<TesisBelgeSahibi> SelectTesisBelgeSahibi(int tesisId, int degisiklikTurId);

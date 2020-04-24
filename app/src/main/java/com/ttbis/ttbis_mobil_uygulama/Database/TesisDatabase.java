@@ -3,8 +3,8 @@ package com.ttbis.ttbis_mobil_uygulama.Database;
 import android.content.Context;
 
 import com.ttbis.ttbis_mobil_uygulama.Dao.TesisDao;
+import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
-import com.ttbis.ttbis_mobil_uygulama.Dto.TesisDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
@@ -19,6 +19,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import java.util.List;
 
@@ -149,9 +150,9 @@ public class TesisDatabase {
         }
     }
 
-    public List<TesisDTO> GetTesisDTOListesi(){
+    public List<GorevDTO> SelectGorevDTOListesi(){
         try{
-            List<TesisDTO> datas = tesisDao.SelectTesisDTOListesi();
+            List<GorevDTO> datas = tesisDao.SelectGorevDTOListesi(SessionUser.kullaniciBilgisi.getKullaniciId());
 
             for(int i=0; i<datas.size(); i++){
                 List<TesisOzellik> ozellikListesi = GetTesisOzellikListesi(datas.get(i).TesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
@@ -509,4 +510,14 @@ public class TesisDatabase {
 
     }
 
+    public TesisKodu GetTesisKoduBilgisi(int tesisKoduId){
+        try{
+            TesisKodu data = tesisDao.GetTesisKoduBilgisi(tesisKoduId);
+            return data;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
 }

@@ -1,5 +1,6 @@
 package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
@@ -11,6 +12,7 @@ import android.widget.LinearLayout;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KategoriDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
@@ -23,11 +25,13 @@ public class AdapterKategoriIkon extends RecyclerView.Adapter<AdapterKategoriIko
     List<KategoriDTO> kategoriListesi;
     LayoutInflater inflater;
     Context context;
+    ActivitySiniflandirma activitySiniflandirma;
 
-    public AdapterKategoriIkon(Context context, List<KategoriDTO> kategoriListesi) {
-        inflater = LayoutInflater.from(context);
+    public AdapterKategoriIkon(ActivitySiniflandirma activity, List<KategoriDTO> kategoriListesi) {
+        inflater = LayoutInflater.from(activity.getApplicationContext());
         this.kategoriListesi = kategoriListesi;
-        this.context = context;
+        this.activitySiniflandirma = activity;
+        this.context = activity.getApplicationContext();
     }
 
     @Override
@@ -70,6 +74,13 @@ public class AdapterKategoriIkon extends RecyclerView.Adapter<AdapterKategoriIko
 
             this.kategoriIkon.setImageDrawable(selectedKategori.ikon);
             this.layoutTes.setBackgroundColor(Color.parseColor(selectedKategori.renk));
+
+            rowView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    activitySiniflandirma.KategoriyeGoreSoruGetir(selectedKategori, true);
+                }
+            });
 
         }
 

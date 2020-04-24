@@ -112,6 +112,10 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
 
     }
 
+    public KategoriDTO getItemAtPosition(int position){
+        return kategoriListesi.get(position);
+    }
+
     @Override
     public void onRowMoved(int fromPosition, int toPosition) {
         if (fromPosition < toPosition) {
@@ -123,6 +127,9 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
                 Collections.swap(kategoriListesi, i, i - 1);
             }
         }
+
+        ActivitySiniflandirma activitySiniflandirma = (ActivitySiniflandirma) activity;
+        activitySiniflandirma.KategoriSiraGuncelle(fromPosition, toPosition);
         notifyItemMoved(fromPosition, toPosition);
     }
 
