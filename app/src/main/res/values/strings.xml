@@ -9,12 +9,13 @@
     <string name="dosya_aktarimi_basarili">Aktarım Başarıyla Tamamlandı, Lütfen Bekleyiniz!</string>
 
     <!--region Dialog Mesajları-->
-
+    
     <string name="dialogMesaj_basariliIslem">Başarılı İşlem</string>
     <string name="dialogMesaj_basarisizIslem">Başarısız İşlem</string>
     <string name="dialogMesaj_uyari">Uyarı</string>
     <string name="dialogMesaj_bilgilendirme">Bilgilendirme</string>
-
+    <string name="tamam">Tamam</string>
+    <string name="iptal">İptal</string>
     <!--endregion Activity Login-->
 
     <!--region Activity Login-->
