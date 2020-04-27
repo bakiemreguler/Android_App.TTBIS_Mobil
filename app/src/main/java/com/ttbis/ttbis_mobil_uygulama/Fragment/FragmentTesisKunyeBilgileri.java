@@ -8,7 +8,9 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.InputType;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -47,6 +49,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
@@ -69,6 +72,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
     //region Genel Değişkenler
 
     Tesis tesisBilgisi;
+    TesisUygulamaVerileri tesisUygulamaVerileri;
     TextView txtTesisAdiBaslik;
     TesisDatabase tesisDatabase;
     KodAlanlariDatabase kodAlanlariDatabase;
@@ -200,6 +204,8 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         view = inflater.inflate(R.layout.layout_fragment_tesis_kunye_bilgileri, container, false);
 
         InitializeComponents();
+        InitializeTesisUygulamaVerileri();
+        InitializeKunyeBilgileriDegisiklikIslemleri();
 
         //region Tesis Bilgileri Atama İşlemi
 
@@ -210,29 +216,6 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
             IlceSpinnerDoldur(ilKodAlaniId, false);
             DegerleriAta();
         }
-
-        //endregion
-
-        //region İl Combobox Tıklama Eventi
-
-        spnIl.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-
-                String secilenIl = ((KodAlanlari) spnIl.getSelectedItem()).getEkKod();
-                String secilenIlce = ((KodAlanlari) spnIlce.getSelectedItem()).getEkKod();
-                if(!(secilenIl.equals(tesisBilgisi.getIlKodu()) && secilenIlce.equals(tesisBilgisi.getIlceKodu()))){
-                    KodAlanlari selectedIlBilgileri = (KodAlanlari) spnIl.getSelectedItem();
-                    IlceSpinnerDoldur(selectedIlBilgileri.getKodAlanlariId(), true);
-                }
-
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
-        });
 
         //endregion
 
@@ -365,6 +348,28 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     }
 
+    private void InitializeTesisUygulamaVerileri() {
+        TesisUygulamaVerileri mevcutTesisUygulamaVerileri = tesisDatabase.TesisUygulamaVerileriGetir(tesisBilgisi.getTesisId());
+        if(mevcutTesisUygulamaVerileri == null){
+            TesisUygulamaVerileri eklenecekTesisUygulamaVerileri = new TesisUygulamaVerileri();
+            eklenecekTesisUygulamaVerileri.setTesisId(tesisBilgisi.getTesisId());
+            eklenecekTesisUygulamaVerileri.setAdres(tesisBilgisi.getAdres());
+            eklenecekTesisUygulamaVerileri.setBoylam(tesisBilgisi.getBoylam());
+            eklenecekTesisUygulamaVerileri.setDosyaTurId(tesisBilgisi.getDosyaTurId());
+            eklenecekTesisUygulamaVerileri.setEnlem(tesisBilgisi.getEnlem());
+            eklenecekTesisUygulamaVerileri.setIlAdi(tesisBilgisi.getIlAdi());
+            eklenecekTesisUygulamaVerileri.setIlceAdi(tesisBilgisi.getIlceAdi());
+            eklenecekTesisUygulamaVerileri.setIlKodu(tesisBilgisi.getIlKodu());
+            eklenecekTesisUygulamaVerileri.setSureYil(tesisBilgisi.getSureYil());
+            eklenecekTesisUygulamaVerileri.setTesisAdi(tesisBilgisi.getTesisAdi());
+            eklenecekTesisUygulamaVerileri.setTesisIsletmeci(tesisBilgisi.getTesisIsletmeci());
+            tesisUygulamaVerileri = tesisDatabase.TesisUygulamaBilgileriEkle(eklenecekTesisUygulamaVerileri);
+        }
+        else{
+            tesisUygulamaVerileri = mevcutTesisUygulamaVerileri;
+        }
+    }
+
     //endregion
 
     //region Yardımcı ve Tanımlayıcı Metotlar
@@ -429,16 +434,16 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
     private void DegerleriAta(){
 
         try{
-            DegerAta(edtAd, tesisBilgisi.getTesisAdi());
-            DegerAta(edtAdres, tesisBilgisi.getAdres());
-            DegerAta(edtSureYil, String.valueOf(tesisBilgisi.getSureYil()));
-            DegerAta(edtIsletmeci, tesisBilgisi.getTesisIsletmeci());
+            DegerAta(edtAd, tesisUygulamaVerileri.getTesisAdi());
+            DegerAta(edtAdres, tesisUygulamaVerileri.getAdres());
+            DegerAta(edtSureYil, String.valueOf(tesisUygulamaVerileri.getSureYil()));
+            DegerAta(edtIsletmeci, tesisUygulamaVerileri.getTesisIsletmeci());
 
             txtTesisAdiBaslik.setText(WordUtils.capitalizeFully(tesisBilgisi.getTesisAdi()) + " (" + tesisBilgisi.getBelgeNo() + ")");
 
             for (int i = 0; i < spnIl.getCount(); i++) {
                 KodAlanlari kodAlanlari = (KodAlanlari) spnIl.getItemAtPosition(i);
-                if (kodAlanlari.getEkKod().equals(tesisBilgisi.getIlKodu())) {
+                if (kodAlanlari.getEkKod().equals(tesisUygulamaVerileri.getIlKodu())) {
                     spnIl.setSelection(i);
                     break;
                 }
@@ -446,7 +451,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
             for (int i = 0; i < spnIlce.getCount(); i++) {
                 KodAlanlari kodAlanlari = (KodAlanlari) spnIlce.getItemAtPosition(i);
-                if (kodAlanlari.getEkKod().equals(tesisBilgisi.getIlceKodu())) {
+                if (kodAlanlari.getEkKod().equals(tesisUygulamaVerileri.getIlceKodu())) {
                     spnIlce.setSelection(i);
                     break;
                 }
@@ -454,7 +459,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
             for (int i = 0; i < spnDosyaTuru.getCount(); i++) {
                 KodAlanlari kodAlanlari = (KodAlanlari) spnDosyaTuru.getItemAtPosition(i);
-                if (kodAlanlari.getKodAlanlariId() == tesisBilgisi.getDosyaTurId()) {
+                if (kodAlanlari.getKodAlanlariId() == tesisUygulamaVerileri.getDosyaTurId()) {
                     spnDosyaTuru.setSelection(i);
                     break;
                 }
@@ -719,6 +724,102 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     //endregion
 
+    //region Künye Bilgileri Değişiklik İşlemleri
+
+    public void InitializeKunyeBilgileriDegisiklikIslemleri(){
+
+        //region Ad Değişikliği
+
+        edtAd.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
+                tesisUygulamaVerileri.setTesisAdi(girilenDeger.toString());
+                tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
+        //endregion
+
+        //region Adres Değişikliği
+
+        edtAdres.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
+                tesisUygulamaVerileri.setAdres(girilenDeger.toString());
+                tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
+        //endregion
+
+        //region İşletmeci Değişikliği
+
+        edtIsletmeci.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
+                tesisUygulamaVerileri.setTesisIsletmeci(girilenDeger.toString());
+                tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
+        //endregion
+
+        //region Süre Yıl Değişikliği
+
+        edtSureYil.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
+                tesisUygulamaVerileri.setSureYil(Integer.parseInt(girilenDeger.toString()));
+                tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
+        //endregion
+
+    }
+
+    //endregion
+
     //region İl, İlçe ve Dosya Türü Comboboxlarının Doldurulduğu Metotlar
 
     public void IlSpinnerDoldur(){
@@ -731,6 +832,29 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
             spnIl.setAdapter(adapter);
 
             spnIl.setEnabled(false);
+
+            spnIl.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                    tesisUygulamaVerileri.setIlAdi(((KodAlanlari)spnIl.getSelectedItem()).getKodAlanlariAd());
+                    tesisUygulamaVerileri.setIlKodu(((KodAlanlari)spnIl.getSelectedItem()).getEkKod());
+                    tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+
+                    String secilenIl = ((KodAlanlari) spnIl.getSelectedItem()).getEkKod();
+                    String secilenIlce = ((KodAlanlari) spnIlce.getSelectedItem()).getEkKod();
+                    if(!(secilenIl.equals(tesisBilgisi.getIlKodu()) && secilenIlce.equals(tesisBilgisi.getIlceKodu()))){
+                        KodAlanlari selectedIlBilgileri = (KodAlanlari) spnIl.getSelectedItem();
+                        IlceSpinnerDoldur(selectedIlBilgileri.getKodAlanlariId(), true);
+                    }
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
@@ -748,6 +872,22 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
             spnIlce.setAdapter(adapter);
 
             spnIlce.setEnabled(enabled);
+
+            spnIlce.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                    tesisUygulamaVerileri.setIlceAdi(((KodAlanlari)spnIlce.getSelectedItem()).getKodAlanlariAd());
+                    tesisUygulamaVerileri.setIlceKodu(((KodAlanlari)spnIlce.getSelectedItem()).getEkKod());
+                    tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
@@ -765,6 +905,21 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
             spnDosyaTuru.setAdapter(adapter);
 
             spnDosyaTuru.setEnabled(false);
+
+            spnDosyaTuru.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                    tesisUygulamaVerileri.setDosyaTurId(((KodAlanlari)spnDosyaTuru.getSelectedItem()).getKodAlanlariId());
+                    tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);

@@ -29,6 +29,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
 
 @Database(entities = {
         Kullanici.class,
@@ -50,7 +51,8 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
         SoruKapasite.class,
         CevapFotografIliski.class,
         TesisKodu.class,
-        TesisKoduKullaniciIliski.class}
+        TesisKoduKullaniciIliski.class,
+        TesisUygulamaVerileri.class}
         , version = 1, exportSchema = false)
 
 public abstract class DatabaseContext extends RoomDatabase {

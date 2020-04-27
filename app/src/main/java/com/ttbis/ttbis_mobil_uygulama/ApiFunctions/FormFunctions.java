@@ -2,6 +2,7 @@ package com.ttbis.ttbis_mobil_uygulama.ApiFunctions;
 
 import android.content.Context;
 
+import com.ttbis.ttbis_mobil_uygulama.Database.FormDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
@@ -11,6 +12,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SoruKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelSoruBilgileri;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -19,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class FormFunctions {
 
@@ -121,18 +124,19 @@ public class FormFunctions {
 
     }
 
-    public static List<Soru> GetSorularFromJson(Context context, JSONObject jsonObject){
+    public static ModelSoruBilgileri GetSorularFromJson(Context context, JSONObject jsonObject, List<FormKategoriIliski> kategoriIliskiListesi){
 
         try{
             if(jsonObject.getBoolean("isSuccess")){
                 JSONArray jsonArray = jsonObject.getJSONObject("sonuc").getJSONArray("data");
                 List<Soru> liste = new ArrayList<>();
+                List<SoruKapasite> listeKapasite = new ArrayList<>();
                 for(int i=0; i<jsonArray.length(); i++){
                     JSONObject jsonObjectData = jsonArray.getJSONObject(i);
 
                     Soru soru = new Soru();
                     soru.setSoruId(jsonObjectData.getInt("soru"));
-                    soru.setFormKategoriIliskiId(jsonObjectData.getInt("formKategori"));
+                    soru.setFormKategoriId(jsonObjectData.getInt("kategori"));
                     soru.setSoruAdi(jsonObjectData.getString("soruIsmi"));
                     soru.setSoruTipiId(jsonObjectData.getInt("soruTipi"));
                     soru.setAciklama(jsonObjectData.getString("aciklama"));
@@ -142,10 +146,27 @@ public class FormFunctions {
                     soru.setSira(jsonObjectData.getInt("sira"));
                     soru.setTebligNo(jsonObjectData.getString("tebligNo"));
 
+                    int formBilgileriId = jsonObjectData.getInt("form");
+                    int kategoriId = jsonObjectData.getInt("kategori");
+                    int formKategoriIliskiId = kategoriIliskiListesi.stream().filter(k->k.getFormBilgileriId() == formBilgileriId && k.getKodAlanlariId() == kategoriId).map(FormKategoriIliski::getFormKategoriIliskiId).collect(Collectors.toList()).get(0);
+
+                    soru.setFormKategoriIliskiId(formKategoriIliskiId);
+
+                    if(jsonObjectData.getInt("kapasite") > 0){
+                        SoruKapasite soruKapasite = new SoruKapasite();
+                        soruKapasite.setSoruId(soru.getSoruId());
+                        soruKapasite.setKapasiteId(jsonObjectData.getInt("kapasite"));
+                        listeKapasite.add(soruKapasite);
+                    }
+
                     liste.add(soru);
                 }
 
-                return liste;
+                ModelSoruBilgileri modelSoruBilgileri = new ModelSoruBilgileri();
+                modelSoruBilgileri.soruListesi = liste;
+                modelSoruBilgileri.soruKapasiteListesi = listeKapasite;
+
+                return modelSoruBilgileri;
             }
             else{
                 return null;

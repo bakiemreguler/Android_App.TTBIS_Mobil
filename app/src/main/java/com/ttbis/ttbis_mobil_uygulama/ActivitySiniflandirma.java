@@ -65,6 +65,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ItemMoveCallback;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.RecyclerTouchListener;
+import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelAramaSonucu;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
@@ -99,6 +100,7 @@ public class ActivitySiniflandirma extends ActivityBase {
     FrameLayout arkaPlanLayout;
     RelativeLayout arkaPlanLayoutRelative;
     RelativeLayout layoutKategoriIkonlari;
+    RelativeLayout layoutSoru;
     RelativeLayout layoutIstatistik;
     RecyclerView listeKategori;
     RecyclerView listeKategoriIkon;
@@ -834,12 +836,20 @@ public class ActivitySiniflandirma extends ActivityBase {
     }
 
     private void KategoriIkonlariListele() {
-        AdapterKategoriIkon kategoriIkonAdapter = new AdapterKategoriIkon(ActivitySiniflandirma.this, kategoriListesi);
-        listeKategoriIkon.setAdapter(kategoriIkonAdapter);
 
-        LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
-        linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-        listeKategoriIkon.setLayoutManager(linearLayoutManager);
+        if(SharedPreferencesHelper.GetBooleanSharedPreferences(getApplicationContext(), "appear_preference")){
+            AdapterKategoriIkon kategoriIkonAdapter = new AdapterKategoriIkon(ActivitySiniflandirma.this, kategoriListesi);
+            listeKategoriIkon.setAdapter(kategoriIkonAdapter);
+
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
+            linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+            listeKategoriIkon.setLayoutManager(linearLayoutManager);
+        }
+        else{
+            layoutKategoriIkonlari.setVisibility(View.GONE);
+            layoutSoru.setPadding(0,0,0,0);
+        }
+
     }
 
     private void InitializeComponents() {
@@ -859,6 +869,7 @@ public class ActivitySiniflandirma extends ActivityBase {
         arkaPlanLayout = findViewById(R.id.arkaPlanLayout);
         arkaPlanLayoutRelative = findViewById(R.id.arkaPlanLayoutRelative);
         layoutKategoriIkonlari = findViewById(R.id.layoutKategoriIkonlari);
+        layoutSoru = findViewById(R.id.layoutSoru);
         listeKategori = findViewById(R.id.listeKategori);
         listeKategoriIkon = findViewById(R.id.listeKategoriIkon);
         listSorular = findViewById(R.id.listSorular);
@@ -1127,7 +1138,8 @@ public class ActivitySiniflandirma extends ActivityBase {
 
         kodAlanlariDatabase.KategoriSirasiDegistir(fromKategoriId, toKategoriId);
 
-        ((AdapterKategoriIkon) listeKategoriIkon.getAdapter()).notifyItemMoved(fromPosition, toPosition);
+        if(SharedPreferencesHelper.GetBooleanSharedPreferences(getApplicationContext(), "appear_preference"))
+            ((AdapterKategoriIkon) listeKategoriIkon.getAdapter()).notifyItemMoved(fromPosition, toPosition);
     }
 
     //region Cevap Tablosuna Kayıt / Güncelleme İşlemleri

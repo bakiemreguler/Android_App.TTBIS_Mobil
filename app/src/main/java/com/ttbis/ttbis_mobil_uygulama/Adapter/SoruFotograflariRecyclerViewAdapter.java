@@ -11,7 +11,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ttbis.ttbis_mobil_uygulama.ActivityFullScreenImage;
-import com.ttbis.ttbis_mobil_uygulama.Dao.FotografDto;
+import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.Collection;

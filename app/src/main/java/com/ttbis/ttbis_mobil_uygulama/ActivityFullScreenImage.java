@@ -1,26 +1,15 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.viewpager.widget.ViewPager;
 import androidx.viewpager2.widget.ViewPager2;
 
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.graphics.Matrix;
-import android.graphics.PointF;
-import android.net.Uri;
 import android.os.Bundle;
-import android.util.FloatMath;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.ImageView;
 
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterImage;
-import com.ttbis.ttbis_mobil_uygulama.Dao.FotografDto;
-import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
+import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 import java.util.stream.IntStream;
 
 public class ActivityFullScreenImage extends AppCompatActivity {

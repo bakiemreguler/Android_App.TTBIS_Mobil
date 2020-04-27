@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey;
 @Entity(tableName = "SoruKapasite")
 public class SoruKapasite {
 
-    @PrimaryKey
+    @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "SoruKapasiteId")
     private int SoruKapasiteId;
 

@@ -71,10 +71,23 @@ public class FormDatabase {
         }
     }
 
+    public List<FormKategoriIliski> SelectFormKategoriBilgileriByKategoriId(int formBilgileriId, int kategoriId){
+        try{
+            List<FormKategoriIliski> formKategoriBilgileri = formDao.SelectFormKategoriBilgileriByKategoriId(formBilgileriId, kategoriId);
+            return formKategoriBilgileri;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
     public boolean SoruKapasiteBilgileriEkle(List<SoruKapasite> data){
 
         try{
-            formDao.InsertSoruKapasiteBilgileri(data);
+            if(data.size() > 0)
+                formDao.InsertSoruKapasiteBilgileri(data);
+
             return true;
         }
         catch (Exception ex){

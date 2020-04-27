@@ -28,6 +28,9 @@ public interface FormDao {
     @Query("SELECT * FROM FormKategoriIliski WHERE FormBilgileriId =:formBilgileriId")
     List<FormKategoriIliski> GetFormKategoriBilgileri(int formBilgileriId);
 
+    @Query("SELECT * FROM FormKategoriIliski WHERE FormBilgileriId =:formBilgileriId AND KodAlanlariId =:kategoriId")
+    List<FormKategoriIliski> SelectFormKategoriBilgileriByKategoriId(int formBilgileriId, int kategoriId);
+
     @Query("SELECT * FROM SoruKapasite WHERE SoruId =:soruId")
     List<SoruKapasite> GetSoruKapasiteBilgileri(int soruId);
 

@@ -18,6 +18,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
 
 import java.util.List;
 
@@ -156,5 +157,13 @@ public interface TesisDao {
     @Insert
     void InsertTesisBelgeSahibi(TesisBelgeSahibi data);
 
+    @Insert
+    void InsertTesisUygulamaBilgileri(TesisUygulamaVerileri data);
+
+    @Update
+    void UpdateTesisUygulamaBilgileri(TesisUygulamaVerileri data);
+
+    @Query("SELECT * FROM TesisUygulamaVerileri WHERE TesisId = :tesisId")
+    List<TesisUygulamaVerileri> SelectTesisUygulamaBilgileri(int tesisId);
 
 }

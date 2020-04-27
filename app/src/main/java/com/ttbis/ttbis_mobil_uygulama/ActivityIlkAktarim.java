@@ -53,6 +53,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelSoruBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKodu;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.FormBilgileri_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.FormKategori_PostModel;
@@ -637,7 +638,7 @@ public class ActivityIlkAktarim extends Activity {
         protected void onPostExecute(Boolean isSuccess) {
 
             if(isSuccess){
-                new GetSorularTask().execute();
+                new GetFormSoruBilgileriTask().execute();
             }
             else{
                 AktarimiDurdur();
@@ -648,7 +649,7 @@ public class ActivityIlkAktarim extends Activity {
 
     }
 
-    class GetSorularTask extends AsyncTask<Void, Void, Boolean> {
+    class GetFormSoruBilgileriTask extends AsyncTask<Void, Void, Boolean> {
 
         @Override
         protected Boolean doInBackground(Void... voids) {
@@ -656,72 +657,31 @@ public class ActivityIlkAktarim extends Activity {
             try{
                 boolean isSuccess = true;
 
-                for(int i=0; i<formKategorileri.size(); i++){
+                for(int i=0; i<versiyonListesi.size(); i++){
 
-                    Soru_PostModel model = new Soru_PostModel();
-                    model.formKategoriIliskiId = formKategorileri.get(i).getFormKategoriIliskiId();
+                    int formId = 0;
+                    for (Map.Entry<Integer, Integer> entry : versiyonListesi.get(i).entrySet()) {
+                        formId = entry.getValue();
+                    }
 
-                    ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(), Enums.FORM_POST_SORU_SELECT, model);
+                    FormKategori_PostModel model = new FormKategori_PostModel();
+                    model.formBilgileriId = formId;
+
+                    ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(), Enums.FORM_POST_VIEW_SORU_SELECT, model);
 
                     if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
-                        List<Soru> soruListesi = FormFunctions.GetSorularFromJson(getApplicationContext(), apiResult.jsonObject);
-                        sorular.addAll(soruListesi);
-                        if(!soruDatabase.SoruEkle(soruListesi)){
+                        ModelSoruBilgileri modelSoruBilgileri = FormFunctions.GetSorularFromJson(getApplicationContext(), apiResult.jsonObject, formKategorileri);
+
+                        if(!soruDatabase.SoruEkle(modelSoruBilgileri.soruListesi)){
                             isSuccess = false;
                             break;
                         }
-                    }
-                    else{
-                        isSuccess = false;
-                        break;
-                    }
-                }
 
-                return isSuccess;
-            }
-            catch (Exception ex){
-                LogHelper.WriteLog_Exception(getApplicationContext(), ex);
-                return false;
-            }
-
-        }
-
-        @Override
-        protected void onPostExecute(Boolean isSuccess) {
-
-            if(isSuccess){
-                new GetSoruKapasiteTask().execute();
-            }
-            else{
-                AktarimiDurdur();
-                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.aktarim_hatasi), ActivityIlkAktarim.this);
-            }
-
-        }
-
-    }
-
-    class GetSoruKapasiteTask extends AsyncTask<Void, Void, Boolean> {
-
-        @Override
-        protected Boolean doInBackground(Void... voids) {
-
-            try{
-                boolean isSuccess = true;
-
-                for(int i=0; i<sorular.size(); i++){
-
-                    SoruKapasite_PostModel model = new SoruKapasite_PostModel();
-                    model.soruId = sorular.get(i).getSoruId();
-
-                    ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(), Enums.FORM_POST_SORU_KAPASITE_SELECT, model);
-
-                    if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
-                        List<SoruKapasite> soruKapasiteListesi = FormFunctions.GetSoruKapasiteFromJson(getApplicationContext(), apiResult.jsonObject);
-                        if(!formDatabase.SoruKapasiteBilgileriEkle(soruKapasiteListesi)){
+                        if(!formDatabase.SoruKapasiteBilgileriEkle(modelSoruBilgileri.soruKapasiteListesi)){
                             isSuccess = false;
                             break;
                         }
+
                     }
                     else{
                         isSuccess = false;
@@ -751,7 +711,7 @@ public class ActivityIlkAktarim extends Activity {
                         txtProgress.setText("İşlem Tamamlandı!");
                         AktarimiBasariylaTamamla();
                     }
-               }, 1000);
+                }, 1000);
             }
             else{
                 AktarimiDurdur();
@@ -761,4 +721,5 @@ public class ActivityIlkAktarim extends Activity {
         }
 
     }
+
 }

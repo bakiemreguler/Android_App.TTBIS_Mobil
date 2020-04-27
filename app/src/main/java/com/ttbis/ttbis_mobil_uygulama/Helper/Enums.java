@@ -24,6 +24,7 @@ public class Enums {
     public static String FORM_POST_SORU_SELECT = API_ROOT_URL + "Form/postSoruSelect";
     public static String FORM_POST_SORU_KAPASITE_SELECT = API_ROOT_URL + "Form/postSoruKapasiteSelect";
     public static String FORM_POST_SINIF_PUAN_SELECT = API_ROOT_URL + "Form/postSinifPuanSelect";
+    public static String FORM_POST_VIEW_SORU_SELECT = API_ROOT_URL + "Form/postViewSoruSelect";
     public static String VARAKA_POST_GOREV_BILGILERI = API_ROOT_URL + "Varaka/getGorevliOlduguOtelBilgileri";
 
     //endregion
@@ -62,6 +63,7 @@ public class Enums {
     //region Kod Alanları Sabitleri
 
     public static int KOD_KATEGORI_IL = 11;
+    public static int KOD_KATEGORI_ILCE = 34;
     public static int KOD_KATEGORI_DOSYA_TURLERI = 14;
     public static int KOD_KATEGORI_OZELLIK_TURLERI = 15;
     public static int KOD_KATEGORI_OZELLIK_ALT_TURLERI = 16;

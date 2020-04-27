@@ -67,12 +67,12 @@
     <string name="menu_send">Send</string>
 
     <string name="delete">Sil</string>
-    
+
     <!--Tercihler  -->
     <string name="category_icon_appearance">Kategori İkonları</string>
-    <string name="category_icon_appearance_summary">Sınıflandırma sayfasında ikonların gözüküp gözükmüyeceğini belirtir</string>
+    <string name="category_icon_appearance_summary">Sınıflandırma sayfasında ikonların gözüküp gözükmüyeceğini belirtir.</string>
     <string name="resim">Resim</string>
 
     <!-- Tercihler  -->
-    
+
 </resources>

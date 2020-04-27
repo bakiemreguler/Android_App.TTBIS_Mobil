@@ -15,6 +15,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
@@ -513,6 +514,43 @@ public class TesisDatabase {
     public TesisKodu GetTesisKoduBilgisi(int tesisKoduId){
         try{
             TesisKodu data = tesisDao.GetTesisKoduBilgisi(tesisKoduId);
+            return data;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public TesisUygulamaVerileri TesisUygulamaBilgileriEkle(TesisUygulamaVerileri tesisUygulamaVerileri){
+
+        try{
+            tesisDao.InsertTesisUygulamaBilgileri(tesisUygulamaVerileri);
+            return TesisUygulamaVerileriGetir(tesisUygulamaVerileri.getTesisId());
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public boolean TesisUygulamaBilgileriGuncelle(TesisUygulamaVerileri tesisUygulamaVerileri){
+
+        try{
+            tesisDao.UpdateTesisUygulamaBilgileri(tesisUygulamaVerileri);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public TesisUygulamaVerileri TesisUygulamaVerileriGetir(int tesisId){
+        try{
+            TesisUygulamaVerileri data = tesisDao.SelectTesisUygulamaBilgileri(tesisId).get(0);
             return data;
         }
         catch (Exception ex){

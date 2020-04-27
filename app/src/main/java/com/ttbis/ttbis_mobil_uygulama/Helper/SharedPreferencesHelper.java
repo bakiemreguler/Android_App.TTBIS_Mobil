@@ -14,4 +14,11 @@ public class SharedPreferencesHelper {
         editor.commit();
 
     }
+
+    public static boolean GetBooleanSharedPreferences(Context ctx, String tag){
+
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+        return sharedPref.getBoolean(tag, true);
+
+    }
 }

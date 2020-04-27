@@ -8,14 +8,15 @@
 
     <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:paddingLeft="60dp"
+            android:id="@+id/layoutSoru">
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:id="@+id/layoutTop"
-                android:background="@color/colorGrayLight"
-                android:paddingLeft="60dp">
+                android:background="@color/colorGrayLight">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -181,10 +182,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/colorSoruArkaplan"
-                android:paddingLeft="60dp"
                 android:layout_below="@+id/separator2"/>
 
-        <FrameLayout
+            <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:id="@+id/arkaPlanLayout"
@@ -199,8 +199,7 @@
 
         </FrameLayout>
 
-
-        </RelativeLayout>
+    </RelativeLayout>
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -210,6 +209,7 @@
             android:layout_width="60dp"
             android:layout_height="match_parent"
             android:id="@+id/layoutKategoriIkonlari"
+            android:visibility="visible"
             android:background="@color/colorPrimary">
 
             <androidx.recyclerview.widget.RecyclerView
