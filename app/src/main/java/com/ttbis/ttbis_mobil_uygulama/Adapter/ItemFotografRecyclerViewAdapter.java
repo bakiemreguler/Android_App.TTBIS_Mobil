@@ -3,7 +3,6 @@ package com.ttbis.ttbis_mobil_uygulama.Adapter;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,9 +13,8 @@ import android.widget.RelativeLayout;
 
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.ttbis.ttbis_mobil_uygulama.ActivityFullScreenImage;
 import com.ttbis.ttbis_mobil_uygulama.ActivitySoruFotograflari;
-import com.ttbis.ttbis_mobil_uygulama.Dao.FotografDto;
+import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;

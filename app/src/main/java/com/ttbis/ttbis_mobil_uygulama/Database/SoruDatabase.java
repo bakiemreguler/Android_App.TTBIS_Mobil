@@ -2,7 +2,7 @@ package com.ttbis.ttbis_mobil_uygulama.Database;
 
 import android.content.Context;
 
-import com.ttbis.ttbis_mobil_uygulama.Dao.FotografDto;
+import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;

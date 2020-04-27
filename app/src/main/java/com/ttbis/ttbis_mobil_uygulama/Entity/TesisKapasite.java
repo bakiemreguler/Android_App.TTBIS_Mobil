@@ -1,5 +1,6 @@
 package com.ttbis.ttbis_mobil_uygulama.Entity;
 
+import androidx.annotation.Nullable;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
@@ -158,4 +159,24 @@ public class TesisKapasite {
     }
 //endregion
 
+    @Override
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) return true;
+        if (obj == null) return false;
+        if (this.getClass() != obj.getClass()) return false;
+        TesisKapasite tesisKapasite =  (TesisKapasite) obj;
+        if(tesisKapasite.getBirim1()==this.getBirim1()&&
+           tesisKapasite.getBirim2()==this.getBirim2()&&
+           tesisKapasite.getBirim3()==this.getBirim3()&&
+           tesisKapasite.getDeger1()==this.getDeger1()&&
+           tesisKapasite.getDeger2()==this.getDeger2()&&
+                tesisKapasite.getDeger3()==this.getDeger3()&&
+                tesisKapasite.getKapasiteBirimId()==this.getKapasiteBirimId()&&
+                tesisKapasite.getKapasiteTurId()==this.getKapasiteTurId()&&
+                tesisKapasite.getKismiDurumId()==this.getKismiDurumId()&&
+                tesisKapasite.getTesisId()==this.getTesisId()&&
+                tesisKapasite.TesisOzellikId==this.getTesisOzellikId()
+        )   return true;
+    return false;
+    }
 }

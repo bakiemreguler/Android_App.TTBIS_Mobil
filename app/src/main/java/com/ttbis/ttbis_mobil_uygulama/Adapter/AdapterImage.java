@@ -1,29 +1,21 @@
 package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
-import android.content.Context;
-import android.graphics.Bitmap;
 import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
-import com.ttbis.ttbis_mobil_uygulama.CustomViews.ZoomableImageView;
-import com.ttbis.ttbis_mobil_uygulama.Dao.FotografDto;
+import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
-import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.io.File;
-import java.net.URI;
 import java.util.ArrayList;
-import java.util.List;
 
 public class AdapterImage extends RecyclerView.Adapter<AdapterImage.ViewHolder>{
     private ArrayList<FotografDto> imageItems;
