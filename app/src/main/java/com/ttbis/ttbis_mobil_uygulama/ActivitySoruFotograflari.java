@@ -2,17 +2,11 @@ package com.ttbis.ttbis_mobil_uygulama;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ActionMode;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
-import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -23,6 +17,7 @@ import com.ttbis.ttbis_mobil_uygulama.Adapter.ItemFotografRecyclerViewAdapter;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.SoruFotograflariRecyclerViewAdapter;
 import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentOnayDialog;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -31,7 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class ActivitySoruFotograflari extends AppCompatActivity {
+public class ActivitySoruFotograflari extends AppCompatActivity implements FragmentOnayDialog.OnayDialogListener {
     protected static final String RECYCLER_VIEW_TYPE = "recycler_view_type";
     private RecyclerView recyclerView;
     private SoruFotograflariRecyclerViewAdapter adapter;
@@ -119,7 +114,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                     dX = dx;
-                    dy = dY;
+                    dY = dy;
             }
         });
     }
@@ -148,6 +143,13 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
+    @Override
+    public void onOnayDialogClose(Boolean isOk) {
+        if(isOk)
+        deleteFotograflar();
+    }
+
+
     private class ActionCallback implements ActionMode.Callback {
         private Boolean  isDismiss=false;
         @Override
@@ -166,8 +168,8 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
             switch (item.getItemId()) {
                 case R.id.deleteItem:
-                    deleteFotograflar();
-                    mode.finish();
+                    openConfirmDialog();
+                    //mode.finish();
                     return true;
                 case R.id.chooseAllItem:
                     toggleAllSelectedItems(item);
@@ -188,16 +190,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
 
     }
 
-    private void deleteFotograflar() {
-        List<Integer> seciliFotografIdleri =adapter.getSeciliFotograflar().keySet().stream().collect(Collectors.toList());
-        soruDatabase.DeleteSoruFotograflari(seciliFotografIdleri);
 
-        refreshFotograflar();
-        adapter.setSoruVeCevapFotograflari(soruVeFotograflar);
-        adapter.notifyDataSetChanged();
-
-
-    }
 
     private void toggleAllSelectedItems(MenuItem item) {
         item.setChecked(!item.isChecked());
@@ -224,6 +217,20 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari(tesisKoduId).stream()
                 .collect(Collectors.groupingBy(FotografDto::getSoruNo));
     }
+    private void deleteFotograflar() {
+        List<Integer> seciliFotografIdleri =adapter.getSeciliFotograflar().keySet().stream().collect(Collectors.toList());
+        soruDatabase.DeleteSoruFotograflari(seciliFotografIdleri);
+        refreshFotograflar();
+        adapter.setSoruVeCevapFotograflari(soruVeFotograflar);
+        adapter.notifyDataSetChanged();
+        actionMode.finish();
 
+    }
+
+
+    private void openConfirmDialog(){
+        FragmentOnayDialog onayDialog = new FragmentOnayDialog();
+        onayDialog.show(getSupportFragmentManager(),"silme dialog");
+    }
 
 }
