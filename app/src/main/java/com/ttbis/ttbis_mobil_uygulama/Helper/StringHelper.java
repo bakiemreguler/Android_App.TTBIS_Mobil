@@ -313,10 +313,6 @@ public class StringHelper {
             }
     }
 
-
-
-
-
     public static List<Pair<String,Boolean>> KapasiteStringListGetir(List<Pair<TesisKapasite,Boolean>> kapasiteListesi, Context context){
         try{
             KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);

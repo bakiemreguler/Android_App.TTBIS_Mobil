@@ -468,7 +468,7 @@ public class ActivitySiniflandirma extends ActivityBase {
                 gridView.setLayoutParams(new GridView.LayoutParams(paramsGridView));
                 gridView.setNumColumns(GridView.AUTO_FIT);
                 gridView.setColumnWidth(100);
-                gridView.setHorizontalSpacing(30);
+                gridView.setHorizontalSpacing(0);
                 gridView.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
                 if(cevapBilgisi != null)
                     gridView.setTag(cevapBilgisi.getCevapDegeri());
