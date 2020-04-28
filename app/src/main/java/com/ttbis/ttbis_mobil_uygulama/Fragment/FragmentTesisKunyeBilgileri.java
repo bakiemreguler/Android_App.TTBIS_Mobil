@@ -965,7 +965,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     public void OzellikListele(){
 
-        try{
+        /*try{
             List<TesisOzellik> ozellikListesi = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
             if(ozellikListesi != null){
                 if(listOzellikBilgileriHeader == null){
@@ -980,7 +980,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
+        }*/
 
     }
 
@@ -1035,30 +1035,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                 @Override
                 public void onClick(View view) {
 
-                    KodAlanlari secilenTur = (KodAlanlari)spnOzellikTur.getSelectedItem();
-                    KodAlanlari secilenAltTur = (KodAlanlari)spnOzellikAltTur.getSelectedItem();
-                    KodAlanlari secilenSinif = (KodAlanlari)spnOzellikSinif.getSelectedItem();
 
-                    TesisOzellik tesisOzellik = new TesisOzellik();
-
-                    tesisOzellik.setTurId(secilenTur.getKodAlanlariId());
-
-                    if(secilenAltTur != null)
-                        tesisOzellik.setAltTurId(secilenAltTur.getKodAlanlariId());
-                    if(secilenSinif != null)
-                        tesisOzellik.setSinifId(secilenSinif.getKodAlanlariId());
-
-                    tesisOzellik.setTesisId(tesisBilgisi.getTesisId());
-                    tesisOzellik.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
-
-                    if(tesisDatabase.TesisOzellikEkle(tesisOzellik)){
-                        OzellikListele();
-                        OzellikYazisiniAta();
-                        dialogYeniOzellikEkle.dismiss();
-                    }
-                    else{
-                        GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), getActivity());
-                    }
 
                 }
             });
@@ -1091,7 +1068,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     public void BelgeSahibiListele(){
 
-        try{
+        /*try{
             List<TesisBelgeSahibi> belgeSahibiListesi = tesisDatabase.GetBelgeSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
             if(belgeSahibiListesi != null){
                 if(listBelgeSahipleriHeader == null){
@@ -1106,7 +1083,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
+        }*/
 
     }
 
@@ -1140,15 +1117,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
                         tesisBelgeSahibi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
 
-                        if(tesisDatabase.TesisBelgeSahibiEkle(tesisBelgeSahibi)){
-                            BelgeSahibiListele();
-                            BelgeSahibiYazisiniAta();
-                            GeneralHelper.HideKeyboard(getActivity());
-                            dialogYeniBelgeSahibiEkle.dismiss();
-                        }
-                        else{
-                            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), getActivity());
-                        }
+
                     }
 
                 }
@@ -1223,7 +1192,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     public void MalSahibiListele(){
 
-        try{
+        /*try{
             List<TesisMalSahibi> malSahibiListesi = tesisDatabase.GetMalSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
             if(malSahibiListesi != null){
                 if(listMalSahipleriHeader == null){
@@ -1238,7 +1207,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
+        }*/
 
     }
 
@@ -1262,7 +1231,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                         tesisMalSahibi.setMalSahibiAdi(edtMalSahibi.getText().toString());
                         tesisMalSahibi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
 
-                        if(tesisDatabase.TesisMalSahibiEkle(tesisMalSahibi)){
+                        /*if(tesisDatabase.TesisMalSahibiEkle(tesisMalSahibi)){
                             MalSahibiListele();
                             MalSahibiYazisiniAta();
                             GeneralHelper.HideKeyboard(getActivity());
@@ -1270,7 +1239,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                         }
                         else{
                             GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), getActivity());
-                        }
+                        }*/
                     }
 
                 }
@@ -1333,7 +1302,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
 
     public void RuhsatBilgisiListele(){
 
-        try{
+        /*try{
             List<TesisRuhsatBilgileri> ruhsatBilgileri = tesisDatabase.GetRuhsatBilgileriListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
             if(ruhsatBilgileri != null){
                 if(listRuhsatBilgileriHeader == null){
@@ -1348,7 +1317,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
-        }
+        }*/
 
     }
 
@@ -1376,7 +1345,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                         tesisRuhsatBilgileri.setParsel(edtParsel.getText().toString());
                         tesisRuhsatBilgileri.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
 
-                        if(tesisDatabase.TesisRuhsatBilgileriEkle(tesisRuhsatBilgileri)){
+                        /*if(tesisDatabase.TesisRuhsatBilgileriEkle(tesisRuhsatBilgileri)){
                             RuhsatBilgisiListele();
                             RuhsatBilgisiYazisiniAta();
                             GeneralHelper.HideKeyboard(getActivity());
@@ -1384,7 +1353,7 @@ public class FragmentTesisKunyeBilgileri extends Fragment {
                         }
                         else{
                             GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), getActivity());
-                        }
+                        }*/
                     }
 
                 }

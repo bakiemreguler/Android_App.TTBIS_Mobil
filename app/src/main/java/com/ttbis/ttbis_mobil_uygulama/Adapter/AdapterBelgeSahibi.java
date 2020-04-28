@@ -2,129 +2,224 @@ package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetayYeni;
+import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
-import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
-import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
-import org.apache.commons.text.WordUtils;
-
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-/**
- * Belge Sahiplerini Listelemek İçin Kullanılan Adaptör Sınıfıdır.
- */
-
-public class AdapterBelgeSahibi extends ArrayAdapter<TesisBelgeSahibi> {
-
-    //region Tanımlamalar
+public class AdapterBelgeSahibi extends RecyclerView.Adapter<AdapterBelgeSahibi.MyViewHolder> {
 
     Activity context;
-    List<TesisBelgeSahibi> belgeSahibiListesi;
-
-    TextView txtBelgeSahibiAdi;
-    TextView txtBelgeSahibiTcVkn;
-    TextView txtBelgeSahibiVergiDairesi;
-    ImageView imgSil;
+    public List<TesisBelgeSahibi> belgeSahibiListesi;
 
     View rowView;
     LayoutInflater inflater;
 
-    TesisDatabase tesisDatabase;
-
-    //endregion
+    private static final int TYPE_HEADER = 0;
+    private static final int TYPE_ITEM = 1;
 
     public AdapterBelgeSahibi(Activity context, List<TesisBelgeSahibi> belgeSahibiListesi) {
 
-        super(context, R.layout.list_layout_belge_sahibi, belgeSahibiListesi);
+        inflater = LayoutInflater.from(context);
+        this.context = context;
+        this.belgeSahibiListesi = new ArrayList<>();
 
-        this.context=context;
-        this.belgeSahibiListesi = belgeSahibiListesi;
+        this.belgeSahibiListesi.add(new TesisBelgeSahibi());
+        this.belgeSahibiListesi.addAll(belgeSahibiListesi);
+    }
 
-        tesisDatabase = new TesisDatabase(context);
+    @Override
+    public void onBindViewHolder(MyViewHolder holder, int position) {
+        TesisBelgeSahibi belgeSahibi = belgeSahibiListesi.get(position);
+
+        if(holder.getItemViewType() == TYPE_ITEM)
+            holder.setData(belgeSahibi, position, holder);
+        else
+            holder.setDataHeader(holder);
+
+        holder.setIsRecyclable(false);
+    }
+
+    @Override
+    public int getItemCount() {
+        return belgeSahibiListesi.size();
+    }
+
+    @Override
+    public int getItemViewType(int position) {
+        if (position == 0)
+            return TYPE_HEADER;
+
+        return TYPE_ITEM;
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return belgeSahibiListesi.get(position).getTesisBelgeSahibiId();
+    }
+
+    @Override
+    public MyViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+
+        if (viewType == TYPE_ITEM) {
+            View view = inflater.inflate(R.layout.list_layout_belge_sahibi, parent, false);
+            MyViewHolder holder = new MyViewHolder(view);
+            return holder;
+        } else {
+            View view = inflater.inflate(R.layout.list_layout_belge_sahibi_header, parent, false);
+            MyViewHolder holder = new MyViewHolder(view);
+            return holder;
+        }
 
     }
 
-    public void InitializeComponents(){
-        inflater = context.getLayoutInflater();
-        rowView = inflater.inflate(R.layout.list_layout_belge_sahibi, null, true);
+    public class MyViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
-        txtBelgeSahibiAdi = (TextView) rowView.findViewById(R.id.txtBelgeSahibiAdi);
-        txtBelgeSahibiTcVkn = (TextView) rowView.findViewById(R.id.txtBelgeSahibiTcVkn);
-        txtBelgeSahibiVergiDairesi = (TextView) rowView.findViewById(R.id.txtBelgeSahibiVergiDairesi);
-        imgSil = (ImageView) rowView.findViewById(R.id.imgBelgeSahibiSil);
-    }
+        View rowView;
+        EditText edtBelgeSahibiAdi;
+        EditText edtBelgeSahibiTcVkn;
+        EditText edtBelgeSahibiVergiDairesi;
+        ImageView imgBelgeSahibiSil;
 
-    public void BelgeSahibiAdiDoldur(TesisBelgeSahibi belgeSahibi){
-        if(StringHelper.IsStringValid(belgeSahibi.getBelgeSahibiAdi())){
-            txtBelgeSahibiAdi.setText(WordUtils.capitalizeFully(belgeSahibi.getBelgeSahibiAdi()));
+        public MyViewHolder(View itemView) {
+
+            super(itemView);
+
+            rowView = itemView;
+            edtBelgeSahibiAdi = rowView.findViewById(R.id.edtBelgeSahibiAdi);
+            edtBelgeSahibiTcVkn = rowView.findViewById(R.id.edtBelgeSahibiTcVkn);
+            edtBelgeSahibiVergiDairesi = rowView.findViewById(R.id.edtBelgeSahibiVergiDairesi);
+            imgBelgeSahibiSil = rowView.findViewById(R.id.imgBelgeSahibiSil);
+
         }
-        else{
-            txtBelgeSahibiAdi.setText("-");
-        }
-    }
 
-    public void BelgeSahibiKimlikBilgisiDoldur(TesisBelgeSahibi belgeSahibi){
-        if(StringHelper.IsStringValid(belgeSahibi.getBelgeSahibiVkn())){
-            txtBelgeSahibiTcVkn.setText(WordUtils.capitalizeFully(belgeSahibi.getBelgeSahibiVkn()));
-        }
-        else if(StringHelper.IsStringValid(belgeSahibi.getBelgeSahibiTc())){
-            txtBelgeSahibiTcVkn.setText(WordUtils.capitalizeFully(belgeSahibi.getBelgeSahibiTc()));
-        }
-        else{
-            txtBelgeSahibiTcVkn.setText("-");
-        }
-    }
+        public void setData(TesisBelgeSahibi belgeSahibi, int position, MyViewHolder holder) {
 
-    public void BelgeSahibiVergiDairesiDoldur(TesisBelgeSahibi belgeSahibi){
-        if(StringHelper.IsStringValid(belgeSahibi.getVergiDairesi())){
-            txtBelgeSahibiVergiDairesi.setText(WordUtils.capitalizeFully(belgeSahibi.getVergiDairesi()));
-        }
-        else{
-            txtBelgeSahibiVergiDairesi.setText("-");
-        }
-    }
+            if(StringHelper.IsStringValid(belgeSahibi.getBelgeSahibiAdi()))
+                edtBelgeSahibiAdi.setText(belgeSahibi.getBelgeSahibiAdi());
 
-    @SuppressLint("ViewHolder")
-    public View getView(int position, View view, ViewGroup parent) {
+            if(StringHelper.IsStringValid(belgeSahibi.getBelgeSahibiTc()))
+                edtBelgeSahibiTcVkn.setText(belgeSahibi.getBelgeSahibiTc());
+            else if(StringHelper.IsStringValid(belgeSahibi.getBelgeSahibiVkn()))
+                edtBelgeSahibiTcVkn.setText(belgeSahibi.getBelgeSahibiVkn());
 
-        try{
-            InitializeComponents();
+            if(StringHelper.IsStringValid(belgeSahibi.getVergiDairesi()))
+                edtBelgeSahibiVergiDairesi.setText(belgeSahibi.getVergiDairesi());
 
-            TesisBelgeSahibi belgeSahibi = belgeSahibiListesi.get(position);
+            edtBelgeSahibiAdi.addTextChangedListener(new TextWatcher() {
 
-            BelgeSahibiAdiDoldur(belgeSahibi);
-            BelgeSahibiKimlikBilgisiDoldur(belgeSahibi);
-            BelgeSahibiVergiDairesiDoldur(belgeSahibi);
-
-            //region Belge Sahibi Sil Butonu
-
-            imgSil.setOnClickListener(new View.OnClickListener() {
                 @Override
-                public void onClick(View view) {
-                    /*tesisDatabase.TesisBelgeSahibiSil(belgeSahibi);
-                    belgeSahibiListesi.remove(position);
-                    notifyDataSetChanged();*/
+                public void afterTextChanged(Editable s) {}
+
+                @Override
+                public void beforeTextChanged(CharSequence s, int start,
+                                              int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start,int before, int count) {
+                    belgeSahibi.setBelgeSahibiAdi(s.toString());
+                    ActivityTesisDetayYeni activityTesisDetay = (ActivityTesisDetayYeni) context;
+                    activityTesisDetay.UygulamadaBelgeSahibiGuncelle(belgeSahibi);
                 }
             });
 
-            //endregion
+            edtBelgeSahibiTcVkn.addTextChangedListener(new TextWatcher() {
 
-            return rowView;
+                @Override
+                public void afterTextChanged(Editable s) {}
+
+                @Override
+                public void beforeTextChanged(CharSequence s, int start,
+                                              int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start,int before, int count) {
+
+                    if(s.toString().length() == 10 || s.toString().length() == 11){
+                        if(s.toString().length() == 10){
+                            belgeSahibi.setBelgeSahibiVkn(s.toString());
+                        }
+                        else if(s.toString().length() == 11){
+                            belgeSahibi.setBelgeSahibiTc(s.toString());
+                        }
+
+                        ActivityTesisDetayYeni activityTesisDetay = (ActivityTesisDetayYeni) context;
+                        activityTesisDetay.UygulamadaBelgeSahibiGuncelle(belgeSahibi);
+                    }
+
+                }
+            });
+
+            edtBelgeSahibiVergiDairesi.addTextChangedListener(new TextWatcher() {
+
+                @Override
+                public void afterTextChanged(Editable s) {}
+
+                @Override
+                public void beforeTextChanged(CharSequence s, int start,
+                                              int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start,int before, int count) {
+                    belgeSahibi.setVergiDairesi(s.toString());
+                    ActivityTesisDetayYeni activityTesisDetay = (ActivityTesisDetayYeni) context;
+                    activityTesisDetay.UygulamadaBelgeSahibiGuncelle(belgeSahibi);
+                }
+            });
+
+            imgBelgeSahibiSil.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    ActivityTesisDetayYeni activityTesisDetay = (ActivityTesisDetayYeni) context;
+                    activityTesisDetay.UygulamadaBelgeSahibiSil(belgeSahibi, AdapterBelgeSahibi.this, belgeSahibiListesi);
+                }
+            });
+
         }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
+
+        public void setDataHeader(MyViewHolder holder) {
+
+            ImageView imgYeniBelgeSahibiEkle = holder.itemView.findViewById(R.id.imgYeniBelgeSahibiEkle);
+            imgYeniBelgeSahibiEkle.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    ActivityTesisDetayYeni activityTesisDetayYeni = (ActivityTesisDetayYeni) context;
+                    activityTesisDetayYeni.UygulamadaBelgeSahibiEkle(AdapterBelgeSahibi.this, belgeSahibiListesi);
+                }
+            });
+
         }
+
+        @Override
+        public void onClick(View v) { }
 
     }
 

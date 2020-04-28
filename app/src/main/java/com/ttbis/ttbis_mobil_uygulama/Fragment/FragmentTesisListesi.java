@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetay;
 import com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetayYeni;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterTesisListesi;
@@ -45,7 +46,7 @@ public class FragmentTesisListesi extends Fragment {
                 public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
 
                     GorevDTO selectedGorev = (GorevDTO) listTesisler.getItemAtPosition(i);
-                    Intent intent = new Intent(getActivity().getApplicationContext(), ActivityTesisDetay.class);
+                    Intent intent = new Intent(getActivity().getApplicationContext(), ActivityTesisDetayYeni.class);
                     intent.putExtra("tesisKoduId", selectedGorev.TesisKoduId);
                     intent.putExtra("tesisId", selectedGorev.TesisId);
                     startActivity(intent);

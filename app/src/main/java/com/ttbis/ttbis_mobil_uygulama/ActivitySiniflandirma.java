@@ -127,8 +127,6 @@ public class ActivitySiniflandirma extends ActivityBase {
     public FormBilgileri formBilgileri;
     List<KategoriDTO> kategoriListesi = new ArrayList<>();
 
-    Button linkKunyeBilgileri;
-
     Uri uploadPhotoUri = null;
     SoruDTO aktifSoru = null;
 
@@ -141,7 +139,6 @@ public class ActivitySiniflandirma extends ActivityBase {
     TextView txtFiltreTesisAdi;
     TextView txtFiltreTesisBelgeNo;
     TextView txtFiltreTesisOzellik;
-    TextView txtFiltrePuanAciklama;
     LinearLayout layoutFiltreTesisOzellikYildiz;
 
     int aciklamasiAktifOlanPosition = 0;
@@ -165,7 +162,6 @@ public class ActivitySiniflandirma extends ActivityBase {
             InitializeComponents();
             InitializeListSorular();
             InitializeSoruArama();
-            InitializeFiltreButtons();
         }
 
         @Override
@@ -364,21 +360,6 @@ public class ActivitySiniflandirma extends ActivityBase {
             }*/
 
         }
-
-        txtFiltrePuanAciklama.setText(Html.fromHtml("1 Yıldız İçin <b>100</b>, 2 Yıldız İçin <b>200</b>, 3 Yıldız İçin <b>300</b>, 4 Yıldız İçin <b>400</b>, 5 Yıldız İçin <b>500</b> Minimum Puan Gereklidir."));
-    }
-
-    private void InitializeFiltreButtons() {
-
-        linkKunyeBilgileri.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(ActivitySiniflandirma.this, ActivityTesisDetay.class);
-                intent.putExtra("tesisId", tesisBilgisi.getTesisId());
-                startActivity(intent);
-            }
-        });
-
     }
 
     private void InitializeSoruArama() {
@@ -884,13 +865,11 @@ public class ActivitySiniflandirma extends ActivityBase {
         txtFiltreAnlikAlinanPuan = findViewById(R.id.txtFiltreAnlikAlinanPuan);
         txtFiltreCevaplananToplamSoruSayisi = findViewById(R.id.txtFiltreCevaplananToplamSoruSayisi);
         txtFiltreTesisOzellik = findViewById(R.id.txtFiltreTesisOzellik);
-        txtFiltrePuanAciklama = findViewById(R.id.txtFiltrePuanAciklama);
         layoutFiltreTesisOzellikYildiz = findViewById(R.id.layoutFiltreTesisOzellikYildiz);
         kodAlanlariDatabase = new KodAlanlariDatabase(getApplicationContext());
         soruDatabase = new SoruDatabase(getApplicationContext());
         tesisDatabase = new TesisDatabase(getApplicationContext());
         formDatabase = new FormDatabase(getApplicationContext());
-        linkKunyeBilgileri = findViewById(R.id.linkKunyeBilgileri);
 
         arkaPlanLayoutRelative.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1085,6 +1064,33 @@ public class ActivitySiniflandirma extends ActivityBase {
     public void FotograflaraGit(View view) {
         Intent intent = new Intent(ActivitySiniflandirma.this, ActivitySoruFotograflari.class);
         intent.putExtra("tesisKoduId", tesisKoduBilgisi.getTesisKoduId());
+        startActivity(intent);
+    }
+
+    public void KapasiteyeGit(View view) {
+        Intent intent = new Intent(ActivitySiniflandirma.this, ActivitySiniflandirmaOzeti.class);
+        intent.putExtra("tesisKoduId", tesisKoduBilgisi.getTesisKoduId());
+        intent.putExtra("tesisId", tesisBilgisi.getTesisId());
+        intent.putExtra("baslangic", 3);
+        startActivity(intent);
+    }
+
+    public void TesislereGit(View view) {
+        startActivity(new Intent(ActivitySiniflandirma.this, ActivityMainNavigator.class));
+    }
+
+    public void DosyayaGit(View view) {
+        Intent intent = new Intent(ActivitySiniflandirma.this, ActivityTesisDetayYeni.class);
+        intent.putExtra("tesisKoduId", tesisKoduBilgisi.getTesisKoduId());
+        intent.putExtra("tesisId", tesisBilgisi.getTesisId());
+        intent.putExtra("baslangic", 3);
+        startActivity(intent);
+    }
+
+    public void KunyeyeGit(View view) {
+        Intent intent = new Intent(ActivitySiniflandirma.this, ActivityTesisDetayYeni.class);
+        intent.putExtra("tesisKoduId", tesisKoduBilgisi.getTesisKoduId());
+        intent.putExtra("tesisId", tesisBilgisi.getTesisId());
         startActivity(intent);
     }
 

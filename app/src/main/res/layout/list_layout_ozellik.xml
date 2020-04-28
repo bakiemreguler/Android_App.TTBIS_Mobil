@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="horizontal" >
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingTop="5dp"
+    android:paddingBottom="5dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,14 +21,12 @@
             android:paddingLeft="5dp"
             android:paddingRight="5dp">
 
-            <TextView
-                android:id="@+id/txtOzellikTur"
-                android:layout_width="wrap_content"
+            <Spinner
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text=""
-                android:textColor="@color/colorBlack"
-                android:textSize="@dimen/text_small"
-                />
+                android:background="@drawable/spinner_active"
+                android:id="@+id/spnOzellikTur"/>
+
         </LinearLayout>
 
         <LinearLayout
@@ -38,15 +38,12 @@
             android:paddingLeft="5dp"
             android:paddingRight="5dp">
 
-            <TextView
-                android:id="@+id/txtOzellikAltTur"
-                android:layout_width="wrap_content"
+            <Spinner
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text=""
-                android:textStyle="bold"
-                android:textColor="@color/colorBlack"
-                android:textSize="@dimen/text_small"
-                />
+                android:background="@drawable/spinner_active"
+                android:id="@+id/spnOzellikAltTur"/>
+
         </LinearLayout>
 
         <LinearLayout
@@ -58,14 +55,12 @@
             android:paddingLeft="5dp"
             android:paddingRight="5dp">
 
-            <TextView
-                android:id="@+id/txtOzellikSinif"
-                android:layout_width="wrap_content"
+            <Spinner
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text=""
-                android:textColor="@color/colorBlack"
-                android:textSize="@dimen/text_small"
-                />
+                android:background="@drawable/spinner_active"
+                android:id="@+id/spnOzellikSinif"/>
+
         </LinearLayout>
 
         <LinearLayout

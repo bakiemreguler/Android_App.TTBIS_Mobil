@@ -69,12 +69,12 @@ public class ActivityMainNavigator extends AppCompatActivity implements Navigati
         txtAdSoyad = headerView.findViewById(R.id.txtAdSoyad);
         txtUnvan = headerView.findViewById(R.id.txtUnvan);
 
-        //txtAdSoyad.setText(SessionUser.kullaniciBilgisi.getAd() + " " + SessionUser.kullaniciBilgisi.getSoyad().toUpperCase());
-        //txtUnvan.setText(kodAlanlariDatabase.GetKodAlanlariById(SessionUser.kullaniciBilgisi.getUnvanId()).getKodAlanlariAd());
+        txtAdSoyad.setText(SessionUser.kullaniciBilgisi.getAd() + " " + SessionUser.kullaniciBilgisi.getSoyad().toUpperCase());
+        txtUnvan.setText(kodAlanlariDatabase.GetKodAlanlariById(SessionUser.kullaniciBilgisi.getUnvanId()).getKodAlanlariAd());
 
-        Fragment fragmentToOpen = new Fragment();
+        Fragment fragmentToOpen = new FragmentTesisListesi();
         FragmentManager fragmentManager = getSupportFragmentManager();
-        fragmentToOpen = new FragmentAnasayfa();
+        fragmentToOpen = new FragmentTesisListesi();
         fragmentToOpen.setEnterTransition(new Slide(Gravity.RIGHT));
         fragmentToOpen.setExitTransition(new Slide(Gravity.LEFT));
 
@@ -112,10 +112,7 @@ public class ActivityMainNavigator extends AppCompatActivity implements Navigati
         Fragment fragmentToOpen = new Fragment();
         FragmentManager fragmentManager = getSupportFragmentManager();
 
-        if (id == R.id.nav_anasayfa) {
-            fragmentToOpen = new FragmentAnasayfa();
-        }
-        else if (id == R.id.nav_tesisler) {
+        if (id == R.id.nav_tesisler) {
             fragmentToOpen = new FragmentTesisListesi();
         }
         else if (id == R.id.nav_yardim) {

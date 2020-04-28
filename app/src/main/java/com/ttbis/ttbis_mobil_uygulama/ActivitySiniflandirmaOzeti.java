@@ -64,6 +64,15 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
 
         getSupportActionBar().setTitle("Sınıflandırma Özeti | Örnek Otel (1058)");
 
+        if(getIntent().getIntExtra("baslangic", 0) == 3){
+            viewPager.post(new Runnable() {
+                @Override
+                public void run() {
+                    viewPager.setCurrentItem(2);
+                }
+            });
+        }
+
     }
 
     private void InitializeComponents() {

@@ -59,7 +59,14 @@ public class AdapterTesisListesi extends ArrayAdapter<GorevDTO> {
             GorevDTO gorevDTO = gorevDTOListesi.get(position);
 
             txtBelgeNo.setText(gorevDTO.BelgeNo);
-            txtTesisKodu.setText(gorevDTO.TesisKodu);
+
+            if(gorevDTO.TesisKodu.length() == 9){
+                txtTesisKodu.setText(gorevDTO.TesisKodu.substring(0,3) + " " + gorevDTO.TesisKodu.substring(3,6) + " " + gorevDTO.TesisKodu.substring(6,9));
+            }
+            else{
+                txtTesisKodu.setText(gorevDTO.TesisKodu);
+            }
+
             txtTesisAdi.setText(WordUtils.capitalizeFully(gorevDTO.TesisAdi));
             txtTurSinif.setText(WordUtils.capitalizeFully(gorevDTO.TurSinif));
 
