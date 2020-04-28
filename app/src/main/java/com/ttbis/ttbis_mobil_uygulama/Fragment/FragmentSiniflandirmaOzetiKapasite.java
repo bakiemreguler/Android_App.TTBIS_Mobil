@@ -19,13 +19,13 @@ import androidx.fragment.app.Fragment;
 
 import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirmaOzeti;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -68,28 +68,43 @@ public class FragmentSiniflandirmaOzetiKapasite extends Fragment {
 
 
 
-        List<Pair<TesisKapasite,Boolean>> uygulamaKapasiteveFarkListesi = new ArrayList<Pair<TesisKapasite, Boolean>>();
-        uygulamadakiKapasiteler.forEach(t->{
-            TesisKapasite fark =   belgedekiKapasiteler.stream().filter(x->x.equals(t)).findFirst().orElse(null);
+        List<Pair<TesisKapasite,Boolean>> belgeKapasiteveFarkListesi =KapasitedekiFarklariIsaretle(belgedekiKapasiteler,uygulamadakiKapasiteler);
+        List<Pair<TesisKapasite,Boolean>> uygulamaKapasiteveFarkListesi = KapasitedekiFarklariIsaretle(uygulamadakiKapasiteler,belgedekiKapasiteler);
+
+
+        List<Pair<String, Boolean>> belgeStringList =  StringHelper.KapasiteStringListGetir(belgeKapasiteveFarkListesi,getContext());
+        List<Pair<String, Boolean>> uygulamaStringList =  StringHelper.KapasiteStringListGetir(uygulamaKapasiteveFarkListesi,getContext());
+
+        SpannableString[] belgeString = IsaretliStringSpanStringeCevir(belgeStringList);
+        SpannableString[] uygulamaString = IsaretliStringSpanStringeCevir(uygulamaStringList);
+
+
+        tvBelgeKapasite.setText(TextUtils.concat(belgeString));
+        tvUygulamaKapasite.setText(TextUtils.concat(uygulamaString));
+
+    }
+
+
+    private List<Pair<TesisKapasite, Boolean>> KapasitedekiFarklariIsaretle(List<TesisKapasite> kaynak, List<TesisKapasite> hedef){
+        List<Pair<TesisKapasite,Boolean>> isaretliListe = new ArrayList<Pair<TesisKapasite, Boolean>>();
+        kaynak.forEach(t->{
+            TesisKapasite fark =   hedef.stream().filter(x->x.equals(t)).findFirst().orElse(null);
             if(fark!=null){
-                uygulamaKapasiteveFarkListesi.add(new Pair<>(t,false));
+                isaretliListe.add(new Pair<>(t,false));
             }
             else {
-                uygulamaKapasiteveFarkListesi.add(new Pair<>(t,true));
+                isaretliListe.add(new Pair<>(t,true));
             }
 
 
         });
-        String belgeString =  StringHelper.KapasiteYazisiGetir(belgedekiKapasiteler,getContext());
+        return isaretliListe;
+    }
 
-        List<Pair<String, Boolean>> uygulamaStringList =  StringHelper.KapasiteStringListGetir(uygulamaKapasiteveFarkListesi,getContext());
-        SpannableString[] uygulamaString = new SpannableString[uygulamaStringList.size()];
-
-
-
+    private SpannableString[] IsaretliStringSpanStringeCevir(List<Pair<String,Boolean>> liste){
+        SpannableString[] sonuc = new SpannableString[liste.size()];
         int i = 0;
-
-        for (Iterator<Pair<String,Boolean>> it = uygulamaStringList.iterator(); it.hasNext(); i++) {
+        for (Iterator<Pair<String,Boolean>> it = liste.iterator(); it.hasNext(); i++) {
             Pair<String,Boolean> item = it.next();
             SpannableString kapasite = new SpannableString(item.first+",");
 
@@ -98,20 +113,10 @@ public class FragmentSiniflandirmaOzetiKapasite extends Fragment {
                 BackgroundColorSpan fcsYellow = new BackgroundColorSpan(Color.YELLOW);
                 kapasite.setSpan(fcsYellow,0,item.first.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
-            uygulamaString[i]=(kapasite);
+            sonuc[i]=(kapasite);
 
         }
-
-
-
-
-        tvBelgeKapasite.setText(belgeString);
-
-        tvUygulamaKapasite.setText(TextUtils.concat(uygulamaString));
-
+        return sonuc;
     }
-
-
-
 
 }

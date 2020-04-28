@@ -74,7 +74,7 @@ public interface SoruDao {
     List<CevapFotografIliski> GetFotografByCevapId(int cevapId);
 
     @Transaction
-    @Query("SELECT s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId WHERE c.TesisKoduId =:tesisKoduId")
+    @Query("SELECT s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId WHERE c.TesisKoduId =:tesisKoduId order by lower(soruNo) asc" )
     List<FotografDto> GetSorularFotograflari(int tesisKoduId);
 
     @Query("delete from CevapFotografIliski  where CevapFotografIliskiId in (:cevapFotografIdList)")
