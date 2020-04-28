@@ -74,11 +74,6 @@ public class ItemFotografRecyclerViewAdapter extends RecyclerView.Adapter<ItemFo
         String imagePath =  context.getFilesDir()+File.separator+Enums.FOTOGRAF_FILE_PATH+ File.separator+fotografDto.getFotografYolu();
         Bitmap bmImg = GeneralHelper.getImageBitmap(imagePath);
         holder.imageViewFotograf.setImageBitmap(bmImg);
-
-
-
-
-
         holder.relativeLayoutFotograf.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

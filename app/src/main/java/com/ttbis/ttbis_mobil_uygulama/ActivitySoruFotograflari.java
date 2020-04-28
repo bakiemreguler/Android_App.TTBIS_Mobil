@@ -2,12 +2,17 @@ package com.ttbis.ttbis_mobil_uygulama;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.ActionMode;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.ContextWrapper;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
@@ -35,8 +40,8 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
     ActionCallback actionCallback;
     private int dX;
     private int dY;
-    private boolean isDeleteMode;
     private Map<Integer, List<FotografDto>> soruVeFotograflar;
+
     private SoruDatabase soruDatabase;
     public int tesisKoduId = 0;
 
@@ -44,29 +49,22 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         return adapter;
     }
 
-
-
-
-    public boolean isDeleteMode(){
-        return isDeleteMode;
-    }
-    public void setDeleteMode(boolean bool){
-        this.isDeleteMode = bool;
-    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_soru_fotograflari);
-
         tesisKoduId = getIntent().getIntExtra("tesisKoduId", 0);
 
-        this.actionCallback = new ActionCallback();
-        this.soruDatabase = new SoruDatabase(getApplicationContext());
         ActionBar actionBar = getSupportActionBar();
         actionBar.setTitle("Fotoğraflar");
+
+
+        this.actionCallback = new ActionCallback();
+        this.soruDatabase = new SoruDatabase(ActivitySoruFotograflari.this);
         setUpRecyclerView();
         populateRecyclerView();
     }
+
 
     //setup recycler view
     private void setUpRecyclerView() {
@@ -109,7 +107,6 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
             }
             @Override
             public void onLongPress(View view, FotografDto fotografDto, int cevapFotografId,int parentPosition) {
-                setDeleteMode(true);
                 toggleActionBar(fotografDto,cevapFotografId,parentPosition);
             }
         });
@@ -152,6 +149,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
     }
 
     private class ActionCallback implements ActionMode.Callback {
+        private Boolean  isDismiss=false;
         @Override
         public boolean onCreateActionMode(ActionMode mode, Menu menu) {
 
@@ -181,6 +179,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
 
 
 
+
         @Override
         public void onDestroyActionMode(ActionMode mode) {
             adapter.clearSelection();
@@ -190,12 +189,14 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
     }
 
     private void deleteFotograflar() {
-        Map<Integer, FotografDto> seciliFotograflar = adapter.getSeciliFotograflar();
-        List<Integer> seciliFotografIdleri = seciliFotograflar.keySet().stream().collect(Collectors.toList());
-        this.soruDatabase.DeleteSoruFotograflari(seciliFotografIdleri);
-        this.refreshFotograflar();
-        this.adapter.setSoruVeCevapFotograflari(this.soruVeFotograflar);
-        this.adapter.notifyDataSetChanged();
+        List<Integer> seciliFotografIdleri =adapter.getSeciliFotograflar().keySet().stream().collect(Collectors.toList());
+        soruDatabase.DeleteSoruFotograflari(seciliFotografIdleri);
+
+        refreshFotograflar();
+        adapter.setSoruVeCevapFotograflari(soruVeFotograflar);
+        adapter.notifyDataSetChanged();
+
+
     }
 
     private void toggleAllSelectedItems(MenuItem item) {
@@ -219,16 +220,10 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         fullScreenIntent.putExtras(bundle);
         getApplicationContext().startActivity(fullScreenIntent);
     }
-
-
-
-
-
     private void refreshFotograflar(){
         this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari(tesisKoduId).stream()
                 .collect(Collectors.groupingBy(FotografDto::getSoruNo));
     }
-
 
 
 }
