@@ -2,6 +2,9 @@ package com.ttbis.ttbis_mobil_uygulama;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -26,15 +29,19 @@ import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.UserFunctions;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KullaniciDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.LoginSektorTemsilcisi_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.Login_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
+import com.ttbis.ttbis_mobil_uygulama.Services.NotificationService;
 
 import org.apache.http.NameValuePair;
 import org.apache.http.message.BasicNameValuePair;
@@ -60,6 +67,9 @@ public class ActivityLogin extends Activity {
     KullaniciDatabase kullaniciDatabase;
     KodAlanlariDatabase kodAlanlariDatabase;
     Enum girisTipiSecimi;
+
+    JobScheduler jobSchedulerNotificationService;
+    JobInfo jobInfoNotificationService;
 
     //endregion
 
@@ -89,6 +99,22 @@ public class ActivityLogin extends Activity {
         edtLoginSifre.setText("1234");
 
         girisTipiSecimi = Enums.GIRIS_TIPLERI.KONTROLOR;
+
+        InitilizeService_NotificationService();
+
+    }
+
+    public void InitilizeService_NotificationService() {
+
+        ComponentName componentNameNotificationService = new ComponentName(this, NotificationService.class);
+        JobInfo.Builder builderNotificationService = new JobInfo.Builder(Enums.JOB_ID_Notification_Service, componentNameNotificationService);
+
+        builderNotificationService.setPeriodic(900000);
+        builderNotificationService.setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
+        builderNotificationService.setPersisted(true);
+
+        jobInfoNotificationService = builderNotificationService.build();
+        jobSchedulerNotificationService = (JobScheduler) getSystemService(JOB_SCHEDULER_SERVICE);
 
     }
 
@@ -321,6 +347,39 @@ public class ActivityLogin extends Activity {
 
         /*SoruDatabase soruDatabase = new SoruDatabase(getApplicationContext());
         soruDatabase.DeleteAllCevaplar();*/
+
+        /*List<TesisKoduKullaniciIliski> liste = new ArrayList<>();
+
+        TesisKoduKullaniciIliski tesisKoduKullaniciIliski = new TesisKoduKullaniciIliski();
+        TesisKoduKullaniciIliski tesisKoduKullaniciIliski1 = new TesisKoduKullaniciIliski();
+        TesisKoduKullaniciIliski tesisKoduKullaniciIliski2 = new TesisKoduKullaniciIliski();
+
+        tesisKoduKullaniciIliski.setGorevOnayiEvrakId(148523);
+        tesisKoduKullaniciIliski.setKullaniciId(98);
+        tesisKoduKullaniciIliski.setTesisKoduId(19);
+
+        tesisKoduKullaniciIliski1.setGorevOnayiEvrakId(148523);
+        tesisKoduKullaniciIliski1.setKullaniciId(98);
+        tesisKoduKullaniciIliski1.setTesisKoduId(18);
+
+        tesisKoduKullaniciIliski2.setGorevOnayiEvrakId(148523);
+        tesisKoduKullaniciIliski2.setKullaniciId(98);
+        tesisKoduKullaniciIliski2.setTesisKoduId(17);
+
+        liste.add(tesisKoduKullaniciIliski);
+        liste.add(tesisKoduKullaniciIliski1);
+        liste.add(tesisKoduKullaniciIliski2);
+
+        TesisDatabase tesisDatabase = new TesisDatabase(getApplicationContext());
+        tesisDatabase.TesisKoduKullaniciIliskiEkle(liste);*/
+
+        /*int servisBaslat = jobSchedulerNotificationService.schedule(jobInfoNotificationService);
+        if(servisBaslat == 1){
+            //Logla
+        }
+        else{
+            //Logla
+        }*/
 
         if(kodAlanlariDatabase.VerilerMevcutMu())
             startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));

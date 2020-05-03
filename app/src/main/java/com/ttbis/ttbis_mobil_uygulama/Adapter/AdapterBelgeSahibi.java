@@ -165,9 +165,11 @@ public class AdapterBelgeSahibi extends RecyclerView.Adapter<AdapterBelgeSahibi.
                     if(s.toString().length() == 10 || s.toString().length() == 11){
                         if(s.toString().length() == 10){
                             belgeSahibi.setBelgeSahibiVkn(s.toString());
+                            belgeSahibi.setBelgeSahibiTc("");
                         }
                         else if(s.toString().length() == 11){
                             belgeSahibi.setBelgeSahibiTc(s.toString());
+                            belgeSahibi.setBelgeSahibiVkn("");
                         }
 
                         ActivityTesisDetayYeni activityTesisDetay = (ActivityTesisDetayYeni) context;

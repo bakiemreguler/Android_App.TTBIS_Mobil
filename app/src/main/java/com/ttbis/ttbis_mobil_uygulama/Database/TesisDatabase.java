@@ -20,8 +20,10 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelOzellikEklemeSonuc;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TesisDatabase {
@@ -29,12 +31,16 @@ public class TesisDatabase {
     Context context;
     DatabaseContext dbContext;
     TesisDao tesisDao;
+    int aktifKullaniciId = 0;
 
     public TesisDatabase(Context context) {
         this.context = context;
         dbContext = DatabaseHelper.GetDbContext(context);
         tesisDao = dbContext.tesisDao();
+        this.aktifKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
     }
+
+    //region Tesis Tablosu İle Alakalı İşlemler
 
     public boolean TesisEkle(Tesis tesis){
 
@@ -62,84 +68,6 @@ public class TesisDatabase {
 
     }
 
-    public boolean TesisKapasiteEkle(List<TesisKapasite> tesisKapasiteList){
-
-        try{
-            tesisDao.InsertTesisKapasite(tesisKapasiteList);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public int TesisKapasiteEkle(TesisKapasite tesisKapasite){
-
-        try{
-            int eklenenId = (int)tesisDao.InsertTesisKapasite(tesisKapasite);
-            return eklenenId;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return 0;
-        }
-
-    }
-
-    public boolean TesisKapasiteGuncelle(TesisKapasite tesisKapasite){
-
-        try{
-            tesisDao.UpdateTesisKapasite(tesisKapasite);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean TesisKapasiteSil(TesisKapasite data){
-
-        try{
-            tesisDao.DeleteTesisKapasite(data);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean TesisAltIsleticiEkle(List<TesisAltIsletici> tesisAltIsleticiList){
-
-        try{
-            tesisDao.InsertTesisAltIsletici(tesisAltIsleticiList);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean TesisEkOzellikEkle(List<TesisEkOzellik> tesisEkOzellikList){
-
-        try{
-            tesisDao.InsertTesisEkOzellik(tesisEkOzellikList);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
     public Tesis GetTesisBilgisi(int tesisId){
         try{
             Tesis tesis = tesisDao.SelectTesisBilgisi(tesisId);
@@ -151,62 +79,29 @@ public class TesisDatabase {
         }
     }
 
-    public List<GorevDTO> SelectGorevDTOListesi(){
+    //endregion
+
+    //region Tesis Uygulama Verileri Tablosu İle Alakalı İşlemler
+
+    public TesisUygulamaVerileri TesisUygulamaBilgileriEkle(TesisUygulamaVerileri tesisUygulamaVerileri){
+
         try{
-            List<GorevDTO> datas = tesisDao.SelectGorevDTOListesi(SessionUser.kullaniciBilgisi.getKullaniciId());
-
-            for(int i=0; i<datas.size(); i++){
-                List<TesisOzellik> ozellikListesi = GetTesisOzellikListesi(datas.get(i).TesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
-                datas.get(i).TurSinif = StringHelper.TesisOzellikStringAl(ozellikListesi, context);
-            }
-
-            return datas;
+            tesisUygulamaVerileri.setOlusturanKullaniciId(aktifKullaniciId);
+            tesisDao.InsertTesisUygulamaBilgileri(tesisUygulamaVerileri);
+            return TesisUygulamaVerileriGetir(tesisUygulamaVerileri.getTesisId());
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
         }
+
     }
 
-    public List<TesisKapasite> GetKapasiteBilgisi(int tesisId, int degisiklikTurId){
-        try{
-            List<TesisKapasite> datas = tesisDao.SelectTesisKapasite(tesisId, degisiklikTurId);
-            return datas;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
-    }
-
-    public List<TesisKapasite> GetKapasiteBilgisiByKodAlanlariParentId(int tesisId, int parentId){
-        try{
-            List<TesisKapasite> datas = tesisDao.SelectTesisKapasiteByKodAlanlariParentId(tesisId, parentId);
-            return datas;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
-    }
-
-    public List<KapasiteDTO> GetKapasiteDTOByTesisId(int tesisId){
-        try{
-            List<KapasiteDTO> datas = tesisDao.GetKapasiteDtoListesiByTesisId(tesisId);
-            return datas;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
-    }
-
-    //region Tesis Özellik Bilgileri İle İlgili Metotlar
-
-    public boolean TesisOzellikEkle(List<TesisOzellik> tesisOzellikList){
+    public boolean TesisUygulamaBilgileriGuncelle(TesisUygulamaVerileri tesisUygulamaVerileri){
 
         try{
-            tesisDao.InsertTesisOzellik(tesisOzellikList);
+            tesisUygulamaVerileri.setOlusturanKullaniciId(aktifKullaniciId);
+            tesisDao.UpdateTesisUygulamaBilgileri(tesisUygulamaVerileri);
             return true;
         }
         catch (Exception ex){
@@ -216,76 +111,10 @@ public class TesisDatabase {
 
     }
 
-    public int TesisOzellikEkle(TesisOzellik tesisOzellik){
-
+    public TesisUygulamaVerileri TesisUygulamaVerileriGetir(int tesisId){
         try{
-            return (int)tesisDao.InsertTesisOzellik(tesisOzellik);
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return 0;
-        }
-
-    }
-
-    public boolean TesisOzellikGuncelle(TesisOzellik tesisOzellik){
-
-        try{
-            tesisDao.UpdateTesisOzellik(tesisOzellik);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean BelgedekiOzellikBilgileriniGuncelle(List<TesisOzellik> tesisOzellikList, int tesisId){
-
-        try{
-            List<TesisOzellik> varOlanVeriler = tesisDao.SelectTesisOzellik(tesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
-            tesisDao.InsertTesisOzellik(tesisOzellikList);
-
-            for(TesisOzellik tesisOzellik:varOlanVeriler){
-                tesisDao.DeleteTesisOzellikByTesisOzellikId(tesisOzellik.getTesisOzellikId());
-            }
-
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean TesisOzellikSil(int tesisId, int degisiklikTurId){
-        try{
-            tesisDao.DeleteTesisOzellik(tesisId, degisiklikTurId);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-    }
-
-    public boolean TesisOzellikSil(TesisOzellik tesisOzellik){
-        try{
-            tesisDao.DeleteTesisOzellik(tesisOzellik);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-    }
-
-    public List<TesisOzellik> GetTesisOzellikListesi(int tesisId, int degisiklikTurId){
-        try{
-            List<TesisOzellik> datas = tesisDao.SelectTesisOzellik(tesisId, degisiklikTurId);
-            return datas;
+            TesisUygulamaVerileri data = tesisDao.SelectTesisUygulamaBilgileri(tesisId, aktifKullaniciId).get(0);
+            return data;
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -295,295 +124,12 @@ public class TesisDatabase {
 
     //endregion
 
-    //region Tesis Belge Sahibi İle İlgili Metotlar
-
-    public boolean TesisBelgeSahibiEkle(List<TesisBelgeSahibi> tesisBelgeSahibiList){
-
-        try{
-            tesisDao.InsertTesisBelgeSahibi(tesisBelgeSahibiList);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public int TesisBelgeSahibiEkle(TesisBelgeSahibi tesisBelgeSahibi){
-
-        try{
-            int eklenenId = (int)tesisDao.InsertTesisBelgeSahibi(tesisBelgeSahibi);
-            return eklenenId;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return 0;
-        }
-
-    }
-
-    public boolean TesisBelgeSahibiGuncelle(TesisBelgeSahibi tesisBelgeSahibi){
-
-        try{
-            tesisDao.UpdateTesisBelgeSahibi(tesisBelgeSahibi);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean BelgedekiBelgeSahipleriniGuncelle(List<TesisBelgeSahibi> tesisBelgeSahibiList, int tesisId){
-
-        try{
-            List<TesisBelgeSahibi> varOlanVeriler = tesisDao.SelectTesisBelgeSahibi(tesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
-            tesisDao.InsertTesisBelgeSahibi(tesisBelgeSahibiList);
-
-            for(TesisBelgeSahibi tesisBelgeSahibi:varOlanVeriler){
-                tesisDao.DeleteTesisBelgeSahibiByBelgeSahibiId(tesisBelgeSahibi.getTesisBelgeSahibiId());
-            }
-
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean TesisBelgeSahibiSil(int tesisId, int degisiklikTurId){
-        try{
-            tesisDao.DeleteTesisBelgeSahibi(tesisId, degisiklikTurId);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-    }
-
-    public boolean TesisBelgeSahibiSil(TesisBelgeSahibi tesisBelgeSahibi){
-        try{
-            tesisDao.DeleteTesisBelgeSahibi(tesisBelgeSahibi);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-    }
-
-    public List<TesisBelgeSahibi> GetBelgeSahibiListesi(int tesisId, int degisiklikTurId){
-        try{
-            List<TesisBelgeSahibi> datas = tesisDao.SelectTesisBelgeSahibi(tesisId, degisiklikTurId);
-            return datas;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
-    }
-
-    //endregion
-
-    //region Tesis Mal Sahibi İle İlgili Metotlar
-
-    public boolean TesisMalSahibiEkle(List<TesisMalSahibi> tesisMalSahibiList){
-
-        try{
-            tesisDao.InsertTesisMalSahibi(tesisMalSahibiList);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public int TesisMalSahibiEkle(TesisMalSahibi tesisMalSahibi){
-
-        try{
-            int eklenenId = (int)tesisDao.InsertTesisMalSahibi(tesisMalSahibi);
-            return eklenenId;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return 0;
-        }
-
-    }
-
-    public boolean TesisMalSahibiGuncelle(TesisMalSahibi tesisMalSahibi){
-
-        try{
-            tesisDao.UpdateTesisMalSahibi(tesisMalSahibi);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean BelgedekiMalSahipleriniGuncelle(List<TesisMalSahibi> tesisMalSahibiList, int tesisId){
-
-        try{
-            List<TesisMalSahibi> varOlanVeriler = tesisDao.SelectTesisMalSahibi(tesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
-            tesisDao.InsertTesisMalSahibi(tesisMalSahibiList);
-
-            for(TesisMalSahibi tesisMalSahibi:varOlanVeriler){
-                tesisDao.DeleteTesisMalSahibiByMalSahibiId(tesisMalSahibi.getTesisMalSahibiId());
-            }
-
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public List<TesisMalSahibi> GetMalSahibiListesi(int tesisId, int degisiklikTurId){
-        try{
-            List<TesisMalSahibi> datas = tesisDao.SelectTesisMalSahibi(tesisId, degisiklikTurId);
-            return datas;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
-    }
-
-    public boolean TesisMalSahibiSil(int tesisId, int degisiklikTurId){
-        try{
-            tesisDao.DeleteTesisMalSahibi(tesisId, degisiklikTurId);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-    }
-
-    public boolean TesisMalSahibiSil(TesisMalSahibi tesisMalSahibi){
-        try{
-            tesisDao.DeleteTesisMalSahibi(tesisMalSahibi);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-    }
-
-    //endregion
-
-    //region Tesis Ruhsat Bilgisi İle İlgili Metotlar
-
-    public boolean TesisRuhsatBilgileriEkle(List<TesisRuhsatBilgileri> tesisRuhsatBilgileriList){
-
-        try{
-            tesisDao.InsertTesisRuhsatBilgileri(tesisRuhsatBilgileriList);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public int TesisRuhsatBilgileriEkle(TesisRuhsatBilgileri tesisRuhsatBilgileri){
-
-        try{
-            int eklenenId = (int)tesisDao.InsertTesisRuhsatBilgileri(tesisRuhsatBilgileri);
-            return eklenenId;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return 0;
-        }
-
-    }
-
-    public boolean TesisRuhsatBilgileriGuncelle(TesisRuhsatBilgileri tesisRuhsatBilgileri){
-
-        try{
-            tesisDao.UpdateTesisRuhsatBilgileri(tesisRuhsatBilgileri);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean BelgedekiRuhsatBilgisiniGuncelle(List<TesisRuhsatBilgileri> tesisRuhsatBilgileriList, int tesisId){
-
-        try{
-            List<TesisRuhsatBilgileri> varOlanVeriler = tesisDao.SelectTesisRuhsatBilgileri(tesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
-            tesisDao.InsertTesisRuhsatBilgileri(tesisRuhsatBilgileriList);
-
-            for(TesisRuhsatBilgileri tesisRuhsatBilgileri:varOlanVeriler){
-                tesisDao.DeleteTesisRuhsatBilgileriByRuhsatId(tesisRuhsatBilgileri.getTesisRuhsatBilgileriId());
-            }
-
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public List<TesisRuhsatBilgileri> GetRuhsatBilgileriListesi(int tesisId, int degisiklikTurId){
-        try{
-            List<TesisRuhsatBilgileri> datas = tesisDao.SelectTesisRuhsatBilgileri(tesisId, degisiklikTurId);
-            return datas;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
-    }
-
-    public boolean TesisRuhsatBilgisiSil(int tesisId, int degisiklikTurId){
-        try{
-            tesisDao.DeleteTesisRuhsatBilgileri(tesisId, degisiklikTurId);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-    }
-
-    public boolean TesisRuhsatBilgisiSil(TesisRuhsatBilgileri tesisRuhsatBilgileri){
-        try{
-            tesisDao.DeleteTesisRuhsatBilgileri(tesisRuhsatBilgileri);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-    }
-
-    //endregion
+    //region Tesis Kodu Tablosu İle Alakalı İşlemler
 
     public boolean TesisKoduEkle(List<TesisKodu> data){
 
         try{
-           tesisDao.InsertTesisKodu(data);
+            tesisDao.InsertTesisKodu(data);
             return true;
         }
         catch (Exception ex){
@@ -617,23 +163,42 @@ public class TesisDatabase {
         }
     }
 
-    public TesisUygulamaVerileri TesisUygulamaBilgileriEkle(TesisUygulamaVerileri tesisUygulamaVerileri){
-
+    public List<GorevDTO> SelectGorevDTOListesi(){
         try{
-            tesisDao.InsertTesisUygulamaBilgileri(tesisUygulamaVerileri);
-            return TesisUygulamaVerileriGetir(tesisUygulamaVerileri.getTesisId());
+            List<GorevDTO> datas = tesisDao.SelectGorevDTOListesi(SessionUser.kullaniciBilgisi.getKullaniciId());
+
+            for(int i=0; i<datas.size(); i++){
+                List<TesisOzellik> ozellikListesi = GetTesisOzellikListesi(datas.get(i).TesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+                datas.get(i).TurSinif = StringHelper.TesisOzellikStringAl(ozellikListesi, context);
+            }
+
+            return datas;
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
         }
-
     }
 
-    public boolean TesisUygulamaBilgileriGuncelle(TesisUygulamaVerileri tesisUygulamaVerileri){
+    public TesisKoduKullaniciIliski SelectTesisKoduKullaniciIliski(int tesisKoduId, int kullaniciId){
+        try{
+            TesisKoduKullaniciIliski data = tesisDao.SelectTesisKoduKullaniciIliski(tesisKoduId, kullaniciId).get(0);
+            return data;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    //endregion
+
+    //region Tesis Ruhsat Bilgileri Tablosu İle Alakalı İşlemler
+
+    public boolean TesisRuhsatBilgileriEkle(List<TesisRuhsatBilgileri> tesisRuhsatBilgileriList){
 
         try{
-            tesisDao.UpdateTesisUygulamaBilgileri(tesisUygulamaVerileri);
+            tesisDao.InsertTesisRuhsatBilgileri(tesisRuhsatBilgileriList);
             return true;
         }
         catch (Exception ex){
@@ -643,14 +208,521 @@ public class TesisDatabase {
 
     }
 
-    public TesisUygulamaVerileri TesisUygulamaVerileriGetir(int tesisId){
+    public int TesisRuhsatBilgileriEkle(TesisRuhsatBilgileri tesisRuhsatBilgileri){
+
         try{
-            TesisUygulamaVerileri data = tesisDao.SelectTesisUygulamaBilgileri(tesisId).get(0);
-            return data;
+            tesisRuhsatBilgileri.setOlusturanKullaniciId(aktifKullaniciId);
+            int eklenenId = (int)tesisDao.InsertTesisRuhsatBilgileri(tesisRuhsatBilgileri);
+            return eklenenId;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
+    public boolean TesisRuhsatBilgileriGuncelle(TesisRuhsatBilgileri tesisRuhsatBilgileri){
+
+        try{
+            if(tesisRuhsatBilgileri.getDegisiklikTurId() != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                tesisRuhsatBilgileri.setOlusturanKullaniciId(aktifKullaniciId);
+
+            tesisDao.UpdateTesisRuhsatBilgileri(tesisRuhsatBilgileri);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public List<TesisRuhsatBilgileri> GetRuhsatBilgileriListesi(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<TesisRuhsatBilgileri> datas = tesisDao.SelectTesisRuhsatBilgileri(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return datas;
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
         }
     }
+
+    public boolean TesisRuhsatBilgisiSil(TesisRuhsatBilgileri tesisRuhsatBilgileri){
+        try{
+            tesisDao.DeleteTesisRuhsatBilgileri(tesisRuhsatBilgileri);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
+    //endregion
+
+    //region Tesis Mal Sahibi Tablosu İle Alakalı İşlemler
+
+    public boolean TesisMalSahibiEkle(List<TesisMalSahibi> tesisMalSahibiList){
+
+        try{
+            tesisDao.InsertTesisMalSahibi(tesisMalSahibiList);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public int TesisMalSahibiEkle(TesisMalSahibi tesisMalSahibi){
+
+        try{
+            tesisMalSahibi.setOlusturanKullaniciId(aktifKullaniciId);
+            int eklenenId = (int)tesisDao.InsertTesisMalSahibi(tesisMalSahibi);
+            return eklenenId;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
+    public boolean TesisMalSahibiGuncelle(TesisMalSahibi tesisMalSahibi){
+
+        try{
+            if(tesisMalSahibi.getDegisiklikTurId() != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                tesisMalSahibi.setOlusturanKullaniciId(aktifKullaniciId);
+
+            tesisDao.UpdateTesisMalSahibi(tesisMalSahibi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public List<TesisMalSahibi> GetMalSahibiListesi(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<TesisMalSahibi> datas = tesisDao.SelectTesisMalSahibi(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public boolean TesisMalSahibiSil(TesisMalSahibi tesisMalSahibi){
+        try{
+            tesisDao.DeleteTesisMalSahibi(tesisMalSahibi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
+    //endregion
+
+    //region Tesis Belge Sahibi Tablosu İle Alakalı İşlemler
+
+    public boolean TesisBelgeSahibiEkle(List<TesisBelgeSahibi> tesisBelgeSahibiList){
+
+        try{
+            tesisDao.InsertTesisBelgeSahibi(tesisBelgeSahibiList);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public int TesisBelgeSahibiEkle(TesisBelgeSahibi tesisBelgeSahibi){
+
+        try{
+            tesisBelgeSahibi.setOlusturanKullaniciId(aktifKullaniciId);
+            int eklenenId = (int)tesisDao.InsertTesisBelgeSahibi(tesisBelgeSahibi);
+            return eklenenId;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
+    public boolean TesisBelgeSahibiGuncelle(TesisBelgeSahibi tesisBelgeSahibi){
+
+        try{
+            if(tesisBelgeSahibi.getDegisiklikTurId() != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                tesisBelgeSahibi.setOlusturanKullaniciId(aktifKullaniciId);
+
+            tesisDao.UpdateTesisBelgeSahibi(tesisBelgeSahibi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisBelgeSahibiSil(TesisBelgeSahibi tesisBelgeSahibi){
+        try{
+            tesisDao.DeleteTesisBelgeSahibi(tesisBelgeSahibi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
+    public List<TesisBelgeSahibi> GetBelgeSahibiListesi(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<TesisBelgeSahibi> datas = tesisDao.SelectTesisBelgeSahibi(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    //endregion
+
+    //region Tesis Özellik Tablosu İle Alakalı İşlemler
+
+    public List<ModelOzellikEklemeSonuc> TesisOzellikEkle(List<TesisOzellik> tesisOzellikList){
+
+        try{
+            List<ModelOzellikEklemeSonuc> eklemeSonucListesi = new ArrayList<>();
+            for(TesisOzellik ozellik : tesisOzellikList){
+                ModelOzellikEklemeSonuc modelOzellikEklemeSonuc = new ModelOzellikEklemeSonuc();
+                modelOzellikEklemeSonuc.mevcutOzellikId = ozellik.getTtbisOzellikId();
+
+                int eklenenId = (int)tesisDao.InsertTesisOzellik(ozellik);
+                modelOzellikEklemeSonuc.yeniOzellikId = eklenenId;
+
+                eklemeSonucListesi.add(modelOzellikEklemeSonuc);
+            }
+
+            return eklemeSonucListesi;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public int TesisOzellikEkle(TesisOzellik tesisOzellik){
+
+        try{
+            tesisOzellik.setOlusturanKullaniciId(aktifKullaniciId);
+            return (int)tesisDao.InsertTesisOzellik(tesisOzellik);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
+    public boolean TesisOzellikGuncelle(TesisOzellik tesisOzellik){
+
+        try{
+            if(tesisOzellik.getDegisiklikTurId() != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                tesisOzellik.setOlusturanKullaniciId(aktifKullaniciId);
+
+            tesisDao.UpdateTesisOzellik(tesisOzellik);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisOzellikSil(TesisOzellik tesisOzellik){
+        try{
+            tesisDao.DeleteTesisOzellik(tesisOzellik);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
+    public List<TesisOzellik> GetTesisOzellikListesi(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<TesisOzellik> datas = tesisDao.SelectTesisOzellik(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public TesisOzellik SelectTesisOzellikByTesisOzellikId(int tesisOzellikId){
+        try{
+            TesisOzellik datas = tesisDao.SelectTesisOzellikByTesisOzellikId(tesisOzellikId);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public TesisOzellik SelectTesisOzellikByTtbisOzellikId(int ttbisOzellikId){
+        try{
+            TesisOzellik datas = tesisDao.SelectTesisOzellikByTtbisOzellikId(ttbisOzellikId);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    //endregion
+
+    //region Tesis Ek Özellik Tablosu İle Alakalı İşlemler
+
+    public boolean TesisEkOzellikEkle(List<TesisEkOzellik> tesisEkOzellikList){
+
+        try{
+            tesisDao.InsertTesisEkOzellik(tesisEkOzellikList);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public int TesisEkOzellikEkle(TesisEkOzellik tesisEkOzellik){
+
+        try{
+            tesisEkOzellik.setOlusturanKullaniciId(aktifKullaniciId);
+            return (int)tesisDao.InsertTesisEkOzellik(tesisEkOzellik);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
+    public boolean TesisEkOzellikGuncelle(TesisEkOzellik tesisEkOzellik){
+
+        try{
+            if(tesisEkOzellik.getDegisiklikTurId() != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                tesisEkOzellik.setOlusturanKullaniciId(aktifKullaniciId);
+
+            tesisDao.UpdateTesisEkOzellik(tesisEkOzellik);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisEkOzellikSil(TesisEkOzellik tesisEkOzellik){
+        try{
+            tesisDao.DeleteTesisEkOzellik(tesisEkOzellik);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
+    public List<TesisEkOzellik> GetTesisEkOzellikListesi(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<TesisEkOzellik> datas = tesisDao.SelectTesisEkOzellik(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    //endregion
+
+    //region Tesis Alt İşletici Tablosu İle Alakalı İşlemler
+
+    public boolean TesisAltIsleticiEkle(List<TesisAltIsletici> tesisAltIsleticiList){
+
+        try{
+            tesisDao.InsertTesisAltIsletici(tesisAltIsleticiList);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    //endregion
+
+    //region Tesis Kapasite Tablosu İle Alakalı İşlemler
+
+    public boolean TesisKapasiteEkle(List<TesisKapasite> tesisKapasiteList){
+
+        try{
+            tesisDao.InsertTesisKapasite(tesisKapasiteList);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public int TesisKapasiteEkle(TesisKapasite tesisKapasite){
+
+        try{
+            tesisKapasite.setOlusturanKullaniciId(aktifKullaniciId);
+            int eklenenId = (int)tesisDao.InsertTesisKapasite(tesisKapasite);
+            return eklenenId;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
+        }
+
+    }
+
+    public boolean TesisKapasiteGuncelle(TesisKapasite tesisKapasite){
+
+        try{
+            if(tesisKapasite.getDegisiklikTurId() != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                tesisKapasite.setOlusturanKullaniciId(aktifKullaniciId);
+
+            tesisDao.UpdateTesisKapasite(tesisKapasite);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisKapasiteSil(TesisKapasite data){
+
+        try{
+            tesisDao.DeleteTesisKapasite(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public List<TesisKapasite> GetKapasiteBilgisiByOzellikId(int tesisId, int degisiklikTurId, int ozellikId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<TesisKapasite> datas = tesisDao.SelectTesisKapasiteByOzellikId(tesisId, degisiklikTurId, olusturanKullaniciFiltresi, ozellikId);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public List<KapasiteDTO> GetKapasiteDTOByTesisIdByOzellikId(int tesisId, int degisiklikTurId, int ozellikId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<KapasiteDTO> datas = tesisDao.GetKapasiteDtoListesiByTesisIdByOzellikId(tesisId, degisiklikTurId, olusturanKullaniciFiltresi, ozellikId);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public List<TesisKapasite> GetKapasiteBilgisi(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<TesisKapasite> datas = tesisDao.SelectTesisKapasite(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public List<KapasiteDTO> GetKapasiteDTOByTesisId(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<KapasiteDTO> datas = tesisDao.GetKapasiteDtoListesiByTesisId(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    //endregion
+
 }

@@ -16,6 +16,7 @@ import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 

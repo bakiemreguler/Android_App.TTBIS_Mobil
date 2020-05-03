@@ -44,6 +44,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
 
     private SoruDatabase soruDatabase;
     public int tesisKoduId = 0;
+    public int aktifOzellikId = 0;
 
     public SoruFotograflariRecyclerViewAdapter getAdapter() {
         return adapter;
@@ -54,6 +55,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_soru_fotograflari);
         tesisKoduId = getIntent().getIntExtra("tesisKoduId", 0);
+        aktifOzellikId = getIntent().getIntExtra("aktifOzellikId", 0);
 
         ActionBar actionBar = getSupportActionBar();
         actionBar.setTitle("Fotoğraflar");
@@ -221,7 +223,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity {
         getApplicationContext().startActivity(fullScreenIntent);
     }
     private void refreshFotograflar(){
-        this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari(tesisKoduId).stream()
+        this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari(tesisKoduId, aktifOzellikId).stream()
                 .collect(Collectors.groupingBy(FotografDto::getSoruNo));
     }
 

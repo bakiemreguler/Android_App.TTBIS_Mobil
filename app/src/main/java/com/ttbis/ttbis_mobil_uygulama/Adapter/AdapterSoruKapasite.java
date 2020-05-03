@@ -27,6 +27,7 @@ import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasite.MyViewHolder> {
 
@@ -51,12 +52,10 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
         this.kapasiteListesi.add(new TesisKapasite());
         this.kapasiteListesi.addAll(kapasiteListesi);
 
-        for(Soru soru:kapasiteSorulari){
-            FormDatabase formDatabase = new FormDatabase(context.getApplicationContext());
-            SoruKapasite soruKapasite = formDatabase.SelectSoruKapasiteBilgileri(soru.getSoruId());
-            soruKapasiteListesi.add(soruKapasite);
-            kodAlanlariKapasiteListesi.add(kodAlanlariDatabase.GetKodAlanlariById(soruKapasite.getKapasiteId()));
-        }
+        List<Integer> kapasiteSorulariSoruIds = kapasiteSorulari.stream().map(Soru::getSoruId).collect(Collectors.toList());
+        FormDatabase formDatabase = new FormDatabase(this.context.getApplicationContext());
+        List<Integer> kapasiteBirimIds = (formDatabase.SelectSoruKapasiteBilgileri(kapasiteSorulariSoruIds)).stream().map(SoruKapasite::getKapasiteId).collect(Collectors.toList());
+        kodAlanlariKapasiteListesi = kodAlanlariDatabase.GetKodAlanlariById(kapasiteBirimIds);
     }
 
     @Override

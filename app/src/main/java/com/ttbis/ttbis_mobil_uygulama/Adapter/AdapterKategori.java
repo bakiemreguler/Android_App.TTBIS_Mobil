@@ -99,7 +99,13 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
             this.kategoriAciklama.setText(String.valueOf(selectedKategori.cevaplananSoruSayisi) + " / " + String.valueOf(selectedKategori.toplamSoruSayisi) + " Soru Cevaplandı.");
             this.kategoriAlinanPuan.setText(String.valueOf(selectedKategori.puan));
             this.ikonKategori.setImageDrawable(selectedKategori.ikon);
-            holder.rowView.setBackgroundColor(Color.parseColor(selectedKategori.renk));
+
+            try{
+                holder.rowView.setBackgroundColor(Color.parseColor(selectedKategori.renk));
+            }
+            catch (Exception ex){
+                holder.rowView.setBackgroundColor(context.getResources().getColor(R.color.colorGrayLight));
+            }
 
         }
 

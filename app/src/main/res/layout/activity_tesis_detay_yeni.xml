@@ -876,6 +876,71 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:weightSum="2"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp">
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="center">
+
+                    <TextView
+                        android:id="@+id/iconDegisimEkOzellikBilgileri"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:background="@drawable/textview_kunye_belgede"
+                        android:gravity="center"
+                        android:text="B"
+                        android:textColor="@color/colorRedBold"
+                        android:textSize="@dimen/text_small"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.4"
+                    android:gravity="left|center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/colorBlack"
+                        android:textStyle="bold"
+                        android:text="Ek Özellik Bilgisi"
+                        android:textSize="@dimen/text_small"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1.4"
+                    android:focusable="true" android:focusableInTouchMode="true">
+
+                    <EditText
+                        android:id="@+id/edtEkOzellikBilgisi"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:background="@drawable/edittext_input_active"
+                        android:textColor="@color/colorBlack"
+                        android:textSize="@dimen/text_small"
+                        android:focusedByDefault="false"
+                        android:focusableInTouchMode="false"
+                        android:layout_marginRight="30dp"
+                        android:inputType="textNoSuggestions"
+                        />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="2"
                 android:orientation="vertical"
                 android:layout_marginTop="20dp"
                 android:id="@+id/layoutTurSinifYonetimi"
@@ -942,6 +1007,25 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:id="@+id/listRuhsatBilgileri"
+                    android:orientation="vertical"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginRight="20dp"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="2"
+                android:orientation="vertical"
+                android:layout_marginTop="20dp"
+                android:id="@+id/layoutEkOzellikYonetimi"
+                android:visibility="gone">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/listEkOzellikBilgileri"
                     android:orientation="vertical"
                     android:layout_marginLeft="20dp"
                     android:layout_marginRight="20dp"/>

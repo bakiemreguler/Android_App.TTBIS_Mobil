@@ -27,6 +27,9 @@ public interface KodAlanlariDao {
     @Query("SELECT * FROM KodAlanlari WHERE KodAlanlariId = :id")
     KodAlanlari GetKodAlanlariByKodAlanlariId(int id);
 
+    @Query("SELECT * FROM KodAlanlari WHERE KodAlanlariId IN (:id)")
+    List<KodAlanlari> GetKodAlanlariByKodAlanlariId(List<Integer> id);
+
     @Query("SELECT * FROM KodAlanlari WHERE KodKategoriId = :kodKategoriId")
     List<KodAlanlari> GetKodAlanlariByKodKategoriId(int kodKategoriId);
 

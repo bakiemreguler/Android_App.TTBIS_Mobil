@@ -4,6 +4,8 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+
 @Entity(tableName = "TesisBelgeSahibi")
 public class TesisBelgeSahibi {
 
@@ -31,9 +33,31 @@ public class TesisBelgeSahibi {
     @ColumnInfo(name = "DegisiklikTurId")
     private int DegisiklikTurId;
 
+    @ColumnInfo(name = "OlusturanKullaniciId")
+    private int OlusturanKullaniciId;
+
+    @ColumnInfo(name = "OlusturanSektorTemsilcisiId")
+    private int OlusturanSektorTemsilcisiId;
+
     //endregion
 
     //region Getter & Setter
+
+    public int getOlusturanKullaniciId() {
+        return OlusturanKullaniciId;
+    }
+
+    public void setOlusturanKullaniciId(int olusturanKullaniciId) {
+        OlusturanKullaniciId = olusturanKullaniciId;
+    }
+
+    public int getOlusturanSektorTemsilcisiId() {
+        return OlusturanSektorTemsilcisiId;
+    }
+
+    public void setOlusturanSektorTemsilcisiId(int olusturanSektorTemsilcisiId) {
+        OlusturanSektorTemsilcisiId = olusturanSektorTemsilcisiId;
+    }
 
     public int getTesisBelgeSahibiId() {
         return TesisBelgeSahibiId;
@@ -52,7 +76,10 @@ public class TesisBelgeSahibi {
     }
 
     public String getBelgeSahibiAdi() {
-        return BelgeSahibiAdi;
+        if(StringHelper.IsStringValid(BelgeSahibiAdi))
+            return BelgeSahibiAdi;
+
+        return "";
     }
 
     public void setBelgeSahibiAdi(String belgeSahibiAdi) {
@@ -60,7 +87,10 @@ public class TesisBelgeSahibi {
     }
 
     public String getBelgeSahibiTc() {
-        return BelgeSahibiTc;
+        if(StringHelper.IsStringValid(BelgeSahibiTc))
+            return BelgeSahibiTc;
+
+        return "";
     }
 
     public void setBelgeSahibiTc(String belgeSahibiTc) {
@@ -68,7 +98,10 @@ public class TesisBelgeSahibi {
     }
 
     public String getBelgeSahibiVkn() {
-        return BelgeSahibiVkn;
+        if(StringHelper.IsStringValid(BelgeSahibiVkn))
+            return BelgeSahibiVkn;
+
+        return "";
     }
 
     public void setBelgeSahibiVkn(String belgeSahibiVkn) {
@@ -76,7 +109,10 @@ public class TesisBelgeSahibi {
     }
 
     public String getVergiDairesi() {
-        return VergiDairesi;
+        if(StringHelper.IsStringValid(VergiDairesi))
+            return VergiDairesi;
+
+        return "";
     }
 
     public void setVergiDairesi(String vergiDairesi) {

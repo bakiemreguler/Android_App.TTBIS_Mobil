@@ -53,6 +53,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelOzellikEklemeSonuc;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelSoruBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKodu;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.FormBilgileri_PostModel;
@@ -66,8 +67,10 @@ import org.apache.http.NameValuePair;
 import org.apache.http.message.BasicNameValuePair;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class ActivityIlkAktarim extends Activity {
 
@@ -350,9 +353,6 @@ public class ActivityIlkAktarim extends Activity {
             try{
                 boolean isSuccess = true;
 
-                /*gorevliOlunanTesisler = new ArrayList<>();
-                gorevliOlunanTesisler.add(4941);*/
-
                 for(int i=0; i<gorevliOlunanTesisler.size(); i++){
                     List<NameValuePair> params = new ArrayList<>();
                     params.add(new BasicNameValuePair("otelId", String.valueOf(gorevliOlunanTesisler.get(i))));
@@ -362,40 +362,36 @@ public class ActivityIlkAktarim extends Activity {
 
                         Tesis tesis = TesisFunctions.GetTesisFromJson(getApplicationContext(), apiResult.jsonObject);
 
-                        /*Tesis tesis = new Tesis();
-                        tesis.setAdres("PAŞAPINARI MAH. PAŞAPINARI SOK. NO:1");
-                        tesis.setBelgeDurumId(7141);
-                        tesis.setBelgeNo("17633");
-                        tesis.setBelgeTarihi("2017-03-02");
-                        tesis.setDosyaTurId(7146);
-                        tesis.setIlAdi("SAMSUN");
-                        tesis.setIlceAdi("HAVZA");
-                        tesis.setIlceKodu("1386");
-                        tesis.setIlKodu("55");
-                        tesis.setTesisAdi("HAVZA ŞAMDAN TESİSLERİ");
-                        tesis.setTesisId(4941);
-                        tesis.setTesisTipId(7138);*/
-
                         List<TesisMalSahibi> tesisMalSahipleri = TesisFunctions.GetMalSahibiListFromJson(getApplicationContext(), apiResult.jsonObject);
                         List<TesisBelgeSahibi> tesisBelgeSahipleri = TesisFunctions.GetTesisBelgeSahibiListFromJson(getApplicationContext(), apiResult.jsonObject);
                         List<TesisAltIsletici> tesisAltIsletmecileri = TesisFunctions.GetAltIsleticiListFromJson(getApplicationContext(), apiResult.jsonObject);
+                        List<TesisKapasite> tesisKapasiteBilgileri = TesisFunctions.GetTesisKapasiteListFromJson(getApplicationContext(), apiResult.jsonObject);
                         List<TesisOzellik> tesisOzellikleri = TesisFunctions.GetTesisOzellikListFromJson(getApplicationContext(), apiResult.jsonObject);
                         List<TesisEkOzellik> tesisEkOzellikleri = TesisFunctions.GetEkOzellikListFromJson(getApplicationContext(), apiResult.jsonObject);
-                        List<TesisKapasite> tesisKapasiteBilgileri = TesisFunctions.GetTesisKapasiteListFromJson(getApplicationContext(), apiResult.jsonObject);
                         List<TesisRuhsatBilgileri> tesisRuhsatBilgileri = TesisFunctions.GetRuhsatBilgileriListFromJson(getApplicationContext(), apiResult.jsonObject);
 
-                        if(!tesisDatabase.TesisEkle(tesis) ||
-                                !tesisDatabase.TesisMalSahibiEkle(tesisMalSahipleri) ||
-                                !tesisDatabase.TesisBelgeSahibiEkle(tesisBelgeSahipleri) ||
-                                !tesisDatabase.TesisAltIsleticiEkle(tesisAltIsletmecileri) ||
-                                !tesisDatabase.TesisOzellikEkle(tesisOzellikleri) ||
-                                !tesisDatabase.TesisEkOzellikEkle(tesisEkOzellikleri) ||
-                                !tesisDatabase.TesisKapasiteEkle(tesisKapasiteBilgileri) ||
-                                !tesisDatabase.TesisRuhsatBilgileriEkle(tesisRuhsatBilgileri)){
+                        tesisDatabase.TesisEkle(tesis);
+                        tesisDatabase.TesisMalSahibiEkle(tesisMalSahipleri);
+                        tesisDatabase.TesisBelgeSahibiEkle(tesisBelgeSahipleri);
+                        tesisDatabase.TesisAltIsleticiEkle(tesisAltIsletmecileri);
+                        tesisDatabase.TesisRuhsatBilgileriEkle(tesisRuhsatBilgileri);
 
-                            isSuccess = false;
-                            break;
+                        List<ModelOzellikEklemeSonuc> ozellikEklemeSonuclari = tesisDatabase.TesisOzellikEkle(tesisOzellikleri);
 
+                        for(ModelOzellikEklemeSonuc ozellikSonuc : ozellikEklemeSonuclari){
+                            List<TesisKapasite> eklenecekKapasiteler = tesisKapasiteBilgileri.stream().filter(k->k.getTesisOzellikId() == ozellikSonuc.mevcutOzellikId).collect(Collectors.toList());
+                            List<TesisEkOzellik> eklenecekEkOzellikler = tesisEkOzellikleri.stream().filter(k->k.getTesisOzellikId() == ozellikSonuc.mevcutOzellikId).collect(Collectors.toList());
+
+                            for(int j=0; j<eklenecekKapasiteler.size(); j++){
+                                eklenecekKapasiteler.get(j).setTesisOzellikId(ozellikSonuc.yeniOzellikId);
+                            }
+
+                            for(int j=0; j<eklenecekEkOzellikler.size(); j++){
+                                eklenecekEkOzellikler.get(j).setTesisOzellikId(ozellikSonuc.yeniOzellikId);
+                            }
+
+                            tesisDatabase.TesisEkOzellikEkle(eklenecekEkOzellikler);
+                            tesisDatabase.TesisKapasiteEkle(eklenecekKapasiteler);
                         }
 
                     }

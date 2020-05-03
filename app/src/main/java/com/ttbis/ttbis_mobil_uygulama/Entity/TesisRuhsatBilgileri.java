@@ -4,6 +4,8 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+
 @Entity(tableName = "TesisRuhsatBilgileri")
 public class TesisRuhsatBilgileri {
 
@@ -28,9 +30,31 @@ public class TesisRuhsatBilgileri {
     @ColumnInfo(name = "DegisiklikTurId")
     private int DegisiklikTurId;
 
+    @ColumnInfo(name = "OlusturanKullaniciId")
+    private int OlusturanKullaniciId;
+
+    @ColumnInfo(name = "OlusturanSektorTemsilcisiId")
+    private int OlusturanSektorTemsilcisiId;
+
     //endregion
 
     //region Getter & Setter
+
+    public int getOlusturanKullaniciId() {
+        return OlusturanKullaniciId;
+    }
+
+    public void setOlusturanKullaniciId(int olusturanKullaniciId) {
+        OlusturanKullaniciId = olusturanKullaniciId;
+    }
+
+    public int getOlusturanSektorTemsilcisiId() {
+        return OlusturanSektorTemsilcisiId;
+    }
+
+    public void setOlusturanSektorTemsilcisiId(int olusturanSektorTemsilcisiId) {
+        OlusturanSektorTemsilcisiId = olusturanSektorTemsilcisiId;
+    }
 
     public int getTesisRuhsatBilgileriId() {
         return TesisRuhsatBilgileriId;
@@ -49,7 +73,10 @@ public class TesisRuhsatBilgileri {
     }
 
     public String getAda() {
-        return Ada;
+        if(StringHelper.IsStringValid(Ada))
+            return Ada;
+
+        return "";
     }
 
     public void setAda(String ada) {
@@ -57,7 +84,10 @@ public class TesisRuhsatBilgileri {
     }
 
     public String getPafta() {
-        return Pafta;
+        if(StringHelper.IsStringValid(Pafta))
+            return Pafta;
+
+        return "";
     }
 
     public void setPafta(String pafta) {
@@ -65,7 +95,10 @@ public class TesisRuhsatBilgileri {
     }
 
     public String getParsel() {
-        return Parsel;
+        if(StringHelper.IsStringValid(Parsel))
+            return Parsel;
+
+        return "";
     }
 
     public void setParsel(String parsel) {

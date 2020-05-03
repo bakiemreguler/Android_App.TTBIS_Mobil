@@ -31,9 +31,31 @@ public class TesisAltIsletici {
     @ColumnInfo(name = "DegisiklikTurId")
     private int DegisiklikTurId;
 
+    @ColumnInfo(name = "OlusturanKullaniciId")
+    private int OlusturanKullaniciId;
+
+    @ColumnInfo(name = "OlusturanSektorTemsilcisiId")
+    private int OlusturanSektorTemsilcisiId;
+
     //endregion
 
     //region Getter & Setter
+
+    public int getOlusturanKullaniciId() {
+        return OlusturanKullaniciId;
+    }
+
+    public void setOlusturanKullaniciId(int olusturanKullaniciId) {
+        OlusturanKullaniciId = olusturanKullaniciId;
+    }
+
+    public int getOlusturanSektorTemsilcisiId() {
+        return OlusturanSektorTemsilcisiId;
+    }
+
+    public void setOlusturanSektorTemsilcisiId(int olusturanSektorTemsilcisiId) {
+        OlusturanSektorTemsilcisiId = olusturanSektorTemsilcisiId;
+    }
 
     public int getTesisAltIsleticiId() {
         return TesisAltIsleticiId;

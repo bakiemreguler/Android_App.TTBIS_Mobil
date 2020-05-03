@@ -131,6 +131,7 @@ public class TesisFunctions {
                     tesisOzellik.setTesisId(jsonObjectOzellik.getInt("otelId"));
                     tesisOzellik.setTurId(jsonObjectOzellik.getInt("otelTuru"));
                     tesisOzellik.setDegisiklikTurId(jsonObjectOzellik.getInt("degisiklikTalepTuru"));
+                    tesisOzellik.setTtbisOzellikId(jsonObjectOzellik.getInt("otelOzellik"));
 
                     ozellikList.add(tesisOzellik);
                 }

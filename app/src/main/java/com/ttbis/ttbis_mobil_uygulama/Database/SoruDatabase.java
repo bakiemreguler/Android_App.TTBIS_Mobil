@@ -2,6 +2,7 @@ package com.ttbis.ttbis_mobil_uygulama.Database;
 
 import android.content.Context;
 
+import com.ttbis.ttbis_mobil_uygulama.Dto.CevapDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
@@ -12,6 +13,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelAramaSonucu;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import java.util.List;
 
@@ -20,30 +22,19 @@ public class SoruDatabase {
     Context context;
     DatabaseContext dbContext;
     SoruDao soruDao;
+    int aktifKullaniciId = 0;
 
     public SoruDatabase(Context context) {
         this.context = context;
         dbContext = DatabaseHelper.GetDbContext(context);
         soruDao = dbContext.soruDao();
+        this.aktifKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
     }
 
     public boolean SoruEkle(List<Soru> soruListesi){
 
         try{
             soruDao.InsertSoru(soruListesi);
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public boolean CevapEkle(List<Cevap> cevapListesi){
-
-        try{
-            soruDao.InsertCevap(cevapListesi);
             return true;
         }
         catch (Exception ex){
@@ -66,10 +57,10 @@ public class SoruDatabase {
 
     }
 
-    public List<Soru> SorulariGetir(){
+    public List<Soru> KapasiteSorulariniGetirByKategoriId(int kategoriId, int formBilgileriId){
 
         try{
-            return soruDao.GetAllSorular();
+            return soruDao.GetAllSorularByKategoriIdAndSoruTipi(kategoriId, formBilgileriId, Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -78,10 +69,10 @@ public class SoruDatabase {
 
     }
 
-    public List<Soru> KapasiteSorulariniGetirByKategoriId(int kategoriId, int formBilgileriId){
+    public List<Soru> SoruTipineGoreSorulariGetir(int soruTipiId, int formBilgileriId){
 
         try{
-            return soruDao.GetAllSorularByKategoriIdAndSoruTipi(kategoriId, formBilgileriId, Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE);
+            return soruDao.GetAllSorularBySoruTipiId(soruTipiId, formBilgileriId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -152,52 +143,10 @@ public class SoruDatabase {
 
     }
 
-    public int SoruGetirByKategoriIdAndSiraNo(int kategoriId, String sira, int formBilgileriId){
+    public Cevap GetCevapBySoruId(int soruId, int tesisKoduId, int ozellikId){
 
         try{
-            List<Soru> sorular = soruDao.GetAllSorularByKategoriId(kategoriId, formBilgileriId);
-            int i = 0;
-            for(Soru soru:sorular){
-                if(soru.getSira() == Integer.parseInt(sira)){
-                    return i;
-                }
-                i++;
-            }
-
-            return 0;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return 0;
-        }
-
-    }
-
-    public int SoruGetirByKategoriIdAndTebligNo(int kategoriId, String tebligNo, int formBilgileriId){
-
-        try{
-            List<Soru> sorular = soruDao.GetAllSorularByKategoriId(kategoriId, formBilgileriId);
-            int i = 0;
-            for(Soru soru:sorular){
-                if(soru.getTebligNo().equals(tebligNo)){
-                    return i;
-                }
-                i++;
-            }
-
-            return 0;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return 0;
-        }
-
-    }
-
-    public Cevap GetCevapBySoruId(int soruId, int tesisKoduId){
-
-        try{
-            return soruDao.GetCevapBySoruId(soruId, tesisKoduId);
+            return soruDao.GetCevapBySoruId(soruId, tesisKoduId, aktifKullaniciId, ozellikId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -218,9 +167,9 @@ public class SoruDatabase {
 
     }
 
-    public List<Cevap> GetAllCevaplarByKategoriId(int kategoriId, int tesisKoduId){
+    public List<Cevap> GetAllCevaplarByKategoriId(int kategoriId, int tesisKoduId, int ozellikId){
         try{
-            return soruDao.GetAllCevaplarByKategoriId(kategoriId, tesisKoduId);
+            return soruDao.GetAllCevaplarByKategoriId(kategoriId, tesisKoduId, aktifKullaniciId, ozellikId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -228,9 +177,9 @@ public class SoruDatabase {
         }
     }
 
-    public List<NotDTO> GetNotlarByOlusturanKullaniciId(int olusturanKullaniciId, int tesisKoduId){
+    public List<NotDTO> GetNotlarByOlusturanKullaniciId(int olusturanKullaniciId, int tesisKoduId, int ozellikId){
         try {
-            return soruDao.GetNotlarByOlusturanKullaniciId(olusturanKullaniciId, tesisKoduId);
+            return soruDao.GetNotlarByOlusturanKullaniciId(olusturanKullaniciId, tesisKoduId, ozellikId);
         }
         catch(Exception ex){
             LogHelper.WriteLog_Exception(context,ex);
@@ -277,22 +226,9 @@ public class SoruDatabase {
 
     }
 
-    public boolean DeleteAllCevaplar(){
-
+    public int ToplamAlinanPuaniGetir(int formBilgileriId, int tesisKoduId, int ozellikId){
         try{
-            soruDao.DeleteAllCevaplar();
-            return true;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return false;
-        }
-
-    }
-
-    public int ToplamAlinabilecekPuaniGetir(int formBilgileriId){
-        try{
-            int puan = soruDao.GetAlinabilecekMaksimumPuan(formBilgileriId);
+            int puan = soruDao.GetAlinanToplamPuan(formBilgileriId, tesisKoduId, aktifKullaniciId, ozellikId);
             return puan;
         }
         catch (Exception ex){
@@ -301,9 +237,9 @@ public class SoruDatabase {
         }
     }
 
-    public int ToplamAlinanPuaniGetir(int formBilgileriId, int tesisKoduId){
+    public int ToplamAlinanPuaniGetirByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId, int ozellikId){
         try{
-            int puan = soruDao.GetAlinanToplamPuan(formBilgileriId, tesisKoduId);
+            int puan = soruDao.GetAlinanToplamPuanByKategoriId(kategoriId, formBilgileriId, tesisKoduId, aktifKullaniciId, ozellikId);
             return puan;
         }
         catch (Exception ex){
@@ -312,9 +248,9 @@ public class SoruDatabase {
         }
     }
 
-    public int ToplamAlinanPuaniGetirByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId){
+    public int ToplamCevaplananSoruSayisiGetir(int formBilgileriId, int tesisKoduId, int ozellikId){
         try{
-            int puan = soruDao.GetAlinanToplamPuanByKategoriId(kategoriId, formBilgileriId, tesisKoduId);
+            int puan = soruDao.GetCevaplananSoruSayisi(formBilgileriId, tesisKoduId, aktifKullaniciId, ozellikId);
             return puan;
         }
         catch (Exception ex){
@@ -323,20 +259,9 @@ public class SoruDatabase {
         }
     }
 
-    public int ToplamCevaplananSoruSayisiGetir(int formBilgileriId, int tesisKoduId){
+    public int ToplamCevaplananSoruSayisiGetirByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId, int ozellikId){
         try{
-            int puan = soruDao.GetCevaplananSoruSayisi(formBilgileriId, tesisKoduId);
-            return puan;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return 0;
-        }
-    }
-
-    public int ToplamCevaplananSoruSayisiGetirByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId){
-        try{
-            int puan = soruDao.GetCevaplananSoruSayisiByKategoriId(kategoriId, formBilgileriId, tesisKoduId);
+            int puan = soruDao.GetCevaplananSoruSayisiByKategoriId(kategoriId, formBilgileriId, tesisKoduId, aktifKullaniciId, ozellikId);
             return puan;
         }
         catch (Exception ex){
@@ -367,10 +292,10 @@ public class SoruDatabase {
         }
     }
 
-    public List<FotografDto> GetSorularVeFotograflari(int tesisKoduId){
+    public List<FotografDto> GetSorularVeFotograflari(int tesisKoduId, int ozellikId){
 
         try{
-            List<FotografDto> sorularVeFotograflar = soruDao.GetSorularFotograflari(tesisKoduId);
+            List<FotografDto> sorularVeFotograflar = soruDao.GetSorularFotograflari(tesisKoduId, aktifKullaniciId, ozellikId);
             return sorularVeFotograflar;
         }
         catch (Exception ex){
@@ -410,6 +335,16 @@ public class SoruDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return 0;
+        }
+    }
+
+    public List<CevapDTO> KullaniciyaAitCevaplariGetir(int kullaniciId, int tesisKoduId, int ozellikId){
+        try{
+            return soruDao.KullaniciyaAitCevaplariGetir(kullaniciId, tesisKoduId, ozellikId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
         }
     }
 

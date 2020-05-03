@@ -4,6 +4,8 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+
 @Entity(tableName = "TesisUygulamaVerileri")
 public class TesisUygulamaVerileri {
 
@@ -47,6 +49,28 @@ public class TesisUygulamaVerileri {
     @ColumnInfo(name = "Boylam")
     private String Boylam;
 
+    @ColumnInfo(name = "OlusturanKullaniciId")
+    private int OlusturanKullaniciId;
+
+    @ColumnInfo(name = "OlusturanSektorTemsilcisiId")
+    private int OlusturanSektorTemsilcisiId;
+
+    public int getOlusturanKullaniciId() {
+        return OlusturanKullaniciId;
+    }
+
+    public void setOlusturanKullaniciId(int olusturanKullaniciId) {
+        OlusturanKullaniciId = olusturanKullaniciId;
+    }
+
+    public int getOlusturanSektorTemsilcisiId() {
+        return OlusturanSektorTemsilcisiId;
+    }
+
+    public void setOlusturanSektorTemsilcisiId(int olusturanSektorTemsilcisiId) {
+        OlusturanSektorTemsilcisiId = olusturanSektorTemsilcisiId;
+    }
+
     public int getTesisUygulamaVerileriId() {
         return TesisUygulamaVerileriId;
     }
@@ -72,7 +96,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getTesisAdi() {
-        return TesisAdi;
+        if(StringHelper.IsStringValid(TesisAdi))
+            return TesisAdi;
+
+        return "";
     }
 
     public void setTesisAdi(String tesisAdi) {
@@ -80,7 +107,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getTesisIsletmeci() {
-        return TesisIsletmeci;
+        if(StringHelper.IsStringValid(TesisIsletmeci))
+            return TesisIsletmeci;
+
+        return "";
     }
 
     public void setTesisIsletmeci(String tesisIsletmeci) {
@@ -96,7 +126,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getIlKodu() {
-        return IlKodu;
+        if(StringHelper.IsStringValid(IlKodu))
+            return IlKodu;
+
+        return "";
     }
 
     public void setIlKodu(String ilKodu) {
@@ -104,7 +137,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getIlAdi() {
-        return IlAdi;
+        if(StringHelper.IsStringValid(IlAdi))
+            return IlAdi;
+
+        return "";
     }
 
     public void setIlAdi(String ilAdi) {
@@ -112,7 +148,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getIlceKodu() {
-        return IlceKodu;
+        if(StringHelper.IsStringValid(IlceKodu))
+            return IlceKodu;
+
+        return "";
     }
 
     public void setIlceKodu(String ilceKodu) {
@@ -120,7 +159,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getIlceAdi() {
-        return IlceAdi;
+        if(StringHelper.IsStringValid(IlceAdi))
+            return IlceAdi;
+
+        return "";
     }
 
     public void setIlceAdi(String ilceAdi) {
@@ -128,7 +170,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getAdres() {
-        return Adres;
+        if(StringHelper.IsStringValid(Adres))
+            return Adres;
+
+        return "";
     }
 
     public void setAdres(String adres) {
@@ -136,7 +181,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getEnlem() {
-        return Enlem;
+        if(StringHelper.IsStringValid(Enlem))
+            return Enlem;
+
+        return "";
     }
 
     public void setEnlem(String enlem) {
@@ -144,7 +192,10 @@ public class TesisUygulamaVerileri {
     }
 
     public String getBoylam() {
-        return Boylam;
+        if(StringHelper.IsStringValid(Boylam))
+            return Boylam;
+
+        return "";
     }
 
     public void setBoylam(String boylam) {

@@ -7,6 +7,7 @@ import androidx.room.Query;
 import androidx.room.Transaction;
 import androidx.room.Update;
 
+import com.ttbis.ttbis_mobil_uygulama.Dto.CevapDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
@@ -22,9 +23,6 @@ public interface SoruDao {
     void InsertSoru(List<Soru> data);
 
     @Insert
-    void InsertCevap(List<Cevap> data);
-
-    @Insert
     void InsertCevap(Cevap data);
 
     @Update
@@ -33,11 +31,26 @@ public interface SoruDao {
     @Delete
     void DeleteCevap(Cevap data);
 
-    @Query("DELETE FROM Cevap")
-    void DeleteAllCevaplar();
+    //region Cevap Çekilen Metotlar
 
-    @Query("SELECT * FROM Soru ORDER BY sira")
-    List<Soru> GetAllSorular();
+    @Query("SELECT c.CevapId as cevapId, c.SoruId as soruId, s.SoruAdi as soruIcerik, c.CevapDegeri as cevapDegeri, c.Aciklama as aciklama, c.OlusturanKullaniciId as olusturanKullaniciId, (k.Ad || ' ' || k.Soyad) as olusturanKullaniciAdSoyad, fk.KodAlanlariId as kategoriId, ko.KodAlanlariAd as kategoriAdi, s.MinDeger as asgariPuan, s.MaxDeger as azamiPuan, s.ArtisMiktari as artisPuan, sk.KapasiteId as kapasiteId, kok.KodAlanlariAd as kapasiteAdi FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId JOIN Kullanici k ON c.OlusturanKullaniciId = k.KullaniciId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN KodAlanlari ko ON fk.KodAlanlariId = ko.KodAlanlariId LEFT JOIN SoruKapasite sk ON s.SoruId = sk.SoruId LEFT JOIN KodAlanlari kok ON sk.KapasiteId = kok.KodAlanlariId WHERE c.OlusturanKullaniciId =:kullaniciId AND c.TesisKoduId =:tesisKoduId AND c.CevapDegeri > -1 AND c.TesisOzellikId =:ozellikId")
+    List<CevapDTO> KullaniciyaAitCevaplariGetir(int kullaniciId, int tesisKoduId, int ozellikId);
+
+    @Query("SELECT * FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId" +
+            " JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE fk.KodAlanlariId =:kategoriId AND c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId")
+    List<Cevap> GetAllCevaplarByKategoriId(int kategoriId, int tesisKoduId, int kullaniciId, int ozellikId);
+
+    @Query("SELECT * FROM Cevap WHERE SoruId =:soruId AND TesisKoduId =:tesisKoduId AND OlusturanKullaniciId =:kullaniciId AND TesisOzellikId =:ozellikId")
+    Cevap GetCevapBySoruId(int soruId, int tesisKoduId, int kullaniciId, int ozellikId);
+
+    @Query("SELECT s.Sira as soruNo, c.Aciklama as aciklama,s.TebligNo as tebligNo  FROM Cevap c" +
+            " JOIN Soru s ON s.SoruId=c.SoruId"+" WHERE c.OlusturanKullaniciId=:kullaniciId AND c.TesisKoduId =:tesisKoduId AND c.Aciklama IS NOT NULL AND c.Aciklama != '' AND c.TesisOzellikId =:ozellikId")
+    List<NotDTO> GetNotlarByOlusturanKullaniciId(int kullaniciId, int tesisKoduId, int ozellikId);
+
+    //endregion
+
+    @Query("SELECT s.SoruId, s.Sira, s.SoruAdi, s.Aciklama, s.ArtisMiktari, s.MaxDeger, s.MinDeger, s.SoruTipiId, s.TebligNo, s.FormKategoriId, s.FormKategoriIliskiId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND s.SoruTipiId =:soruTipiId")
+    List<Soru> GetAllSorularBySoruTipiId(int soruTipiId, int formBilgileriId);
 
     @Query("SELECT s.SoruId, s.Sira, s.SoruAdi, s.Aciklama, s.ArtisMiktari, s.MaxDeger, s.MinDeger, s.SoruTipiId, s.TebligNo, s.FormKategoriId, s.FormKategoriIliskiId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId AND s.SoruTipiId != 14226 ORDER BY s.Sira")
     List<Soru> GetAllSorularByKategoriId(int kategoriId, int formBilgileriId);
@@ -54,17 +67,6 @@ public interface SoruDao {
     @Query("SELECT fk.KodAlanlariId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND s.TebligNo =:tebligNo ORDER BY s.Sira")
     int GetKategoriIdByTebligNo(String tebligNo, int formBilgileriId);
 
-    @Query("SELECT * FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId" +
-            " JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE fk.KodAlanlariId =:kategoriId AND c.TesisKoduId =:tesisKoduId")
-    List<Cevap> GetAllCevaplarByKategoriId(int kategoriId, int tesisKoduId);
-
-    @Query("SELECT * FROM Cevap WHERE SoruId =:soruId AND TesisKoduId =:tesisKoduId")
-    Cevap GetCevapBySoruId(int soruId, int tesisKoduId);
-
-    @Query("SELECT s.Sira as soruNo, c.Aciklama as aciklama,s.TebligNo as tebligNo  FROM Cevap c" +
-            " JOIN Soru s ON s.SoruId=c.SoruId"+" WHERE c.OlusturanKullaniciId=:kullaniciId AND c.TesisKoduId =:tesisKoduId AND c.Aciklama IS NOT NULL AND c.Aciklama != ''")
-    List<NotDTO> GetNotlarByOlusturanKullaniciId(int kullaniciId, int tesisKoduId);
-
     //region Fotoğraf İşlemleri
 
     @Insert
@@ -74,28 +76,25 @@ public interface SoruDao {
     List<CevapFotografIliski> GetFotografByCevapId(int cevapId);
 
     @Transaction
-    @Query("SELECT s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId WHERE c.TesisKoduId =:tesisKoduId order by lower(soruNo) asc" )
-    List<FotografDto> GetSorularFotograflari(int tesisKoduId);
+    @Query("SELECT s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId WHERE c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId order by lower(soruNo) asc" )
+    List<FotografDto> GetSorularFotograflari(int tesisKoduId, int kullaniciId, int ozellikId);
 
     @Query("delete from CevapFotografIliski  where CevapFotografIliskiId in (:cevapFotografIdList)")
     void deleteFotograflar(List<Integer> cevapFotografIdList);
 
     //endregion
 
-    @Query("SELECT SUM(MaxDeger) FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId")
-    int GetAlinabilecekMaksimumPuan(int formBilgileriId);
+    @Query("SELECT SUM(CevapDegeri) FROM Cevap c JOIN Soru s ON c.SoruId == s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND c.CevapDegeri > 0 AND c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId")
+    int GetAlinanToplamPuan(int formBilgileriId, int tesisKoduId, int kullaniciId, int ozellikId);
 
-    @Query("SELECT SUM(CevapDegeri) FROM Cevap c JOIN Soru s ON c.SoruId == s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND c.CevapDegeri > 0 AND c.TesisKoduId =:tesisKoduId")
-    int GetAlinanToplamPuan(int formBilgileriId, int tesisKoduId);
+    @Query("SELECT SUM(CevapDegeri) FROM Cevap c JOIN Soru s ON c.SoruId == s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId AND c.CevapDegeri > 0 AND c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId")
+    int GetAlinanToplamPuanByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId, int kullaniciId, int ozellikId);
 
-    @Query("SELECT SUM(CevapDegeri) FROM Cevap c JOIN Soru s ON c.SoruId == s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId AND c.CevapDegeri > 0 AND c.TesisKoduId =:tesisKoduId")
-    int GetAlinanToplamPuanByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId);
+    @Query("SELECT COUNT(CevapId) FROM Cevap c JOIN Soru s ON c.SoruId == s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND s.SoruTipiId != 14226 AND c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId")
+    int GetCevaplananSoruSayisi(int formBilgileriId, int tesisKoduId, int kullaniciId, int ozellikId);
 
-    @Query("SELECT COUNT(CevapId) FROM Cevap c JOIN Soru s ON c.SoruId == s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND s.SoruTipiId != 14226 AND c.TesisKoduId =:tesisKoduId")
-    int GetCevaplananSoruSayisi(int formBilgileriId, int tesisKoduId);
-
-    @Query("SELECT COUNT(CevapId) FROM Cevap c JOIN Soru s ON c.SoruId == s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId AND c.TesisKoduId =:tesisKoduId AND s.SoruTipiId != 14226")
-    int GetCevaplananSoruSayisiByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId);
+    @Query("SELECT COUNT(CevapId) FROM Cevap c JOIN Soru s ON c.SoruId == s.SoruId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId AND c.TesisKoduId =:tesisKoduId AND s.SoruTipiId != 14226 AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId")
+    int GetCevaplananSoruSayisiByKategoriId(int kategoriId, int formBilgileriId, int tesisKoduId, int kullaniciId, int ozellikId);
 
     @Query("SELECT COUNT(SoruId) FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE fk.FormBilgileriId =:formBilgileriId AND s.SoruTipiId != 14226")
     int GetToplamSoruSayisi(int formBilgileriId);

@@ -4,6 +4,10 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+
+import org.apache.commons.text.WordUtils;
+
 @Entity(tableName = "TesisOzellik")
 public class TesisOzellik {
 
@@ -15,6 +19,9 @@ public class TesisOzellik {
 
     @ColumnInfo(name = "TesisId")
     private int TesisId;
+
+    @ColumnInfo(name = "TtbisOzellikId")
+    private int TtbisOzellikId;
 
     @ColumnInfo(name = "TurId")
     private int TurId;
@@ -28,9 +35,40 @@ public class TesisOzellik {
     @ColumnInfo(name = "DegisiklikTurId")
     private int DegisiklikTurId;
 
+    @ColumnInfo(name = "OlusturanKullaniciId")
+    private int OlusturanKullaniciId;
+
+    @ColumnInfo(name = "OlusturanSektorTemsilcisiId")
+    private int OlusturanSektorTemsilcisiId;
+
     //endregion
 
     //region Getter & Setter
+
+
+    public int getTtbisOzellikId() {
+        return TtbisOzellikId;
+    }
+
+    public void setTtbisOzellikId(int ttbisOzellikId) {
+        TtbisOzellikId = ttbisOzellikId;
+    }
+
+    public int getOlusturanKullaniciId() {
+        return OlusturanKullaniciId;
+    }
+
+    public void setOlusturanKullaniciId(int olusturanKullaniciId) {
+        OlusturanKullaniciId = olusturanKullaniciId;
+    }
+
+    public int getOlusturanSektorTemsilcisiId() {
+        return OlusturanSektorTemsilcisiId;
+    }
+
+    public void setOlusturanSektorTemsilcisiId(int olusturanSektorTemsilcisiId) {
+        OlusturanSektorTemsilcisiId = olusturanSektorTemsilcisiId;
+    }
 
     public int getTesisOzellikId() {
         return TesisOzellikId;

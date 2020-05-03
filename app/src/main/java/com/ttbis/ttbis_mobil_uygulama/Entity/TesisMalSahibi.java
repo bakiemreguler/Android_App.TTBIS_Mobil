@@ -4,6 +4,8 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+
 @Entity(tableName = "TesisMalSahibi")
 public class TesisMalSahibi {
 
@@ -22,9 +24,31 @@ public class TesisMalSahibi {
     @ColumnInfo(name = "DegisiklikTurId")
     private int DegisiklikTurId;
 
+    @ColumnInfo(name = "OlusturanKullaniciId")
+    private int OlusturanKullaniciId;
+
+    @ColumnInfo(name = "OlusturanSektorTemsilcisiId")
+    private int OlusturanSektorTemsilcisiId;
+
     //endregion
 
     //region Getter & Setter
+
+    public int getOlusturanKullaniciId() {
+        return OlusturanKullaniciId;
+    }
+
+    public void setOlusturanKullaniciId(int olusturanKullaniciId) {
+        OlusturanKullaniciId = olusturanKullaniciId;
+    }
+
+    public int getOlusturanSektorTemsilcisiId() {
+        return OlusturanSektorTemsilcisiId;
+    }
+
+    public void setOlusturanSektorTemsilcisiId(int olusturanSektorTemsilcisiId) {
+        OlusturanSektorTemsilcisiId = olusturanSektorTemsilcisiId;
+    }
 
     public int getTesisMalSahibiId() {
         return TesisMalSahibiId;
@@ -43,7 +67,10 @@ public class TesisMalSahibi {
     }
 
     public String getMalSahibiAdi() {
-        return MalSahibiAdi;
+        if(StringHelper.IsStringValid(MalSahibiAdi))
+            return MalSahibiAdi;
+
+        return "";
     }
 
     public void setMalSahibiAdi(String malSahibiAdi) {

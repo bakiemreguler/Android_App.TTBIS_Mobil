@@ -17,6 +17,9 @@ public class Cevap {
     @ColumnInfo(name = "TesisKoduId")
     private int TesisKoduId;
 
+    @ColumnInfo(name = "TesisOzellikId")
+    private int TesisOzellikId;
+
     @ColumnInfo(name = "CevapDegeri")
     private int CevapDegeri;
 
@@ -83,5 +86,13 @@ public class Cevap {
 
     public void setOlusturanSektorTemsilcisiId(int olusturanSektorTemsilcisiId) {
         OlusturanSektorTemsilcisiId = olusturanSektorTemsilcisiId;
+    }
+
+    public int getTesisOzellikId() {
+        return TesisOzellikId;
+    }
+
+    public void setTesisOzellikId(int tesisOzellikId) {
+        TesisOzellikId = tesisOzellikId;
     }
 }

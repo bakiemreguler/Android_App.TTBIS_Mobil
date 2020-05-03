@@ -6,10 +6,13 @@ import android.util.Pair;
 
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+
+import org.apache.commons.text.WordUtils;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -84,6 +87,13 @@ public class StringHelper {
                 "IMG_"+ timeStamp + ".jpg");
     }
 
+    public static boolean DegerlerAyniMi(String str1, String str2){
+        if(str1.trim().toLowerCase().equals(str2.trim().toLowerCase()))
+            return true;
+
+        return false;
+    }
+
     //region Tesis İle Alakalı Metotlar
 
     /**
@@ -94,6 +104,32 @@ public class StringHelper {
         KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
         try{
             String sonuc = "";
+            for (int i=0; i<tesisOzellikListesi.size(); i++){
+                TesisOzellik tesisOzellik = tesisOzellikListesi.get(i);
+                if(tesisOzellik.getAltTurId() > 0 && tesisOzellik.getSinifId() > 0){
+                    sonuc += kodAlanlariDatabase.GetKodAlanlariById(tesisOzellik.getSinifId()).getKodAlanlariAd();
+                    sonuc += " " + kodAlanlariDatabase.GetKodAlanlariById(tesisOzellik.getAltTurId()).getKodAlanlariAd();
+                }
+                else if(tesisOzellik.getAltTurId() > 0){
+                    sonuc += kodAlanlariDatabase.GetKodAlanlariById(tesisOzellik.getAltTurId()).getKodAlanlariAd();
+                }
+
+                sonuc += ",";
+            }
+            return sonuc.substring(0, sonuc.lastIndexOf(","));
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return "";
+        }
+    }
+
+    public static String TesisOzellikStringAl(TesisOzellik tesisOzellikBilgisi, Context context){
+        KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
+        try{
+            String sonuc = "";
+            List<TesisOzellik> tesisOzellikListesi = new ArrayList<>();
+            tesisOzellikListesi.add(tesisOzellikBilgisi);
             for (int i=0; i<tesisOzellikListesi.size(); i++){
                 TesisOzellik tesisOzellik = tesisOzellikListesi.get(i);
                 if(tesisOzellik.getAltTurId() > 0 && tesisOzellik.getSinifId() > 0){
@@ -125,13 +161,20 @@ public class StringHelper {
                 TesisBelgeSahibi tesisBelgeSahibi = tesisBelgeSahibiListesi.get(i);
 
                 sonuc += tesisBelgeSahibi.getBelgeSahibiAdi() + " ";
+                sonuc += "(";
+
                 if(IsStringValid(tesisBelgeSahibi.getBelgeSahibiVkn())){
-                    sonuc += "(" + tesisBelgeSahibi.getBelgeSahibiVkn() + ")";
+                    sonuc += tesisBelgeSahibi.getBelgeSahibiVkn();
                 }
                 else if(IsStringValid(tesisBelgeSahibi.getBelgeSahibiTc())){
-                    sonuc += "(" + tesisBelgeSahibi.getBelgeSahibiTc() + ")";
+                    sonuc += tesisBelgeSahibi.getBelgeSahibiTc();
                 }
 
+                if(IsStringValid(tesisBelgeSahibi.getVergiDairesi())){
+                    sonuc += ", " + WordUtils.capitalize(tesisBelgeSahibi.getVergiDairesi());
+                }
+
+                sonuc += ")";
                 sonuc += ",";
             }
             return sonuc.substring(0, sonuc.lastIndexOf(","));
@@ -181,6 +224,22 @@ public class StringHelper {
                 }
 
                 sonuc += ",";
+            }
+            return sonuc.substring(0, sonuc.lastIndexOf(","));
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return "";
+        }
+    }
+
+    public static String TesisEkOzellikBilgisiStringAl(List<TesisEkOzellik> tesisEkOzellikListesi, Context context){
+        try{
+            KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
+            String sonuc = "";
+            for (int i=0; i<tesisEkOzellikListesi.size(); i++){
+                TesisEkOzellik tesisEkOzellik = tesisEkOzellikListesi.get(i);
+                sonuc += kodAlanlariDatabase.GetKodAlanlariById(tesisEkOzellik.getEkOzellikKodAlanlariId()).getKodAlanlariAd() + ",";
             }
             return sonuc.substring(0, sonuc.lastIndexOf(","));
         }

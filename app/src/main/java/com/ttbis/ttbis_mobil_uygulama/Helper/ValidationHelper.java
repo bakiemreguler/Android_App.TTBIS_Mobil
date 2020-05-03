@@ -1,5 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama.Helper;
 
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -11,6 +13,21 @@ import com.ttbis.ttbis_mobil_uygulama.R;
 import java.util.List;
 
 public class ValidationHelper {
+
+    public static boolean IsJobServiceOn(int jobId, Context mContext) {
+        JobScheduler scheduler = (JobScheduler) mContext.getSystemService( Context.JOB_SCHEDULER_SERVICE ) ;
+
+        boolean hasBeenScheduled = false ;
+
+        for ( JobInfo jobInfo : scheduler.getAllPendingJobs() ) {
+            if ( jobInfo.getId() == jobId ) {
+                hasBeenScheduled = true ;
+                break ;
+            }
+        }
+
+        return hasBeenScheduled ;
+    }
 
     public static boolean IsInternetConnectionExist(Context mContext) {
         ConnectivityManager cm =

@@ -59,6 +59,17 @@ public class KodAlanlariDatabase {
         }
     }
 
+    public List<KodAlanlari> GetKodAlanlariById(List<Integer> kodAlanlariId){
+        try{
+            List<KodAlanlari> kodAlanlari = kodAlanlariDao.GetKodAlanlariByKodAlanlariId(kodAlanlariId);
+            return kodAlanlari;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
     public List<KodAlanlari> GetKodAlanlariByKategoriId(int kodKategoriId){
         try{
             List<KodAlanlari> kodAlanlari = kodAlanlariDao.GetKodAlanlariByKodKategoriId(kodKategoriId);

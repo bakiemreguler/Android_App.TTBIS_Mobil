@@ -6,6 +6,10 @@ public class KapasiteDTO {
     public int TesisId;
     public int DosyaTurId;
     public String KapasiteBirimi;
+    public int KapasiteBirimiId;
+    public int BirimId1;
+    public int BirimId2;
+    public int BirimId3;
     public String Birim1;
     public String Birim2;
     public String Birim3;

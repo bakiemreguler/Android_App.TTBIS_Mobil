@@ -34,4 +34,7 @@ public interface FormDao {
     @Query("SELECT * FROM SoruKapasite WHERE SoruId =:soruId")
     List<SoruKapasite> GetSoruKapasiteBilgileri(int soruId);
 
+    @Query("SELECT * FROM SoruKapasite WHERE SoruId IN (:soruId)")
+    List<SoruKapasite> GetSoruKapasiteBilgileri(List<Integer> soruId);
+
 }

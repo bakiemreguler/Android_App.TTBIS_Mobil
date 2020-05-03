@@ -4,6 +4,8 @@ import java.io.File;
 
 public class Enums {
 
+    public static int JOB_ID_Notification_Service = 501;
+
     //region Api Sabitleri
 
     private static String API_ROOT_URL = "http://ttbistest.turizm.gov.tr:82/api/";
@@ -68,7 +70,9 @@ public class Enums {
     public static int KOD_KATEGORI_OZELLIK_TURLERI = 15;
     public static int KOD_KATEGORI_OZELLIK_ALT_TURLERI = 16;
     public static int KOD_KATEGORI_OZELLIK_SINIFLARI = 17;
+    public static int KOD_KATEGORI_EK_OZELLIK = 51;
     public static int KOD_KATEGORI_KAPASITE_TURLERI = 58;
+    public static int KOD_KATEGORI_KAPASITE_ALT_TURLERI = 57;
     public static int KOD_KATEGORI_SORU_KATEGORILERI = 91;
     public static int KOD_ALANLARI_DOSYA_TURU_TIB = 7144;
     public static int KOD_ALANLARI_DOSYA_TURU_KTIB = 7145;

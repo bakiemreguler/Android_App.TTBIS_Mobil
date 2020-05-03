@@ -22,6 +22,7 @@ public class ActivityNotlar extends AppCompatActivity {
     RecyclerView.LayoutManager layoutManager;
     SoruDatabase soruDatabase;
     int tesisKoduId = 0;
+    int aktifOzellikId = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +31,7 @@ public class ActivityNotlar extends AppCompatActivity {
         rvNotlar = findViewById(R.id.rvNotlar);
 
         tesisKoduId = getIntent().getIntExtra("tesisKoduId", 0);
+        aktifOzellikId = getIntent().getIntExtra("aktifOzellikId", 0);
 
         ActionBarBasligiAyarla();
 
@@ -43,7 +45,7 @@ public class ActivityNotlar extends AppCompatActivity {
         layoutManager = new LinearLayoutManager(this);
         rvNotlar.setLayoutManager(layoutManager);
         SoruDatabase soruDatabase = new SoruDatabase(getApplicationContext());
-        List<NotDTO> notlar = soruDatabase.GetNotlarByOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId(), tesisKoduId);
+        List<NotDTO> notlar = soruDatabase.GetNotlarByOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId(), tesisKoduId, aktifOzellikId);
 
         AdapterNotlarListesi adapterNotlarListesi = new AdapterNotlarListesi(notlar,getApplicationContext());
         rvNotlar.setAdapter(adapterNotlarListesi);

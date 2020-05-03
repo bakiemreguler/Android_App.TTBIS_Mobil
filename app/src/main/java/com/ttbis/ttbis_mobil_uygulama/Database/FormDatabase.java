@@ -108,4 +108,15 @@ public class FormDatabase {
         }
     }
 
+    public List<SoruKapasite> SelectSoruKapasiteBilgileri(List<Integer> soruId){
+        try{
+            List<SoruKapasite> soruKapasiteBilgileri = formDao.GetSoruKapasiteBilgileri(soruId);
+            return soruKapasiteBilgileri;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
 }

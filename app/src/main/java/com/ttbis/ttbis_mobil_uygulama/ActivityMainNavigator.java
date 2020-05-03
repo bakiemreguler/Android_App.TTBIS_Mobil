@@ -1,11 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
 import android.os.Bundle;
-
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.snackbar.Snackbar;
 
 import android.transition.Slide;
 import android.view.Gravity;
@@ -16,16 +12,10 @@ import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.core.view.GravityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
-import androidx.navigation.ui.AppBarConfiguration;
-import androidx.navigation.ui.NavigationUI;
 
 import com.google.android.material.navigation.NavigationView;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
-import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAnasayfa;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAyarlar;
-import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisDosyaArsivi;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentYardim;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;

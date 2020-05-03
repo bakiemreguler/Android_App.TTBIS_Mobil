@@ -1,16 +1,13 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
-import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentStatePagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toolbar;
 
 import com.google.android.material.tabs.TabLayout;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
@@ -18,9 +15,6 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiKunye;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiSorular;
-import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisDosyaArsivi;
-import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisKapasiteBilgileri;
-import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisKunyeBilgileri;
 
 public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
 

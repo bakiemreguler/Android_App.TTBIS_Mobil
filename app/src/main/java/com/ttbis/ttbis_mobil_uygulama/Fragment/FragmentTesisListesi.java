@@ -12,8 +12,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
-import com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetay;
 import com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetayYeni;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
