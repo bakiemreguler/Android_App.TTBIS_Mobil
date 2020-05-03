@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 
 @Entity(tableName = "TesisBelgeSahibi")
-public class TesisBelgeSahibi {
+public class    TesisBelgeSahibi {
 
     //region Tablo Alanları
 

@@ -5,7 +5,9 @@ import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
+import androidx.room.Transaction;
 
+import com.ttbis.ttbis_mobil_uygulama.Dto.TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
@@ -19,7 +21,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
-
+import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import java.util.List;
 
 @Dao
@@ -192,5 +194,10 @@ public interface TesisDao {
     List<GorevDTO> SelectGorevDTOListesi(int kullaniciId);
 
     //endregion
+
+    @Transaction
+    @Query("SELECT * FROM Tesis t"+
+            " WHERE t.TesisId=:tesisId")
+    TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO SelectTesisBelgeKunyeBilgileri(int tesisId);
 
 }

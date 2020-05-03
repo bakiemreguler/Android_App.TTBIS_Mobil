@@ -8,15 +8,16 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
+import com.ttbis.ttbis_mobil_uygulama.Dto.KunyeFarkDTO;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.List;
 
-public class AdapterSiniflandirmaOzetiKunye extends ArrayAdapter<String> {
+public class AdapterSiniflandirmaOzetiKunye extends ArrayAdapter<KunyeFarkDTO> {
 
     Activity context;
-    List<String> stringList;
+    List<KunyeFarkDTO> farkList;
 
     TextView txtKunyeAdi;
     TextView txtBelgeVerisi;
@@ -25,12 +26,10 @@ public class AdapterSiniflandirmaOzetiKunye extends ArrayAdapter<String> {
     View rowView;
     LayoutInflater inflater;
 
-    public AdapterSiniflandirmaOzetiKunye(Activity context, List<String> stringList) {
-
-        super(context, R.layout.list_layout_siniflandirma_ozeti_kunye, stringList);
-
+    public AdapterSiniflandirmaOzetiKunye(Activity context, List<KunyeFarkDTO> farkList) {
+        super(context, R.layout.list_layout_siniflandirma_ozeti_kunye, farkList);
         this.context=context;
-        this.stringList = stringList;
+        this.farkList = farkList;
 
     }
 
@@ -45,13 +44,13 @@ public class AdapterSiniflandirmaOzetiKunye extends ArrayAdapter<String> {
             txtBelgeVerisi = rowView.findViewById(R.id.txtBelgeVerisi);
             txtUygulamaVerisi = rowView.findViewById(R.id.txtUygulamaVerisi);
 
-            String stringB = stringList.get(position);
+            KunyeFarkDTO kunyeFarkDTO = farkList.get(position);
 
-            String[] splitted = stringB.split("\\.");
 
-            txtKunyeAdi.setText(splitted[0]);
-            txtBelgeVerisi.setText(splitted[1]);
-            txtUygulamaVerisi.setText(splitted[2]);
+
+            txtKunyeAdi.setText(kunyeFarkDTO.getKunyeAdi());
+            txtBelgeVerisi.setText(kunyeFarkDTO.getBelgede());
+            txtUygulamaVerisi.setText(kunyeFarkDTO.getUygulamada());
 
             return rowView;
         }

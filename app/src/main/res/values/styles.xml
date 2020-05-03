@@ -12,11 +12,6 @@
         <!--<item name="android:textSize">?attr/textSize</item>
         <item name="textSize">?attr/textSize</item>-->
     </style>
-
-    <style name="ThemeExtraSmall">
-        <item name="android:textSize">12sp</item>
-    </style>
-
     <style name="ThemeSmall">
         <item name="android:textSize">14sp</item>
     </style>
@@ -29,9 +24,6 @@
         <item name="android:textSize">18sp</item>
     </style>
 
-    <style name="ThemeExtraLarge">
-        <item name="android:textSize">20sp</item>
-    </style>
 
     <style name="DialogSlideAnim">
         <item name="android:windowEnterAnimation">@anim/slide_left</item>

@@ -1,70 +1,89 @@
 package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
-import android.annotation.SuppressLint;
-import android.app.Activity;
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
-import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
-import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
-import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.ttbis.ttbis_mobil_uygulama.Dto.SoruOzetDTO;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.List;
+import java.util.Map;
 
-public class AdapterSiniflandirmaOzetiSorular extends ArrayAdapter<String> {
+public class AdapterSiniflandirmaOzetiSorular extends RecyclerView.Adapter<AdapterSiniflandirmaOzetiSorular.ItemViewHolder>  {
 
-    Activity context;
-    List<String> stringList;
+    private final Object[] kategoriler;
+    private final LayoutInflater mInflater;
+    private Context context;
+    private Map<String, List<SoruOzetDTO>> sorularKategoriBazli;
 
-    TextView txtKategoriAdi;
-    TextView txtSoruNo;
-    TextView txtTebligNo;
-    TextView txtPuan;
 
-    View rowView;
-    LayoutInflater inflater;
 
-    public AdapterSiniflandirmaOzetiSorular(Activity context, List<String> stringList) {
+    public AdapterSiniflandirmaOzetiSorular(Context context, Map<String, List<SoruOzetDTO>> sorularKategoriBazli){
+        this.context = context;
+        this.sorularKategoriBazli = sorularKategoriBazli;
+        this.kategoriler = sorularKategoriBazli.keySet().toArray();
+        this.mInflater = LayoutInflater.from(context);
+    }
 
-        super(context, R.layout.list_layout_siniflandirma_ozeti_sorular, stringList);
+    @NonNull
+    @Override
+    public ItemViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = mInflater.inflate(R.layout.list_layout_siniflandirma_ozeti_sorular, parent, false);
+            return new ItemViewHolder(view);
 
-        this.context=context;
-        this.stringList = stringList;
+
 
     }
 
-    @SuppressLint("ViewHolder")
-    public View getView(int position, View view, ViewGroup parent) {
+    @Override
+    public void onBindViewHolder(@NonNull ItemViewHolder holder, int position) {
 
-        try{
-            inflater = context.getLayoutInflater();
-            rowView = inflater.inflate(R.layout.list_layout_siniflandirma_ozeti_sorular, null, true);
 
-            txtKategoriAdi = rowView.findViewById(R.id.txtKategoriAdi);
-            txtSoruNo = rowView.findViewById(R.id.txtSoruNo);
-            txtTebligNo = rowView.findViewById(R.id.txtTebligNo);
-            txtPuan = rowView.findViewById(R.id.txtPuan);
 
-            String stringB = stringList.get(position);
+            holder.itemRecyclerView.setHasFixedSize(true);
 
-            String[] splitted = stringB.split("\\.");
+            LinearLayoutManager layoutManager = new LinearLayoutManager(context);
+            holder.itemRecyclerView.setLayoutManager(layoutManager);
 
-            txtKategoriAdi.setText(splitted[0]);
-            txtSoruNo.setText(splitted[1]);
-            txtTebligNo.setText(splitted[2]);
-            txtPuan.setText(splitted[3]);
+            String kategori = kategoriler[position].toString();
+            List<SoruOzetDTO> sorular = sorularKategoriBazli.get(kategori);
 
-            return rowView;
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
+            AdapterSiniflandirmaOzetiSorularItem adapter = new AdapterSiniflandirmaOzetiSorularItem(sorular,context);
+            holder.itemRecyclerView.setAdapter(adapter);
+
+            holder.tvKategori.setText(kategori);
+
+
 
     }
+
+    @Override
+    public int getItemCount() {
+        return sorularKategoriBazli.size();
+    }
+
+
+
+    class ItemViewHolder extends RecyclerView.ViewHolder{
+        TextView tvKategori;
+        RecyclerView itemRecyclerView;
+
+        public ItemViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvKategori = itemView.findViewById(R.id.tvKategori);
+            itemRecyclerView = itemView.findViewById(R.id.rvSoruOzet);
+        }
+    }
+
+
+
+
 
 }

@@ -14,6 +14,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelAramaSonucu;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
+import com.ttbis.ttbis_mobil_uygulama.Dto.SoruOzetDTO;
 
 import java.util.List;
 
@@ -341,6 +342,17 @@ public class SoruDatabase {
     public List<CevapDTO> KullaniciyaAitCevaplariGetir(int kullaniciId, int tesisKoduId, int ozellikId){
         try{
             return soruDao.KullaniciyaAitCevaplariGetir(kullaniciId, tesisKoduId, ozellikId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public List<SoruOzetDTO> SoruOzetBilgileriGetir(int olusturanKullaniciId,int tesisKoduId,int formBilgileriId){
+        try{
+            List<SoruOzetDTO> sorular = soruDao.CevapPuaniSifirdanBuyukSorulariGetir(olusturanKullaniciId,tesisKoduId,formBilgileriId);
+            return sorular;
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);

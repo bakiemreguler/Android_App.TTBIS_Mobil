@@ -61,6 +61,7 @@ import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.Model.SpinnerModelTesisOzellik;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.WordUtils;
 import org.apache.http.NameValuePair;
 import org.apache.http.message.BasicNameValuePair;
@@ -323,7 +324,6 @@ public class ActivityTesisDetayYeni extends ActivityBase {
     private void InitializeTesisUygulamaBilgileri(){
 
         //region Tesis Uygulama Verileri Tablosu
-
         tesisUygulamaVerileri = tesisDatabase.TesisUygulamaVerileriGetir(tesisBilgisi.getTesisId());
 
         if(tesisUygulamaVerileri == null){
@@ -726,9 +726,10 @@ public class ActivityTesisDetayYeni extends ActivityBase {
 
             @Override
             public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
-                tesisUygulamaVerileri.setSureYil(Integer.parseInt(girilenDeger.toString()));
-                tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
-                IkonlariAta(iconDegisimYatirimTamamlanmaSuresi);
+                    tesisUygulamaVerileri.setSureYil(Integer.parseInt(girilenDeger.toString()));
+                    tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+                    IkonlariAta(iconDegisimYatirimTamamlanmaSuresi);
+
             }
 
             @Override

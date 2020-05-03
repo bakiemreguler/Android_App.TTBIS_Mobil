@@ -25,6 +25,7 @@ import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class TesisDatabase {
 
@@ -724,5 +725,36 @@ public class TesisDatabase {
     }
 
     //endregion
+
+    public TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO TesisBelgeKunyeBilgileriGetir(int tesisId){
+        try{
+            TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO data = tesisDao.SelectTesisBelgeKunyeBilgileri(tesisId);
+            data.belgeSahibiList = data.belgeSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE).collect(Collectors.toList());
+            data.malSahibiList = data.malSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE).collect(Collectors.toList());
+            data.ruhsatBilgileriList = data.ruhsatBilgileriList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE).collect(Collectors.toList());
+            data.tesisOzellikList = data.tesisOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE).collect(Collectors.toList());
+
+            return data;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+    public TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO TesisUygulamaKunyeBilgileriGetir(int tesisId){
+        try{
+            TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO data = tesisDao.SelectTesisBelgeKunyeBilgileri(tesisId);
+            data.belgeSahibiList = data.belgeSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
+            data.malSahibiList = data.malSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
+            data.ruhsatBilgileriList = data.ruhsatBilgileriList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
+            data.tesisOzellikList = data.tesisOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
+
+            return data;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
 
 }

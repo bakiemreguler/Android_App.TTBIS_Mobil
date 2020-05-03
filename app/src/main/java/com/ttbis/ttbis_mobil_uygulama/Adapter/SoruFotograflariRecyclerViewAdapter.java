@@ -61,6 +61,7 @@ public class SoruFotograflariRecyclerViewAdapter extends RecyclerView.Adapter<So
             super(itemView);
             sectionLabel = (TextView) itemView.findViewById(R.id.section_label);
             itemRecyclerView = (RecyclerView) itemView.findViewById(R.id.item_soru_fotograflari_recycler_view);
+
         }
     }
 
@@ -122,11 +123,7 @@ public class SoruFotograflariRecyclerViewAdapter extends RecyclerView.Adapter<So
     }
 
 
-    private void TamEkranFotografGoster(String imagePath) {
-        Intent fullScreenIntent = new Intent(context, ActivityFullScreenImage.class);
-        fullScreenIntent.putExtra("imagePath",imagePath);
-        context.startActivity(fullScreenIntent);
-    }
+
     public void toggleSelectAllItem(boolean isSelectAll){
         if(isSelectAll){
             List<FotografDto> cevap = soruVeCevapFotograflari.values().stream().flatMap(Collection::parallelStream).collect(Collectors.toList());

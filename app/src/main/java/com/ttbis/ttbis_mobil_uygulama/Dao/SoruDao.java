@@ -13,6 +13,7 @@ import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
+import com.ttbis.ttbis_mobil_uygulama.Dto.SoruOzetDTO;
 
 import java.util.List;
 
@@ -104,4 +105,11 @@ public interface SoruDao {
 
     @Query("SELECT fk.KodAlanlariId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE s.SoruId =:soruId")
     int GetKategoriIdBySoruId(int soruId);
+
+    @Query("Select s.SoruAdi as soruAdi,s.Sira as soruNo,s.TebligNo as tebligNo,c.CevapDegeri as puan,k.KodAlanlariAd as kategori from Soru s " +
+            " join FormKategoriIliski fk on s.FormKategoriIliskiId = fk.FormKategoriIliskiId" +
+            " join KodAlanlari as k on fk.KodAlanlariId =k.KodAlanlariId" +
+            " join Cevap c on s.SoruId=c.SoruId " +
+            " where c.CevapDegeri>0 and c.OlusturanKullaniciId= :olusturanKullaniciId and c.TesisKoduId=:tesisKoduId and fk.FormBilgileriId=:formBilgileriId order by s.Sira")
+    List<SoruOzetDTO> CevapPuaniSifirdanBuyukSorulariGetir(int olusturanKullaniciId, int tesisKoduId,int formBilgileriId);
 }
