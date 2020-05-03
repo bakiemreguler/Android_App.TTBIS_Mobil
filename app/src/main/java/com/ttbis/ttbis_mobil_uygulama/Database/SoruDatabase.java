@@ -349,9 +349,9 @@ public class SoruDatabase {
         }
     }
 
-    public List<SoruOzetDTO> SoruOzetBilgileriGetir(int olusturanKullaniciId,int tesisKoduId,int formBilgileriId){
+    public List<SoruOzetDTO> SoruOzetBilgileriGetir(int olusturanKullaniciId,int tesisKoduId,int formBilgileriId, int ozellikId){
         try{
-            List<SoruOzetDTO> sorular = soruDao.CevapPuaniSifirdanBuyukSorulariGetir(olusturanKullaniciId,tesisKoduId,formBilgileriId);
+            List<SoruOzetDTO> sorular = soruDao.CevapPuaniSifirdanBuyukSorulariGetir(olusturanKullaniciId,tesisKoduId,formBilgileriId, ozellikId);
             return sorular;
         }
         catch (Exception ex){

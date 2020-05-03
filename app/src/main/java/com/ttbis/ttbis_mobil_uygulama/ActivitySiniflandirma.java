@@ -1082,6 +1082,7 @@ public class ActivitySiniflandirma extends ActivityBase {
         intent.putExtra("tesisId", tesisBilgisi.getTesisId());
         intent.putExtra("tesisKoduId", tesisKoduBilgisi.getTesisKoduId());
         intent.putExtra("formBilgileriId", formBilgileri.getFormBilgileriId());
+        intent.putExtra("ozellikId", aktifOzellikId);
 
         startActivity(intent);
     }

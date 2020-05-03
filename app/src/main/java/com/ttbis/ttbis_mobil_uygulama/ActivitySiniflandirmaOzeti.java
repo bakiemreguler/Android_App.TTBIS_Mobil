@@ -29,6 +29,7 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
     public Tesis tesisBilgisi;
     public  int tesisKoduId;
     public int formBilgileriId;
+    public int ozellikId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,6 +95,7 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
         tesisId = intent.getIntExtra("tesisId", 0);
         tesisKoduId = intent.getIntExtra("tesisKoduId",0);
         formBilgileriId = intent.getIntExtra("formBilgileriId",0);
+        ozellikId = intent.getIntExtra("ozellikId",0);
         TesisDatabase tesisDatabase = new TesisDatabase(getApplicationContext());
         tesisBilgisi = tesisDatabase.GetTesisBilgisi(tesisId);
 

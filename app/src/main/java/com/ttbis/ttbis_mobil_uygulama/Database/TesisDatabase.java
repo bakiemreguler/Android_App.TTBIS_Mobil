@@ -5,6 +5,7 @@ import android.content.Context;
 import com.ttbis.ttbis_mobil_uygulama.Dao.TesisDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
+import com.ttbis.ttbis_mobil_uygulama.Dto.TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;

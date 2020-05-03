@@ -110,6 +110,6 @@ public interface SoruDao {
             " join FormKategoriIliski fk on s.FormKategoriIliskiId = fk.FormKategoriIliskiId" +
             " join KodAlanlari as k on fk.KodAlanlariId =k.KodAlanlariId" +
             " join Cevap c on s.SoruId=c.SoruId " +
-            " where c.CevapDegeri>0 and c.OlusturanKullaniciId= :olusturanKullaniciId and c.TesisKoduId=:tesisKoduId and fk.FormBilgileriId=:formBilgileriId order by s.Sira")
-    List<SoruOzetDTO> CevapPuaniSifirdanBuyukSorulariGetir(int olusturanKullaniciId, int tesisKoduId,int formBilgileriId);
+            " where c.CevapDegeri>0 and c.OlusturanKullaniciId= :olusturanKullaniciId and c.TesisKoduId=:tesisKoduId and fk.FormBilgileriId=:formBilgileriId and c.TesisOzellikId =:ozellikId order by s.Sira")
+    List<SoruOzetDTO> CevapPuaniSifirdanBuyukSorulariGetir(int olusturanKullaniciId, int tesisKoduId,int formBilgileriId, int ozellikId);
 }
