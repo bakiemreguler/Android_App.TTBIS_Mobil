@@ -9,6 +9,7 @@ import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
+import com.ttbis.ttbis_mobil_uygulama.Dto.SoruOzetDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
@@ -53,6 +54,18 @@ public interface SoruDao {
 
     @Query("SELECT fk.KodAlanlariId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND s.TebligNo =:tebligNo ORDER BY s.Sira")
     int GetKategoriIdByTebligNo(String tebligNo, int formBilgileriId);
+
+
+    @Query("Select s.SoruAdi as soruAdi,s.Sira as soruNo,s.TebligNo as tebligNo,c.CevapDegeri as puan,k.KodAlanlariAd as kategori from Soru s " +
+            " join FormKategoriIliski fk on s.FormKategoriIliskiId = fk.FormKategoriIliskiId" +
+            " join KodAlanlari as k on fk.KodAlanlariId =k.KodAlanlariId" +
+            " join Cevap c on s.SoruId=c.SoruId " +
+            " where c.CevapDegeri>0 and c.OlusturanKullaniciId= :olusturanKullaniciId and c.TesisKoduId=:tesisKoduId and fk.FormBilgileriId=:formBilgileriId order by s.Sira")
+    List<SoruOzetDTO> CevapPuaniSifirdanBuyukSorulariGetir(int olusturanKullaniciId, int tesisKoduId,int formBilgileriId);
+
+
+
+
 
     @Query("SELECT * FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId" +
             " JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE fk.KodAlanlariId =:kategoriId AND c.TesisKoduId =:tesisKoduId")
@@ -105,4 +118,8 @@ public interface SoruDao {
 
     @Query("SELECT fk.KodAlanlariId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId == fk.FormKategoriIliskiId WHERE s.SoruId =:soruId")
     int GetKategoriIdBySoruId(int soruId);
+
+
+
+
 }

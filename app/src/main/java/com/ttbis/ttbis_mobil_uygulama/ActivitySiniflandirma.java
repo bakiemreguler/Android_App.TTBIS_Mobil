@@ -1052,6 +1052,9 @@ public class ActivitySiniflandirma extends ActivityBase {
     public void SiniflandirmayiBitir(View view) {
         Intent intent = new Intent(ActivitySiniflandirma.this, ActivitySiniflandirmaOzeti.class);
         intent.putExtra("tesisId", tesisBilgisi.getTesisId());
+        intent.putExtra("tesisKoduId", tesisKoduBilgisi.getTesisKoduId());
+        intent.putExtra("formBilgileriId", formBilgileri.getFormBilgileriId());
+
         startActivity(intent);
     }
 

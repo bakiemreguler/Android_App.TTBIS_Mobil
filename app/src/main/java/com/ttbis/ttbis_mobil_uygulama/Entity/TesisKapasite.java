@@ -174,8 +174,7 @@ public class TesisKapasite {
                 tesisKapasite.getKapasiteBirimId()==this.getKapasiteBirimId()&&
                 tesisKapasite.getKapasiteTurId()==this.getKapasiteTurId()&&
                 tesisKapasite.getKismiDurumId()==this.getKismiDurumId()&&
-                tesisKapasite.getTesisId()==this.getTesisId()&&
-                tesisKapasite.TesisOzellikId==this.getTesisOzellikId()
+                tesisKapasite.getTesisId()==this.getTesisId()
         )   return true;
     return false;
     }

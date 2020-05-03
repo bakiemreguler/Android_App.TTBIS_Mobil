@@ -61,6 +61,7 @@ public class SoruFotograflariRecyclerViewAdapter extends RecyclerView.Adapter<So
             super(itemView);
             sectionLabel = (TextView) itemView.findViewById(R.id.section_label);
             itemRecyclerView = (RecyclerView) itemView.findViewById(R.id.item_soru_fotograflari_recycler_view);
+
         }
     }
 

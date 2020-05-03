@@ -211,7 +211,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
         bundle.putParcelableArrayList("images",fotografDtoArrayList);
         bundle.putString("selectedImagePath",imagePath);
         fullScreenIntent.putExtras(bundle);
-        getApplicationContext().startActivity(fullScreenIntent);
+        startActivity(fullScreenIntent);
     }
     private void refreshFotograflar(){
         this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari(tesisKoduId).stream()

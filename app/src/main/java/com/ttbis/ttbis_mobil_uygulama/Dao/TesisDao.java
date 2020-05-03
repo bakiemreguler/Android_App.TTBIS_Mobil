@@ -4,10 +4,13 @@ import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Transaction;
 import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
+import com.ttbis.ttbis_mobil_uygulama.Dto.TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisAltIsletici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
@@ -76,8 +79,15 @@ public interface TesisDao {
     @Insert
     void InsertTesisAltIsletici(List<TesisAltIsletici> data);
 
+
+    @Transaction
+    @Query("SELECT * FROM Tesis t"+
+            " WHERE t.TesisId=:tesisId")
+    TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO SelectTesisBelgeKunyeBilgileri(int tesisId);
+
+
     @Query("SELECT * FROM Tesis WHERE TesisId = :tesisId")
-    Tesis SelectTesisBilgisi(int tesisId);
+    Tesis   SelectTesisBilgisi(int tesisId);
 
     @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, ki.GorevOnayiEvrakId as GorevOnayiId, ki.KullaniciId as KullaniciId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi FROM TesisKodu tk JOIN TesisKoduKullaniciIliski ki ON tk.TesisKoduId = ki.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId WHERE ki.KullaniciId =:kullaniciId")
     List<GorevDTO> SelectGorevDTOListesi(int kullaniciId);
@@ -189,5 +199,6 @@ public interface TesisDao {
 
     @Query("SELECT * FROM TesisUygulamaVerileri WHERE TesisId = :tesisId")
     List<TesisUygulamaVerileri> SelectTesisUygulamaBilgileri(int tesisId);
+
 
 }

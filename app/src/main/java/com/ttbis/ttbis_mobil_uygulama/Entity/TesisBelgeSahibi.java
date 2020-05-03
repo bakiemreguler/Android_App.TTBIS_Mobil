@@ -5,7 +5,7 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "TesisBelgeSahibi")
-public class TesisBelgeSahibi {
+public class    TesisBelgeSahibi {
 
     //region Tablo Alanları
 
