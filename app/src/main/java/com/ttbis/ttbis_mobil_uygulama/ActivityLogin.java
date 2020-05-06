@@ -36,6 +36,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.LoginSektorTemsilcisi_PostModel;
@@ -139,7 +140,10 @@ public class ActivityLogin extends Activity {
         }
         else{
             if(girisTipiSecimi == Enums.GIRIS_TIPLERI.KONTROLOR){
-                new KontrolorLoginTask().execute();
+                if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
+                    new KontrolorLoginTask().execute();
+                else
+                    KontrolorLoginOffline(edtLoginKullaniciAd.getText().toString(), edtLoginSifre.getText().toString());
             }
             else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
                 LoginSektorTemsilcisi_PostModel sektorTemsilcisi = SektorTemsilcisiBilgileriniEdittexttenCek();
@@ -159,7 +163,10 @@ public class ActivityLogin extends Activity {
 
         if(izinVerilenSayisi == permissions.length){
             if(girisTipiSecimi == Enums.GIRIS_TIPLERI.KONTROLOR){
-                new KontrolorLoginTask().execute();
+                if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
+                    new KontrolorLoginTask().execute();
+                else
+                    KontrolorLoginOffline(edtLoginKullaniciAd.getText().toString(), edtLoginSifre.getText().toString());
             }
             else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
                 LoginSektorTemsilcisi_PostModel sektorTemsilcisi = SektorTemsilcisiBilgileriniEdittexttenCek();
@@ -319,6 +326,8 @@ public class ActivityLogin extends Activity {
                     Kullanici kullaniciBilgisi = UserFunctions.GetKullaniciFromJson(getApplicationContext(), apiResult.jsonObject);
                     SessionUser.kullaniciBilgisi = kullaniciBilgisi;
                     SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
+                    kullaniciBilgisi.setKullaniciAd(edtLoginKullaniciAd.getText().toString());
+                    kullaniciBilgisi.setSifre(edtLoginSifre.getText().toString());
                     if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
                         IlgiliSayfayaYonlendir();
                     }
@@ -343,46 +352,31 @@ public class ActivityLogin extends Activity {
 
     }
 
-    private void IlgiliSayfayaYonlendir() {
+    public void KontrolorLoginOffline(String kullaniciAdi, String sifre){
+        Kullanici kullanici = kullaniciDatabase.KullaniciBilgisiAl(kullaniciAdi, sifre);
 
-        /*SoruDatabase soruDatabase = new SoruDatabase(getApplicationContext());
-        soruDatabase.DeleteAllCevaplar();*/
-
-        /*List<TesisKoduKullaniciIliski> liste = new ArrayList<>();
-
-        TesisKoduKullaniciIliski tesisKoduKullaniciIliski = new TesisKoduKullaniciIliski();
-        TesisKoduKullaniciIliski tesisKoduKullaniciIliski1 = new TesisKoduKullaniciIliski();
-        TesisKoduKullaniciIliski tesisKoduKullaniciIliski2 = new TesisKoduKullaniciIliski();
-
-        tesisKoduKullaniciIliski.setGorevOnayiEvrakId(148523);
-        tesisKoduKullaniciIliski.setKullaniciId(98);
-        tesisKoduKullaniciIliski.setTesisKoduId(19);
-
-        tesisKoduKullaniciIliski1.setGorevOnayiEvrakId(148523);
-        tesisKoduKullaniciIliski1.setKullaniciId(98);
-        tesisKoduKullaniciIliski1.setTesisKoduId(18);
-
-        tesisKoduKullaniciIliski2.setGorevOnayiEvrakId(148523);
-        tesisKoduKullaniciIliski2.setKullaniciId(98);
-        tesisKoduKullaniciIliski2.setTesisKoduId(17);
-
-        liste.add(tesisKoduKullaniciIliski);
-        liste.add(tesisKoduKullaniciIliski1);
-        liste.add(tesisKoduKullaniciIliski2);
-
-        TesisDatabase tesisDatabase = new TesisDatabase(getApplicationContext());
-        tesisDatabase.TesisKoduKullaniciIliskiEkle(liste);*/
-
-        /*int servisBaslat = jobSchedulerNotificationService.schedule(jobInfoNotificationService);
-        if(servisBaslat == 1){
-            //Logla
+        if(kullanici == null){
+            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
         }
         else{
-            //Logla
-        }*/
+            SessionUser.token = "";
+            SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
+            SessionUser.kullaniciBilgisi = kullanici;
 
-        if(kodAlanlariDatabase.VerilerMevcutMu())
+            IlgiliSayfayaYonlendir();
+        }
+    }
+
+    private void IlgiliSayfayaYonlendir() {
+
+        if(ValidationHelper.IsJobServiceOn(Enums.JOB_ID_Notification_Service, getApplicationContext())){
+            jobSchedulerNotificationService.schedule(jobInfoNotificationService);
+        }
+
+        if(kodAlanlariDatabase.VerilerMevcutMu()){
+            SharedPreferencesHelper.PutIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId, SessionUser.kullaniciBilgisi.getKullaniciId());
             startActivity(new Intent(ActivityLogin.this, ActivityMainNavigator.class));
+        }
         else
             startActivity(new Intent(ActivityLogin.this, ActivityIlkAktarim.class));
     }
@@ -435,4 +429,9 @@ public class ActivityLogin extends Activity {
 
     }
     //endregion
+
+    @Override
+    public void onBackPressed() {
+        this.finishAffinity();
+    }
 }

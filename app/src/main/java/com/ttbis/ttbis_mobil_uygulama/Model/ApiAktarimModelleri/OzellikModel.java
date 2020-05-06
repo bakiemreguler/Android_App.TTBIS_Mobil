@@ -14,7 +14,7 @@ public class OzellikModel {
     public boolean AktifMi;
     public boolean IptalMi;
     public int OlusturanKullaniciId;
-    public Date OlusturulmaTarihi;
-    public Date SatirEnSonDegisiklikTarihi;
+    public String OlusturulmaTarihi;
+    public String SatirEnSonDegisiklikTarihi;
 
 }

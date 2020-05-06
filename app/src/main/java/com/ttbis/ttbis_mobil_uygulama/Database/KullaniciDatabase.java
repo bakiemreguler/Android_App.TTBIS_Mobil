@@ -37,10 +37,22 @@ public class KullaniciDatabase {
 
     }
 
-    public Kullanici KullaniciBilgisiAl(){
+    public Kullanici KullaniciBilgisiAl(int kullaniciId){
 
         try{
-            return kullaniciDao.GetAllKullanicilar().get(0);
+            return kullaniciDao.GetKullaniciById(kullaniciId).get(0);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public Kullanici KullaniciBilgisiAl(String kullaniciAdi, String sifre){
+
+        try{
+            return kullaniciDao.GetKullaniciByKullaniciAdiVeSifre(kullaniciAdi, sifre).get(0);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);

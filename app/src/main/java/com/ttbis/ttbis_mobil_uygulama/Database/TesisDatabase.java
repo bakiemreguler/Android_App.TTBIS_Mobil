@@ -81,6 +81,16 @@ public class TesisDatabase {
         }
     }
 
+    public List<Tesis> GetTesisListesi(){
+        try{
+            return tesisDao.SelectTesisListesi();
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
     //endregion
 
     //region Tesis Uygulama Verileri Tablosu İle Alakalı İşlemler
@@ -193,6 +203,16 @@ public class TesisDatabase {
         }
     }
 
+    public List<TesisKoduKullaniciIliski> SelectTesisKoduKullaniciIliski(int kullaniciId){
+        try{
+            return tesisDao.SelectTesisKoduKullaniciIliski(kullaniciId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
     //endregion
 
     //region Tesis Ruhsat Bilgileri Tablosu İle Alakalı İşlemler
@@ -258,6 +278,21 @@ public class TesisDatabase {
     public boolean TesisRuhsatBilgisiSil(TesisRuhsatBilgileri tesisRuhsatBilgileri){
         try{
             tesisDao.DeleteTesisRuhsatBilgileri(tesisRuhsatBilgileri);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
+    public boolean TesisRuhsatBilgisiSil(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            tesisDao.DeleteTesisRuhsatBilgileriBelgedeUygulamada(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
             return true;
         }
         catch (Exception ex){
@@ -339,6 +374,21 @@ public class TesisDatabase {
         }
     }
 
+    public boolean TesisMalSahibiSil(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            tesisDao.DeleteTesisMalSahibiBelgedeUygulamada(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
     //endregion
 
     //region Tesis Belge Sahibi Tablosu İle Alakalı İşlemler
@@ -409,6 +459,21 @@ public class TesisDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
+        }
+    }
+
+    public boolean TesisBelgeSahibiSil(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            tesisDao.DeleteTesisBelgeSahibiBelgedeUygulamada(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
         }
     }
 
@@ -516,6 +581,21 @@ public class TesisDatabase {
         }
     }
 
+    public boolean TesisOzellikSil(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            tesisDao.DeleteTesisOzellikBelgedeUygulamada(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
     //endregion
 
     //region Tesis Ek Özellik Tablosu İle Alakalı İşlemler
@@ -588,6 +668,21 @@ public class TesisDatabase {
         }
     }
 
+    public boolean TesisEkOzellikSil(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            tesisDao.DeleteTesisEkOzellikBelgedeUygulamada(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+    }
+
     //endregion
 
     //region Tesis Alt İşletici Tablosu İle Alakalı İşlemler
@@ -643,6 +738,23 @@ public class TesisDatabase {
                 tesisKapasite.setOlusturanKullaniciId(aktifKullaniciId);
 
             tesisDao.UpdateTesisKapasite(tesisKapasite);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisKapasiteGuncelle(int tesisId, int degisiklikTurId, int eskiOzellikId, int yeniOzellikId){
+
+        try{
+            int kullaniciIdBilgisi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                kullaniciIdBilgisi = aktifKullaniciId;
+
+            tesisDao.UpdateTesisKapasite(tesisId, degisiklikTurId, kullaniciIdBilgisi, eskiOzellikId, yeniOzellikId);
             return true;
         }
         catch (Exception ex){
@@ -722,6 +834,21 @@ public class TesisDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
+        }
+    }
+
+    public boolean TesisKapasiteSil(int tesisId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            tesisDao.DeleteTesisKapasiteBelgedeUygulamada(tesisId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
         }
     }
 

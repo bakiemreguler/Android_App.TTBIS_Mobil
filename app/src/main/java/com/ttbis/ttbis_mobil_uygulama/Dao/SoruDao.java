@@ -29,6 +29,9 @@ public interface SoruDao {
     @Update
     void UpdateCevap(Cevap data);
 
+    @Query("UPDATE Cevap SET TesisOzellikId =:yeniOzellikId WHERE TesisKoduId =:tesisKoduId AND TesisOzellikId =:eskiOzellikId AND OlusturanKullaniciId =:kullaniciId")
+    void UpdateCevapSenkronizasyonSonrasi(int tesisKoduId, int eskiOzellikId, int yeniOzellikId, int kullaniciId);
+
     @Delete
     void DeleteCevap(Cevap data);
 
@@ -38,7 +41,7 @@ public interface SoruDao {
     List<CevapDTO> KullaniciyaAitCevaplariGetir(int kullaniciId, int tesisKoduId, int ozellikId);
 
     @Query("SELECT * FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId" +
-            " JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE fk.KodAlanlariId =:kategoriId AND c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId")
+            " JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE fk.KodAlanlariId =:kategoriId AND c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId AND s.SoruTipiId != 14226")
     List<Cevap> GetAllCevaplarByKategoriId(int kategoriId, int tesisKoduId, int kullaniciId, int ozellikId);
 
     @Query("SELECT * FROM Cevap WHERE SoruId =:soruId AND TesisKoduId =:tesisKoduId AND OlusturanKullaniciId =:kullaniciId AND TesisOzellikId =:ozellikId")
@@ -112,4 +115,14 @@ public interface SoruDao {
             " join Cevap c on s.SoruId=c.SoruId " +
             " where c.CevapDegeri>0 and c.OlusturanKullaniciId= :olusturanKullaniciId and c.TesisKoduId=:tesisKoduId and fk.FormBilgileriId=:formBilgileriId and c.TesisOzellikId =:ozellikId order by s.Sira")
     List<SoruOzetDTO> CevapPuaniSifirdanBuyukSorulariGetir(int olusturanKullaniciId, int tesisKoduId,int formBilgileriId, int ozellikId);
+
+    //region Delete Metotları
+
+    @Query("DELETE FROM Soru")
+    void DeleteAllSoru();
+
+    @Query("DELETE FROM SoruKapasite")
+    void DeleteAllSoruKapasite();
+
+    //endregion
 }

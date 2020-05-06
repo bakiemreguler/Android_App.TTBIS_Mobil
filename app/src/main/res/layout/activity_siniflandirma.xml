@@ -241,7 +241,7 @@
                     android:padding="16dp"
                     android:visibility="gone">
 
-                    <TextView
+                    <!--<TextView
                         android:layout_width="wrap_content"
                         android:layout_height="50dp"
                         android:id="@+id/txtAc"
@@ -250,14 +250,93 @@
                         android:textColor="@color/colorPrimary"
                         android:textStyle="bold"
                         android:layout_marginTop="5dp"
-                        android:textSize="@dimen/text_medium"/>
+                        android:textSize="@dimen/text_medium"/>-->
+
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardViewHeader"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="5dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_marginTop="5dp"
+                        app:cardCornerRadius="5dp"
+                        app:cardElevation="0dp"
+                        app:cardBackgroundColor="@color/cevaplanmamisSoruTopMenu">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="60dp"
+                            android:orientation="horizontal"
+                            android:gravity="center"
+                            android:weightSum="1">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="60dp"
+                                android:layout_weight="0.08"
+                                android:layout_gravity="center_vertical"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <ImageView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:src="@drawable/ic_search_category"
+                                    android:id="@+id/ikonKategori"
+                                    android:adjustViewBounds="true"
+                                    android:padding="5dp"/>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="60dp"
+                                android:layout_weight="0.82"
+                                android:orientation="vertical">
+
+                                <EditText
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:id="@+id/edtKategoriArama"
+                                    android:hint="Kategori İsmiyle Arama Yapabilirsiniz.."
+                                    android:textSize="@dimen/text_small"
+                                    android:textColor="@color/colorBlack"
+                                    android:background="@drawable/edittext_input_ara_kategori"/>
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="60dp"
+                                android:layout_weight="0.1"
+                                android:layout_gravity="center_vertical"
+                                android:orientation="vertical"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:id="@+id/txtAlinanPuan"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:text="Puan"
+                                    android:textSize="@dimen/text_small"
+                                    android:textStyle="bold"
+                                    android:textColor="@color/colorBlack"
+                                    android:gravity="center"/>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+
+                    </androidx.cardview.widget.CardView>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/listeKategori"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_marginTop="20dp"
-                        android:layout_below="@+id/txtAc">
+                        android:layout_marginTop="10dp"
+                        android:layout_below="@+id/cardViewHeader">
 
                     </androidx.recyclerview.widget.RecyclerView>
 

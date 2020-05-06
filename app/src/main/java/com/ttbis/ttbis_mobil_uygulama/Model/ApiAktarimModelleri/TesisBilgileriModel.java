@@ -17,7 +17,7 @@ public class TesisBilgileriModel {
     public int tesis_ozellik_id_belgede; //Yeni
     public int gorev_yazisi_id;
     public int gorev_onayi_id;
-    public Date siniflandirma_tarihi;
+    public String siniflandirma_tarihi;
     public int sektor_temsilcisi_id; //Yeni
     public int kullanici_id; //Yeni
     public TesisKunyeBilgileriModel tesis_kunye_bilgileri_uygulamada; //Yeni

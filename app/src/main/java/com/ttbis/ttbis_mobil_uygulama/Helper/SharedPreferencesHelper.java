@@ -21,4 +21,11 @@ public class SharedPreferencesHelper {
         return sharedPref.getBoolean(tag, true);
 
     }
+
+    public static Integer GetIntegerSharedPreferences(Context ctx, String tag){
+
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+        return sharedPref.getInt(tag, 0);
+
+    }
 }

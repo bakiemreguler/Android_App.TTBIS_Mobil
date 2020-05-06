@@ -24,6 +24,7 @@ import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.FormFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.KodYonetimFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.TesisFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.UserFunctions;
+import com.ttbis.ttbis_mobil_uygulama.Database.BaseDatabaseOperations;
 import com.ttbis.ttbis_mobil_uygulama.Database.EvrakDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.FormDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
@@ -51,6 +52,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelOzellikEklemeSonuc;
@@ -122,11 +124,6 @@ public class ActivityIlkAktarim extends Activity {
         layoutAktarimLoading = findViewById(R.id.layoutAktarimLoading);
         kullaniciBilgisi = SessionUser.kullaniciBilgisi;
 
-        /*gorevliOlunanTesisler.add(15);
-        gorevliOlunanTesisler.add(16);
-        gorevliOlunanTesisler.add(17);
-        gorevliOlunanTesisler.add(3732);
-        gorevliOlunanTesisler.add(2321);*/
     }
 
     public void AktarimaBasla(View view) {
@@ -154,6 +151,12 @@ public class ActivityIlkAktarim extends Activity {
     public void AktarimiDurdur(){
         layoutAktarimLoading.setVisibility(View.INVISIBLE);
         btnAktarimaBasla.setVisibility(View.VISIBLE);
+
+        VerileriSil();
+    }
+
+    private void VerileriSil() {
+        BaseDatabaseOperations.AktarimHatasindaVerileriTemizle(getApplicationContext());
     }
 
     public void AktarimiBasariylaTamamla(){
@@ -167,6 +170,7 @@ public class ActivityIlkAktarim extends Activity {
             @Override
             public void onClick(View view) {
 
+                SharedPreferencesHelper.PutIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId, SessionUser.kullaniciBilgisi.getKullaniciId());
                 startActivity(new Intent(ActivityIlkAktarim.this, ActivityMainNavigator.class));
 
             }
@@ -277,6 +281,7 @@ public class ActivityIlkAktarim extends Activity {
             progressAktarim.setProgress(50);
             txtProgress.setText("Görevli Olunan Tesis Bilgileri Alınıyor...");
             gorevBilgileri_postModel.gorevliKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
+            gorevliOlunanTesisler = new ArrayList<>();
         }
 
         @Override
@@ -698,6 +703,7 @@ public class ActivityIlkAktarim extends Activity {
         protected void onPostExecute(Boolean isSuccess) {
 
             if(isSuccess){
+
                 progressAktarim.setProgress(100);
                 txtProgress.setText("İşlem Tamamlanıyor...");
                 Handler handler = new Handler();
@@ -708,6 +714,7 @@ public class ActivityIlkAktarim extends Activity {
                         AktarimiBasariylaTamamla();
                     }
                 }, 1000);
+
             }
             else{
                 AktarimiDurdur();

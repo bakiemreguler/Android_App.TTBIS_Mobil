@@ -140,6 +140,10 @@ public class AdapterOzellik extends RecyclerView.Adapter<AdapterOzellik.MyViewHo
             SpinnerDegerAta(spnOzellikAltTur, ozellikBilgisi.getAltTurId());
             SpinnerDegerAta(spnOzellikSinif, ozellikBilgisi.getSinifId());
 
+            if(ozellikListesi.size() - 1 == 1){
+                imgOzellikSil.setVisibility(View.GONE);
+            }
+
             imgOzellikSil.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
@@ -232,6 +236,11 @@ public class AdapterOzellik extends RecyclerView.Adapter<AdapterOzellik.MyViewHo
         public void setDataHeader(MyViewHolder holder) {
 
             ImageView imgYeniOzellikEkle = holder.itemView.findViewById(R.id.imgYeniOzellikEkle);
+
+            if(ozellikListesi.size() - 1 == 1){
+                imgYeniOzellikEkle.setVisibility(View.GONE);
+            }
+
             imgYeniOzellikEkle.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {

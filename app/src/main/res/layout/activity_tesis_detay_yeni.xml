@@ -139,7 +139,8 @@
                         android:textColor="@color/colorWhite"
                         android:textStyle="bold"
                         android:drawableLeft="@drawable/ic_button_senkronize"
-                        android:textSize="@dimen/text_small"/>
+                        android:textSize="@dimen/text_small"
+                        android:onClick="BilgileriSenkronizeEt"/>
 
                     <Button
                         android:layout_width="wrap_content"
@@ -207,7 +208,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -218,9 +219,27 @@
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         android:inputType="textNoSuggestions"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonTesisAdi"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -271,7 +290,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <Spinner
@@ -283,8 +302,26 @@
                         android:spinnerMode="dropdown"
                         android:enabled="false"
                         android:textColor="@color/colorBlack"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonDosyaTuru"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -335,7 +372,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <Spinner
@@ -347,8 +384,26 @@
                         android:spinnerMode="dropdown"
                         android:enabled="false"
                         android:textColor="@color/colorBlack"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonIl"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -399,7 +454,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <Spinner
@@ -411,8 +466,26 @@
                         android:spinnerMode="dropdown"
                         android:enabled="false"
                         android:textColor="@color/colorBlack"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonIlce"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -463,7 +536,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -474,9 +547,27 @@
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         android:inputType="textNoSuggestions"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonAdres"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -528,7 +619,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -539,9 +630,27 @@
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         android:inputType="textNoSuggestions"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonIsletmeci"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -593,7 +702,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -604,9 +713,27 @@
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
-                        android:layout_marginRight="30dp"
-                        android:inputType="textNoSuggestions"
+                        android:layout_marginRight="10dp"
+                        android:inputType="number"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonSureYil"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -657,7 +784,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -669,9 +796,27 @@
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         android:inputType="textNoSuggestions"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <!--<ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonOzellik"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>-->
 
                 </LinearLayout>
 
@@ -722,7 +867,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -734,9 +879,27 @@
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         android:inputType="textNoSuggestions"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonBelgeSahibi"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -787,7 +950,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -799,9 +962,27 @@
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         android:inputType="textNoSuggestions"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonMalSahibi"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -852,7 +1033,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -864,9 +1045,27 @@
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         android:inputType="textNoSuggestions"
                         />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonRuhsatBilgisi"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>
 
                 </LinearLayout>
 
@@ -917,7 +1116,7 @@
                 <LinearLayout
                     android:layout_width="0dip"
                     android:layout_height="match_parent"
-                    android:layout_weight="1.4"
+                    android:layout_weight="1.2"
                     android:focusable="true" android:focusableInTouchMode="true">
 
                     <EditText
@@ -929,106 +1128,29 @@
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="10dp"
                         android:inputType="textNoSuggestions"
                         />
 
                 </LinearLayout>
 
-            </LinearLayout>
+                <LinearLayout
+                    android:layout_width="0dip"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.2"
+                    android:gravity="left|center">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="vertical"
-                android:layout_marginTop="20dp"
-                android:id="@+id/layoutTurSinifYonetimi"
-                android:visibility="gone">
+                    <!--<ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/ic_geridon"
+                        android:background="@drawable/background_geridon"
+                        android:padding="5dp"
+                        android:id="@+id/belgeVerisineDonEkOzellik"
+                        android:onClick="BelgeVerisineDon"
+                        android:visibility="gone"/>-->
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/listOzellikBilgileri"
-                    android:orientation="vertical"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginRight="20dp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="vertical"
-                android:layout_marginTop="20dp"
-                android:id="@+id/layoutBelgeSahibiYonetimi"
-                android:visibility="gone">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/listBelgeSahibiBilgileri"
-                    android:orientation="vertical"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginRight="20dp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="vertical"
-                android:layout_marginTop="20dp"
-                android:id="@+id/layoutMalSahibiYonetimi"
-                android:visibility="gone">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/listMalSahibiBilgileri"
-                    android:orientation="vertical"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginRight="20dp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="vertical"
-                android:layout_marginTop="20dp"
-                android:id="@+id/layoutRuhsatYonetimi"
-                android:visibility="gone">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/listRuhsatBilgileri"
-                    android:orientation="vertical"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginRight="20dp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="vertical"
-                android:layout_marginTop="20dp"
-                android:id="@+id/layoutEkOzellikYonetimi"
-                android:visibility="gone">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:id="@+id/listEkOzellikBilgileri"
-                    android:orientation="vertical"
-                    android:layout_marginLeft="20dp"
-                    android:layout_marginRight="20dp"/>
+                </LinearLayout>
 
             </LinearLayout>
 

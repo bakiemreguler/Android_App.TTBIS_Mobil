@@ -6,6 +6,7 @@
     <string name="loading_text">Yükleniyor..</string>
     <string name="kullanici_bilgileri_hatali">Giriş Bilgileri Hatalı, Lütfen Kontrol Ediniz!</string>
     <string name="aktarim_hatasi">Aktarım Esnasında Hata Oluştu, Lütfen Tekrar Deneyiniz!</string>
+    <string name="yeni_gorev_bulunamadi">Yeni Bir Görevlendirme Bulunamadı!</string>
     <string name="dosya_aktarimi_basarili">Aktarım Başarıyla Tamamlandı, Lütfen Bekleyiniz!</string>
 
     <!--region Dialog Mesajları-->

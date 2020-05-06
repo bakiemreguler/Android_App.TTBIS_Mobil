@@ -10,6 +10,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.Toast;
 
@@ -22,9 +23,11 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SoruKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
+import java.security.PublicKey;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -39,11 +42,13 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
     List<TesisKapasite> kapasiteListesi = new ArrayList<>();
     List<SoruKapasite> soruKapasiteListesi = new ArrayList<>();
     List<KodAlanlari> kodAlanlariKapasiteListesi = new ArrayList<>();
+    List<KodAlanlari> kismiDurumListesi = new ArrayList<>();
+    int dosyaTuru = 0;
 
     private static final int TYPE_HEADER = 0;
     private static final int TYPE_ITEM = 1;
 
-    public AdapterSoruKapasite(Activity context, List<TesisKapasite> kapasiteListesi, List<Soru> kapasiteSorulari) {
+    public AdapterSoruKapasite(Activity context, List<TesisKapasite> kapasiteListesi, List<Soru> kapasiteSorulari, int uygulamadaDosyaTuru) {
         inflater = LayoutInflater.from(context);
         this.context= (ActivitySiniflandirma) context;
         this.kapasiteSorulari = kapasiteSorulari;
@@ -56,6 +61,8 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
         FormDatabase formDatabase = new FormDatabase(this.context.getApplicationContext());
         List<Integer> kapasiteBirimIds = (formDatabase.SelectSoruKapasiteBilgileri(kapasiteSorulariSoruIds)).stream().map(SoruKapasite::getKapasiteId).collect(Collectors.toList());
         kodAlanlariKapasiteListesi = kodAlanlariDatabase.GetKodAlanlariById(kapasiteBirimIds);
+        this.kismiDurumListesi = kodAlanlariDatabase.GetKodAlanlariByKategoriId(Enums.KOD_KATEGORI_KISMI_DURUMLARI);
+        this.dosyaTuru = uygulamadaDosyaTuru;
     }
 
     @Override
@@ -96,9 +103,18 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
             MyViewHolder holder = new MyViewHolder(view);
             return holder;
         } else {
-            View view = inflater.inflate(R.layout.list_layout_soru_kapasite_bilgileri_header, parent, false);
-            MyViewHolder holder = new MyViewHolder(view);
-            return holder;
+
+            if(dosyaTuru == Enums.KOD_ALANLARI_DOSYA_TURU_KTIB){
+                View view = inflater.inflate(R.layout.list_layout_soru_kapasite_bilgileri_header, parent, false);
+                MyViewHolder holder = new MyViewHolder(view);
+                return holder;
+            }
+            else{
+                View view = inflater.inflate(R.layout.list_layout_soru_kapasite_bilgileri_header_no_ktib, parent, false);
+                MyViewHolder holder = new MyViewHolder(view);
+                return holder;
+            }
+
         }
 
     }
@@ -107,10 +123,12 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
 
         View rowView;
         Spinner spnKapasite;
+        Spinner spnKismiDurum;
         EditText edtBirim1;
         EditText edtBirim2;
-        EditText edtPuan;
         ImageView imgKapasiteSil;
+        LinearLayout layoutKismiDurum;
+        LinearLayout layoutKapasiteBirimi;
 
         public MyViewHolder(View itemView) {
 
@@ -120,9 +138,10 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
             spnKapasite = rowView.findViewById(R.id.spnKapasite);
             edtBirim1 = rowView.findViewById(R.id.edtBirim1);
             edtBirim2 = rowView.findViewById(R.id.edtBirim2);
-            edtPuan = rowView.findViewById(R.id.edtPuan);
+            spnKismiDurum = rowView.findViewById(R.id.spnKismiDurum);
             imgKapasiteSil = rowView.findViewById(R.id.imgKapasiteSil);
-
+            layoutKismiDurum = rowView.findViewById(R.id.layoutKismiDurum);
+            layoutKapasiteBirimi = rowView.findViewById(R.id.layoutKapasiteBirimi);
 
         }
 
@@ -207,7 +226,81 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                 }
             });
 
+            spnKismiDurum.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                    if(dosyaTuru == Enums.KOD_ALANLARI_DOSYA_TURU_KTIB){
+                        KodAlanlari kodAlanlariSecilen = (KodAlanlari) spnKismiDurum.getItemAtPosition(i);
+                        kapasiteBilgisi.setKismiDurumId(kodAlanlariSecilen.getKodAlanlariId());
+                        context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
+                    }
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
+
             FillKapasiteSpinner(kapasiteBilgisi);
+            FillKismiDurumSpinner(kapasiteBilgisi);
+
+            if(dosyaTuru == Enums.KOD_ALANLARI_DOSYA_TURU_TIB){
+                spnKismiDurum.setEnabled(false);
+                spnKismiDurum.setBackground(context.getResources().getDrawable(R.drawable.spinner_passive));
+
+                LinearLayout.LayoutParams param = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        0f
+                );
+                layoutKismiDurum.setLayoutParams(param);
+
+                LinearLayout.LayoutParams param2 = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        3.1f
+                );
+                layoutKapasiteBirimi.setLayoutParams(param2);
+            }
+            else if(dosyaTuru == Enums.KOD_ALANLARI_DOSYA_TURU_TYB){
+                spnKismiDurum.setEnabled(false);
+                spnKismiDurum.setBackground(context.getResources().getDrawable(R.drawable.spinner_passive));
+
+                LinearLayout.LayoutParams param = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        0f
+                );
+                layoutKismiDurum.setLayoutParams(param);
+
+                LinearLayout.LayoutParams param2 = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        3.1f
+                );
+                layoutKapasiteBirimi.setLayoutParams(param2);
+            }
+            else if(dosyaTuru == Enums.KOD_ALANLARI_DOSYA_TURU_KTIB){
+                spnKismiDurum.setEnabled(true);
+                spnKismiDurum.setBackground(context.getResources().getDrawable(R.drawable.spinner_active));
+
+                LinearLayout.LayoutParams param = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        1.1f
+                );
+                layoutKismiDurum.setLayoutParams(param);
+
+                LinearLayout.LayoutParams param2 = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        2f
+                );
+                layoutKapasiteBirimi.setLayoutParams(param2);
+            }
 
             imgKapasiteSil.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -252,6 +345,33 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                 LogHelper.WriteLog_Exception(context, ex);
             }
 
+        }
+
+        public void FillKismiDurumSpinner(TesisKapasite tk){
+            try{
+                ArrayAdapter adapter = new ArrayAdapter(context, R.layout.layout_spinner_text, kismiDurumListesi);
+                adapter.setDropDownViewResource(R.layout.layout_spinner_dropdown);
+                spnKismiDurum.setAdapter(adapter);
+
+                if(dosyaTuru == Enums.KOD_ALANLARI_DOSYA_TURU_TIB){
+                    spnKismiDurum.setSelection(0);
+                }
+                else if(dosyaTuru == Enums.KOD_ALANLARI_DOSYA_TURU_TYB){
+                    spnKismiDurum.setSelection(1);
+                }
+                else{
+                    for(int i=0; i<spnKismiDurum.getCount(); i++){
+                        KodAlanlari itemKodAlanlari = (KodAlanlari) spnKismiDurum.getItemAtPosition(i);
+                        if(itemKodAlanlari.getKodAlanlariId() == tk.getKismiDurumId()){
+                            spnKismiDurum.setSelection(i);
+                            break;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_Exception(context, ex);
+            }
         }
 
     }

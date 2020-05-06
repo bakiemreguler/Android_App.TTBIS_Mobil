@@ -44,6 +44,15 @@ public class StringHelper {
 
     }
 
+    public static boolean IsInteger(String s) {
+        try {
+            Integer.parseInt(s);
+        } catch(Exception e) {
+            return false;
+        }
+        return true;
+    }
+
     public static boolean IsStringValid(String input){
         if(input != null && !input.isEmpty() && !input.trim().toLowerCase().equals("null")){
             return true;

@@ -10,9 +10,11 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.drawable.Drawable;
 import android.preference.PreferenceManager;
+import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.ListAdapter;
 import android.widget.ListView;
@@ -159,16 +161,6 @@ public class GeneralHelper {
         listView.setLayoutParams(params);
     }
 
-    public static void HideKeyboard(Activity activity){
-        InputMethodManager imm2 = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm2.toggleSoftInput(InputMethodManager.HIDE_IMPLICIT_ONLY, 0);
-    }
-
-    public static void OpenKeyboard(Activity activity, View viewToFocus){
-        InputMethodManager imm = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm.showSoftInput(viewToFocus, InputMethodManager.SHOW_IMPLICIT);
-    }
-
     public static Bitmap getImageBitmap(String imagePath){
 
         File imgFile = new  File(imagePath);
@@ -189,6 +181,26 @@ public class GeneralHelper {
         }
         catch (Exception ex){
             return null;
+        }
+
+    }
+
+    public static void SetAlertDialogWidth(Activity context, float weight, AlertDialog dialog){
+
+        try{
+            DisplayMetrics displayMetrics = new DisplayMetrics();
+            context.getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+            int displayWidth = displayMetrics.widthPixels;
+            WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+            layoutParams.copyFrom(dialog.getWindow().getAttributes());
+            int dialogWindowWidth = (int) (displayWidth * weight);
+            layoutParams.width = dialogWindowWidth;
+            layoutParams.height = WindowManager.LayoutParams.WRAP_CONTENT;
+            dialog.getWindow().setAttributes(layoutParams);
+            dialog.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context.getApplicationContext(), ex);
         }
 
     }

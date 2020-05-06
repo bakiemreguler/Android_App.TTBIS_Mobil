@@ -214,6 +214,19 @@ public class SoruDatabase {
 
     }
 
+    public boolean UpdateCevapSenkronizasyonSonrasi(int tesisKoduId, int eskiOzellikId, int yeniOzellikId){
+
+        try{
+            soruDao.UpdateCevapSenkronizasyonSonrasi(tesisKoduId, eskiOzellikId, yeniOzellikId, aktifKullaniciId);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
     public boolean DeleteCevap(Cevap cevap){
 
         try{

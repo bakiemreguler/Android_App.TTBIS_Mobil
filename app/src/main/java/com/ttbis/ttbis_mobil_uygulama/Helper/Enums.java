@@ -28,6 +28,7 @@ public class Enums {
     public static String FORM_POST_SINIF_PUAN_SELECT = API_ROOT_URL + "Form/postSinifPuanSelect";
     public static String FORM_POST_VIEW_SORU_SELECT = API_ROOT_URL + "Form/postViewSoruSelect";
     public static String VARAKA_POST_GOREV_BILGILERI = API_ROOT_URL + "Varaka/getGorevliOlduguOtelBilgileri";
+    public static String FORM_POST_CEVAP = API_ROOT_URL + "Form/postCevapTaslakJSONDataInsert";
 
     //endregion
 
@@ -74,6 +75,7 @@ public class Enums {
     public static int KOD_KATEGORI_KAPASITE_TURLERI = 58;
     public static int KOD_KATEGORI_KAPASITE_ALT_TURLERI = 57;
     public static int KOD_KATEGORI_SORU_KATEGORILERI = 91;
+    public static int KOD_KATEGORI_KISMI_DURUMLARI = 87;
     public static int KOD_ALANLARI_DOSYA_TURU_TIB = 7144;
     public static int KOD_ALANLARI_DOSYA_TURU_KTIB = 7145;
     public static int KOD_ALANLARI_DOSYA_TURU_TYB = 7146;
@@ -115,6 +117,9 @@ public class Enums {
     };
 
     //endregion
+
+    public static String SharedTagKullaniciId = "SharedTagKullaniciId";
+
     public enum  RecyclerViewType {
         GRID;
     }

@@ -11,17 +11,57 @@
         android:id="@+id/layoutListe"
         android:visibility="visible">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:layout_alignParentLeft="true"
-            android:text="Görevlendirildiğiniz Tesis Listesi"
-            android:textColor="@color/colorBlack"
-            android:textSize="@dimen/text_medium"
-            android:textStyle="bold"
-            android:layout_marginLeft="10dp"
-            android:gravity="center"
-            android:id="@+id/txtTesisAciklama"></TextView>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:weightSum="1"
+            android:orientation="horizontal"
+            android:id="@+id/layoutMenu">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:paddingLeft="10dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_alignParentLeft="true"
+                    android:text="Görevlendirildiğiniz Tesis Listesi"
+                    android:textColor="@color/colorBlack"
+                    android:textSize="@dimen/text_small"
+                    android:textStyle="bold"
+                    android:layout_marginLeft="10dp"
+                    android:gravity="center"
+                    android:id="@+id/txtTesisAciklama"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.5"
+                android:gravity="right"
+                android:paddingRight="10dp">
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/btnTesisleriSenkronizeEt"
+                    android:text="Tesisleri Senkronize Et"
+                    android:background="@drawable/button_yellow_bold"
+                    android:textAllCaps="false"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:textColor="@color/colorWhite"
+                    android:textStyle="bold"
+                    android:drawableLeft="@drawable/ic_button_senkronize"
+                    android:textSize="@dimen/text_small"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
 
         <ListView
             android:layout_width="match_parent"
@@ -29,7 +69,7 @@
             android:persistentDrawingCache="animation|scrolling"
             android:layoutAnimation="@anim/list_anim"
             android:id="@+id/listTesisler"
-            android:layout_below="@+id/txtTesisAciklama"
+            android:layout_below="@+id/layoutMenu"
             android:layout_marginTop="10dp"
             />
 

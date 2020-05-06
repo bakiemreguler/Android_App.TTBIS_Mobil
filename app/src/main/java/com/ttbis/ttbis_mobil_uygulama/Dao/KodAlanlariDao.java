@@ -21,6 +21,9 @@ public interface KodAlanlariDao {
     @Update
     void UpdateKodAlanlari(KodAlanlari data);
 
+    @Query("DELETE FROM KodAlanlari")
+    void DeleteAllKodAlanlari();
+
     @Query("SELECT * FROM KodAlanlari ORDER BY KodAlanlariId")
     List<KodAlanlari> GetAllKodAlanlari();
 
@@ -48,6 +51,9 @@ public interface KodAlanlariDao {
 
     @Insert
     void InsertKodKategori(List<KodKategori> data);
+
+    @Query("DELETE FROM KodKategori")
+    void DeleteAllKodKategori();
 
     @Query("SELECT * FROM KodKategori ORDER BY KodKategoriId")
     List<KodKategori> GetAllKodKategori();

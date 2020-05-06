@@ -168,11 +168,35 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
                 this.txtSoruNumarasi.setText("Kapasite Bilgisi");
                 this.txtSoruBaslik.setText(Html.fromHtml(selectedData.belgeKapasitesi.replaceAll(", $", "")));
 
+                if(selectedData.belgeKapasitesi.isEmpty()){
+                    this.txtSoruBaslik.setText("Belge Kapasitesi Mevcut Değil.");
+                }
+
                 if(selectedData.listKapasiteTablosu.getParent() != null) {
                     ((ViewGroup)selectedData.listKapasiteTablosu.getParent()).removeView(selectedData.listKapasiteTablosu);
                 }
 
                 layoutCevap.addView(selectedData.listKapasiteTablosu);
+
+                layoutSoru.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+
+                        if(selectedData.listKapasiteTablosu.getHeight() == 0){
+                            RelativeLayout.LayoutParams paramsListView = new RelativeLayout.LayoutParams(
+                                    RelativeLayout.LayoutParams.MATCH_PARENT,
+                                    RelativeLayout.LayoutParams.WRAP_CONTENT);
+                            selectedData.listKapasiteTablosu.setLayoutParams(paramsListView);
+                        }
+                        else{
+                            RelativeLayout.LayoutParams paramsListView = new RelativeLayout.LayoutParams(
+                                    RelativeLayout.LayoutParams.MATCH_PARENT,
+                                    0);
+                            selectedData.listKapasiteTablosu.setLayoutParams(paramsListView);
+                        }
+
+                    }
+                });
             }
 
             if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.CEVAPLANMIS){
@@ -251,6 +275,7 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             else{
                 txtAciklama.setText(Html.fromHtml(selectedData.aciklama));
             }
+
         }
 
         @Override

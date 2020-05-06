@@ -37,4 +37,10 @@ public interface FormDao {
     @Query("SELECT * FROM SoruKapasite WHERE SoruId IN (:soruId)")
     List<SoruKapasite> GetSoruKapasiteBilgileri(List<Integer> soruId);
 
+    @Query("DELETE FROM FormBilgileri")
+    void DeleteAllFormBilgileri();
+
+    @Query("DELETE FROM FormKategoriIliski")
+    void DeleteAllFormKategoriIliski();
+
 }

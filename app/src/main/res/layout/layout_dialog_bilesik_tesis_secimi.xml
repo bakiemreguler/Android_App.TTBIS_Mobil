@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:elevation="3dp">
+
+    <TextView
+        android:id="@+id/textViewBaslikDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sınıflandırma Seçimi"
+        android:textColor="@color/cevaplanmamisSoruBaslik"
+        android:textSize="@dimen/text_medium"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:textStyle="bold"
+        android:background="@color/cevaplanmamisSoruArkaplan"
+        />
+
+    <View android:id="@+id/separator"
+        android:background="@color/colorGraySoft"
+        android:layout_width = "match_parent"
+        android:layout_height="2dip"
+        android:layout_below="@+id/textViewBaslikDialog"/>
+
+    <ListView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/listBilesikTesisSecimi"
+        android:layout_below="@+id/separator"/>
+
+</RelativeLayout>

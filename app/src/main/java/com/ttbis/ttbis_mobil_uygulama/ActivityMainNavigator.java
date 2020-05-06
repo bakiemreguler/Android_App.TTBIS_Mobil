@@ -1,6 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 
 import android.transition.Slide;
@@ -18,6 +19,8 @@ import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAyarlar;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentYardim;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
+import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -110,6 +113,10 @@ public class ActivityMainNavigator extends AppCompatActivity implements Navigati
         }
         else if(id== R.id.nav_ayarlar){
             fragmentToOpen = new FragmentAyarlar();
+        }
+        else if(id== R.id.nav_cikis_yap){
+            SharedPreferencesHelper.PutIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId, 0);
+            startActivity(new Intent(ActivityMainNavigator.this, ActivityLogin.class));
         }
 
 

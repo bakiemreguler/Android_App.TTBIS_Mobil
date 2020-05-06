@@ -38,6 +38,39 @@ public interface TesisDao {
     @Query("SELECT * FROM Tesis WHERE TesisId = :tesisId")
     Tesis SelectTesisBilgisi(int tesisId);
 
+    @Query("SELECT * FROM Tesis")
+    List<Tesis> SelectTesisListesi();
+
+    @Query("DELETE FROM Tesis")
+    void DeleteAllTesis();
+
+    @Query("DELETE FROM TesisAltIsletici")
+    void DeleteAllTesisAltIsletici();
+
+    @Query("DELETE FROM TesisBelgeSahibi")
+    void DeleteAllTesisBelgeSahibi();
+
+    @Query("DELETE FROM TesisEkOzellik")
+    void DeleteAllTesisEkOzellik();
+
+    @Query("DELETE FROM TesisOzellik")
+    void DeleteAllTesisOzellik();
+
+    @Query("DELETE FROM TesisKapasite")
+    void DeleteAllTesisKapasite();
+
+    @Query("DELETE FROM TesisKoduKullaniciIliski")
+    void DeleteAllTesisKoduKullaniciIliski();
+
+    @Query("DELETE FROM TesisKodu")
+    void DeleteAllTesisKodu();
+
+    @Query("DELETE FROM TesisMalSahibi")
+    void DeleteAllTesisMalSahibi();
+
+    @Query("DELETE FROM TesisRuhsatBilgileri")
+    void DeleteAllTesisRuhsatBilgileri();
+
     //endregion
 
     //region Tesis Alt Tabloları İçin Insert İşlemleri
@@ -149,6 +182,9 @@ public interface TesisDao {
     @Update
     void UpdateTesisKapasite(TesisKapasite data);
 
+    @Query("UPDATE TesisKapasite SET TesisOzellikId =:yeniOzellikId WHERE OlusturanKullaniciId =:kullaniciId AND TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND TesisOzellikId =:eskiOzellikId")
+    void UpdateTesisKapasite(int tesisId, int degisiklikTurId, int kullaniciId, int eskiOzellikId, int yeniOzellikId);
+
     @Update
     void UpdateTesisUygulamaBilgileri(TesisUygulamaVerileri data);
 
@@ -174,6 +210,24 @@ public interface TesisDao {
     @Delete
     void DeleteTesisKapasite(TesisKapasite data);
 
+    @Query("DELETE FROM TesisBelgeSahibi WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
+    void DeleteTesisBelgeSahibiBelgedeUygulamada(int tesisId, int degisiklikTurId, int kullaniciId);
+
+    @Query("DELETE FROM TesisOzellik WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
+    void DeleteTesisOzellikBelgedeUygulamada(int tesisId, int degisiklikTurId, int kullaniciId);
+
+    @Query("DELETE FROM TesisEkOzellik WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
+    void DeleteTesisEkOzellikBelgedeUygulamada(int tesisId, int degisiklikTurId, int kullaniciId);
+
+    @Query("DELETE FROM TesisMalSahibi WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
+    void DeleteTesisMalSahibiBelgedeUygulamada(int tesisId, int degisiklikTurId, int kullaniciId);
+
+    @Query("DELETE FROM TesisRuhsatBilgileri WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
+    void DeleteTesisRuhsatBilgileriBelgedeUygulamada(int tesisId, int degisiklikTurId, int kullaniciId);
+
+    @Query("DELETE FROM TesisKapasite WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
+    void DeleteTesisKapasiteBelgedeUygulamada(int tesisId, int degisiklikTurId, int kullaniciId);
+
     //endregion
 
     //region Tesis Kodu ve Görev İşlemleri
@@ -186,6 +240,9 @@ public interface TesisDao {
 
     @Query("SELECT * FROM TesisKoduKullaniciIliski WHERE TesisKoduId =:tesisKoduId AND KullaniciId =:kullaniciId")
     List<TesisKoduKullaniciIliski> SelectTesisKoduKullaniciIliski(int tesisKoduId, int kullaniciId);
+
+    @Query("SELECT * FROM TesisKoduKullaniciIliski WHERE KullaniciId =:kullaniciId")
+    List<TesisKoduKullaniciIliski> SelectTesisKoduKullaniciIliski(int kullaniciId);
 
     @Query("SELECT * FROM TesisKodu WHERE TesisKoduId =:tesisKoduId")
     TesisKodu GetTesisKoduBilgisi(int tesisKoduId);

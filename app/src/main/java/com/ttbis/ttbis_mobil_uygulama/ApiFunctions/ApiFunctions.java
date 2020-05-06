@@ -9,8 +9,10 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.Login_PostModel;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import org.apache.http.HttpResponse;
+import org.apache.http.HttpStatus;
 import org.apache.http.NameValuePair;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
@@ -19,6 +21,8 @@ import org.apache.http.impl.client.DefaultHttpClient;
 import org.apache.http.params.BasicHttpParams;
 import org.apache.http.params.HttpConnectionParams;
 import org.apache.http.params.HttpParams;
+import org.apache.http.protocol.HTTP;
+import org.json.JSONObject;
 
 import java.util.List;
 
@@ -43,6 +47,16 @@ public class ApiFunctions {
             HttpClient httpclient = new DefaultHttpClient(httpParams);
             HttpResponse httpResponse = httpclient.execute(httpPost);
             int statusCode = httpResponse.getStatusLine().getStatusCode();
+
+            if(statusCode == HttpStatus.SC_UNAUTHORIZED){
+                if(RefreshToken(context)){
+                    httpPost = ApiHelper.GetDefaultHttpPostObject(url, requestBody_PostModel);
+                    httpParams = ApiHelper.GetTimeoutParameters();
+                    httpclient = new DefaultHttpClient(httpParams);
+                    httpResponse = httpclient.execute(httpPost);
+                    statusCode = httpResponse.getStatusLine().getStatusCode();
+                }
+            }
 
             if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
                 return ApiHelper.GetSuccessfulResult(context, statusCode, StringHelper.ConvertInputStreamToString(httpResponse.getEntity().getContent()));
@@ -78,6 +92,16 @@ public class ApiFunctions {
             HttpResponse httpResponse = httpclient.execute(httpGet);
             int statusCode = httpResponse.getStatusLine().getStatusCode();
 
+            if(statusCode == HttpStatus.SC_UNAUTHORIZED){
+                if(RefreshToken(context)){
+                    httpGet = ApiHelper.GetDefaultHttpGetObject(url, getParams);
+                    httpParams = ApiHelper.GetTimeoutParameters();
+                    httpclient = new DefaultHttpClient(httpParams);
+                    httpResponse = httpclient.execute(httpGet);
+                    statusCode = httpResponse.getStatusLine().getStatusCode();
+                }
+            }
+
             if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
                 return ApiHelper.GetSuccessfulResult(context, statusCode, StringHelper.ConvertInputStreamToString(httpResponse.getEntity().getContent()));
             }
@@ -90,6 +114,33 @@ public class ApiFunctions {
             return ApiHelper.GetInternalErrorResult(context);
         }
 
+    }
+
+    public static boolean RefreshToken(Context context){
+        try{
+            Login_PostModel login_postModel = new Login_PostModel();
+            login_postModel.userName = SessionUser.kullaniciBilgisi.getKullaniciAd();
+            login_postModel.password = SessionUser.kullaniciBilgisi.getSifre();
+
+            HttpPost httpPost = ApiHelper.GetDefaultHttpPostObject(Enums.AUTHENTICATION_LOGIN_URL, login_postModel);
+            HttpParams httpParams = ApiHelper.GetTimeoutParameters();
+            HttpClient httpclient = new DefaultHttpClient(httpParams);
+            HttpResponse httpResponse = httpclient.execute(httpPost);
+            int statusCode = httpResponse.getStatusLine().getStatusCode();
+
+            if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
+                ApiResult resultToken = ApiHelper.GetSuccessfulResult(context, statusCode, StringHelper.ConvertInputStreamToString(httpResponse.getEntity().getContent()));
+                String token = resultToken.jsonObject.getString("token");
+                SessionUser.token = token.replace("\"", "");
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        catch (Exception ex){
+            return false;
+        }
     }
 
 }

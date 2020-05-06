@@ -26,20 +26,21 @@ public class NotificationService extends JobService {
     @Override
     public boolean onStartJob(final JobParameters jobParameters) {
 
+        //region Bildirim Kontrolü Yapan İşlem
+
         bildirimKontroluTask = new BildirimKontroluTask(){
 
             @Override
             protected void onPostExecute(Integer bildirimDurumu) {
-
-                LogHelper.WriteLog_Information(getApplicationContext(), "Servis Çalıştı");
-                CreateNotification("Test Başlığı", "Test İçeriği");
                 jobFinished(jobParameters, false);
-
             }
 
         };
 
         bildirimKontroluTask.execute();
+
+        //endregion
+
         return true;
     }
 
