@@ -31,7 +31,7 @@ import androidx.appcompat.widget.Toolbar;
 import android.view.Menu;
 import android.widget.TextView;
 
-public class ActivityMainNavigator extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
+public class ActivityMainNavigator extends ActivityBase implements NavigationView.OnNavigationItemSelectedListener {
 
     View headerView;
     TextView txtAdSoyad;

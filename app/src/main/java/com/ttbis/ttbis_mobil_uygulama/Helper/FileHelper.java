@@ -17,6 +17,7 @@ import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
@@ -29,7 +30,7 @@ import java.util.zip.ZipOutputStream;
 
 public class FileHelper {
 
-    public static String DosyaYukle(Context context, String base64File){
+    public static String Base64FotografYukle(Context context, String base64File){
 
         try{
             String p = StringHelper.GenerateGuid() + ".pdf";
@@ -168,6 +169,47 @@ public class FileHelper {
             LogHelper.WriteLog_Exception(context, ex);
         }
 
+    }
+
+    public static void saveFile(Context context,byte[] encodedBytes, String path) {
+        try {
+            File directory = new File(context.getFilesDir(), path);
+            if(!directory.exists()){
+                directory.mkdirs();
+            }
+            File file = new File(path);
+            BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(file));
+            bos.write(encodedBytes);
+            bos.flush();
+            bos.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    public static byte[] readFile(Context context,String filePath) {
+        byte[] contents;
+        File file = new File(context.getFilesDir(),filePath);
+        int size = (int) file.length();
+        contents = new byte[size];
+        try {
+            BufferedInputStream buf = new BufferedInputStream(
+                    new FileInputStream(file));
+            try {
+                buf.read(contents);
+                buf.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        return contents;
     }
 
 }

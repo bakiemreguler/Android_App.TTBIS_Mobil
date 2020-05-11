@@ -20,12 +20,10 @@ import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.impl.client.DefaultHttpClient;
-import org.apache.http.params.BasicHttpParams;
-import org.apache.http.params.HttpConnectionParams;
 import org.apache.http.params.HttpParams;
-import org.apache.http.protocol.HTTP;
-import org.json.JSONObject;
 
+
+import java.io.File;
 import java.util.List;
 
 public class ApiFunctions {
@@ -117,6 +115,44 @@ public class ApiFunctions {
         }
 
     }
+
+    public static ApiResult DoHttpPostWithFile(Context context, String url, File file){
+
+        if(!ValidationHelper.IsInternetConnectionExist(context)){
+            return ApiHelper.GetNoInternetResult(context);
+        }
+
+        try{
+            HttpPost httpPost = ApiHelper.GetDefaultHttpPostObjectWithFile(url, file);
+            HttpParams httpParams = ApiHelper.GetTimeoutParameters();
+            HttpClient httpclient = new DefaultHttpClient(httpParams);
+            HttpResponse httpResponse = httpclient.execute(httpPost);
+            int statusCode = httpResponse.getStatusLine().getStatusCode();
+
+            if(statusCode == HttpStatus.SC_UNAUTHORIZED){
+                if(RefreshToken(context)){
+                    httpPost = ApiHelper.GetDefaultHttpPostObjectWithFile(url, file);
+                    httpParams = ApiHelper.GetTimeoutParameters();
+                    httpclient = new DefaultHttpClient(httpParams);
+                    httpResponse = httpclient.execute(httpPost);
+                    statusCode = httpResponse.getStatusLine().getStatusCode();
+                }
+            }
+
+            if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
+                return ApiHelper.GetSuccessfulResult(context, statusCode, StringHelper.ConvertInputStreamToString(httpResponse.getEntity().getContent()));
+            }
+            else{
+                return ApiHelper.GetErrorResult(context, statusCode);
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return ApiHelper.GetInternalErrorResult(context);
+        }
+
+    }
+
 
     public static boolean RefreshToken(Context context){
         try{

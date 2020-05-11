@@ -1,6 +1,8 @@
 package com.ttbis.ttbis_mobil_uygulama.Helper;
 
 import java.io.File;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Enums {
 
@@ -98,8 +100,9 @@ public class Enums {
     public static String FOTOGRAF_FILE_PATH = "Dosyalar" + File.separator + "SiniflandirmaFotograflar";
     public static String LOG_FILE_PATH = "Dosyalar" + File.separator + "Logs";
     public static String LOG_FILE_NAME = "logs.txt";
-    public static String LOG_FILE_NAME_NOTIFICATION = "logs_notification_service.txt";
+    public static String CRASH_FILE_NAME = "crashs.txt";
     public static String LOG_ZIP_NAME = "logZipped.zip";
+    public static String LOG_FILE_NAME_NOTIFICATION = "logs_notification_service.txt";
 
     //endregion
 
@@ -112,7 +115,6 @@ public class Enums {
 
     public static int INTENT_REQUEST_CAMERA = 201;
     public static int INTENT_REQUEST_GALLERY = 202;
-    public static String KEY_STORE_ALIAS_PASSWORD = "aliasPass";
 
     //region İzin Sabitleri
 
@@ -134,5 +136,49 @@ public class Enums {
         CEVAPLANMAMIS,
         SECILMIS
     };
+
+    public enum YAZI_BOYUTLARI {
+        KUCUK(0),
+        ORTA(1),
+        BUYUK(2);
+
+        private int value;
+        private static Map map = new HashMap<>();
+
+        private YAZI_BOYUTLARI(int value) {
+            this.value = value;
+        }
+
+        static {
+            for (YAZI_BOYUTLARI deger : YAZI_BOYUTLARI.values()) {
+                map.put(deger.value, deger);
+            }
+        }
+
+        public static YAZI_BOYUTLARI valueOf(int deger) {
+            return (YAZI_BOYUTLARI) map.get(deger);
+        }
+
+        public int getValue() {
+            return value;
+        }
+        public float getFontSize(){
+            switch (this){
+                case KUCUK:
+                    return 0.6f;
+                case ORTA:
+                    return 1;
+                case BUYUK:
+                    return 1.3f;
+            }
+            return 1;
+        }
+    }
+
+    public enum LOG_TYPES{
+        ERROR,
+        INFORMATİON,
+        CRASH
+    }
 
 }

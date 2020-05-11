@@ -14,12 +14,16 @@ import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
 import org.apache.http.client.utils.URLEncodedUtils;
 import org.apache.http.entity.StringEntity;
+import org.apache.http.entity.mime.HttpMultipartMode;
+import org.apache.http.entity.mime.MultipartEntity;
+import org.apache.http.entity.mime.content.FileBody;
 import org.apache.http.params.BasicHttpParams;
 import org.apache.http.params.HttpConnectionParams;
 import org.apache.http.params.HttpParams;
 import org.apache.http.protocol.HTTP;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.util.List;
 
 public class ApiHelper {
@@ -43,12 +47,34 @@ public class ApiHelper {
             return httpPost;
         }
         catch (Exception ex){
-
         }
-
         return null;
-
     }
+    /**
+     Header, Body Dosya ve Url Bilgilerini İçeren HttpPost Objesini Alır.
+     */
+
+    public static HttpPost GetDefaultHttpPostObjectWithFile(String url,File file){
+
+        try {
+            HttpPost httpPost = new HttpPost(url);
+
+            FileBody fileBody  = new FileBody(file);
+            MultipartEntity reqEntity = new MultipartEntity(HttpMultipartMode.BROWSER_COMPATIBLE);
+            reqEntity.addPart("file",fileBody);
+            httpPost.setEntity(reqEntity);
+
+            httpPost.setHeader("Accept", "application/json");
+            httpPost.setHeader("Authorization", "Bearer " + SessionUser.token);
+
+            return httpPost;
+        }
+        catch (Exception ex){
+        }
+        return null;
+    }
+
+
 
     /**
      Header, Body ve Url Bilgilerini İçeren HttpPost Objesini Alır.

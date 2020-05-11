@@ -24,7 +24,6 @@ public class ActivityFullScreenImage extends AppCompatActivity {
         Intent callingActivityIntent = getIntent();
         if(callingActivityIntent != null) {
             Bundle bundle = callingActivityIntent.getExtras();
-
             if(bundle != null) {
                 this.fotografDtoArrayList =  bundle.getParcelableArrayList("images");
                 String selectedImagePath = bundle.getString("selectedImagePath");
