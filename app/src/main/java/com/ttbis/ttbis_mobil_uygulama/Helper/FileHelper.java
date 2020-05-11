@@ -4,20 +4,29 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.os.Build;
 import android.util.Base64;
+import android.util.Log;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.model.ZipParameters;
 import net.lingala.zip4j.util.Zip4jConstants;
 
+import org.apache.commons.io.FileUtils;
+
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.BufferedWriter;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -26,7 +35,7 @@ import java.util.zip.ZipOutputStream;
 
 public class FileHelper {
 
-    public static String DosyaYukle(Context context, String base64File){
+    public static String Base64FotografYukle(Context context, String base64File){
 
         try{
             String p = StringHelper.GenerateGuid() + ".pdf";
@@ -77,7 +86,64 @@ public class FileHelper {
 
     }
 
-    public static void ZipLogFile(Context context){
+
+
+    public static void saveFile(Context context,byte[] encodedBytes, String path) {
+        try {
+            File directory = new File(context.getFilesDir(), path);
+            if(!directory.exists()){
+                directory.mkdirs();
+            }
+            File file = new File(path);
+            BufferedOutputStream bos = new BufferedOutputStream(new FileOutputStream(file));
+            bos.write(encodedBytes);
+            bos.flush();
+            bos.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    public static byte[] readFile(Context context,String filePath) {
+        byte[] contents;
+        File file = new File(context.getFilesDir(),filePath);
+        int size = (int) file.length();
+        contents = new byte[size];
+        try {
+            BufferedInputStream buf = new BufferedInputStream(
+                    new FileInputStream(file));
+            try {
+                buf.read(contents);
+                buf.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        return contents;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /*public static void ZipLogFile(Context context){
 
         try{
             int BUFFER_SIZE = 6 * 1024;
@@ -120,9 +186,10 @@ public class FileHelper {
             LogHelper.WriteLog_Exception(context, ex);
         }
 
-    }
+    }*/
 
-    public static void ZipLogFileWithPassword(Context context){
+
+    /*public static void ZipLogFileWithPassword(Context context){
 
         try{
             File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
@@ -148,6 +215,6 @@ public class FileHelper {
             LogHelper.WriteLog_Exception(context, ex);
         }
 
-    }
+    }*/
 
 }

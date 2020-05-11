@@ -15,11 +15,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.work.Constraints;
+import androidx.work.NetworkType;
+import androidx.work.OneTimeWorkRequest;
+import androidx.work.WorkManager;
 
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
+import com.ttbis.ttbis_mobil_uygulama.Workers.SendCrashReportWorker;
 
 import java.io.File;
 import java.util.Properties;
@@ -54,7 +59,6 @@ public class FragmentYardim extends Fragment {
 
         try{
             view = inflater.inflate(R.layout.layout_fragment_yardim, container, false);
-
             edtKonu = view.findViewById(R.id.edtKonu);
             edtIcerik = view.findViewById(R.id.edtIcerik);
             btnMesajGonder = view.findViewById(R.id.btnMesajGonder);
@@ -71,6 +75,7 @@ public class FragmentYardim extends Fragment {
             return view;
         }
         catch (Exception ex){
+
             LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
             return null;
         }
@@ -94,9 +99,7 @@ public class FragmentYardim extends Fragment {
         protected Boolean doInBackground(Void... Params) {
 
             try {
-
-                FileHelper.ZipLogFile(getActivity().getApplicationContext());
-                File folderApp = new File(getActivity().getApplicationContext().getFilesDir(), Enums.LOG_FILE_PATH);
+                /*File folderApp = new File(getActivity().getApplicationContext().getFilesDir(), Enums.LOG_FILE_PATH);
                 File logZipFile = new File(folderApp, Enums.LOG_ZIP_NAME);
 
                 Properties props = new Properties();
@@ -131,14 +134,14 @@ public class FragmentYardim extends Fragment {
 
                 message.setContent(multipart);
 
-                Transport.send(message);
+                Transport.send(message);*/
 
                 return true;
 
             }
             catch (Exception ex)
             {
-                LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
+                LogHelper.WriteCrashException(getActivity().getApplicationContext(), ex);
                 return false;
             }
 

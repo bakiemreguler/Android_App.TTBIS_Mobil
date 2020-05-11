@@ -1,10 +1,12 @@
 package com.ttbis.ttbis_mobil_uygulama.Preferences;
 
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.SeekBar;
 
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 public class PreferenceDialogFragmentCompat extends androidx.preference.PreferenceDialogFragmentCompat {
@@ -62,17 +64,9 @@ public class PreferenceDialogFragmentCompat extends androidx.preference.Preferen
         });
     }
 
-    private void setEditTextSize(int progress){
-        switch (progress){
-            case 0:
-                editText.setTextSize(getContext().getResources().getDimension(R.dimen.text_small));
-                break;
-            case 1:
-                editText.setTextSize(getContext().getResources().getDimension(R.dimen.text_medium));
-                break;
-            case 2:
-                editText.setTextSize(getContext().getResources().getDimension(R.dimen.text_large));
-                break;
-        }
+    private void setEditTextSize(int progressValue){
+        Enums.YAZI_BOYUTLARI yaziBoyutu = Enums.YAZI_BOYUTLARI.valueOf(progressValue);
+        float deger  = (getResources().getDimension(R.dimen.text_medium_fix) / getResources().getDisplayMetrics().density);
+        editText.setTextSize(TypedValue.COMPLEX_UNIT_DIP,deger*yaziBoyutu.getFontSize());
     }
 }

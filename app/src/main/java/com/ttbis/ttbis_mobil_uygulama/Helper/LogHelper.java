@@ -2,35 +2,57 @@ package com.ttbis.ttbis_mobil_uygulama.Helper;
 
 import android.content.Context;
 import android.os.Environment;
+import android.util.Log;
+
+import org.apache.commons.io.FileUtils;
 
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Calendar;
 
+import static java.nio.file.Files.readAllBytes;
+
 public class LogHelper {
+    private static String getExceptionString(Context context, Exception ex, Enums.LOG_TYPES logType){
+
+        StackTraceElement[] stackTraceElements = ex.getStackTrace();
+
+        String className = stackTraceElements[0].getClassName();
+        String fileName = stackTraceElements[0].getFileName();
+        String methodName = stackTraceElements[0].getMethodName();
+        String lineNumber = String.valueOf(stackTraceElements[0].getLineNumber());
+        String exceptionMessage = ex.getMessage();
+        String stackTraceString = Log.getStackTraceString(ex);
+
+
+        String logText = "\r\n" + Calendar.getInstance().getTime().toString() + " -"+logType.name()+":";
+        logText = logText + "\r\n" + "Class Name: " + className;
+        logText = logText + "\r\n" + "File Name: " + fileName;
+        logText = logText + "\r\n" + "Method Name: " + methodName;
+        logText = logText + "\r\n" + "Line Number: " + lineNumber;
+        logText = logText + "\r\n" + "Message: " + exceptionMessage;
+
+
+        logText = logText +"\r\n"  + "Stack Trace: " + stackTraceString;
+        logText = logText + "\r\n" + "-----------------------------------------";
+
+        return logText;
+
+    }
+
+
 
     public static boolean WriteLog_Exception(Context context, Exception ex){
 
         try{
             File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
 
-            StackTraceElement[] stackTraceElements = ex.getStackTrace();
-
-            String className = stackTraceElements[0].getClassName();
-            String fileName = stackTraceElements[0].getFileName();
-            String methodName = stackTraceElements[0].getMethodName();
-            String lineNumber = String.valueOf(stackTraceElements[0].getLineNumber());
-            String exceptionMessage = ex.getMessage();
-
-            String logText = "\r\n" + Calendar.getInstance().getTime().toString() + " - EXCEPTION:";
-            logText = logText + "\r\n" + "Class Name: " + className;
-            logText = logText + "\r\n" + "File Name: " + fileName;
-            logText = logText + "\r\n" + "Method Name: " + methodName;
-            logText = logText + "\r\n" + "Line Number: " + lineNumber;
-            logText = logText + "\r\n" + "Message: " + exceptionMessage;
-            logText = logText + "\r\n" + "-----------------------------------------";
+           String logText = getExceptionString(context,ex,Enums.LOG_TYPES.ERROR);
 
             boolean folderAppCreated = true;
             if(!folderApp.exists())
@@ -105,6 +127,42 @@ public class LogHelper {
             return true;
         }
         catch (Exception ex){
+            return false;
+        }
+
+    }
+
+    public static boolean WriteCrashException(Context context, Exception ex){
+
+        try{
+            //File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
+            Path path = Paths.get(context.getFilesDir().toString(),Enums.LOG_FILE_PATH,Enums.CRASH_FILE_NAME);
+            String logText = getExceptionString(context,ex,Enums.LOG_TYPES.CRASH);
+                try
+                {   File file = path.toFile();
+                    CryptHelper cryptHelper = CryptHelper.getInstance();
+
+                    if(file.exists()){
+                        byte[] decrpyt= cryptHelper.decode(FileUtils.readFileToByteArray(file));
+                        String watch = new String(decrpyt);
+                        cryptHelper.appendStringToEncryptedFile(logText,file,context);
+                    }
+                    else {
+                        if(!file.getParentFile().exists()){
+                            file.getParentFile().mkdirs();
+                        }
+                        cryptHelper.createNewEncryptedFileFromString(path,logText,context);
+                    }
+                }
+                catch (IOException e)
+                {
+                    e.printStackTrace();
+                }
+
+
+            return true;
+        }
+        catch (Exception e){
             return false;
         }
 

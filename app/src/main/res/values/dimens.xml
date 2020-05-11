@@ -11,5 +11,6 @@
     <dimen name="text_medium">16sp</dimen>
     <dimen name="text_large">18sp</dimen>
     <dimen name="text_ex_large">20sp</dimen>
+    <dimen name="text_medium_fix">16dp</dimen>
 
 </resources>
