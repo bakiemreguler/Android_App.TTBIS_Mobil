@@ -181,4 +181,6 @@ public class Enums {
         CRASH
     }
 
+    public static String KEY_STORE_ALIAS_PASSWORD = "aliasPass";
+
 }

@@ -80,7 +80,7 @@ public class EvrakDatabase {
             for (int i=0; i<evrakListesi.size(); i++){
                 Evrak evrak = evrakListesi.get(i);
                 String icerikBase64 = evrak.getDosyaYolu();
-                String path = FileHelper.Base64FotografYukle(context, icerikBase64);
+                String path = FileHelper.Base64EvrakYukle(context, icerikBase64);
                 if(StringHelper.IsStringValid(path)){
                     evrak.setDosyaYolu(path);
                     evrak.setBoyut(Base64.decode(icerikBase64, Base64.DEFAULT).length);

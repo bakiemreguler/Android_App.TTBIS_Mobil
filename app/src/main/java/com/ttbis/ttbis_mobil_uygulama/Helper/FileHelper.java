@@ -30,7 +30,7 @@ import java.util.zip.ZipOutputStream;
 
 public class FileHelper {
 
-    public static String Base64FotografYukle(Context context, String base64File){
+    public static String Base64EvrakYukle(Context context, String base64File){
 
         try{
             String p = StringHelper.GenerateGuid() + ".pdf";

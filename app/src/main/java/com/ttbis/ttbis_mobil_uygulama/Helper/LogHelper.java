@@ -56,7 +56,7 @@ public class LogHelper {
 
             boolean folderAppCreated = true;
             if(!folderApp.exists())
-                folderAppCreated = folderApp.mkdir();
+                folderAppCreated = folderApp.mkdirs();
 
             if(folderAppCreated){
                 File logFile = new File(folderApp, Enums.LOG_FILE_NAME);
@@ -98,7 +98,7 @@ public class LogHelper {
 
             boolean folderAppCreated = true;
             if(!folderApp.exists())
-                folderAppCreated = folderApp.mkdir();
+                folderAppCreated = folderApp.mkdirs();
 
             if(folderAppCreated){
                 File logFile = new File(folderApp, Enums.LOG_FILE_NAME);
@@ -163,6 +163,48 @@ public class LogHelper {
             return true;
         }
         catch (Exception e){
+            return false;
+        }
+
+    }
+
+    public static boolean WriteLog_NotificationService(Context context, String txt){
+
+        try{
+            File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
+            txt = "\r\n" + Calendar.getInstance().getTime().toString() + " - INFO: " + txt;
+
+            boolean folderAppCreated = true;
+            if(!folderApp.exists())
+                folderAppCreated = folderApp.mkdirs();
+
+            if(folderAppCreated){
+                File logFile = new File(folderApp, Enums.LOG_FILE_NAME_NOTIFICATION);
+
+                if(!logFile.exists()){
+                    try {
+                        logFile.createNewFile();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                try
+                {
+                    BufferedWriter buf = new BufferedWriter(new FileWriter(logFile, true));
+                    buf.append(txt);
+                    buf.newLine();
+                    buf.close();
+                }
+                catch (IOException e)
+                {
+                    e.printStackTrace();
+                }
+            }
+
+            return true;
+        }
+        catch (Exception ex){
             return false;
         }
 
