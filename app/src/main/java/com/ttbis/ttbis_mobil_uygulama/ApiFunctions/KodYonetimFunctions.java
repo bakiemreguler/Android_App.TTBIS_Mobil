@@ -94,4 +94,24 @@ public class KodYonetimFunctions {
 
     }
 
+    public static String GetMobilGuncelVersiyonFromJson(Context context, JSONObject jsonObject){
+
+        try{
+            if(jsonObject.getBoolean("isSuccess")){
+                JSONObject jsonObjectKodAlani = jsonObject.getJSONObject("sonuc").getJSONObject("data");
+
+                String guncelVersiyon = jsonObjectKodAlani.getString("kodluDegerAdi");
+                return guncelVersiyon;
+            }
+            else{
+                return "";
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return "";
+        }
+
+    }
+
 }

@@ -25,6 +25,9 @@ public class Kullanici {
     @ColumnInfo(name = "Sifre")
     private String Sifre;
 
+    @ColumnInfo(name = "SifreIv")
+    private String SifreIv;
+
     @ColumnInfo(name = "Ad")
     private String Ad;
 
@@ -40,6 +43,15 @@ public class Kullanici {
     //endregion
 
     //region Getter & Setter
+
+
+    public String getSifreIv() {
+        return SifreIv;
+    }
+
+    public void setSifreIv(String sifreIv) {
+        SifreIv = sifreIv;
+    }
 
     public int getKullaniciId() {
         return KullaniciId;

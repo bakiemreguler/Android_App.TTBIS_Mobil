@@ -13,10 +13,13 @@ import net.lingala.zip4j.util.Zip4jConstants;
 
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
+import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -75,6 +78,23 @@ public class FileHelper {
             return "";
         }
 
+    }
+
+    public static String readFile(Context context) {
+        File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
+        File logFile = new File(folderApp, Enums.LOG_FILE_NAME_NOTIFICATION);
+        StringBuilder text = new StringBuilder();
+        try {
+            BufferedReader br = new BufferedReader(new FileReader(logFile));
+            String line;
+            while ((line = br.readLine()) != null) {
+                text.append(line);
+                text.append('\n');
+            }
+            br.close();
+        } catch (IOException e) { }
+        String result = text.toString();
+        return result;
     }
 
     public static void ZipLogFile(Context context){

@@ -19,8 +19,6 @@ public class ActivityBase extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        /*int themeId = R.style.ThemeLarge;
-        setTheme(themeId);*/
         super.onCreate(savedInstanceState);
     }
 

@@ -49,10 +49,10 @@ public class KullaniciDatabase {
 
     }
 
-    public Kullanici KullaniciBilgisiAl(String kullaniciAdi, String sifre){
+    public Kullanici KullaniciBilgisiAl(String kullaniciAdi){
 
         try{
-            return kullaniciDao.GetKullaniciByKullaniciAdiVeSifre(kullaniciAdi, sifre).get(0);
+            return kullaniciDao.GetKullaniciByKullaniciAdi(kullaniciAdi).get(0);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);

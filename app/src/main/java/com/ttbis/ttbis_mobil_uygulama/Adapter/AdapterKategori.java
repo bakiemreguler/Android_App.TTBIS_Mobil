@@ -10,6 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -78,6 +79,7 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
         TextView kategoriAdi, kategoriAciklama, kategoriAlinanPuan;
         ImageView ikonKategori;
         View rowView;
+        LinearLayout layoutLogo;
 
         public MyViewHolder(View itemView) {
 
@@ -87,6 +89,7 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
             kategoriAciklama = (TextView) itemView.findViewById(R.id.txtKategoriAciklamasi);
             kategoriAlinanPuan = (TextView) itemView.findViewById(R.id.txtAlinanPuan);
             ikonKategori = (ImageView) itemView.findViewById(R.id.ikonKategori);
+            layoutLogo = (LinearLayout) itemView.findViewById(R.id.layoutLogo);
             rowView = itemView;
 
         }
@@ -105,6 +108,14 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
             }
             catch (Exception ex){
                 holder.rowView.setBackgroundColor(context.getResources().getColor(R.color.colorGrayLight));
+            }
+
+            if(selectedKategori.kategoriId == -2){
+                this.kategoriAciklama.setText("TTBİS Karşılaştırma Sayfasında İşaretlediğiniz Soruları Burada Görebilirsiniz.");
+                this.kategoriAlinanPuan.setText("");
+                this.kategoriAdi.setTextColor(context.getResources().getColor(R.color.colorWhite));
+                this.kategoriAciklama.setTextColor(context.getResources().getColor(R.color.colorWhite));
+                this.layoutLogo.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
             }
 
         }

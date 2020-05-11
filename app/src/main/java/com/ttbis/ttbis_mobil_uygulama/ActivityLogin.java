@@ -13,6 +13,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Base64;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
@@ -32,6 +33,8 @@ import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Decryptor;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Encryptor;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
@@ -327,7 +330,8 @@ public class ActivityLogin extends Activity {
                     SessionUser.kullaniciBilgisi = kullaniciBilgisi;
                     SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
                     kullaniciBilgisi.setKullaniciAd(edtLoginKullaniciAd.getText().toString());
-                    kullaniciBilgisi.setSifre(edtLoginSifre.getText().toString());
+                    kullaniciBilgisi.setSifre(Sifrele(edtLoginSifre.getText().toString()));
+                    kullaniciBilgisi.setSifreIv(SessionUser.iv);
                     if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
                         IlgiliSayfayaYonlendir();
                     }
@@ -352,25 +356,57 @@ public class ActivityLogin extends Activity {
 
     }
 
+    public String Sifrele(String input){
+        try{
+            Encryptor encryptor = new Encryptor();
+            byte[] encryptedText = encryptor.encryptText(Enums.KEY_STORE_ALIAS_PASSWORD, input);
+            return Base64.encodeToString(encryptedText, Base64.DEFAULT);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+            return "";
+        }
+    }
+
     public void KontrolorLoginOffline(String kullaniciAdi, String sifre){
-        Kullanici kullanici = kullaniciDatabase.KullaniciBilgisiAl(kullaniciAdi, sifre);
+        Kullanici kullanici = kullaniciDatabase.KullaniciBilgisiAl(kullaniciAdi);
 
-        if(kullanici == null){
-            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
-        }
-        else{
-            SessionUser.token = "";
-            SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
-            SessionUser.kullaniciBilgisi = kullanici;
+        try{
+            if(kullanici == null){
+                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+            }
+            else{
+                Decryptor decryptor = new Decryptor();
+                String decryptedPassword = decryptor.decryptData(Enums.KEY_STORE_ALIAS_PASSWORD, Base64.decode(kullanici.getSifre(), 0), Base64.decode(kullanici.getSifreIv(), 0));
 
-            IlgiliSayfayaYonlendir();
+                if(decryptedPassword.equals(sifre)){
+                    SessionUser.token = "";
+                    SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
+                    SessionUser.kullaniciBilgisi = kullanici;
+
+                    IlgiliSayfayaYonlendir();
+                }
+                else{
+                    GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+                }
+            }
         }
+        catch (Exception ex){
+            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), ActivityLogin.this);
+        }
+
     }
 
     private void IlgiliSayfayaYonlendir() {
 
-        if(ValidationHelper.IsJobServiceOn(Enums.JOB_ID_Notification_Service, getApplicationContext())){
-            jobSchedulerNotificationService.schedule(jobInfoNotificationService);
+        if(!ValidationHelper.IsJobServiceOn(Enums.JOB_ID_Notification_Service, getApplicationContext())){
+            int result = jobSchedulerNotificationService.schedule(jobInfoNotificationService);
+            if(result == 1){
+                LogHelper.WriteLog_NotificationService(getApplicationContext(), "Servis Başladı!");
+            }
+            else{
+                LogHelper.WriteLog_NotificationService(getApplicationContext(), "Servis Başlamadı!");
+            }
         }
 
         if(kodAlanlariDatabase.VerilerMevcutMu()){

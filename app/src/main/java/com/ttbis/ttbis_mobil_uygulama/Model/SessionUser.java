@@ -13,5 +13,6 @@ public class SessionUser {
     public static Kullanici kullaniciBilgisi;
     public static Enum kullaniciTipi;
     public static String token;
+    public static String iv;
 
 }

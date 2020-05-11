@@ -2,9 +2,11 @@ package com.ttbis.ttbis_mobil_uygulama.ApiFunctions;
 
 import android.content.Context;
 
+import com.google.gson.Gson;
 import com.ttbis.ttbis_mobil_uygulama.Database.FormDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Dto.CevapTaslakDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
@@ -197,6 +199,28 @@ public class FormFunctions {
                 }
 
                 return liste;
+            }
+            else{
+                return null;
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public static CevapTaslakDTO GetCevapTaslakDTOFromJson(Context context, JSONObject jsonObject){
+
+        try{
+            if(jsonObject.getBoolean("isSuccess")){
+                JSONObject jsonObjectCevapTaslak = jsonObject.getJSONObject("sonuc").getJSONObject("data");
+
+                Gson gson = new Gson();
+                CevapTaslakDTO cevapTaslakDTO = gson.fromJson(jsonObjectCevapTaslak.toString(), CevapTaslakDTO.class);
+
+                return cevapTaslakDTO;
             }
             else{
                 return null;

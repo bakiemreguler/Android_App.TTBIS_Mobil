@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
@@ -23,10 +24,12 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.GridView;
 import android.widget.HeaderViewListAdapter;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -168,7 +171,6 @@ public class ActivityTesisDetayYeni extends ActivityBase {
     View dialogViewBilesikTesisSecimIslemi;
     ListView listBilesikTesisSecimi;
 
-    ListView listKapasite;
     ViewGroup listKapasiteHeader;
 
     ListView listDosyalar;
@@ -271,6 +273,7 @@ public class ActivityTesisDetayYeni extends ActivityBase {
             dosyaTuruListesi = kodAlanlariDatabase.GetKodAlanlariByKategoriId(Enums.KOD_KATEGORI_DOSYA_TURLERI);
             kapasiteDTOList = tesisDatabase.GetKapasiteDTOByTesisId(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
             evrakDTOList = evrakDatabase.SelectEvrakListesiByTesisId(tesisBilgisi.getTesisId());
+
             return null;
         }
 
@@ -366,7 +369,6 @@ public class ActivityTesisDetayYeni extends ActivityBase {
         iconDegisimMalSahibi = findViewById(R.id.iconDegisimMalSahibi);
         iconDegisimRuhsatBilgileri = findViewById(R.id.iconDegisimRuhsatBilgileri);
         iconDegisimEkOzellikBilgileri = findViewById(R.id.iconDegisimEkOzellikBilgileri);
-        listKapasite = findViewById(R.id.listKapasite);
         listDosyalar = findViewById(R.id.listDosyalar);
         listIndirilebilirDosyalar = findViewById(R.id.listIndirilebilirDosyalar);
         layoutKunyeBilgileri = findViewById(R.id.layoutKunyeBilgileri);
@@ -1020,20 +1022,37 @@ public class ActivityTesisDetayYeni extends ActivityBase {
     }
 
     private void KapasiteListele(){
-        if(kapasiteDTOList != null && kapasiteDTOList.size() > 0){
-            if(listKapasiteHeader == null){
-                listKapasiteHeader = (ViewGroup) getLayoutInflater().inflate(R.layout.list_layout_kapasite_listesi_header, listKapasite, false);
-                listKapasite.addHeaderView(listKapasiteHeader);
 
-                if(tesisBilgisi.getDosyaTurId() != Enums.KOD_ALANLARI_DOSYA_TURU_KTIB){
-                    TextView txtDurumHeader = listKapasiteHeader.findViewById(R.id.txtDurumHeader);
-                    txtDurumHeader.setText("");
-                }
+        if(kapasiteDTOList != null && kapasiteDTOList.size() > 0){
+
+            layoutKapasiteBilgileri.removeAllViews();
+
+            for(TesisOzellik ozellikBilgisi : belgedeOzellikVerileri){
+                LinearLayout.LayoutParams paramsListView = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+
+                RecyclerView listBelgeKapasite = new RecyclerView(getApplicationContext());
+                listBelgeKapasite.setLayoutParams(new GridView.LayoutParams(paramsListView));
+
+                listBelgeKapasite.setItemViewCacheSize(20);
+                listBelgeKapasite.setHasFixedSize(true);
+                listBelgeKapasite.setDrawingCacheEnabled(true);
+                listBelgeKapasite.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
+
+                LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
+                linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+                listBelgeKapasite.setLayoutManager(linearLayoutManager);
+
+                List<KapasiteDTO> goruntulenecekKapasiteler = kapasiteDTOList.stream().filter(a->a.OzellikId == ozellikBilgisi.getTesisOzellikId()).collect(Collectors.toList());
+                AdapterKapasiteListesi adapter = new AdapterKapasiteListesi(this, goruntulenecekKapasiteler, StringHelper.TesisOzellikStringAl(ozellikBilgisi, getApplicationContext()));
+                adapter.setHasStableIds(true);
+                listBelgeKapasite.setAdapter(adapter);
+
+                layoutKapasiteBilgileri.addView(listBelgeKapasite);
+
             }
 
-            AdapterKapasiteListesi adapter = new AdapterKapasiteListesi(this, kapasiteDTOList);
-
-            listKapasite.setAdapter(adapter);
         }
     }
 

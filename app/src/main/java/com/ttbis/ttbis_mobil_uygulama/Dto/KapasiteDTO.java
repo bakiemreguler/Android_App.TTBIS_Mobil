@@ -17,6 +17,7 @@ public class KapasiteDTO {
     public int Deger2;
     public int Deger3;
     public int DurumId;
+    public int OzellikId;
     public String Durum;
 
 }

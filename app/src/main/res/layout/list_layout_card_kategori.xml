@@ -23,7 +23,8 @@
             android:layout_weight="0.08"
             android:layout_gravity="center_vertical"
             android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:id="@+id/layoutLogo">
 
             <ImageView
                 android:layout_width="wrap_content"
@@ -39,7 +40,8 @@
             android:layout_width="0dp"
             android:layout_height="40dp"
             android:layout_weight="0.82"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:gravity="left|center">
 
             <TextView
                 android:id="@+id/txtKategoriAdi"
@@ -49,7 +51,8 @@
                 android:text="Kategori Adı Buraya"
                 android:textSize="14sp"
                 android:textStyle="bold"
-                android:textColor="@color/colorBlack" />
+                android:textColor="@color/colorBlack"
+                android:fontFamily="@font/fontregular"/>
 
             <TextView
                 android:id="@+id/txtKategoriAciklamasi"
@@ -59,7 +62,8 @@
                 android:text="Kaç soru cevaplandığı buraya"
                 android:textSize="12sp"
                 android:textStyle="italic"
-                android:textColor="@color/colorBlack" />
+                android:textColor="@color/colorBlack"
+                android:fontFamily="@font/fontregular"/>
 
 
         </LinearLayout>
@@ -80,7 +84,8 @@
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/colorBlack"
-                android:gravity="center"/>
+                android:gravity="center"
+                android:fontFamily="@font/fontregular"/>
 
         </LinearLayout>
 

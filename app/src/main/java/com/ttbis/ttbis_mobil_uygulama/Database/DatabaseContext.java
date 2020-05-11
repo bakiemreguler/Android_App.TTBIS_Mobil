@@ -13,6 +13,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Evrak;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormIsaretliSorular;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
@@ -52,7 +53,8 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
         CevapFotografIliski.class,
         TesisKodu.class,
         TesisKoduKullaniciIliski.class,
-        TesisUygulamaVerileri.class}
+        TesisUygulamaVerileri.class,
+        FormIsaretliSorular.class}
         , version = 1, exportSchema = false)
 
 public abstract class DatabaseContext extends RoomDatabase {

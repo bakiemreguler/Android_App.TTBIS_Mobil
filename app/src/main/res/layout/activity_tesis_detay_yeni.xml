@@ -1164,13 +1164,7 @@
             android:orientation="vertical"
             android:layout_marginTop="20dp">
 
-            <ListView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:persistentDrawingCache="animation|scrolling"
-                android:layoutAnimation="@anim/list_anim"
-                android:id="@+id/listKapasite"
-                />
+
 
         </LinearLayout>
 

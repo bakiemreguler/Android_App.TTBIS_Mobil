@@ -8,6 +8,7 @@ import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormIsaretliSorular;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
@@ -148,6 +149,18 @@ public class SoruDatabase {
 
         try{
             return soruDao.GetCevapBySoruId(soruId, tesisKoduId, aktifKullaniciId, ozellikId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public List<Soru> SorulariGetirBySoruId(List<Integer> soruIds, int formBilgileriId){
+
+        try{
+            return soruDao.GetSorularBySoruId(soruIds, formBilgileriId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -371,6 +384,45 @@ public class SoruDatabase {
             LogHelper.WriteLog_Exception(context, ex);
             return null;
         }
+    }
+
+    public boolean DeleteFormIsaretliSorular(List<Integer> sorular){
+
+        try{
+            soruDao.DeleteFormIsaretliSorular(sorular);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public List<FormIsaretliSorular> IsaretliSorulariGetir(int tesisKoduId, int ozellikId){
+
+        try{
+            List<FormIsaretliSorular> data = soruDao.IsaretliSorulariGetir(tesisKoduId, aktifKullaniciId, ozellikId);
+            return data;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public boolean FormIsaretliSoruEkle(List<FormIsaretliSorular> soruListesi){
+
+        try{
+            soruDao.InsertFormIsaretliSorular(soruListesi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
     }
 
 }

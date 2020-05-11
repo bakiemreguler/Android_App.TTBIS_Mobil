@@ -20,7 +20,7 @@ public interface KullaniciDao {
     @Query("SELECT * FROM Kullanici WHERE KullaniciId = :id")
     List<Kullanici> GetKullaniciById(int id);
 
-    @Query("SELECT * FROM Kullanici WHERE KullaniciAd =:kullaniciAdi AND Sifre =:sifre")
-    List<Kullanici> GetKullaniciByKullaniciAdiVeSifre(String kullaniciAdi, String sifre);
+    @Query("SELECT * FROM Kullanici WHERE KullaniciAd =:kullaniciAdi")
+    List<Kullanici> GetKullaniciByKullaniciAdi(String kullaniciAdi);
 
 }

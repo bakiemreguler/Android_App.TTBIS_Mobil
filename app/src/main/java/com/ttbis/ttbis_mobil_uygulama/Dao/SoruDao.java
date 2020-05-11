@@ -12,6 +12,7 @@ import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormIsaretliSorular;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Dto.SoruOzetDTO;
 
@@ -62,6 +63,9 @@ public interface SoruDao {
     @Query("SELECT s.SoruId, s.Sira, s.SoruAdi, s.Aciklama, s.ArtisMiktari, s.MaxDeger, s.MinDeger, s.SoruTipiId, s.TebligNo, s.FormKategoriId, s.FormKategoriIliskiId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND s.SoruAdi LIKE :kelime AND s.SoruTipiId != 14226 ORDER BY s.Sira")
     List<Soru> GetSorularByKelime(String kelime, int formBilgileriId);
 
+    @Query("SELECT s.SoruId, s.Sira, s.SoruAdi, s.Aciklama, s.ArtisMiktari, s.MaxDeger, s.MinDeger, s.SoruTipiId, s.TebligNo, s.FormKategoriId, s.FormKategoriIliskiId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND s.SoruId IN (:soruIds) AND s.SoruTipiId != 14226 ORDER BY s.Sira")
+    List<Soru> GetSorularBySoruId(List<Integer> soruIds, int formBilgileriId);
+
     @Query("SELECT s.SoruId, s.Sira, s.SoruAdi, s.Aciklama, s.ArtisMiktari, s.MaxDeger, s.MinDeger, s.SoruTipiId, s.TebligNo, s.FormKategoriId, s.FormKategoriIliskiId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND fk.KodAlanlariId =:kategoriId AND s.SoruTipiId =:soruTipiId ORDER BY s.Sira")
     List<Soru> GetAllSorularByKategoriIdAndSoruTipi(int kategoriId, int formBilgileriId, int soruTipiId);
 
@@ -70,6 +74,19 @@ public interface SoruDao {
 
     @Query("SELECT fk.KodAlanlariId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN FormBilgileri fb ON fk.FormBilgileriId = fb.FormBilgileriId WHERE fb.FormBilgileriId =:formBilgileriId AND s.TebligNo =:tebligNo ORDER BY s.Sira")
     int GetKategoriIdByTebligNo(String tebligNo, int formBilgileriId);
+
+    //region Form İşaretli Sorular Tablosu
+
+    @Insert
+    void InsertFormIsaretliSorular(List<FormIsaretliSorular> data);
+
+    @Query("DELETE FROM FormIsaretliSorular WHERE SoruId IN (:sorular)")
+    void DeleteFormIsaretliSorular(List<Integer> sorular);
+
+    @Query("SELECT * FROM FormIsaretliSorular WHERE TesisKoduId =:tesisKoduId AND KullaniciId =:kullaniciId AND TesisOzellikId =:ozellikId")
+    List<FormIsaretliSorular> IsaretliSorulariGetir(int tesisKoduId, int kullaniciId, int ozellikId);
+
+    //endregion
 
     //region Fotoğraf İşlemleri
 

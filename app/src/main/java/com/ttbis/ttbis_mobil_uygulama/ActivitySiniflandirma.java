@@ -25,6 +25,7 @@ import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.Html;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.animation.AlphaAnimation;
@@ -47,17 +48,20 @@ import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterSoruKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.MyGridView;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.TvAdapter;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.FormFunctions;
 import com.ttbis.ttbis_mobil_uygulama.Database.FormDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Dto.CevapDTO;
+import com.ttbis.ttbis_mobil_uygulama.Dto.CevapTaslakDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KategoriDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.SoruDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormIsaretliSorular;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
@@ -94,6 +98,7 @@ import com.ttbis.ttbis_mobil_uygulama.Model.ApiAktarimModelleri.TesisKapasiteBil
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiAktarimModelleri.TesisKunyeBilgileriModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelAramaSonucu;
+import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.CevapTaslagiAl_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import org.apache.commons.text.WordUtils;
@@ -179,6 +184,7 @@ public class ActivitySiniflandirma extends ActivityBase {
 
     public List<Integer> kaydirilmayacakSorular = new ArrayList<>();
 
+    List<Soru> isaretlenenSoruListesi = null;
     List<Soru> aramaSonucuSoruListesi = null;
     String arananKelime = "";
 
@@ -212,8 +218,9 @@ public class ActivitySiniflandirma extends ActivityBase {
             KategoriIkonlariListele();
             InitializeFiltreAlani();
             KategoriyeGoreSoruGetir(kategoriListesi.get(0), true);
+            new CevapTaslagiAl().execute();
 
-            Handler handler = new Handler();
+            /*Handler handler = new Handler();
             handler.postDelayed(new Runnable(){
                 @Override
                 public void run(){
@@ -222,8 +229,77 @@ public class ActivitySiniflandirma extends ActivityBase {
                     layoutWhileLoading.setVisibility(View.GONE);
 
                 }
-            }, 1000);
+            }, 1000);*/
         }
+    }
+
+    private void GenerateDummyIsaretliSorular() {
+
+        List<FormIsaretliSorular> sorularaaa = soruDatabase.IsaretliSorulariGetir(tesisKoduBilgisi.getTesisKoduId(), aktifOzellikId);
+        if(sorularaaa != null && sorularaaa.size() > 0){
+            soruDatabase.DeleteFormIsaretliSorular(sorularaaa.stream().map(FormIsaretliSorular::getSoruId).collect(Collectors.toList()));
+        }
+
+
+        List<FormIsaretliSorular> sorulars = new ArrayList<>();
+        FormIsaretliSorular formIsaretliSorular = new FormIsaretliSorular();
+
+        formIsaretliSorular.setSoruId(649);
+        formIsaretliSorular.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+        formIsaretliSorular.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+        formIsaretliSorular.setTesisOzellikId(aktifOzellikId);
+        sorulars.add(formIsaretliSorular);
+
+        formIsaretliSorular = new FormIsaretliSorular();
+
+        formIsaretliSorular.setSoruId(650);
+        formIsaretliSorular.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+        formIsaretliSorular.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+        formIsaretliSorular.setTesisOzellikId(aktifOzellikId);
+        sorulars.add(formIsaretliSorular);
+
+        formIsaretliSorular = new FormIsaretliSorular();
+
+        formIsaretliSorular.setSoruId(651);
+        formIsaretliSorular.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+        formIsaretliSorular.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+        formIsaretliSorular.setTesisOzellikId(aktifOzellikId);
+        sorulars.add(formIsaretliSorular);
+
+        formIsaretliSorular = new FormIsaretliSorular();
+
+        formIsaretliSorular.setSoruId(652);
+        formIsaretliSorular.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+        formIsaretliSorular.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+        formIsaretliSorular.setTesisOzellikId(aktifOzellikId);
+        sorulars.add(formIsaretliSorular);
+
+        formIsaretliSorular = new FormIsaretliSorular();
+
+        formIsaretliSorular.setSoruId(653);
+        formIsaretliSorular.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+        formIsaretliSorular.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+        formIsaretliSorular.setTesisOzellikId(aktifOzellikId);
+        sorulars.add(formIsaretliSorular);
+
+        formIsaretliSorular = new FormIsaretliSorular();
+
+        formIsaretliSorular.setSoruId(654);
+        formIsaretliSorular.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+        formIsaretliSorular.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+        formIsaretliSorular.setTesisOzellikId(aktifOzellikId);
+        sorulars.add(formIsaretliSorular);
+
+        formIsaretliSorular = new FormIsaretliSorular();
+
+        formIsaretliSorular.setSoruId(655);
+        formIsaretliSorular.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+        formIsaretliSorular.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+        formIsaretliSorular.setTesisOzellikId(aktifOzellikId);
+        sorulars.add(formIsaretliSorular);
+
+        soruDatabase.FormIsaretliSoruEkle(sorulars);
+
     }
 
     @Override
@@ -654,6 +730,125 @@ public class ActivitySiniflandirma extends ActivityBase {
 
             currentKategoriId = -1;
 
+        }
+        else if(kategoriDTO.kategoriId == -2){
+            List<Cevap> listeCevaplar = new ArrayList<>();
+
+            for(Soru soru : isaretlenenSoruListesi){
+                Cevap cevap = soruDatabase.GetCevapBySoruId(soru.getSoruId(), tesisKoduBilgisi.getTesisKoduId(), aktifOzellikId);
+                if(cevap != null)
+                    listeCevaplar.add(cevap);
+            }
+
+            goruntulenenSoruListesi = new ArrayList<>();
+
+            for(Soru soru : isaretlenenSoruListesi){
+
+                SoruDTO soruDTO = new SoruDTO();
+                List<Integer> alinabilecekDegerler = new ArrayList<>();
+                List<CevapFotografIliski> fotograflar = new ArrayList<>();
+
+                int maxDeger, minDeger, artisMiktari;
+                maxDeger = soru.getMaxDeger();
+                minDeger = soru.getMinDeger();
+                artisMiktari = soru.getArtisMiktari();
+
+                soruDTO.soruId = soru.getSoruId();
+                soruDTO.soruAdi = soru.getSoruAdi();
+                soruDTO.soruTipiId = soru.getSoruTipiId();
+                soruDTO.aciklama = soru.getAciklama();
+                soruDTO.sira = soru.getSira();
+                soruDTO.tebligNo = soru.getTebligNo();
+                soruDTO.kaydirilabilirMi = true;
+                soruDTO.soruGorunumu = Enums.SORU_GORUNUMLERI.CEVAPLANMAMIS;
+
+                Cevap cevapBilgisi = soruDatabase.GetCevapBySoruId(soru.getSoruId(), tesisKoduBilgisi.getTesisKoduId(), aktifOzellikId);
+                if(cevapBilgisi != null){
+                    fotograflar = soruDatabase.GetFotografByCevapId(cevapBilgisi.getCevapId());
+                    soruDTO.soruGorunumu = Enums.SORU_GORUNUMLERI.CEVAPLANMIS;
+                    if(cevapBilgisi.getCevapDegeri() > -1){
+                        soruDTO.kaydirilabilirMi = false;
+                    }
+                }
+
+                if(maxDeger > minDeger && artisMiktari > 0){
+                    for(int i=minDeger; i<=maxDeger; i=i+artisMiktari){
+                        alinabilecekDegerler.add(i);
+                    }
+                }
+                else if(maxDeger == minDeger && artisMiktari == 1){
+                    alinabilecekDegerler.add(minDeger);
+                }
+                else if(maxDeger == minDeger && artisMiktari == minDeger){
+                    alinabilecekDegerler.add(minDeger);
+                }
+                else if(artisMiktari == 0){
+                    alinabilecekDegerler.add(minDeger);
+                    alinabilecekDegerler.add(maxDeger);
+                }
+
+                soruDTO.cevapBilgisi = cevapBilgisi;
+                soruDTO.fotograflar = fotograflar;
+                soruDTO.alinabilecekDegerler = alinabilecekDegerler;
+
+                RelativeLayout.LayoutParams paramsGridView = new RelativeLayout.LayoutParams(
+                        RelativeLayout.LayoutParams.MATCH_PARENT,
+                        RelativeLayout.LayoutParams.WRAP_CONTENT);
+
+                MyGridView gridView = new MyGridView(getApplicationContext());
+                gridView.setId(soru.getSoruId());
+                gridView.setLayoutParams(new GridView.LayoutParams(paramsGridView));
+                gridView.setNumColumns(GridView.AUTO_FIT);
+                gridView.setColumnWidth(100);
+                gridView.setHorizontalSpacing(10);
+                gridView.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
+                if(cevapBilgisi != null)
+                    gridView.setTag(cevapBilgisi.getCevapDegeri());
+                else
+                    gridView.setTag(0);
+
+                TvAdapter adapter = new TvAdapter(ActivitySiniflandirma.this, soruDTO.alinabilecekDegerler);
+                gridView.setAdapter(adapter);
+
+                soruDTO.gridCevapTablosu = gridView;
+
+                goruntulenenSoruListesi.add(soruDTO);
+            }
+
+            AdapterSoru soruAdapter = new AdapterSoru(ActivitySiniflandirma.this, goruntulenenSoruListesi);
+            soruAdapter.setHasStableIds(true);
+            listSorular.setAdapter(soruAdapter);
+
+            txtToplamSoruSayisi.setText(String.valueOf(isaretlenenSoruListesi.size()));
+            txtKategoriBasligi.setText("İşaretlediğiniz " + String.valueOf(isaretlenenSoruListesi.size()) + " Adet Soru Bulundu.");
+
+            KaydirilmayacakSorulariAyarla();
+
+            txtCevaplananSoruSayisi.setText(String.valueOf(listeCevaplar.size()));
+            txtCevaplanmayanSoruSayisi.setText(String.valueOf(isaretlenenSoruListesi.size() - listeCevaplar.size()));
+
+            if(!isOnCreate)
+                KategoriAcKapat();
+
+            layoutFilter.setVisibility(View.GONE);
+            arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
+            arkaPlanLayout.setVisibility(View.GONE);
+
+            linkCevaplananSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_passive));
+            linkCevaplanmayanSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplanmayanlar_passive));
+            linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_passive));
+            lblToplamSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
+            txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
+            lblCevaplananSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
+            txtCevaplananSoruSayisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
+            lblCevaplanmayanSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
+            txtCevaplanmayanSoruSayisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
+
+            lblToplamSorular.setTextColor(getResources().getColor(R.color.colorWhite));
+            txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
+            linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_active));
+
+            currentKategoriId = -2;
         }
         else{
 
@@ -1087,6 +1282,24 @@ public class ActivitySiniflandirma extends ActivityBase {
 
             kategoriListesi.add(kategoriDTO);
 
+        }
+
+        List<FormIsaretliSorular> isaretliSoruListesi = soruDatabase.IsaretliSorulariGetir(tesisKoduBilgisi.getTesisKoduId(), aktifOzellikId);
+        if(isaretliSoruListesi.size() > 0){
+            KategoriDTO kategoriIsaretliSorular = new KategoriDTO();
+
+            kategoriIsaretliSorular.kategoriId = -2;
+            kategoriIsaretliSorular.ikon = getResources().getDrawable(R.drawable.icon_kategori_isaretlenen_sorular);
+            kategoriIsaretliSorular.cevaplananSoruSayisi = 0;
+            kategoriIsaretliSorular.kategoriAd = "İşaretlenen Sorular";
+            kategoriIsaretliSorular.puan = 0;
+            kategoriIsaretliSorular.renk = "#2192f7";
+            kategoriIsaretliSorular.toplamSoruSayisi = isaretliSoruListesi.size();
+            kategoriIsaretliSorular.sira = -2;
+
+            kategoriListesi.add(kategoriIsaretliSorular);
+
+            isaretlenenSoruListesi = soruDatabase.SorulariGetirBySoruId(isaretliSoruListesi.stream().map(FormIsaretliSorular::getSoruId).collect(Collectors.toList()), formBilgileri.getFormBilgileriId());
         }
 
         Collections.sort(kategoriListesi);
@@ -1757,6 +1970,75 @@ public class ActivitySiniflandirma extends ActivityBase {
 
     //endregion
 
+    class CevapTaslagiAl extends AsyncTask<Void, Void, ApiResult>{
+
+        CevapTaslagiAl_PostModel cevapTaslagiAl_postModel = new CevapTaslagiAl_PostModel();
+
+        @Override
+        protected void onPreExecute() {
+            cevapTaslagiAl_postModel.olusturanKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
+            cevapTaslagiAl_postModel.tesisKoduId = tesisKoduBilgisi.getTesisKoduId();
+            cevapTaslagiAl_postModel.tesisOzellikId = tesisDatabase.SelectTesisOzellikByTesisOzellikId(aktifOzellikId).getTtbisOzellikId();
+            cevapTaslagiAl_postModel.aktifMi = true;
+            cevapTaslagiAl_postModel.iptalMi = false;
+        }
+
+        @Override
+        protected ApiResult doInBackground(Void... voids) {
+
+            try{
+                ApiResult resultPost = ApiFunctions.DoHttpPost(getApplicationContext(), Enums.FORM_POST_GET_CEVAP_TASLAK_FROM_API_URL, cevapTaslagiAl_postModel);
+                if(resultPost.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                    CevapTaslakDTO cevapTaslakDTO = FormFunctions.GetCevapTaslakDTOFromJson(getApplicationContext(), resultPost.jsonObject);
+                    if(cevapTaslakDTO != null){
+                        IsaretlenenSorulariAta(cevapTaslakDTO.mobildeDuzenlenmekIstenenSoruIdler);
+                        return resultPost;
+                    }
+                }
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(ApiResult apiResult) {
+            SayfayiAc();
+        }
+
+        public void SayfayiAc(){
+            Handler handler = new Handler();
+            handler.postDelayed(new Runnable(){
+                @Override
+                public void run(){
+
+                    LoadingEnd();
+                    layoutWhileLoading.setVisibility(View.GONE);
+
+                }
+            }, 1000);
+        }
+
+        public void IsaretlenenSorulariAta(String mobildeDuzenlecekler){
+            String[] isaretlenenSoruIds = mobildeDuzenlecekler.split(",");
+            List<FormIsaretliSorular> isaretlenenSoruListesi = new ArrayList<>();
+            for(String isaretlenSoruId : isaretlenenSoruIds){
+                FormIsaretliSorular formIsaretliSorular = new FormIsaretliSorular();
+
+                formIsaretliSorular.setSoruId(Integer.parseInt(isaretlenSoruId));
+                formIsaretliSorular.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+                formIsaretliSorular.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+                formIsaretliSorular.setTesisOzellikId(aktifOzellikId);
+
+                isaretlenenSoruListesi.add(formIsaretliSorular);
+            }
+            soruDatabase.FormIsaretliSoruEkle(isaretlenenSoruListesi);
+        }
+
+    }
+
     class CevaplariGonder extends AsyncTask<Void, Void, ApiResult>{
 
         CevapModel cevapModel = new CevapModel();
@@ -1792,8 +2074,8 @@ public class ActivitySiniflandirma extends ActivityBase {
 
         TesisBilgileriModel tesisBilgileriModel = new TesisBilgileriModel();
 
-        tesisBilgileriModel.tesis_kodu_id = tesisKoduBilgisi.getTesisKoduId();
-        //tesisBilgileriModel.tesis_kodu_id = 1;
+        //tesisBilgileriModel.tesis_kodu_id = tesisKoduBilgisi.getTesisKoduId();
+        tesisBilgileriModel.tesis_kodu_id = 1;
         tesisBilgileriModel.gorev_yazisi_id = tesisKoduBilgisi.getGorevYazisiEvrakId();
         tesisBilgileriModel.gorev_onayi_id = tesisDatabase.SelectTesisKoduKullaniciIliski(tesisKoduBilgisi.getTesisKoduId(), SessionUser.kullaniciBilgisi.getKullaniciId()).getGorevOnayiEvrakId();
         tesisBilgileriModel.siniflandirma_tarihi = DateHelper.GetISODateForJson(new Date());
