@@ -127,6 +127,9 @@ public interface TesisDao {
     @Query("SELECT * FROM TesisOzellik WHERE TesisId = :tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
     List<TesisOzellik> SelectTesisOzellik(int tesisId, int degisiklikTurId, int kullaniciId);
 
+    @Query("SELECT * FROM TesisOzellik WHERE TesisId = :tesisId AND OlusturanKullaniciId =:kullaniciId")
+    List<TesisOzellik> SelectTesisOzellik(int tesisId, int kullaniciId);
+
     @Query("SELECT * FROM TesisKapasite WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId AND TesisOzellikId =:ozellikId")
     List<TesisKapasite> SelectTesisKapasiteByOzellikId(int tesisId, int degisiklikTurId, int kullaniciId, int ozellikId);
 
@@ -135,6 +138,10 @@ public interface TesisDao {
 
     @Query("SELECT * FROM TesisKapasite WHERE TesisId =:tesisId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
     List<TesisKapasite> SelectTesisKapasite(int tesisId, int degisiklikTurId, int kullaniciId);
+
+    @Query("SELECT * FROM TesisKapasite WHERE TesisId =:tesisId AND TesisOzellikId=:tesisOzellikId AND DegisiklikTurId =:degisiklikTurId AND OlusturanKullaniciId =:kullaniciId")
+    List<TesisKapasite> SelectTesisKapasite(int tesisId,int tesisOzellikId ,int degisiklikTurId, int kullaniciId);
+
 
     @Query("SELECT tk.TesisKapasiteId as KapasiteId, tk.TesisId as TesisId, t.DosyaTurId as DosyaTurId, k5.KodAlanlariAd as KapasiteBirimi, k5.KodAlanlariId as KapasiteBirimiId, k1.KodAlanlariAd as Birim1, k1.KodAlanlariId as BirimId1, tk.Deger1 as Deger1, k2.KodAlanlariAd as Birim2, k2.KodAlanlariId as BirimId2, tk.Deger2 as Deger2, k3.KodAlanlariAd as Birim3, k3.KodAlanlariId as BirimId3, tk.Deger3 as Deger3, k4.KodAlanlariId as DurumId, tk.TesisOzellikId as OzellikId, k4.KodAlanlariAd as Durum FROM TesisKapasite tk JOIN Tesis t ON tk.TesisId == t.TesisId LEFT JOIN KodAlanlari k1 ON tk.Birim1 == k1.KodAlanlariId LEFT JOIN KodAlanlari k2 ON tk.Birim2 == k2.KodAlanlariId LEFT JOIN KodAlanlari k3 ON tk.Birim3 == k3.KodAlanlariId LEFT JOIN KodAlanlari k4 ON tk.KismiDurumId == k4.KodAlanlariId LEFT JOIN KodAlanlari k5 ON tk.KapasiteBirimId == k5.KodAlanlariId WHERE tk.TesisId = :tesisId AND tk.DegisiklikTurId =:degisiklikTurId AND tk.OlusturanKullaniciId =:kullaniciId")
     List<KapasiteDTO> GetKapasiteDtoListesiByTesisId(int tesisId, int degisiklikTurId, int kullaniciId);
@@ -256,5 +263,7 @@ public interface TesisDao {
     @Query("SELECT * FROM Tesis t"+
             " WHERE t.TesisId=:tesisId")
     TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO SelectTesisBelgeKunyeBilgileri(int tesisId);
+
+
 
 }

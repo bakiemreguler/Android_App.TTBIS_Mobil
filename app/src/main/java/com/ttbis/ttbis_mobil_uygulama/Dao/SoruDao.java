@@ -48,9 +48,15 @@ public interface SoruDao {
     @Query("SELECT * FROM Cevap WHERE SoruId =:soruId AND TesisKoduId =:tesisKoduId AND OlusturanKullaniciId =:kullaniciId AND TesisOzellikId =:ozellikId")
     Cevap GetCevapBySoruId(int soruId, int tesisKoduId, int kullaniciId, int ozellikId);
 
-    @Query("SELECT s.Sira as soruNo, c.Aciklama as aciklama,s.TebligNo as tebligNo  FROM Cevap c" +
+    @Query("SELECT s.Sira as soruNo, c.Aciklama as aciklama,s.TebligNo as tebligNo,c.TesisOzellikId as tesisOzellikId  FROM Cevap c" +
             " JOIN Soru s ON s.SoruId=c.SoruId"+" WHERE c.OlusturanKullaniciId=:kullaniciId AND c.TesisKoduId =:tesisKoduId AND c.Aciklama IS NOT NULL AND c.Aciklama != '' AND c.TesisOzellikId =:ozellikId")
     List<NotDTO> GetNotlarByOlusturanKullaniciId(int kullaniciId, int tesisKoduId, int ozellikId);
+
+    @Query("SELECT s.Sira as soruNo,c.Aciklama as aciklama,s.TebligNo as tebligNo,c.TesisOzellikId as tesisOzellikId FROM Cevap c " +
+            "JOIN Soru s ON s.SoruId=c.SoruId WHERE c.OlusturanKullaniciId=:kullaniciId and c.Aciklama is not null and c.Aciklama !='' ")
+    List<NotDTO> GetNotlarByOlusturanKullaniciId(int kullaniciId);
+
+
 
     //endregion
 

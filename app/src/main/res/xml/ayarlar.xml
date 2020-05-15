@@ -2,6 +2,7 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
     <PreferenceCategory android:title="Tercihler">
         <SwitchPreferenceCompat
+            android:defaultValue="true"
             android:key="appear_preference"
             android:title="@string/category_icon_appearance"
             android:summary="@string/category_icon_appearance_summary"

@@ -200,6 +200,17 @@ public class SoruDatabase {
             return null;
         }
     }
+    public List<NotDTO> GetNotlarByOlusturanKullaniciId(int olusturanKullaniciId){
+        try {
+
+
+            return soruDao.GetNotlarByOlusturanKullaniciId(olusturanKullaniciId);
+        }
+        catch(Exception ex){
+            LogHelper.WriteLog_Exception(context,ex);
+            return null;
+        }
+    }
 
     public boolean CevapEkle(Cevap cevap){
 

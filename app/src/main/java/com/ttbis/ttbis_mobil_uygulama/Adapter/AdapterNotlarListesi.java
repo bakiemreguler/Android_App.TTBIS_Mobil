@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -29,10 +30,13 @@ public class AdapterNotlarListesi extends RecyclerView.Adapter<RecyclerView.View
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-
-
-
-            View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_layout_notlar_listesi, parent, false);
+            View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_layout_notlar_listesi_item, parent, false);
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Toast.makeText(context,"Tıkladı",Toast.LENGTH_LONG);
+                }
+            });
             return new ItemViewHolder(itemView);
 
 

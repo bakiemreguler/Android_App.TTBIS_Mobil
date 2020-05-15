@@ -46,7 +46,6 @@ public class ActivityNotlar extends AppCompatActivity {
         rvNotlar.setLayoutManager(layoutManager);
         SoruDatabase soruDatabase = new SoruDatabase(getApplicationContext());
         List<NotDTO> notlar = soruDatabase.GetNotlarByOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId(), tesisKoduId, aktifOzellikId);
-
         AdapterNotlarListesi adapterNotlarListesi = new AdapterNotlarListesi(notlar,getApplicationContext());
         rvNotlar.setAdapter(adapterNotlarListesi);
 

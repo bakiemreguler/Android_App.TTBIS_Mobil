@@ -558,6 +558,17 @@ public class TesisDatabase {
             return null;
         }
     }
+    public List<TesisOzellik> GetTesisOzellikListesiByTesisId(int tesisId){
+        try{
+
+            List<TesisOzellik> datas = tesisDao.SelectTesisOzellik(tesisId,Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA,aktifKullaniciId);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
 
     public TesisOzellik SelectTesisOzellikByTesisOzellikId(int tesisOzellikId){
         try{
@@ -822,6 +833,26 @@ public class TesisDatabase {
         }
     }
 
+    public List<TesisKapasite> GetKapasiteBilgisi(int tesisId,int tesisOzellikId, int degisiklikTurId){
+        try{
+            int olusturanKullaniciFiltresi = 0;
+            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
+                olusturanKullaniciFiltresi = aktifKullaniciId;
+
+            List<TesisKapasite> datas = tesisDao.SelectTesisKapasite(tesisId,tesisOzellikId, degisiklikTurId, olusturanKullaniciFiltresi);
+            return datas;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+
+
+
+
+
     public List<KapasiteDTO> GetKapasiteDTOByTesisId(int tesisId, int degisiklikTurId){
         try{
             int olusturanKullaniciFiltresi = 0;
@@ -861,7 +892,7 @@ public class TesisDatabase {
             data.malSahibiList = data.malSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE).collect(Collectors.toList());
             data.ruhsatBilgileriList = data.ruhsatBilgileriList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE).collect(Collectors.toList());
             data.tesisOzellikList = data.tesisOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE).collect(Collectors.toList());
-
+            data.tesisEkOzellikList = data.tesisEkOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE).collect(Collectors.toList());
             return data;
         }
         catch (Exception ex){
@@ -876,7 +907,7 @@ public class TesisDatabase {
             data.malSahibiList = data.malSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
             data.ruhsatBilgileriList = data.ruhsatBilgileriList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
             data.tesisOzellikList = data.tesisOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
-
+            data.tesisEkOzellikList = data.tesisEkOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
             return data;
         }
         catch (Exception ex){

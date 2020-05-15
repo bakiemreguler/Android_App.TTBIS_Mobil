@@ -7,6 +7,16 @@ public class NotDTO {
     private String aciklama;
 
     private String tebligNo;
+    private int tesisOzellikId;
+
+
+    public int getTesisOzellikId() {
+        return tesisOzellikId;
+    }
+
+    public void setTesisOzellikId(int tesisOzellikId) {
+        this.tesisOzellikId = tesisOzellikId;
+    }
 
     public NotDTO(int soruNo, String aciklama, String tebligNo) {
         this.soruNo = soruNo;

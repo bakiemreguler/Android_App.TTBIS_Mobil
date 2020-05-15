@@ -5,6 +5,7 @@ import androidx.room.Relation;
 
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
@@ -27,6 +28,7 @@ public class TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO {
         @Relation(parentColumn = "TesisId",entityColumn = "TesisId",entity = TesisRuhsatBilgileri.class)
         public List<TesisRuhsatBilgileri> ruhsatBilgileriList;
 
-
+        @Relation(parentColumn = "TesisId",entityColumn = "TesisId",entity = TesisEkOzellik.class)
+        public List<TesisEkOzellik> tesisEkOzellikList;
 
 }

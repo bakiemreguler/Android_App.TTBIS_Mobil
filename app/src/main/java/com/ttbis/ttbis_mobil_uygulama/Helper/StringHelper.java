@@ -5,6 +5,7 @@ import android.os.Environment;
 import android.util.Pair;
 
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
@@ -157,6 +158,18 @@ public class StringHelper {
             LogHelper.WriteLog_Exception(context, ex);
             return "";
         }
+    }
+    public static String TesisOzellikStringAl(int tesisOzellikId, Context context){
+        try{
+            TesisDatabase tesisDatabase = new TesisDatabase(context);
+            TesisOzellik tesisOzellik = tesisDatabase.SelectTesisOzellikByTesisOzellikId(tesisOzellikId);
+            return TesisOzellikStringAl(tesisOzellik,context);
+        }
+        catch(Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return "";
+        }
+
     }
 
     /**

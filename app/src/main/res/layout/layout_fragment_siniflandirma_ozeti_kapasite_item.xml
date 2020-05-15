@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10sp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="40sp"
+        android:id="@+id/tvTesisOzellikAdi"
+        android:text="4 Yıldızlı Otel"
+        android:gravity="left|center"
+        android:paddingLeft="5sp"
+        android:textSize="@dimen/text_large"
+        android:textStyle="bold"
+        android:textColor="@color/colorPrimary"
+        android:background="@color/colorGrayBold"/>
+    <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginLeft="10sp"
+            android:layout_marginRight="10sp"
+            android:layout_marginTop="10sp"
+        >
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardViewNot"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="5dp"
+                android:layout_margin="5dp"
+                app:cardBackgroundColor="@color/colorSoruCardBorder"
+                app:contentPadding="2dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:id="@+id/layoutNotlarContainer">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/layoutTop"
+                        android:background="@color/colorGrayLight">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Belgedeki Kapasite"
+                            android:textSize="@dimen/text_large"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorWhite"
+                            android:singleLine="false"
+                            android:background="@color/colorSecondaryDark"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp"
+                            android:paddingLeft="10dp"
+                            android:paddingRight="10dp"
+                            />
+                    </RelativeLayout>
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/layoutBelgeKapasite"
+                        android:layout_below="@+id/layoutTop"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="5dp"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:background="@color/colorWhite">
+
+                        <TextView
+                            android:id="@+id/tvBelgeKapasite"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textSize="@dimen/text_medium"
+                            android:textColor="@color/colorBlack"
+                            android:singleLine="false" />
+                    </RelativeLayout>
+                </RelativeLayout>
+            </androidx.cardview.widget.CardView>
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="5dp"
+                android:layout_margin="5dp"
+                app:cardBackgroundColor="@color/colorSoruCardBorder"
+                app:contentPadding="2dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:id="@+id/layoutUygulamaKapasiteContainer">
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/layoutTop2"
+                        android:background="@color/colorGrayLight">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Uygulamadaki Kapasite"
+                            android:textSize="@dimen/text_large"
+                            android:textStyle="bold"
+                            android:textColor="@color/colorWhite"
+                            android:singleLine="false"
+                            android:background="@color/colorSecondaryDark"
+                            android:paddingTop="5dp"
+                            android:paddingBottom="5dp"
+                            android:paddingLeft="10dp"
+                            android:paddingRight="10dp"
+                            />
+                    </RelativeLayout>
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/layoutUygulamaKapasite"
+                        android:layout_below="@+id/layoutTop2"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="5dp"
+                        android:paddingLeft="10dp"
+                        android:paddingRight="10dp"
+                        android:background="@color/colorWhite">
+
+                        <TextView
+                            android:id="@+id/tvUygulamaKapasite"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textSize="@dimen/text_medium"
+                            android:textColor="@color/colorBlack"
+                            android:singleLine="false" />
+                    </RelativeLayout>
+                </RelativeLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+
+
+
+
+</LinearLayout>

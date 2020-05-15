@@ -77,4 +77,9 @@
 
     <!-- Tercihler  -->
 
+    <!--Resim   -->
+    <string name="MODEL">list</string>
+    <string name="position">position</string>
+
+    <!-- Resim -->
 </resources>
