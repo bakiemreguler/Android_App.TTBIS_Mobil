@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:id="@+id/llButunNotlar"
+    android:padding="8sp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        >
+            <RelativeLayout
+                android:id="@+id/rlContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10sp">
+
+                <RelativeLayout
+                    android:id="@+id/rlIndicator"
+                    android:layout_width="32sp"
+                    android:layout_height="32sp"
+                    android:layout_centerVertical="true"
+                    android:layout_alignEnd="@id/linearContentButunNotlar"
+                    >
+
+                    <ImageView
+                        android:id="@+id/imgArrow"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerVertical="true"
+                        app:srcCompat="@drawable/ic_keyboard_arrow_left_black"
+                        />
+
+
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="15sp"
+                    android:id="@+id/linearContentButunNotlar"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:textStyle="bold"
+
+                        android:textSize="@dimen/text_large" />
+
+
+
+
+                </LinearLayout>
+
+            </RelativeLayout>
+    </LinearLayout>
+
+</LinearLayout>

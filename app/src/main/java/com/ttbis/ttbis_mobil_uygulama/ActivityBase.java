@@ -10,10 +10,13 @@ import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.TextView;
+import android.widget.Toolbar;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.preference.PreferenceManager;
@@ -41,6 +44,7 @@ public class ActivityBase extends AppCompatActivity {
             RescaleFontSize();
             this.recreate();
         }
+
     };
     private Thread.UncaughtExceptionHandler handleAppCrash = (thread, throwable) -> {
                 Exception ex = new Exception(throwable);
@@ -57,7 +61,6 @@ public class ActivityBase extends AppCompatActivity {
 
 
 
-
         //emailReport(deneme,handleAppCrash);
                 //send email here
     };
@@ -70,10 +73,26 @@ public class ActivityBase extends AppCompatActivity {
                 PreferenceManager.getDefaultSharedPreferences(this);
 
         prefs.registerOnSharedPreferenceChangeListener(mPrefsFabListener);
-        Thread.setDefaultUncaughtExceptionHandler(handleAppCrash);
-
+        //Thread.setDefaultUncaughtExceptionHandler(handleAppCrash);
         RescaleFontSize();
 
+        Toolbar toolbar = findViewById(R.id.toolbar);
+
+        if(getSupportActionBar()!=null){
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+            getSupportActionBar().setDisplayShowHomeEnabled(true);
+        }
+
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if(item.getItemId()==android.R.id.home){
+            finish();
+        }
+
+
+        return super.onOptionsItemSelected(item);
     }
 
     public void LoadingStart(String text){
@@ -105,7 +124,7 @@ public class ActivityBase extends AppCompatActivity {
         super.onDestroy();
     }
 
-    public void RescaleFontSize(){
+    private void RescaleFontSize(){
         int secenek = SharedPreferencesHelper.GetTextSizePreference(getApplicationContext());
         Enums.YAZI_BOYUTLARI yaziBoyutu = Enums.YAZI_BOYUTLARI.valueOf(secenek);
         Configuration configuration = getResources().getConfiguration();

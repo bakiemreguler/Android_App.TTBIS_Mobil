@@ -80,18 +80,15 @@ public class FragmentTesisListesi extends FragmentBase {
                 }
             });
 
-            btnTesisleriSenkronizeEt.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
+            btnTesisleriSenkronizeEt.setOnClickListener(view -> {
 
-                    if(ValidationHelper.IsInternetConnectionExist(getActivity().getApplicationContext())){
-                        new GorevBilgileriniSenkronizeEt().execute();
-                    }
-                    else{
-                        GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.no_internet_connection), getActivity());
-                    }
-
+                if(ValidationHelper.IsInternetConnectionExist(getActivity().getApplicationContext())){
+                    new GorevBilgileriniSenkronizeEt().execute();
                 }
+                else{
+                    GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.no_internet_connection), getActivity());
+                }
+
             });
 
             if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){

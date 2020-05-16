@@ -22,10 +22,15 @@ public class SharedPreferencesHelper {
 
     }
 
+    public static int GetTextSizePreference(Context ctx){
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+        return sharedPref.getInt("text_size",1);
+    }
+
     public static Integer GetIntegerSharedPreferences(Context ctx, String tag){
 
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
-        return sharedPref.getInt(tag, 0);
+        return sharedPref.getInt(tag,0);
 
     }
 

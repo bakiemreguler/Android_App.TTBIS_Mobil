@@ -122,6 +122,8 @@ public class Tesis {
     }
 
     public String getTesisIsletmeci() {
+        if(TesisIsletmeci.equals("null"))
+            return "";
         return TesisIsletmeci;
     }
 

@@ -22,10 +22,13 @@ public class TextSizePreference extends DialogPreference {
         setDialogLayoutResource(R.layout.preference_text_size);
         setPositiveButtonText(R.string.tamam);
         setNegativeButtonText(R.string.iptal);
+
+
+
     }
     @Override
     protected void onSetInitialValue(@Nullable Object defaultValue) {
-        progressValue = getPersistedInt(1);
+            progressValue = getPersistedInt(1);
     }
     public void setPersistInt(int deger){
         persistInt(deger);

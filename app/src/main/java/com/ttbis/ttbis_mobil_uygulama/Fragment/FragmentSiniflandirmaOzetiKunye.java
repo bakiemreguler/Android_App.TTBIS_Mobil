@@ -16,6 +16,7 @@ import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KunyeFarkDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.TesisKunyeDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO;
+import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
@@ -63,13 +64,17 @@ public class FragmentSiniflandirmaOzetiKunye extends Fragment {
 
     private void TesisKunyeBilgileriniGetir() {
         TesisDatabase tesisDatabase = new TesisDatabase(getContext());
+        List<TesisOzellik> tesisOzellikList = tesisDatabase.GetTesisOzellikListesiByTesisId(tesisId);
+        tesisOzellikList.forEach(tesisOzellik -> {
+            TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisBelgeKunyeBilgisi = tesisDatabase.TesisBelgeKunyeBilgileriGetir(tesisId);
+            TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisUygulamaKunyeBilgisi = tesisDatabase.TesisUygulamaKunyeBilgileriGetir(tesisId);
 
-        TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisBelgeKunyeBilgisi = tesisDatabase.TesisBelgeKunyeBilgileriGetir(tesisId);
-        TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisUygulamaKunyeBilgisi = tesisDatabase.TesisUygulamaKunyeBilgileriGetir(tesisId);
+            TesisUygulamaVerileri tesisUygulamaVerileri = tesisDatabase.TesisUygulamaVerileriGetir(tesisId);
 
-        TesisUygulamaVerileri tesisUygulamaVerileri = tesisDatabase.TesisUygulamaVerileriGetir(tesisId);
+            this.tesisUygulamaKunye = new TesisKunyeDTO(tesisUygulamaVerileri,tesisUygulamaKunyeBilgisi, getContext());
+            this.tesisBelgeKunye = new TesisKunyeDTO(tesisBelgeKunyeBilgisi, getContext());
+        });
 
-        this.tesisUygulamaKunye = new TesisKunyeDTO(tesisUygulamaVerileri,tesisUygulamaKunyeBilgisi, getContext());
-        this.tesisBelgeKunye = new TesisKunyeDTO(tesisBelgeKunyeBilgisi, getContext());
+
     }
 }

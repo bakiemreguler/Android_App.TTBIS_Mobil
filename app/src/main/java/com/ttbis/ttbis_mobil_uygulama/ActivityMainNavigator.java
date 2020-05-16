@@ -17,6 +17,7 @@ import androidx.fragment.app.FragmentManager;
 import com.google.android.material.navigation.NavigationView;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAyarlar;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentButunNotlar;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentYardim;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
@@ -25,7 +26,6 @@ import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import androidx.drawerlayout.widget.DrawerLayout;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import android.view.Menu;
@@ -71,9 +71,8 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
             txtUnvan.setText("Sektör Temsilcisi");
         }
 
-        Fragment fragmentToOpen = new FragmentTesisListesi();
         FragmentManager fragmentManager = getSupportFragmentManager();
-        fragmentToOpen = new FragmentTesisListesi();
+        Fragment fragmentToOpen = new FragmentTesisListesi();
         fragmentToOpen.setEnterTransition(new Slide(Gravity.RIGHT));
         fragmentToOpen.setExitTransition(new Slide(Gravity.LEFT));
 
@@ -119,6 +118,9 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         }
         else if(id== R.id.nav_ayarlar){
             fragmentToOpen = new FragmentAyarlar();
+        }
+        else if(id==R.id.nav_notlar){
+            fragmentToOpen = new FragmentButunNotlar();
         }
         else if(id== R.id.nav_cikis_yap){
             SharedPreferencesHelper.PutIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId, 0);

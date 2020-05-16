@@ -26,33 +26,65 @@ public class TesisKunyeDTO {
 
     private int yatirimTamamlamaSuresi;
 
+    private String ekOzellikBilgisi;
+
+
+
     public TesisKunyeDTO(TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisBelgeKunyeBilgileri, Context context){
         tesisAdi = tesisBelgeKunyeBilgileri.tesis.getTesisAdi();
+
         tesisId = tesisBelgeKunyeBilgileri.tesis.getTesisId();
+
         il = tesisBelgeKunyeBilgileri.tesis.getIlAdi();
+
         ilce = tesisBelgeKunyeBilgileri.tesis.getIlceAdi();
+
         adres = tesisBelgeKunyeBilgileri.tesis.getAdres();
+
         isletmeci = tesisBelgeKunyeBilgileri.tesis.getTesisIsletmeci();
+
         turVeSinif = StringHelper.TesisOzellikStringAl(tesisBelgeKunyeBilgileri.tesisOzellikList,context);
+
         belgeSahibi = StringHelper.TesisBelgeSahibiStringAl(tesisBelgeKunyeBilgileri.belgeSahibiList,context);
+
         malSahibi = StringHelper.TesisMalSahibiStringAl(tesisBelgeKunyeBilgileri.malSahibiList,context);
-        KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
+
         ruhsatBilgisi = StringHelper.TesisRuhsatBilgisiStringAl(tesisBelgeKunyeBilgileri.ruhsatBilgileriList,context);
+
+        KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
         dosyaTuru = kodAlanlariDatabase.GetKodAlanlariById(tesisBelgeKunyeBilgileri.tesis.getDosyaTurId()).getKodAlanlariAd();
+
+        yatirimTamamlamaSuresi = tesisBelgeKunyeBilgileri.tesis.getSureYil();
+
+        ekOzellikBilgisi= StringHelper.TesisEkOzellikBilgisiStringAl(tesisBelgeKunyeBilgileri.tesisEkOzellikList,context);
     }
     public TesisKunyeDTO(TesisUygulamaVerileri tesisUygulamaVerileri, TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisKunyeBilgisi, Context context) {
         tesisAdi = tesisUygulamaVerileri.getTesisAdi();
+
         tesisId=tesisUygulamaVerileri.getTesisId();
+
         il = tesisUygulamaVerileri.getIlAdi();
+
         ilce = tesisUygulamaVerileri.getIlceAdi();
+
         adres = tesisUygulamaVerileri.getAdres();
+
         isletmeci = tesisUygulamaVerileri.getTesisIsletmeci();
+
         turVeSinif = StringHelper.TesisOzellikStringAl(tesisKunyeBilgisi.tesisOzellikList,context);
+
         belgeSahibi = StringHelper.TesisBelgeSahibiStringAl(tesisKunyeBilgisi.belgeSahibiList,context);
+
         malSahibi = StringHelper.TesisMalSahibiStringAl(tesisKunyeBilgisi.malSahibiList,context);
+
         ruhsatBilgisi = StringHelper.TesisRuhsatBilgisiStringAl(tesisKunyeBilgisi.ruhsatBilgileriList,context);
+
         KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
-        dosyaTuru = kodAlanlariDatabase.GetKodAlanlariById(tesisKunyeBilgisi.tesis.getDosyaTurId()).getKodAlanlariAd();
+        dosyaTuru = kodAlanlariDatabase.GetKodAlanlariById(tesisUygulamaVerileri.getDosyaTurId()).getKodAlanlariAd();
+
+        yatirimTamamlamaSuresi = tesisUygulamaVerileri.getSureYil();
+
+        ekOzellikBilgisi = StringHelper.TesisEkOzellikBilgisiStringAl(tesisKunyeBilgisi.tesisEkOzellikList,context);
     }
 
 
@@ -152,6 +184,13 @@ public class TesisKunyeDTO {
         this.dosyaTuru = dosyaTuru;
     }
 
+    public String getEkOzellikBilgisi() {
+        return ekOzellikBilgisi;
+    }
+
+    public void setEkOzellikBilgisi(String ekOzellikBilgisi) {
+        this.ekOzellikBilgisi = ekOzellikBilgisi;
+    }
     public List<KunyeFarkDTO> farklariBul(TesisKunyeDTO kunyeDTO){
         List<KunyeFarkDTO> farkListesi = new ArrayList<KunyeFarkDTO>();
         if(!this.getTesisAdi().equals(kunyeDTO.getTesisAdi())){
@@ -159,36 +198,48 @@ public class TesisKunyeDTO {
             new  KunyeFarkDTO("Tesis Adı",this.getTesisAdi(),kunyeDTO.getTesisAdi());
             farkListesi.add(new  KunyeFarkDTO("Tesis Adı",this.getTesisAdi(),kunyeDTO.getTesisAdi()));
         }
+
         if(!this.getIl().equals(kunyeDTO.getIl())){
             farkListesi.add(new  KunyeFarkDTO("İl Adı",this.getIl(),kunyeDTO.getIl()));
         }
-        if(!this.getIlce().equals(kunyeDTO.getIlce())){
+
+        if(!this.getIlce().equals(kunyeDTO.getIlce()) || !this.getIl().equals(kunyeDTO.getIl())){
             farkListesi.add(new  KunyeFarkDTO("İlçe Adı",this.getIlce(),kunyeDTO.getIlce()));
         }
+
         if(!this.getAdres().equals(kunyeDTO.getAdres())){
             farkListesi.add(new  KunyeFarkDTO("Adres",this.getAdres(),kunyeDTO.getAdres()));
         }
+
         if(!this.getIsletmeci().equals(kunyeDTO.getIsletmeci())){
             farkListesi.add(new  KunyeFarkDTO("İşletmeci",this.getIsletmeci(),kunyeDTO.getIsletmeci()));
         }
+
         if(!this.getTurVeSinif().equals(kunyeDTO.getTurVeSinif())){
             farkListesi.add(new  KunyeFarkDTO("Tür ve Sınıf",this.getTurVeSinif(),kunyeDTO.getTurVeSinif()));
 
         }
+
         if(!this.getBelgeSahibi().equals(kunyeDTO.getBelgeSahibi())){
             farkListesi.add(new  KunyeFarkDTO("Belge Sahibi",this.getBelgeSahibi(),kunyeDTO.getBelgeSahibi()));
         }
+
         if(!this.getMalSahibi().equals(kunyeDTO.getMalSahibi())){
             farkListesi.add(new  KunyeFarkDTO("Mal Sahibi",this.getMalSahibi(),kunyeDTO.getMalSahibi()));
         }
+
         if(!this.getRuhsatBilgisi().equals(kunyeDTO.getRuhsatBilgisi())){
             farkListesi.add(new  KunyeFarkDTO("Ruhsat Bilgisi",this.getRuhsatBilgisi(),kunyeDTO.getRuhsatBilgisi()));
         }
+
         if(!this.getDosyaTuru().equals(kunyeDTO.getDosyaTuru())){
             farkListesi.add(new  KunyeFarkDTO("Dosya Türü",this.getDosyaTuru(),kunyeDTO.getDosyaTuru()));
         }
         if(this.getYatirimTamamlamaSuresi() != kunyeDTO.getYatirimTamamlamaSuresi()){
-            farkListesi.add(new  KunyeFarkDTO("Yatırım Tamamlama Süresi",this.getDosyaTuru(),kunyeDTO.getDosyaTuru()));
+            farkListesi.add(new  KunyeFarkDTO("Yatırım Tamamlama Süresi",String.valueOf(this.getYatirimTamamlamaSuresi()),String.valueOf(kunyeDTO.getYatirimTamamlamaSuresi())));
+        }
+        if(!this.getEkOzellikBilgisi().equals(kunyeDTO.getEkOzellikBilgisi())){
+            farkListesi.add(new  KunyeFarkDTO("Ek Özellik Bilgisi",String.valueOf(this.getEkOzellikBilgisi()),String.valueOf(kunyeDTO.getEkOzellikBilgisi())));
         }
         return farkListesi;
     }
