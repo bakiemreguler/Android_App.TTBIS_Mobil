@@ -33,9 +33,4 @@ public class SharedPreferencesHelper {
         return sharedPref.getInt(tag,0);
 
     }
-
-    public static int GetTextSizePreference(Context ctx){
-        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
-        return sharedPref.getInt("text_size",1);
-    }
 }

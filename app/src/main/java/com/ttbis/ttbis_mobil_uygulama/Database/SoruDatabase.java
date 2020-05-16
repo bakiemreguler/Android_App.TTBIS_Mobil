@@ -221,20 +221,14 @@ public class SoruDatabase {
         }
     }
 
-    public List<NotDTO> GetNotlarByOlusturanKullaniciId_SektorTemsilcisi(int sektorTemsilcisiId, int tesisKoduId, int ozellikId){
+    public List<NotDTO> GetNotlarByOlusturanKullaniciId(){
         try {
-            return soruDao.GetNotlarByOlusturanKullaniciId_SektorTemsilcisi(sektorTemsilcisiId, tesisKoduId, ozellikId);
-        }
-        catch(Exception ex){
-            LogHelper.WriteLog_Exception(context,ex);
-            return null;
-        }
-    }
-    public List<NotDTO> GetNotlarByOlusturanKullaniciId(int olusturanKullaniciId){
-        try {
+            if(aktifKullaniciId > 0)
+                return soruDao.GetNotlarByOlusturanKullaniciId(aktifKullaniciId);
+            else if(aktifSektorTemsilcisiId > 0)
+                return soruDao.GetNotlarByOlusturanKullaniciId_SektorTemsilcisi(aktifSektorTemsilcisiId);
 
-
-            return soruDao.GetNotlarByOlusturanKullaniciId(olusturanKullaniciId);
+            return new ArrayList<>();
         }
         catch(Exception ex){
             LogHelper.WriteLog_Exception(context,ex);

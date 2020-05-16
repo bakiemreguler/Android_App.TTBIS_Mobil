@@ -55,7 +55,7 @@ public class FragmentButunNotlar extends FragmentBase {
         this.tesisList = tesisDatabase.SelectGorevDTOListesi();
 
 
-        this.notlar = soruDatabase.GetNotlarByOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId())
+        this.notlar = soruDatabase.GetNotlarByOlusturanKullaniciId()
                         .stream().collect(Collectors.groupingBy(NotDTO::getTesisOzellikId));
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
         DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(rvList.getContext(),
