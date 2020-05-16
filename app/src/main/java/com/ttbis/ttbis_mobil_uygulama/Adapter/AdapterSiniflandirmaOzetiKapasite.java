@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.BilesikTesisKapasiteOzetDTO;
@@ -41,13 +42,19 @@ public class AdapterSiniflandirmaOzetiKapasite extends RecyclerView.Adapter<Adap
         BilesikTesisKapasiteOzetDTO item = list.get(position);
         holder.tvBelgeKapasite.setText(TextUtils.concat(item.getBelgeKapasite()));
         holder.tvUygulamaKapasite.setText(TextUtils.concat(item.getUygulamaKapasite()));
-        if(item.getTesisOzellikAdi().equals("")){
+        if(item.getBaslik().equals("")){
             holder.tvTesisOzellikAdi.setVisibility(View.INVISIBLE);
         }
         else {
-            holder.tvTesisOzellikAdi.setText(item.getTesisOzellikAdi());
-
+            holder.tvTesisOzellikAdi.setText(item.getBaslik());
         }
+        if(item.getBelgeKapasite().length==0){
+            holder.cvBelgeKapasite.setVisibility(View.INVISIBLE);
+        }
+        if(item.getUygulamaKapasite().length==0){
+            holder.cvUygulamaKapasite.setVisibility(View.INVISIBLE);
+        }
+
     }
 
     @Override
@@ -60,12 +67,18 @@ public class AdapterSiniflandirmaOzetiKapasite extends RecyclerView.Adapter<Adap
         public  TextView tvBelgeKapasite;
         public  TextView tvUygulamaKapasite;
         public  TextView tvTesisOzellikAdi;
+        public CardView cvBelgeKapasite;
+        public CardView cvUygulamaKapasite;
 
-        public ViewHolder(@NonNull View itemView) {
+           public ViewHolder(@NonNull View itemView) {
             super(itemView);
              this.tvBelgeKapasite = itemView.findViewById(R.id.tvBelgeKapasite);
              this.tvUygulamaKapasite = itemView.findViewById(R.id.tvUygulamaKapasite);
              this.tvTesisOzellikAdi = itemView.findViewById(R.id.tvTesisOzellikAdi);
+             this.cvBelgeKapasite = itemView.findViewById(R.id.cvBelgeKapasite);
+             this.cvUygulamaKapasite = itemView.findViewById(R.id.cvUygulamaKapasite);
+
+
 
         }
     }

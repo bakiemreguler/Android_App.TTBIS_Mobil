@@ -27,7 +27,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 public class ActivitySoruFotograflari extends AppCompatActivity implements FragmentOnayDialog.OnayDialogListener {
-    protected static final String RECYCLER_VIEW_TYPE = "recycler_view_type";
     private RecyclerView recyclerView;
     private SoruFotograflariRecyclerViewAdapter adapter;
 
@@ -97,10 +96,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
                 }
                 else {
                     TamEkranFotografGoster(fotografDto.getFotografYolu());
-
                 }
-
-
             }
             @Override
             public void onLongPress(View view, FotografDto fotografDto, int cevapFotografId,int parentPosition) {
