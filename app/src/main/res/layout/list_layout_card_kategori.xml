@@ -4,22 +4,20 @@
     android:id="@+id/cardView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="5dp"
-    android:layout_marginLeft="5dp"
-    android:layout_marginRight="5dp"
-    android:layout_marginTop="5dp"
-    app:cardCornerRadius="5dp">
+    android:layout_marginBottom="5sp"
+    android:layout_marginTop="5sp"
+    app:cardCornerRadius="5sp">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="40dp"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
         android:weightSum="1">
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_width="0sp"
+            android:layout_height="wrap_content"
             android:layout_weight="0.08"
             android:layout_gravity="center_vertical"
             android:orientation="vertical"
@@ -27,18 +25,18 @@
             android:id="@+id/layoutLogo">
 
             <ImageView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="40sp"
+                android:layout_height="40sp"
                 android:src="@drawable/ic_dot_black"
                 android:id="@+id/ikonKategori"
                 android:adjustViewBounds="true"
-                android:padding="5dp"/>
+                android:padding="5sp"/>
 
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_width="0sp"
+            android:layout_height="wrap_content"
             android:layout_weight="0.82"
             android:orientation="vertical"
             android:gravity="left|center">
@@ -47,9 +45,9 @@
                 android:id="@+id/txtKategoriAdi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="15dp"
+                android:layout_marginLeft="15sp"
                 android:text="Kategori Adı Buraya"
-                android:textSize="14sp"
+                android:textSize="@dimen/text_small"
                 android:textStyle="bold"
                 android:textColor="@color/colorBlack"
                 android:fontFamily="@font/fontregular"/>
@@ -58,9 +56,9 @@
                 android:id="@+id/txtKategoriAciklamasi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="15dp"
+                android:layout_marginLeft="15sp"
                 android:text="Kaç soru cevaplandığı buraya"
-                android:textSize="12sp"
+                android:textSize="@dimen/text_ex_small"
                 android:textStyle="italic"
                 android:textColor="@color/colorBlack"
                 android:fontFamily="@font/fontregular"/>
@@ -69,8 +67,8 @@
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_width="0sp"
+            android:layout_height="wrap_content"
             android:layout_weight="0.1"
             android:layout_gravity="center_vertical"
             android:orientation="vertical"
@@ -81,7 +79,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:text="00"
-                android:textSize="18sp"
+                android:textSize="@dimen/text_large"
                 android:textStyle="bold"
                 android:textColor="@color/colorBlack"
                 android:gravity="center"

@@ -37,9 +37,11 @@ public class ActivityBase extends AppCompatActivity {
     View progressView = null;
     private SharedPreferences prefs;
     SharedPreferences.OnSharedPreferenceChangeListener mPrefsFabListener =(prefs, key) -> {
-        RescaleFontSize();
-        this.recreate();
-    };;
+        if(key.equals("text_size")){
+            RescaleFontSize();
+            this.recreate();
+        }
+    };
     private Thread.UncaughtExceptionHandler handleAppCrash = (thread, throwable) -> {
                 Exception ex = new Exception(throwable);
                 LogHelper.WriteCrashException(getApplicationContext(),ex);
@@ -69,6 +71,8 @@ public class ActivityBase extends AppCompatActivity {
 
         prefs.registerOnSharedPreferenceChangeListener(mPrefsFabListener);
         Thread.setDefaultUncaughtExceptionHandler(handleAppCrash);
+
+        RescaleFontSize();
 
     }
 
@@ -101,8 +105,8 @@ public class ActivityBase extends AppCompatActivity {
         super.onDestroy();
     }
 
-    private void RescaleFontSize(){
-        int secenek = SharedPreferencesHelper.GetIntegerSharedPreferences(getApplicationContext(),"text_size");
+    public void RescaleFontSize(){
+        int secenek = SharedPreferencesHelper.GetTextSizePreference(getApplicationContext());
         Enums.YAZI_BOYUTLARI yaziBoyutu = Enums.YAZI_BOYUTLARI.valueOf(secenek);
         Configuration configuration = getResources().getConfiguration();
         float scale = yaziBoyutu.getFontSize();

@@ -27,11 +27,13 @@ public class ActivitySplash extends Activity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
 
+        SetSessionUserIfExists();
+
         Handler handler = new Handler();
         handler.postDelayed(new Runnable(){
             @Override
             public void run(){
-                new UygulamaVersiyonKontroluTask().execute();
+                StartNextPage();
             }
         }, 500);
 
@@ -46,6 +48,7 @@ public class ActivitySplash extends Activity {
                 SessionUser.kullaniciBilgisi = kullaniciBilgisi;
                 SessionUser.token = "";
                 SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
+                SessionUser.sektorTemsilcisiBilgisi = null;
             }
         }
     }
@@ -68,44 +71,4 @@ public class ActivitySplash extends Activity {
 
     }
 
-    class UygulamaVersiyonKontroluTask extends AsyncTask<Void, Void, Integer> {
-
-        @Override
-        protected void onPreExecute() {
-            SetSessionUserIfExists();
-        }
-
-        @Override
-        protected Integer doInBackground(Void... voids) {
-
-            if(ValidationHelper.IsInternetConnectionExist(getApplicationContext())
-            && SessionUser.kullaniciBilgisi != null){
-
-                ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.KODYONETIM_GET_MOBIL_GUNCEL_VERSIYON_URL, null);
-
-                if(apiResult != null && apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
-                    String guncelVersiyon = KodYonetimFunctions.GetMobilGuncelVersiyonFromJson(getApplicationContext(), apiResult.jsonObject);
-                    String mevcutVersiyon = BuildConfig.VERSION_NAME;
-                    if(!guncelVersiyon.isEmpty() && !mevcutVersiyon.isEmpty() && !guncelVersiyon.trim().equals(mevcutVersiyon.trim())){
-                        return 1;
-                    }
-                }
-
-            }
-
-            return 0;
-
-        }
-
-        @Override
-        protected void onPostExecute(Integer result) {
-            if(result == 0){
-                StartNextPage();
-            }
-            else{
-                startActivity(new Intent(ActivitySplash.this, ActivityVersiyonGuncellemesi.class));
-            }
-        }
-
-    }
 }

@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.ApiFunctions;
 import android.content.Context;
 
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ApiHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.JsonHelper;
@@ -43,6 +44,35 @@ public class AuthenticationFunctions {
             kullaniciBilgisi.setKullaniciId(jsonObjectToken.getInt("Id"));
             SessionUser.kullaniciBilgisi = kullaniciBilgisi;
             SessionUser.token = token.replace("\"", "");
+            SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
+            SessionUser.sektorTemsilcisiBilgisi = null;
+
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public static boolean SetSessionSektorTemsilcisi(Context context, JSONObject jsonObject){
+
+        try{
+            String token = jsonObject.getString("token");
+            String jsonStringOfToken = JsonHelper.GetJwtContent(token, context);
+            JSONObject jsonObjectToken = new JSONObject(jsonStringOfToken);
+
+            SektorTemsilcisi sektorTemsilcisi = new SektorTemsilcisi();
+            sektorTemsilcisi.setSektorTemsilcisiId(jsonObjectToken.getInt("Id"));
+            sektorTemsilcisi.setAd(jsonObjectToken.getString("Name"));
+            sektorTemsilcisi.setSoyad(jsonObjectToken.getString("Surname"));
+            sektorTemsilcisi.setKullaniciAdi(jsonObjectToken.getString("Username"));
+
+            SessionUser.sektorTemsilcisiBilgisi = sektorTemsilcisi;
+            SessionUser.token = token.replace("\"", "");
+            SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI;
+            SessionUser.kullaniciBilgisi = null;
 
             return true;
         }

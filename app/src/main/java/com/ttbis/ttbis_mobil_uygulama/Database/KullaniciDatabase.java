@@ -4,6 +4,8 @@ import android.content.Context;
 
 import com.ttbis.ttbis_mobil_uygulama.Dao.KullaniciDao;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
@@ -53,6 +55,73 @@ public class KullaniciDatabase {
 
         try{
             return kullaniciDao.GetKullaniciByKullaniciAdi(kullaniciAdi).get(0);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public boolean SektorTemsilcisiEkle(SektorTemsilcisi sektorTemsilcisi){
+
+        try{
+            List<SektorTemsilcisi> sektorTemsilcisiList = kullaniciDao.GetSektorTemsilcisiById(sektorTemsilcisi.getSektorTemsilcisiId());
+            if(sektorTemsilcisiList == null || sektorTemsilcisiList.size() == 0){
+                kullaniciDao.InsertSektorTemsilcisi(sektorTemsilcisi);
+            }
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public SektorTemsilcisi SektorTemsilcisiBilgisiAl(int sektorTemsilcisiId){
+
+        try{
+            return kullaniciDao.GetSektorTemsilcisiById(sektorTemsilcisiId).get(0);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public SektorTemsilcisi SektorTemsilcisiBilgisiAl(String kullaniciAdi){
+
+        try{
+            return kullaniciDao.GetSektorTemsilcisiByKullaniciAdi(kullaniciAdi).get(0);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public boolean SektorTemsilcisiTesisIliskiEkle(SektorTemsilcisiTesisIliski sektorTemsilcisiTesisIliski){
+
+        try{
+            List<SektorTemsilcisiTesisIliski> mevcutVeriler = SelectSektorTemsilcisiTesisIliski(sektorTemsilcisiTesisIliski.getSektorTemsilcisiId(), sektorTemsilcisiTesisIliski.getTesisKoduId());
+            if(mevcutVeriler == null || mevcutVeriler.size() == 0)
+                kullaniciDao.InsertSektorTemsilcisiTesisIliski(sektorTemsilcisiTesisIliski);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public List<SektorTemsilcisiTesisIliski> SelectSektorTemsilcisiTesisIliski(int sektorTemsilcisiId, int tesisKoduId){
+
+        try{
+            return kullaniciDao.GetSektorTemsilcisiTesisIliski(sektorTemsilcisiId, tesisKoduId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);

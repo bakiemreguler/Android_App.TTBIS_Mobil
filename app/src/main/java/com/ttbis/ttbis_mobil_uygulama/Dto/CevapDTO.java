@@ -5,6 +5,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 public class CevapDTO {
     public int cevapId;
     public int soruId;
+    public int soruTipiId;
     public String soruIcerik;
     public int cevapDegeri;
     public String aciklama;
@@ -20,6 +21,9 @@ public class CevapDTO {
 
     public int getSoruId(){
         return soruId;
+    }
+    public int getSoruTipiId(){
+        return soruTipiId;
     }
 
     public String getAciklama(){

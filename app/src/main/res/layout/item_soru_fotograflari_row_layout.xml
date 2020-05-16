@@ -3,14 +3,14 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="1dp"
-    android:layout_marginLeft="1dp"
-    android:layout_marginRight="1dp"
-    android:layout_marginTop="1dp"
+    android:layout_marginBottom="1sp"
+    android:layout_marginLeft="1sp"
+    android:layout_marginRight="1sp"
+    android:layout_marginTop="1sp"
     app:cardBackgroundColor="@android:color/white"
-    app:cardCornerRadius="4dp"
-    app:cardElevation="5dp"
-    app:contentPadding="1dp"
+    app:cardCornerRadius="4sp"
+    app:cardElevation="5sp"
+    app:contentPadding="1sp"
     >
 
     <RelativeLayout
@@ -20,8 +20,8 @@
         android:id="@+id/rlFotograf">
 
         <ImageView
-            android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_width="100sp"
+            android:layout_height="100sp"
             android:scaleType="fitXY"
             android:src="@mipmap/ic_launcher_round"
             android:id="@+id/ivCevapFotograf">

@@ -10,9 +10,11 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
+import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.LoginSektorTemsilcisi_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.Login_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
+import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 import org.apache.http.HttpStatus;
 import org.apache.http.NameValuePair;
@@ -24,6 +26,10 @@ import org.apache.http.params.HttpParams;
 
 
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.List;
 
 public class ApiFunctions {
@@ -49,7 +55,14 @@ public class ApiFunctions {
             int statusCode = httpResponse.getStatusLine().getStatusCode();
 
             if(statusCode == HttpStatus.SC_UNAUTHORIZED){
-                if(RefreshToken(context)){
+                boolean refreshTokenIsSuccess = false;
+
+                if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                    refreshTokenIsSuccess = RefreshToken(context);
+                else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                    refreshTokenIsSuccess = RefreshToken_SektorTemsilcisi(context);
+
+                if(refreshTokenIsSuccess){
                     httpPost = ApiHelper.GetDefaultHttpPostObject(url, requestBody_PostModel);
                     httpParams = ApiHelper.GetTimeoutParameters();
                     httpclient = new DefaultHttpClient(httpParams);
@@ -93,7 +106,14 @@ public class ApiFunctions {
             int statusCode = httpResponse.getStatusLine().getStatusCode();
 
             if(statusCode == HttpStatus.SC_UNAUTHORIZED){
-                if(RefreshToken(context)){
+                boolean refreshTokenIsSuccess = false;
+
+                if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                    refreshTokenIsSuccess = RefreshToken(context);
+                else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                    refreshTokenIsSuccess = RefreshToken_SektorTemsilcisi(context);
+
+                if(refreshTokenIsSuccess){
                     httpGet = ApiHelper.GetDefaultHttpGetObject(url, getParams);
                     httpParams = ApiHelper.GetTimeoutParameters();
                     httpclient = new DefaultHttpClient(httpParams);
@@ -153,7 +173,6 @@ public class ApiFunctions {
 
     }
 
-
     public static boolean RefreshToken(Context context){
         try{
             Login_PostModel login_postModel = new Login_PostModel();
@@ -182,6 +201,69 @@ public class ApiFunctions {
         catch (Exception ex){
             return false;
         }
+    }
+
+    public static boolean RefreshToken_SektorTemsilcisi(Context context){
+        try{
+            LoginSektorTemsilcisi_PostModel loginSektorTemsilcisi_postModel = new LoginSektorTemsilcisi_PostModel(SessionUser.sektorTemsilcisiBilgisi.getKullaniciAdi(), SessionUser.sektorTemsilcisiTesisKodu);
+
+            HttpPost httpPost = ApiHelper.GetDefaultHttpPostObject(Enums.AUTHENTICATION_LOGIN_SEKTOR_TEMSILCISI_URL, loginSektorTemsilcisi_postModel);
+            HttpParams httpParams = ApiHelper.GetTimeoutParameters();
+            HttpClient httpclient = new DefaultHttpClient(httpParams);
+            HttpResponse httpResponse = httpclient.execute(httpPost);
+            int statusCode = httpResponse.getStatusLine().getStatusCode();
+
+            if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
+                ApiResult resultToken = ApiHelper.GetSuccessfulResult(context, statusCode, StringHelper.ConvertInputStreamToString(httpResponse.getEntity().getContent()));
+                String token = resultToken.jsonObject.getString("token");
+                SessionUser.token = token.replace("\"", "");
+                return true;
+            }
+            else{
+                return false;
+            }
+        }
+        catch (Exception ex){
+            return false;
+        }
+    }
+
+    public static InputStream DoHttpGetAndDownloadFile(Context context, String url, List<NameValuePair> getParams){
+
+        if(!ValidationHelper.IsInternetConnectionExist(context)){
+            return null;
+        }
+
+        try{
+            HttpGet httpGet = ApiHelper.GetDefaultHttpGetObject(url, getParams);
+            HttpParams httpParams = ApiHelper.GetTimeoutParameters();
+            HttpClient httpclient = new DefaultHttpClient(httpParams);
+            HttpResponse httpResponse = httpclient.execute(httpGet);
+            int statusCode = httpResponse.getStatusLine().getStatusCode();
+
+            if(statusCode == HttpStatus.SC_UNAUTHORIZED){
+                if(RefreshToken(context)){
+                    httpGet = ApiHelper.GetDefaultHttpGetObject(url, getParams);
+                    httpParams = ApiHelper.GetTimeoutParameters();
+                    httpclient = new DefaultHttpClient(httpParams);
+                    httpResponse = httpclient.execute(httpGet);
+                    statusCode = httpResponse.getStatusLine().getStatusCode();
+                }
+            }
+
+            if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
+                InputStream entity = httpResponse.getEntity().getContent();
+                if (entity != null) {
+                    return entity;
+                }
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+        }
+
+        return null;
+
     }
 
 }

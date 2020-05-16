@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
 
     <uses-feature android:name="android.hardware.camera" />
 
@@ -21,20 +22,21 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
-        <activity android:name=".ActivityVersiyonGuncellemesi"></activity>
-        <activity android:name=".ActivityTesisDetayYeni" />
-        <activity android:name=".ActivityFullScreenImage" />
-        <activity android:name=".ActivitySoruFotograflari" />
-        <activity android:name=".ActivitySiniflandirma" />
-        <activity android:name=".ActivitySiniflandirmaOzeti" />
-        <activity android:name=".ActivityNotlar" />
+        <activity android:name=".ActivityVersiyonGuncellemesi" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"/>
+        <activity android:name=".ActivityTesisDetayYeni" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
+        <activity android:name=".ActivityFullScreenImage" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
+        <activity android:name=".ActivitySoruFotograflari" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
+        <activity android:name=".ActivitySiniflandirma" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
+        <activity android:name=".ActivitySiniflandirmaOzeti" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
+        <activity android:name=".ActivityNotlar" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
         <activity
             android:name=".ActivityMainNavigator"
             android:label="@string/title_activity_main_navigator"
-            android:theme="@style/AppTheme.NoActionBar" />
-        <activity android:name=".ActivityIlkAktarim" />
-        <activity android:name=".ActivityLogin" />
-        <activity android:name=".ActivitySplash">
+            android:theme="@style/AppTheme.NoActionBar"
+            android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
+        <activity android:name=".ActivityIlkAktarim" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
+        <activity android:name=".ActivityLogin" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout" />
+        <activity android:name=".ActivitySplash" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

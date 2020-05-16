@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android" >
-    <item android:right="-1dp">
+    <item android:right="-1sp">
 
 
 
         <shape xmlns:android="http://schemas.android.com/apk/res/android">
 
             <stroke
-                android:width="1dp"
+                android:width="1sp"
                 android:color="@color/colorGrayBold"/>
 
             <gradient
@@ -16,10 +16,10 @@
                 android:endColor="@color/colorSecondaryDark"
                 android:type="linear" />
 
-            <corners android:topLeftRadius="0dp"
-                android:bottomLeftRadius="15dp"
-                android:topRightRadius="0dp"
-                android:bottomRightRadius="0dp" />
+            <corners android:topLeftRadius="0sp"
+                android:bottomLeftRadius="15sp"
+                android:topRightRadius="0sp"
+                android:bottomRightRadius="0sp" />
 
         </shape>
 

@@ -6,7 +6,7 @@
     >
 <EditText
     android:layout_width="match_parent"
-    android:layout_height="200dp"
+    android:layout_height="200sp"
     android:inputType="textMultiLine"
     android:gravity="center"
     android:text="Ana metin böyle gözükecek.\n0123456789!@#%*()?+-="
@@ -15,7 +15,7 @@
     />
 
     <SeekBar
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="10sp"
         android:id="@+id/seekBarTextsize"
         style="@style/Widget.AppCompat.SeekBar.Discrete"
         android:layout_width="match_parent"

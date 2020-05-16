@@ -7,6 +7,7 @@ import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
 
 import java.util.List;
 
@@ -57,6 +58,16 @@ public interface KodAlanlariDao {
 
     @Query("SELECT * FROM KodKategori ORDER BY KodKategoriId")
     List<KodKategori> GetAllKodKategori();
+
+    //endregion
+
+    //region Sınıf Puan İlişki İşlemleri
+
+    @Insert
+    void InsertSinifPuanIliski(List<SinifPuanIliski> data);
+
+    @Query("SELECT * FROM SinifPuanIliski ORDER BY MinPuan ASC")
+    List<SinifPuanIliski> GetAllSinifPuanIliski();
 
     //endregion
 

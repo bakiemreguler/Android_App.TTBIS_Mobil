@@ -9,9 +9,9 @@
         android:id="@+id/textViewBaslikDialogBildirim"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:paddingLeft="10dp"
+        android:paddingTop="10sp"
+        android:paddingBottom="10sp"
+        android:paddingLeft="10sp"
         android:text="@string/dialogMesaj_basariliIslem"
         android:textStyle="bold"
         android:textColor="@color/colorSuccessText"
@@ -25,20 +25,20 @@
         android:layout_below="@+id/textViewBaslikDialogBildirim"/>
 
     <ImageView
-        android:layout_width="100dp"
+        android:layout_width="100sp"
         android:layout_height="wrap_content"
         android:adjustViewBounds="true"
         android:src="@drawable/ic_check"
         android:id="@+id/iconCheck"
         android:layout_below="@+id/separator"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="20sp"
         android:layout_centerHorizontal="true"></ImageView>
 
     <TextView
         android:id="@+id/textViewMessageDialogBildirim"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="20sp"
         android:text="Veri İndirme İşlemi Başarıyla Tamamlandı.\nUygulamaya Devam Edebilirsiniz."
         android:textStyle="bold"
         android:layout_below="@+id/iconCheck"
@@ -47,14 +47,14 @@
 
     <Button
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="50sp"
         android:text="Uygulamaya Devam Et"
         android:background="@drawable/button_success_bold"
         android:textColor="@color/colorSuccessText"
         android:textStyle="bold"
         android:id="@+id/btnDevamEt"
         android:layout_below="@+id/textViewMessageDialogBildirim"
-        android:layout_margin="20dp"
+        android:layout_margin="20sp"
         android:textAllCaps="false"
         />
 

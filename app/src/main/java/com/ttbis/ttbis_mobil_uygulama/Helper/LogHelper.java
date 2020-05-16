@@ -1,8 +1,11 @@
 package com.ttbis.ttbis_mobil_uygulama.Helper;
 
 import android.content.Context;
+import android.content.pm.PackageInfo;
 import android.os.Environment;
 import android.util.Log;
+
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import org.apache.commons.io.FileUtils;
 
@@ -20,28 +23,41 @@ import static java.nio.file.Files.readAllBytes;
 public class LogHelper {
     private static String getExceptionString(Context context, Exception ex, Enums.LOG_TYPES logType){
 
-        StackTraceElement[] stackTraceElements = ex.getStackTrace();
+        try{
+            PackageInfo pInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
+            String version = pInfo.versionName;
+            String kullaniciId = "";
+            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                kullaniciId = String.valueOf(SessionUser.kullaniciBilgisi.getKullaniciId());
+            else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                kullaniciId = String.valueOf(SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId());
 
-        String className = stackTraceElements[0].getClassName();
-        String fileName = stackTraceElements[0].getFileName();
-        String methodName = stackTraceElements[0].getMethodName();
-        String lineNumber = String.valueOf(stackTraceElements[0].getLineNumber());
-        String exceptionMessage = ex.getMessage();
-        String stackTraceString = Log.getStackTraceString(ex);
+            StackTraceElement[] stackTraceElements = ex.getStackTrace();
+
+            String className = stackTraceElements[0].getClassName();
+            String fileName = stackTraceElements[0].getFileName();
+            String methodName = stackTraceElements[0].getMethodName();
+            String lineNumber = String.valueOf(stackTraceElements[0].getLineNumber());
+            String exceptionMessage = ex.getMessage();
+            String stackTraceString = Log.getStackTraceString(ex);
 
 
-        String logText = "\r\n" + Calendar.getInstance().getTime().toString() + " -"+logType.name()+":";
-        logText = logText + "\r\n" + "Class Name: " + className;
-        logText = logText + "\r\n" + "File Name: " + fileName;
-        logText = logText + "\r\n" + "Method Name: " + methodName;
-        logText = logText + "\r\n" + "Line Number: " + lineNumber;
-        logText = logText + "\r\n" + "Message: " + exceptionMessage;
+            String logText = "\r\n" + "Kullanıcı " + kullaniciId + " ," + Calendar.getInstance().getTime().toString() + "(v" + version + ")" + " -"+logType.name()+":";
+            logText = logText + "\r\n" + "Class Name: " + className;
+            logText = logText + "\r\n" + "File Name: " + fileName;
+            logText = logText + "\r\n" + "Method Name: " + methodName;
+            logText = logText + "\r\n" + "Line Number: " + lineNumber;
+            logText = logText + "\r\n" + "Message: " + exceptionMessage;
 
 
-        logText = logText +"\r\n"  + "Stack Trace: " + stackTraceString;
-        logText = logText + "\r\n" + "-----------------------------------------";
+            logText = logText +"\r\n"  + "Stack Trace: " + stackTraceString;
+            logText = logText + "\r\n" + "-----------------------------------------";
 
-        return logText;
+            return logText;
+        }
+        catch(Exception e){
+            return "";
+        }
 
     }
 
@@ -59,7 +75,7 @@ public class LogHelper {
                 folderAppCreated = folderApp.mkdirs();
 
             if(folderAppCreated){
-                File logFile = new File(folderApp, Enums.LOG_FILE_NAME);
+                File logFile = new File(folderApp, Enums.LOG_FILE_NAME_ERRORS);
 
                 if(!logFile.exists()){
                     try {
@@ -93,15 +109,23 @@ public class LogHelper {
     public static boolean WriteLog_Information(Context context, String txt){
 
         try{
+            PackageInfo pInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
+            String version = pInfo.versionName;
+            String kullaniciId = "";
+            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                kullaniciId = String.valueOf(SessionUser.kullaniciBilgisi.getKullaniciId());
+            else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                kullaniciId = String.valueOf(SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId());
+
             File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
-            txt = Calendar.getInstance().getTime().toString() + " - INFO: " + txt;
+            txt = "Kullanıcı " + kullaniciId + " ," + Calendar.getInstance().getTime().toString() + "(v" + version + ") - INFO: " + txt;
 
             boolean folderAppCreated = true;
             if(!folderApp.exists())
                 folderAppCreated = folderApp.mkdirs();
 
             if(folderAppCreated){
-                File logFile = new File(folderApp, Enums.LOG_FILE_NAME);
+                File logFile = new File(folderApp, Enums.LOG_FILE_NAME_INFO);
 
                 if(!logFile.exists()){
                     try {

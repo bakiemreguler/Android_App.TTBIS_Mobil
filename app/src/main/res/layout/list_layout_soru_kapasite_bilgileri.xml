@@ -3,8 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="horizontal"
-    android:paddingTop="5dp"
-    android:paddingBottom="5dp">
+    android:paddingTop="5sp"
+    android:paddingBottom="5sp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,13 +18,13 @@
             android:layout_weight="2"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp"
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp"
             android:id="@+id/layoutKapasiteBirimi">
 
             <Spinner
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="50sp"
                 android:id="@+id/spnKapasite"
                 android:background="@drawable/spinner_active"
                 android:spinnerMode="dialog"
@@ -39,12 +39,12 @@
             android:layout_weight="0.7"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <EditText
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="50sp"
                 android:id="@+id/edtBirim1"
                 android:background="@drawable/edittext_bordered"
                 android:hint="Adet"
@@ -60,12 +60,12 @@
             android:layout_weight="0.7"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <EditText
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="50sp"
                 android:id="@+id/edtBirim2"
                 android:background="@drawable/edittext_bordered"
                 android:hint="Kişilik"
@@ -81,13 +81,13 @@
             android:layout_weight="1.1"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp"
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp"
             android:id="@+id/layoutKismiDurum">
 
             <Spinner
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="50sp"
                 android:id="@+id/spnKismiDurum"
                 android:background="@drawable/spinner_active"
                 android:spinnerMode="dropdown"
@@ -102,14 +102,14 @@
             android:layout_weight="0.5"
             android:orientation="vertical"
             android:gravity="center"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <ImageView
                 android:id="@+id/imgKapasiteSil"
-                android:layout_width="30dp"
+                android:layout_width="30sp"
                 android:src="@drawable/ic_delete"
-                android:layout_height="30dp"
+                android:layout_height="30sp"
                 android:layout_gravity="center_horizontal|center_vertical"
                 android:scaleType="fitXY"
                 />

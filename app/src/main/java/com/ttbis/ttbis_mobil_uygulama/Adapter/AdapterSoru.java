@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.os.Build;
 import android.text.Html;
 import android.text.Layout;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,6 +35,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ItemMoveCallback;
+import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
@@ -56,6 +58,7 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
     FormDatabase formDatabase;
     KodAlanlariDatabase kodAlanlariDatabase;
     TesisDatabase tesisDatabase;
+    float scale = 0f;
 
     //endregion
 
@@ -71,6 +74,10 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
         formDatabase = new FormDatabase(context);
         kodAlanlariDatabase = new KodAlanlariDatabase(context);
         tesisDatabase = new TesisDatabase(context);
+
+        int secenek = SharedPreferencesHelper.GetTextSizePreference(context);
+        Enums.YAZI_BOYUTLARI yaziBoyutu = Enums.YAZI_BOYUTLARI.valueOf(secenek);
+        scale = yaziBoyutu.getFontSize();
     }
 
     //endregion
@@ -101,6 +108,18 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
     public SoruDTO getItem(int position) {
         return soruListesi.get(position);
+    }
+
+    public static int dpToPx(float dp, Context context) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
+    }
+
+    public static int spToPx(float sp, Context context) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, context.getResources().getDisplayMetrics());
+    }
+
+    public static int spToDp(float sp, Context context) {
+        return (int) (spToPx(sp, context) * context.getResources().getDisplayMetrics().scaledDensity);
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
@@ -144,6 +163,31 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             imgIsaretle = (ImageView) itemView.findViewById(R.id.imgIsaretle);
             txtIsaretle = (TextView) itemView.findViewById(R.id.txtIsaretle);
 
+            txtSoruNumarasi.setTextSize((txtSoruNumarasi.getTextSize() / context.getResources().getDisplayMetrics().scaledDensity) * scale);
+            txtSoruBaslik.setTextSize((txtSoruBaslik.getTextSize() / context.getResources().getDisplayMetrics().scaledDensity) * scale);
+            txtAciklama.setTextSize((txtAciklama.getTextSize() / context.getResources().getDisplayMetrics().scaledDensity) * scale);
+
+            int widthIkon = 30;
+            int heightIkon = 30;
+            float newWidthIkon = (widthIkon / context.getResources().getDisplayMetrics().scaledDensity) * scale;
+            float newHeightIkon = (heightIkon / context.getResources().getDisplayMetrics().scaledDensity) * scale;
+            int newWidthDp = spToDp(newWidthIkon, context);
+            int newHeightDp = spToDp(newHeightIkon, context);
+
+            RelativeLayout.LayoutParams layoutParamsIkonNot = (RelativeLayout.LayoutParams) imgNotEkle.getLayoutParams();
+            RelativeLayout.LayoutParams layoutParamsIkonSoru = (RelativeLayout.LayoutParams) imgSoruAciklamasi.getLayoutParams();
+            RelativeLayout.LayoutParams layoutParamsIkonKamera = (RelativeLayout.LayoutParams) imgKamera.getLayoutParams();
+
+            layoutParamsIkonNot.width = newWidthDp;
+            layoutParamsIkonNot.height = newWidthDp;
+            layoutParamsIkonSoru.width = newWidthDp;
+            layoutParamsIkonSoru.height = newHeightDp;
+            layoutParamsIkonKamera.width = newWidthDp;
+            layoutParamsIkonKamera.height = newHeightDp;
+
+            imgNotEkle.setLayoutParams(layoutParamsIkonNot);
+            imgSoruAciklamasi.setLayoutParams(layoutParamsIkonSoru);
+            imgKamera.setLayoutParams(layoutParamsIkonKamera);
         }
 
         @RequiresApi(api = Build.VERSION_CODES.N)
@@ -162,6 +206,9 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
                     ((ViewGroup)selectedData.gridCevapTablosu.getParent()).removeView(selectedData.gridCevapTablosu);
                 }
                 layoutCevap.addView(selectedData.gridCevapTablosu);
+
+                this.imgIsaretle.setVisibility(View.VISIBLE);
+                this.txtIsaretle.setVisibility(View.VISIBLE);
 
             }
             else if(soruTipiId == Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE){
@@ -197,6 +244,9 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
                     }
                 });
+
+                this.imgIsaretle.setVisibility(View.GONE);
+                this.txtIsaretle.setVisibility(View.GONE);
             }
 
             if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.CEVAPLANMIS){

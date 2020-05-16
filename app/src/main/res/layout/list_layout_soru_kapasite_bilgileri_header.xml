@@ -9,8 +9,8 @@
         android:layout_height="match_parent"
         android:orientation="horizontal"
         android:weightSum="5"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingTop="8sp"
+        android:paddingBottom="8sp"
         android:background="@color/colorGrayLight">
 
         <LinearLayout
@@ -19,15 +19,15 @@
             android:layout_weight="2"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="10dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="10sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Kapasite Birimi"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
@@ -41,16 +41,16 @@
             android:layout_weight="0.7"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="10dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="10sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/txtBirim1"
                 android:text="Birim 1"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
@@ -64,16 +64,16 @@
             android:layout_weight="0.7"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="10dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="10sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Birim 2"
                 android:id="@+id/txtBirim2"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
@@ -87,15 +87,15 @@
             android:layout_weight="1.1"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="10dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="10sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Durum"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
@@ -109,18 +109,18 @@
             android:layout_weight="0.5"
             android:orientation="horizontal"
             android:gravity="center"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <ImageView
                 android:id="@+id/imgYeniKapasiteEkle"
-                android:layout_width="36dp"
+                android:layout_width="36sp"
                 android:src="@drawable/ic_ekle"
-                android:layout_height="36dp"
+                android:layout_height="36sp"
                 android:layout_gravity="center_horizontal|center_vertical"
                 android:scaleType="fitXY"
                 android:background="@color/colorSuccessText"
-                android:padding="4dp"
+                android:padding="4sp"
                 />
 
         </LinearLayout>

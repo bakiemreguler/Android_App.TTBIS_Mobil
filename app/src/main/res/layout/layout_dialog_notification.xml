@@ -9,9 +9,9 @@
         android:id="@+id/textViewBaslikDialogBildirim"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:paddingLeft="10dp"
+        android:paddingTop="10sp"
+        android:paddingBottom="10sp"
+        android:paddingLeft="10sp"
         android:text=""
         android:textStyle="bold"
         />
@@ -26,12 +26,12 @@
         android:id="@+id/textViewMessageDialogBildirim"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="20dp"
-        android:paddingBottom="20dp"
+        android:paddingTop="20sp"
+        android:paddingBottom="20sp"
         android:text=""
         android:textStyle="bold"
         android:layout_below="@+id/separator"
-        android:layout_marginLeft="10dp"
+        android:layout_marginLeft="10sp"
         />
 
 </RelativeLayout>

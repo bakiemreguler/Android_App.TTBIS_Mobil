@@ -5,10 +5,10 @@
     android:id="@+id/cardView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    app:cardCornerRadius="5dp"
-    android:layout_margin="5dp"
+    app:cardCornerRadius="5sp"
+    android:layout_margin="5sp"
     app:cardBackgroundColor="@color/colorSoruCardBorder"
-    app:contentPadding="2dp">
+    app:contentPadding="2sp">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -32,10 +32,10 @@
                 android:textColor="@color/colorWhite"
                 android:singleLine="false"
                 android:background="@color/colorSecondaryDark"
-                android:paddingTop="5dp"
-                android:paddingBottom="5dp"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
+                android:paddingTop="5sp"
+                android:paddingBottom="5sp"
+                android:paddingLeft="10sp"
+                android:paddingRight="10sp"
                 />
 
 
@@ -50,16 +50,16 @@
                 android:textColor="@color/colorWhite"
                 android:singleLine="false"
                 android:background="@color/colorSecondaryDark"
-                android:paddingTop="5dp"
-                android:paddingBottom="5dp"
-                android:paddingLeft="10dp"
-                android:paddingRight="10dp"
+                android:paddingTop="5sp"
+                android:paddingBottom="5sp"
+                android:paddingLeft="10sp"
+                android:paddingRight="10sp"
                 android:layout_alignParentRight="true"
                 android:layout_centerHorizontal="true"
                 android:layout_centerVertical="true"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="5dp"
-                android:layout_marginRight="10dp"
+                android:layout_marginTop="5sp"
+                android:layout_marginBottom="5sp"
+                android:layout_marginRight="10sp"
                 />
 
 
@@ -71,10 +71,10 @@
             android:layout_height="wrap_content"
             android:id="@+id/layoutSoru"
             android:layout_below="@+id/layoutTop"
-            android:paddingTop="10dp"
-            android:paddingBottom="5dp"
-            android:paddingLeft="10dp"
-            android:paddingRight="10dp"
+            android:paddingTop="10sp"
+            android:paddingBottom="5sp"
+            android:paddingLeft="10sp"
+            android:paddingRight="10sp"
             android:background="@color/colorWhite">
 
             <TextView

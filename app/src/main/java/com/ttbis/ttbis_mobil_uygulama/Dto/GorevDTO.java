@@ -6,6 +6,7 @@ public class GorevDTO {
     public int GorevYazisiId;
     public int GorevOnayiId;
     public int KullaniciId;
+    public int SektorTemsilcisiId;
     public String TesisKodu;
     public int TesisId;
     public String BelgeNo;

@@ -2,10 +2,12 @@ package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -23,8 +25,10 @@ import com.ttbis.ttbis_mobil_uygulama.Dto.KategoriDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ItemMoveCallback;
+import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import org.apache.commons.text.WordUtils;
@@ -39,12 +43,17 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
     LayoutInflater inflater;
     Activity activity;
     Context context;
+    float scale = 0f;
 
     public AdapterKategori(Activity activity, List<KategoriDTO> kategoriListesi) {
         this.kategoriListesi = kategoriListesi;
         this.activity = activity;
         this.context = activity.getApplicationContext();
         inflater = LayoutInflater.from(context);
+
+        int secenek = SharedPreferencesHelper.GetTextSizePreference(context);
+        Enums.YAZI_BOYUTLARI yaziBoyutu = Enums.YAZI_BOYUTLARI.valueOf(secenek);
+        scale = yaziBoyutu.getFontSize();
     }
 
     @Override
@@ -74,6 +83,22 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
         return kategoriListesi.size();
     }
 
+    public static int dpToSp(float dp, Context context) {
+        return (int) (dpToPx(dp, context) / context.getResources().getDisplayMetrics().scaledDensity);
+    }
+
+    public static int dpToPx(float dp, Context context) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
+    }
+
+    public static int spToPx(float sp, Context context) {
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, context.getResources().getDisplayMetrics());
+    }
+
+    public static int spToDp(float sp, Context context) {
+        return (int) (spToPx(sp, context) * context.getResources().getDisplayMetrics().scaledDensity);
+    }
+
     public class MyViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
 
         TextView kategoriAdi, kategoriAciklama, kategoriAlinanPuan;
@@ -92,6 +117,20 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
             layoutLogo = (LinearLayout) itemView.findViewById(R.id.layoutLogo);
             rowView = itemView;
 
+            kategoriAciklama.setTextSize((kategoriAciklama.getTextSize() / context.getResources().getDisplayMetrics().scaledDensity) * scale);
+            kategoriAdi.setTextSize((kategoriAdi.getTextSize() / context.getResources().getDisplayMetrics().scaledDensity) * scale);
+            kategoriAlinanPuan.setTextSize((kategoriAlinanPuan.getTextSize() / context.getResources().getDisplayMetrics().scaledDensity) * scale);
+
+            int widthIkon = 40;
+            int heightIkon = 40;
+            float newWidthIkon = (widthIkon / context.getResources().getDisplayMetrics().scaledDensity) * scale;
+            float newHeightIkon = (heightIkon / context.getResources().getDisplayMetrics().scaledDensity) * scale;
+
+            int newWidthDp = spToDp(newWidthIkon, context);
+            int newHeightDp = spToDp(newHeightIkon, context);
+
+            LinearLayout.LayoutParams layoutParamsIkonYeni = new LinearLayout.LayoutParams(newWidthDp,newHeightDp);
+            ikonKategori.setLayoutParams(layoutParamsIkonYeni);
         }
 
         public void setData(KategoriDTO selectedKategori, int position, MyViewHolder holder) {

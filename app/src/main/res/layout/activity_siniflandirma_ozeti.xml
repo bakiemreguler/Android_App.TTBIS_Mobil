@@ -10,9 +10,9 @@
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tab_layout"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="80sp"
         android:background="@color/colorPrimary"
-        android:elevation="6dp"
+        android:elevation="6sp"
         android:minHeight="?attr/actionBarSize"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:tabTextColor="@color/colorWhite"
@@ -23,8 +23,8 @@
         app:tabGravity="fill"
         app:tabMode="fixed"
         app:tabIndicatorColor="@android:color/transparent"
-        app:elevation="0dp"
-        app:tabMaxWidth="0dp"/>
+        app:elevation="0sp"
+        app:tabMaxWidth="0sp"/>
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/view_pager"

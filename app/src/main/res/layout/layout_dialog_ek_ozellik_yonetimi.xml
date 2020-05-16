@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:elevation="3dp">
+    android:elevation="3sp">
 
     <TextView
         android:id="@+id/textViewBaslikDialog"
@@ -11,10 +11,10 @@
         android:text="Ek Özellik Bilgileri"
         android:textColor="@color/cevaplanmamisSoruBaslik"
         android:textSize="@dimen/text_medium"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp"
-        android:paddingTop="14dp"
-        android:paddingBottom="14dp"
+        android:paddingLeft="20sp"
+        android:paddingRight="20sp"
+        android:paddingTop="14sp"
+        android:paddingBottom="14sp"
         android:textStyle="bold"
         android:background="@color/cevaplanmamisSoruArkaplan"
         />
@@ -31,9 +31,9 @@
         android:id="@+id/listEkOzellikBilgileri"
         android:orientation="vertical"
         android:layout_below="@+id/separator"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp"
-        android:paddingBottom="20dp"
+        android:paddingLeft="20sp"
+        android:paddingRight="20sp"
+        android:paddingBottom="20sp"
         android:background="@color/colorGrayLight"/>
 
 </RelativeLayout>

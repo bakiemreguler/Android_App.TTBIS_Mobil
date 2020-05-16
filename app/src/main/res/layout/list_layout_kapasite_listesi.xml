@@ -16,16 +16,16 @@
             android:layout_weight="0.5"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp">
+            android:paddingTop="5sp"
+            android:paddingBottom="5sp">
 
             <ImageView
                 android:id="@+id/imgKapasiteIcon"
-                android:layout_width="30dp"
+                android:layout_width="30sp"
                 android:src="@drawable/ic_kapasite_primary"
-                android:layout_height="30dp"
+                android:layout_height="30sp"
                 android:adjustViewBounds="true"
-                android:layout_marginLeft="7dp"
+                android:layout_marginLeft="7sp"
                 />
 
         </LinearLayout>
@@ -36,8 +36,8 @@
             android:layout_weight="2"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp">
+            android:paddingTop="5sp"
+            android:paddingBottom="5sp">
 
             <TextView
                 android:id="@+id/txtKapasite"
@@ -47,7 +47,7 @@
                 android:textStyle="bold"
                 android:textColor="@color/colorBlack"
                 android:textSize="@dimen/text_medium"
-                android:layout_marginLeft="5dp"
+                android:layout_marginLeft="5sp"
                 />
 
         </LinearLayout>
@@ -58,8 +58,8 @@
             android:layout_weight="1.5"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp">
+            android:paddingTop="5sp"
+            android:paddingBottom="5sp">
 
             <TextView
                 android:id="@+id/txtDeger"
@@ -68,7 +68,7 @@
                 android:text=""
                 android:textColor="@color/colorBlack"
                 android:textSize="@dimen/text_medium"
-                android:layout_marginLeft="5dp"
+                android:layout_marginLeft="5sp"
                 />
 
         </LinearLayout>
@@ -79,8 +79,8 @@
             android:layout_weight="1"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp"
+            android:paddingTop="5sp"
+            android:paddingBottom="5sp"
             android:id="@+id/layoutDurum">
 
             <TextView
@@ -90,7 +90,7 @@
                 android:text=""
                 android:textColor="@color/colorBlack"
                 android:textSize="@dimen/text_medium"
-                android:layout_marginLeft="5dp"
+                android:layout_marginLeft="5sp"
                 />
 
         </LinearLayout>

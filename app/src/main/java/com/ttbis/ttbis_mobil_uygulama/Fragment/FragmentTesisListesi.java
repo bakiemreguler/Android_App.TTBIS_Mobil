@@ -94,6 +94,10 @@ public class FragmentTesisListesi extends FragmentBase {
                 }
             });
 
+            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+                btnTesisleriSenkronizeEt.setVisibility(View.GONE);
+            }
+
             return view;
         }
         catch (Exception ex){
@@ -114,7 +118,14 @@ public class FragmentTesisListesi extends FragmentBase {
 
         @Override
         protected AdapterTesisListesi doInBackground(Void... voids) {
-            List<GorevDTO> gorevDTOList = tesisDatabase.SelectGorevDTOListesi();
+            List<GorevDTO> gorevDTOList = new ArrayList<>();
+
+            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                gorevDTOList = tesisDatabase.SelectGorevDTOListesi();
+            else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+                gorevDTOList = tesisDatabase.SelectGorevDTOListesi_SektorTemsilcisi();
+            }
+
             if(gorevDTOList != null && gorevDTOList.size() > 0){
                 AdapterTesisListesi adapter = new AdapterTesisListesi(getActivity(), gorevDTOList);
                 return adapter;

@@ -9,8 +9,8 @@
         android:layout_height="match_parent"
         android:orientation="horizontal"
         android:weightSum="6"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingTop="8sp"
+        android:paddingBottom="8sp"
         android:background="@color/colorGraySoft">
 
         <LinearLayout
@@ -23,7 +23,7 @@
             <CheckBox
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="20dp"
+                android:layout_marginLeft="20sp"
                 android:visibility="invisible" />
 
         </LinearLayout>
@@ -38,8 +38,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Evrak Bilgisi"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimary"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
@@ -58,8 +58,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tarih/Sayı"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimary"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"

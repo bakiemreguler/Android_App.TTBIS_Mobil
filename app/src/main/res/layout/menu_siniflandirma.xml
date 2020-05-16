@@ -54,7 +54,7 @@
                     android:layout_height="62dp"
                     android:id="@+id/txtKategoriBasligi"
                     android:text="Turizm Tesisleri Bilgi Sistemi (TTBİS) Mobil"
-                    android:textSize="@dimen/text_medium"
+                    android:textSize="@dimen/text_medium_fix"
                     android:textColor="@color/colorPrimaryDark"
                     android:textStyle="bold"
                     android:gravity="center"

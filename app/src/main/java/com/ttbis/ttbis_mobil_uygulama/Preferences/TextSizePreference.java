@@ -16,25 +16,22 @@ import com.ttbis.ttbis_mobil_uygulama.R;
 public class TextSizePreference extends DialogPreference {
     private EditText editText;
     private SeekBar seekBar;
-    private int progressValue = 0;
+    private int progressValue = 1;
     public TextSizePreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         setDialogLayoutResource(R.layout.preference_text_size);
         setPositiveButtonText(R.string.tamam);
         setNegativeButtonText(R.string.iptal);
-
-
-
     }
     @Override
     protected void onSetInitialValue(@Nullable Object defaultValue) {
-            progressValue = getPersistedInt(0);
+        progressValue = getPersistedInt(1);
     }
     public void setPersistInt(int deger){
         persistInt(deger);
     }
     public int getPersistInt(){
-        return getPersistedInt(0);
+        return getPersistedInt(1);
     }
 }
 

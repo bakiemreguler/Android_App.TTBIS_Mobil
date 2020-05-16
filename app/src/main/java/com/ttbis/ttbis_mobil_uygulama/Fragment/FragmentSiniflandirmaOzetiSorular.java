@@ -65,7 +65,7 @@ public class FragmentSiniflandirmaOzetiSorular extends Fragment {
         int formBilgileriId = activity.formBilgileriId;
         int ozellikId = activity.ozellikId;
         SoruDatabase soruDatabase = new SoruDatabase(getContext());
-        sorular = soruDatabase.SoruOzetBilgileriGetir(SessionUser.kullaniciBilgisi.getKullaniciId(),tesisKoduId,formBilgileriId, ozellikId);
+        sorular = soruDatabase.SoruOzetBilgileriGetir(tesisKoduId,formBilgileriId, ozellikId);
         this.kategoriBazliSorular = sorular.stream()
                 .collect(Collectors.groupingBy(SoruOzetDTO::getKategori, LinkedHashMap::new, Collectors.toList()));
 

@@ -448,7 +448,11 @@ public class ActivityTesisDetayYeni extends ActivityBase {
                     uygulamaKapasitesi.setKapasiteTurId(kapasite.getKapasiteTurId());
                     uygulamaKapasitesi.setKapasiteBirimId(kapasite.getKapasiteBirimId());
                     uygulamaKapasitesi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
-                    uygulamaKapasitesi.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+
+                    if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                        uygulamaKapasitesi.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+                    else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                        uygulamaKapasitesi.setOlusturanSektorTemsilcisiId(SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId());
 
                     uygulamadaKapasiteListesi.add(uygulamaKapasitesi);
                 }
@@ -466,8 +470,12 @@ public class ActivityTesisDetayYeni extends ActivityBase {
 
                     uygulamaBilgisi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
                     uygulamaBilgisi.setEkOzellikKodAlanlariId(ekOzellik.getEkOzellikKodAlanlariId());
-                    uygulamaBilgisi.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
-                    uygulamaBilgisi.setOlusturanSektorTemsilcisiId(0);
+
+                    if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                        uygulamaBilgisi.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+                    else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                        uygulamaBilgisi.setOlusturanSektorTemsilcisiId(SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId());
+
                     uygulamaBilgisi.setTesisId(tesisBilgisi.getTesisId());
                     uygulamaBilgisi.setTesisOzellikId(eklenenOzellikId);
 
@@ -1026,6 +1034,7 @@ public class ActivityTesisDetayYeni extends ActivityBase {
         if(kapasiteDTOList != null && kapasiteDTOList.size() > 0){
 
             layoutKapasiteBilgileri.removeAllViews();
+            belgedeOzellikVerileri = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
 
             for(TesisOzellik ozellikBilgisi : belgedeOzellikVerileri){
                 LinearLayout.LayoutParams paramsListView = new LinearLayout.LayoutParams(
@@ -1808,6 +1817,12 @@ public class ActivityTesisDetayYeni extends ActivityBase {
                     List<Evrak> evrakList = EvrakFunctions.GetEvrakListFromJson(getApplicationContext(), result.jsonObject);
                     if(evrakDatabase.EvrakEkle(evrakList)){
 
+                        String evrakIdsLog = "";
+                        for(Integer evrakId : evrakIds){
+                            evrakIdsLog = evrakIdsLog + " " + String.valueOf(evrakId);
+                        }
+                        LogHelper.WriteLog_Information(getApplicationContext(), "Sunucudan evrak indirildi. Evraklar: " + evrakIdsLog);
+
                         evrakDTOList = evrakDatabase.SelectEvrakListesiByTesisId(tesisBilgisi.getTesisId());
 
                         layoutDosyaArsivi.setVisibility(View.VISIBLE);
@@ -2028,8 +2043,12 @@ public class ActivityTesisDetayYeni extends ActivityBase {
 
                                     uygulamaBilgisi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
                                     uygulamaBilgisi.setEkOzellikKodAlanlariId(ekOzellik.getEkOzellikKodAlanlariId());
-                                    uygulamaBilgisi.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
-                                    uygulamaBilgisi.setOlusturanSektorTemsilcisiId(0);
+
+                                    if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                                        uygulamaBilgisi.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+                                    else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                                        uygulamaBilgisi.setOlusturanSektorTemsilcisiId(SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId());
+
                                     uygulamaBilgisi.setTesisId(tesisBilgisi.getTesisId());
                                     uygulamaBilgisi.setTesisOzellikId(eklenenOzellikId);
 

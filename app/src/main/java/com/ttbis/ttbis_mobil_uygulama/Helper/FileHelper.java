@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.Helper;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.os.Build;
+import android.os.Environment;
 import android.util.Base64;
 
 import androidx.annotation.RequiresApi;
@@ -21,6 +22,8 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -105,7 +108,7 @@ public class FileHelper {
 
             File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
             File logZipFile = new File(folderApp, Enums.LOG_ZIP_NAME);
-            File logFile = new File(folderApp, Enums.LOG_FILE_NAME);
+            File logFile = new File(folderApp, Enums.LOG_FILE_NAME_ERRORS);
 
             BufferedInputStream origin = null;
             ZipOutputStream out = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(logZipFile.getAbsolutePath())));
@@ -148,7 +151,7 @@ public class FileHelper {
         try{
             File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
             File logZipFile = new File(folderApp, Enums.LOG_ZIP_NAME);
-            File logFile = new File(folderApp, Enums.LOG_FILE_NAME);
+            File logFile = new File(folderApp, Enums.LOG_FILE_NAME_ERRORS);
 
             ZipFile zipFile = new ZipFile(logZipFile.getAbsolutePath());
 
@@ -210,6 +213,48 @@ public class FileHelper {
             e.printStackTrace();
         }
         return contents;
+    }
+
+    public static File ApkYukle(Context context, InputStream inputStream){
+        try{
+            try {
+                File folderApp = new File(Environment.getExternalStorageDirectory(), Enums.APK_FILE_PATH);
+                boolean folderAppCreated = true;
+                if(!folderApp.exists())
+                    folderAppCreated = folderApp.mkdirs();
+
+                if(folderAppCreated){
+                    File apkFile = new File(folderApp, Enums.APK_FILE_NAME);
+                    if(!apkFile.exists())
+                        apkFile.createNewFile();
+                    apkFile = new File(folderApp, Enums.APK_FILE_NAME);
+
+                    try (OutputStream output = new FileOutputStream(apkFile)) {
+                        byte[] buffer = new byte[4 * 1024];
+                        int read;
+
+                        while ((read = inputStream.read(buffer)) != -1) {
+                            output.write(buffer, 0, read);
+                        }
+
+                        output.flush();
+                    }
+
+                    inputStream.close();
+
+                   return apkFile;
+                }
+            }
+            catch (Exception ex){
+                inputStream.close();
+                LogHelper.WriteLog_Exception(context, ex);
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+        }
+
+        return null;
     }
 
 }

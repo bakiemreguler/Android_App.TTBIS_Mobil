@@ -3,11 +3,27 @@ package com.ttbis.ttbis_mobil_uygulama;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
+import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.StrictMode;
 import android.text.Html;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
+import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 
 public class ActivityVersiyonGuncellemesi extends ActivityBase {
 
@@ -20,6 +36,9 @@ public class ActivityVersiyonGuncellemesi extends ActivityBase {
         setContentView(R.layout.activity_versiyon_guncellemesi);
 
         ShowActionBar();
+
+        StrictMode.VmPolicy.Builder builder = new StrictMode.VmPolicy.Builder();
+        StrictMode.setVmPolicy(builder.build());
 
         txtOnemli = findViewById(R.id.txtOnemli);
         txtAciklama = findViewById(R.id.txtAciklama);
@@ -46,5 +65,59 @@ public class ActivityVersiyonGuncellemesi extends ActivityBase {
 
         ImageView btnFiltreAcKapat = v.findViewById(R.id.btnFiltreAcKapat);
         btnFiltreAcKapat.setVisibility(View.GONE);
+    }
+
+    public void VersiyonGuncellemesiniIndir(View view) {
+        if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
+            new DownloadApkTask().execute();
+        else
+            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.no_internet_connection), ActivityVersiyonGuncellemesi.this);
+    }
+
+    public void DosyayiAc(File file){
+
+        try {
+            LogHelper.WriteLog_Information(getApplicationContext(), "Uygulamanın yeni versiyonu indirildi.");
+
+            Uri path = Uri.fromFile(file);
+            Intent apkIntent = new Intent(Intent.ACTION_VIEW);
+            apkIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            apkIntent.setDataAndType(path, "application/vnd.android.package-archive");
+            apkIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(apkIntent);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), ActivityVersiyonGuncellemesi.this);
+        }
+
+    }
+
+    class DownloadApkTask extends AsyncTask<Void, Void, File> {
+
+        @Override
+        protected void onPreExecute() {
+            LoadingStart("Lütfen Bekleyiniz...");
+        }
+
+        @Override
+        protected File doInBackground(Void... voids) {
+            InputStream inputStream = ApiFunctions.DoHttpGetAndDownloadFile(getApplicationContext(), Enums.FORM_GET_DOWNLOAD_APK_URL, null);
+            if(inputStream != null)
+                return FileHelper.ApkYukle(getApplicationContext(), inputStream);
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(File result) {
+            if(result != null)
+                DosyayiAc(result);
+            else
+                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), ActivityVersiyonGuncellemesi.this);
+
+            LoadingEnd();
+        }
+
     }
 }

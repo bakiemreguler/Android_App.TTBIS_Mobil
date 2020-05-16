@@ -20,20 +20,20 @@
             android:background="@color/colorPrimary">
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="0sp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:paddingTop="20dp"
-                android:paddingBottom="20dp"
+                android:paddingTop="20sp"
+                android:paddingBottom="20sp"
                 android:id="@+id/layoutTabKunyeBilgileri"
                 android:onClick="TabDegistir"
                 android:background="@color/colorSecondary">
 
                 <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
+                    android:layout_width="25sp"
+                    android:layout_height="25sp"
                     android:src="@drawable/ic_sync"
                     android:adjustViewBounds="true"/>
 
@@ -45,24 +45,24 @@
                     android:text="Künye Bilgileri"
                     android:textSize="@dimen/text_medium"
                     android:textStyle="bold"
-                    android:layout_marginTop="10dp"/>
+                    android:layout_marginTop="10sp"/>
 
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="0sp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:paddingTop="20dp"
-                android:paddingBottom="20dp"
+                android:paddingTop="20sp"
+                android:paddingBottom="20sp"
                 android:id="@+id/layoutTabKapasiteBilgileri"
                 android:onClick="TabDegistir">
 
                 <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
+                    android:layout_width="25sp"
+                    android:layout_height="25sp"
                     android:src="@drawable/ic_kapasite"
                     android:adjustViewBounds="true"/>
 
@@ -74,24 +74,24 @@
                     android:text="Kapasite Bilgileri"
                     android:textSize="@dimen/text_medium"
                     android:textStyle="bold"
-                    android:layout_marginTop="10dp"/>
+                    android:layout_marginTop="10sp"/>
 
             </LinearLayout>
 
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="0sp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:paddingTop="20dp"
-                android:paddingBottom="20dp"
+                android:paddingTop="20sp"
+                android:paddingBottom="20sp"
                 android:id="@+id/layoutTabDosyaArsivi"
                 android:onClick="TabDegistir">
 
                 <ImageView
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
+                    android:layout_width="25sp"
+                    android:layout_height="25sp"
                     android:src="@drawable/ic_file"
                     android:adjustViewBounds="true"/>
 
@@ -103,7 +103,7 @@
                     android:text="Dosya Arşivi"
                     android:textSize="@dimen/text_medium"
                     android:textStyle="bold"
-                    android:layout_marginTop="10dp"/>
+                    android:layout_marginTop="10sp"/>
 
             </LinearLayout>
 
@@ -115,7 +115,7 @@
             android:id="@+id/layoutKunyeBilgileri"
             android:visibility="visible"
             android:orientation="vertical"
-            android:layout_marginTop="20dp">
+            android:layout_marginTop="20sp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -127,36 +127,34 @@
 
                     <Button
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="50sp"
                         android:id="@+id/btnSenkronizeEt"
                         android:text="Belge Verilerini Senkronize Et"
                         android:background="@drawable/button_yellow_bold"
                         android:textAllCaps="false"
                         android:layout_alignParentLeft="true"
-                        android:layout_marginLeft="24dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
+                        android:layout_marginLeft="24sp"
+                        android:paddingLeft="10sp"
+                        android:paddingRight="10sp"
                         android:textColor="@color/colorWhite"
                         android:textStyle="bold"
-                        android:drawableLeft="@drawable/ic_button_senkronize"
                         android:textSize="@dimen/text_small"
                         android:onClick="BilgileriSenkronizeEt"/>
 
                     <Button
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="50sp"
                         android:id="@+id/btnSiniflandirmayaGit"
                         android:text="Sınıflandırmaya Git!"
                         android:background="@drawable/button_primary_bold"
                         android:textAllCaps="false"
                         android:layout_alignParentRight="true"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
+                        android:paddingLeft="10sp"
+                        android:paddingRight="10sp"
                         android:textColor="@color/colorWhite"
                         android:textStyle="bold"
-                        android:drawableLeft="@drawable/ic_button_siniflandirma"
                         android:textSize="@dimen/text_small"
-                        android:layout_marginRight="30dp"
+                        android:layout_marginRight="30sp"
                         android:onClick="SiniflandirmayaGit"/>
 
                 </RelativeLayout>
@@ -168,7 +166,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="20dp">
+                android:layout_marginTop="20sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -177,8 +175,8 @@
                     android:gravity="center">
 
                     <TextView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:textColor="@color/colorRedBold"
                         android:textStyle="bold"
                         android:text="B"
@@ -214,12 +212,12 @@
                     <EditText
                         android:id="@+id/edtAd"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="textNoSuggestions"
                         />
 
@@ -232,11 +230,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonTesisAdi"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -250,7 +248,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -259,8 +257,8 @@
                     android:gravity="center">
 
                     <TextView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:textColor="@color/colorRedBold"
                         android:textStyle="bold"
                         android:text="B"
@@ -295,14 +293,14 @@
 
                     <Spinner
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:id="@+id/spnDosyaTuru"
                         android:textSize="@dimen/text_small"
                         android:background="@drawable/spinner_active"
                         android:spinnerMode="dropdown"
                         android:enabled="false"
                         android:textColor="@color/colorBlack"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         />
 
                 </LinearLayout>
@@ -314,11 +312,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonDosyaTuru"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -332,7 +330,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -341,8 +339,8 @@
                     android:gravity="center">
 
                     <TextView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:textColor="@color/colorRedBold"
                         android:textStyle="bold"
                         android:text="B"
@@ -377,14 +375,14 @@
 
                     <Spinner
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:id="@+id/spnIl"
                         android:textSize="@dimen/text_small"
                         android:background="@drawable/spinner_active"
                         android:spinnerMode="dropdown"
                         android:enabled="false"
                         android:textColor="@color/colorBlack"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         />
 
                 </LinearLayout>
@@ -396,11 +394,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonIl"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -414,7 +412,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -424,8 +422,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimIlce"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -459,14 +457,14 @@
 
                     <Spinner
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:id="@+id/spnIlce"
                         android:textSize="@dimen/text_small"
                         android:background="@drawable/spinner_active"
                         android:spinnerMode="dropdown"
                         android:enabled="false"
                         android:textColor="@color/colorBlack"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         />
 
                 </LinearLayout>
@@ -478,11 +476,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonIlce"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -496,7 +494,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -506,8 +504,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimAdres"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -542,12 +540,12 @@
                     <EditText
                         android:id="@+id/edtAdres"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="textNoSuggestions"
                         />
 
@@ -560,11 +558,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonAdres"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -578,7 +576,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="10sp"
                 android:id="@+id/layoutIsletmeci">
 
                 <LinearLayout
@@ -589,8 +587,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimIsletmeci"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -625,12 +623,12 @@
                     <EditText
                         android:id="@+id/edtIsletmeci"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="textNoSuggestions"
                         />
 
@@ -643,11 +641,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonIsletmeci"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -661,7 +659,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="10sp"
                 android:id="@+id/layoutYatiriminTamamlanmaSuresi">
 
                 <LinearLayout
@@ -672,8 +670,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimYatirimTamamlanmaSuresi"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -708,12 +706,12 @@
                     <EditText
                         android:id="@+id/edtYatirimTamamlanmaSuresi"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="number"
                         />
 
@@ -726,11 +724,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonSureYil"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -744,7 +742,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -754,8 +752,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimTesisOzellik"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -790,13 +788,13 @@
                     <EditText
                         android:id="@+id/edtTesisOzellik"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="textNoSuggestions"
                         />
 
@@ -809,11 +807,11 @@
                     android:gravity="left|center">
 
                     <!--<ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonOzellik"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>-->
@@ -827,7 +825,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -837,8 +835,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimBelgeSahibi"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -873,13 +871,13 @@
                     <EditText
                         android:id="@+id/edtBelgeSahibi"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="textNoSuggestions"
                         />
 
@@ -892,11 +890,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonBelgeSahibi"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -910,7 +908,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -920,8 +918,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimMalSahibi"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -956,13 +954,13 @@
                     <EditText
                         android:id="@+id/edtMalSahibi"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="textNoSuggestions"
                         />
 
@@ -975,11 +973,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonMalSahibi"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -993,7 +991,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -1003,8 +1001,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimRuhsatBilgileri"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -1039,13 +1037,13 @@
                     <EditText
                         android:id="@+id/edtRuhsatBilgisi"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="textNoSuggestions"
                         />
 
@@ -1058,11 +1056,11 @@
                     android:gravity="left|center">
 
                     <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonRuhsatBilgisi"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>
@@ -1076,7 +1074,7 @@
                 android:layout_height="wrap_content"
                 android:weightSum="2"
                 android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10sp">
 
                 <LinearLayout
                     android:layout_width="0dip"
@@ -1086,8 +1084,8 @@
 
                     <TextView
                         android:id="@+id/iconDegisimEkOzellikBilgileri"
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:background="@drawable/textview_kunye_belgede"
                         android:gravity="center"
                         android:text="B"
@@ -1122,13 +1120,13 @@
                     <EditText
                         android:id="@+id/edtEkOzellikBilgisi"
                         android:layout_width="match_parent"
-                        android:layout_height="40dp"
+                        android:layout_height="40sp"
                         android:background="@drawable/edittext_input_active"
                         android:textColor="@color/colorBlack"
                         android:textSize="@dimen/text_small"
                         android:focusedByDefault="false"
                         android:focusableInTouchMode="false"
-                        android:layout_marginRight="10dp"
+                        android:layout_marginRight="10sp"
                         android:inputType="textNoSuggestions"
                         />
 
@@ -1141,11 +1139,11 @@
                     android:gravity="left|center">
 
                     <!--<ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
+                        android:layout_width="30sp"
+                        android:layout_height="30sp"
                         android:src="@drawable/ic_geridon"
                         android:background="@drawable/background_geridon"
-                        android:padding="5dp"
+                        android:padding="5sp"
                         android:id="@+id/belgeVerisineDonEkOzellik"
                         android:onClick="BelgeVerisineDon"
                         android:visibility="gone"/>-->
@@ -1162,7 +1160,7 @@
             android:id="@+id/layoutKapasiteBilgileri"
             android:visibility="gone"
             android:orientation="vertical"
-            android:layout_marginTop="20dp">
+            android:layout_marginTop="20sp">
 
 
 
@@ -1174,7 +1172,7 @@
             android:id="@+id/layoutDosyaArsivi"
             android:visibility="gone"
             android:orientation="vertical"
-            android:layout_marginTop="20dp">
+            android:layout_marginTop="20sp">
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -1182,7 +1180,7 @@
 
                 <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="40sp"
                     android:layout_alignParentLeft="true"
                     android:text=""
                     android:textColor="@color/colorBlack"
@@ -1190,23 +1188,22 @@
                     android:textSize="@dimen/text_small"
                     android:id="@+id/txtDosyaArsiviAciklamasi"
                     android:gravity="center"
-                    android:layout_marginLeft="20dp"/>
+                    android:layout_marginLeft="20sp"/>
 
                 <Button
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="40sp"
                     android:onClick="IndirilebilirDosyalariGoruntule"
                     android:text="Diğer Evraklar"
                     android:background="@drawable/button_primary_light"
                     android:textAllCaps="false"
-                    android:drawableLeft="@drawable/ic_file_download"
                     android:layout_alignParentRight="true"
                     android:textColor="@color/colorPrimary"
                     android:textStyle="bold"
-                    android:drawablePadding="10dp"
-                    android:paddingRight="10dp"
-                    android:paddingLeft="10dp"
-                    android:layout_marginRight="20dp"/>
+                    android:drawablePadding="10sp"
+                    android:paddingRight="10sp"
+                    android:paddingLeft="10sp"
+                    android:layout_marginRight="20sp"/>
 
                 <ListView
                     android:layout_width="match_parent"
@@ -1215,7 +1212,7 @@
                     android:layoutAnimation="@anim/list_anim"
                     android:id="@+id/listDosyalar"
                     android:layout_below="@+id/txtDosyaArsiviAciklamasi"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="10sp"
                     />
 
             </RelativeLayout>
@@ -1228,7 +1225,7 @@
             android:id="@+id/layoutOnizleme"
             android:visibility="gone"
             android:orientation="vertical"
-            android:layout_marginTop="20dp">
+            android:layout_marginTop="20sp">
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -1236,44 +1233,43 @@
 
                 <Button
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="40sp"
                     android:id="@+id/btnListeyiGoster"
                     android:text="Dosya Listesi"
                     android:background="@drawable/button_primary_light"
-                    android:paddingLeft="10dp"
-                    android:paddingRight="10dp"
+                    android:paddingLeft="10sp"
+                    android:paddingRight="10sp"
                     android:textAllCaps="false"
-                    android:drawableLeft="@drawable/ic_arrow_back"
                     android:textColor="@color/colorPrimary"
                     android:textStyle="bold"
-                    android:drawablePadding="10dp"
+                    android:drawablePadding="10sp"
                     android:onClick="DosyaListesineDon"
-                    android:layout_marginLeft="20dp"/>
+                    android:layout_marginLeft="20sp"/>
 
                 <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="40sp"
                     android:layout_toRightOf="@+id/btnListeyiGoster"
                     android:textColor="@color/colorBlack"
                     android:text=""
                     android:id="@+id/txtDosyaAciklama"
                     android:layout_alignParentRight="true"
                     android:gravity="right|center"
-                    android:layout_marginRight="20dp"/>
+                    android:layout_marginRight="20sp"/>
 
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/btnListeyiGoster"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="10sp"
                     android:background="@drawable/bordered_background_gray">
 
                     <com.github.barteksc.pdfviewer.PDFView
                         android:id="@+id/pdfOnizleme"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_marginLeft="20dp"
-                        android:layout_marginRight="20dp"/>
+                        android:layout_marginLeft="20sp"
+                        android:layout_marginRight="20sp"/>
 
                 </RelativeLayout>
 
@@ -1287,7 +1283,7 @@
             android:id="@+id/layoutIndirilebilirDosyalar"
             android:visibility="gone"
             android:orientation="vertical"
-            android:layout_marginTop="20dp">
+            android:layout_marginTop="20sp">
 
             <RelativeLayout
                 android:layout_width="match_parent"
@@ -1295,35 +1291,33 @@
 
                 <Button
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="40sp"
                     android:text="Dosya Listesi"
                     android:background="@drawable/button_primary_light"
-                    android:paddingLeft="10dp"
-                    android:paddingRight="10dp"
+                    android:paddingLeft="10sp"
+                    android:paddingRight="10sp"
                     android:textAllCaps="false"
-                    android:drawableLeft="@drawable/ic_arrow_back"
                     android:textColor="@color/colorPrimary"
                     android:textStyle="bold"
-                    android:drawablePadding="10dp"
+                    android:drawablePadding="10sp"
                     android:onClick="DosyaListesineDon"
-                    android:layout_marginLeft="20dp"/>
+                    android:layout_marginLeft="20sp"/>
 
                 <Button
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="40sp"
                     android:id="@+id/btnDosyalariIndir"
                     android:text="Seçilen Dosyaları İndir"
                     android:background="@drawable/button_primary_light"
-                    android:paddingLeft="10dp"
-                    android:paddingRight="10dp"
+                    android:paddingLeft="10sp"
+                    android:paddingRight="10sp"
                     android:textAllCaps="false"
-                    android:drawableLeft="@drawable/ic_file_download"
                     android:layout_alignParentRight="true"
                     android:textColor="@color/colorPrimary"
                     android:textStyle="bold"
-                    android:drawablePadding="10dp"
+                    android:drawablePadding="10sp"
                     android:onClick="SecilenEvraklariIndir"
-                    android:layout_marginRight="20dp"/>
+                    android:layout_marginRight="20sp"/>
 
                 <ListView
                     android:layout_width="match_parent"
@@ -1332,7 +1326,7 @@
                     android:layoutAnimation="@anim/list_anim"
                     android:id="@+id/listIndirilebilirDosyalar"
                     android:layout_below="@+id/btnDosyalariIndir"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="10sp"
                     />
 
             </RelativeLayout>

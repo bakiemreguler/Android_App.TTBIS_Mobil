@@ -2,25 +2,28 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardView"
-    android:layout_width="40dp"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="5dp"
-    android:layout_marginLeft="10dp"
-    android:layout_marginTop="5dp"
-    app:cardCornerRadius="5dp">
+    app:cardCornerRadius="5sp"
+    android:layout_marginTop="5sp"
+    android:layout_marginBottom="5sp">
 
     <LinearLayout
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center"
-        android:id="@+id/layoutTes">
+        android:id="@+id/layoutTes"
+        android:padding="5sp"
+        >
 
         <ImageView
             android:id="@+id/imgKategoriIkonNew"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/ic_launcher_background"/>
+            android:layout_width="30sp"
+            android:layout_height="30sp"
+            android:src="@drawable/ic_launcher_background"
+            android:adjustViewBounds="true"
+            android:gravity="center"/>
 
     </LinearLayout>
 

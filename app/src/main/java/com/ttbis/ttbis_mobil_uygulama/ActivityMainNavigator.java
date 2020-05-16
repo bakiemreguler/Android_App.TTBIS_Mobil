@@ -62,8 +62,14 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         txtAdSoyad = headerView.findViewById(R.id.txtAdSoyad);
         txtUnvan = headerView.findViewById(R.id.txtUnvan);
 
-        txtAdSoyad.setText(SessionUser.kullaniciBilgisi.getAd() + " " + SessionUser.kullaniciBilgisi.getSoyad().toUpperCase());
-        txtUnvan.setText(kodAlanlariDatabase.GetKodAlanlariById(SessionUser.kullaniciBilgisi.getUnvanId()).getKodAlanlariAd());
+        if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+            txtAdSoyad.setText(SessionUser.kullaniciBilgisi.getAd() + " " + SessionUser.kullaniciBilgisi.getSoyad().toUpperCase());
+            txtUnvan.setText(kodAlanlariDatabase.GetKodAlanlariById(SessionUser.kullaniciBilgisi.getUnvanId()).getKodAlanlariAd());
+        }
+        else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+            txtAdSoyad.setText(SessionUser.sektorTemsilcisiBilgisi.getAd() + " " + SessionUser.sektorTemsilcisiBilgisi.getSoyad().toUpperCase());
+            txtUnvan.setText("Sektör Temsilcisi");
+        }
 
         Fragment fragmentToOpen = new FragmentTesisListesi();
         FragmentManager fragmentManager = getSupportFragmentManager();
@@ -116,6 +122,12 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         }
         else if(id== R.id.nav_cikis_yap){
             SharedPreferencesHelper.PutIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId, 0);
+            SessionUser.kullaniciTipi = null;
+            SessionUser.sektorTemsilcisiBilgisi = null;
+            SessionUser.sektorTemsilcisiTesisKodu = "";
+            SessionUser.kullaniciBilgisi = null;
+            SessionUser.iv = "";
+            SessionUser.token = "";
             startActivity(new Intent(ActivityMainNavigator.this, ActivityLogin.class));
         }
 

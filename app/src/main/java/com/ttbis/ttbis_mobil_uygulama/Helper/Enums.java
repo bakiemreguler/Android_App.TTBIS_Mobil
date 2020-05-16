@@ -27,13 +27,15 @@ public class Enums {
     public static String FORM_POST_SINIF_SELECT = API_ROOT_URL + "Form/postKategoriSinifSelect";
     public static String FORM_POST_SORU_SELECT = API_ROOT_URL + "Form/postSoruSelect";
     public static String FORM_POST_SORU_KAPASITE_SELECT = API_ROOT_URL + "Form/postSoruKapasiteSelect";
-    public static String FORM_POST_SINIF_PUAN_SELECT = API_ROOT_URL + "Form/postSinifPuanSelect";
     public static String FORM_POST_VIEW_SORU_SELECT = API_ROOT_URL + "Form/postViewSoruSelect";
     public static String VARAKA_POST_GOREV_BILGILERI = API_ROOT_URL + "Varaka/getGorevliOlduguOtelBilgileri";
     public static String FORM_POST_CEVAP = API_ROOT_URL + "Form/postCevapTaslakJSONDataInsert";
     public static String GET_NOTIFICATION_URL = API_ROOT_URL + "Notification/getNotification";
     public static String KODYONETIM_GET_MOBIL_GUNCEL_VERSIYON_URL = API_ROOT_URL + "KodYonetim/getMobilGuncelVersiyon";
     public static String FORM_POST_GET_CEVAP_TASLAK_FROM_API_URL = API_ROOT_URL + "Form/selectCevapTaslakByTesisKoduIdVeTesisOzellikIdVeKullaniciId";
+    public static String FORM_GET_DOWNLOAD_APK_URL = API_ROOT_URL + "Form/downloadAPKFile";
+    public static String FORM_POST_SINIF_PUAN_SELECT_URL = API_ROOT_URL + "Form/postSinifPuanSelect";
+    public static String VARAKA_POST_SEKTOR_TESIS_KODU_URL = API_ROOT_URL + "Varaka/postOtelKoduSektorInsert";
 
     //endregion
 
@@ -91,6 +93,11 @@ public class Enums {
     public static int KOD_ALANLARI_SORU_TIPI_COKTAN_SECMELI = 14227;
     public static int KOD_ALANLARI_SORU_TIPI_KAPASITE = 14226;
     public static int KOD_ALANLARI_SORU_TIPI_DIGER = 14228;
+    public static int KOD_ALANLARI_SINIF_1_YILDIZLI = 7160;
+    public static int KOD_ALANLARI_SINIF_2_YILDIZLI = 7161;
+    public static int KOD_ALANLARI_SINIF_3_YILDIZLI = 7162;
+    public static int KOD_ALANLARI_SINIF_4_YILDIZLI = 7163;
+    public static int KOD_ALANLARI_SINIF_5_YILDIZLI = 7164;
 
     //endregion
 
@@ -99,10 +106,13 @@ public class Enums {
     public static String EVRAK_FILE_PATH = "Dosyalar" + File.separator + "Evraklar";
     public static String FOTOGRAF_FILE_PATH = "Dosyalar" + File.separator + "SiniflandirmaFotograflar";
     public static String LOG_FILE_PATH = "Dosyalar" + File.separator + "Logs";
-    public static String LOG_FILE_NAME = "logs.txt";
+    public static String APK_FILE_PATH = "Dosyalar" + File.separator + "Apps";
+    public static String LOG_FILE_NAME_ERRORS = "logs_error.txt";
+    public static String LOG_FILE_NAME_INFO = "logs_info.txt";
     public static String CRASH_FILE_NAME = "crashs.txt";
     public static String LOG_ZIP_NAME = "logZipped.zip";
     public static String LOG_FILE_NAME_NOTIFICATION = "logs_notification_service.txt";
+    public static String APK_FILE_NAME = "ttbis.apk";
 
     //endregion
 
@@ -165,11 +175,11 @@ public class Enums {
         public float getFontSize(){
             switch (this){
                 case KUCUK:
-                    return 0.6f;
+                    return 0.8f;
                 case ORTA:
                     return 1;
                 case BUYUK:
-                    return 1.3f;
+                    return 1.2f;
             }
             return 1;
         }
@@ -177,7 +187,7 @@ public class Enums {
 
     public enum LOG_TYPES{
         ERROR,
-        INFORMATİON,
+        INFORMATION,
         CRASH
     }
 

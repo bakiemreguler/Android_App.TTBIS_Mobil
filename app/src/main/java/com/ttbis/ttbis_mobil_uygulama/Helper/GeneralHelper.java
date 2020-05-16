@@ -21,6 +21,7 @@ import android.widget.ListView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
@@ -81,6 +82,57 @@ public class GeneralHelper {
         dialogAnim.getWindow().getAttributes().windowAnimations = R.style.DialogSlideAnim;
         dialogAnim.setView(toastView);
         dialogAnim.show();
+
+    }
+
+    public static AlertDialog ShowSnackDialogAndRedirect(Enums.DIALOG_MESSAGE_TYPES type, final String message, final Activity activity) {
+
+        final Context mContext = activity.getApplicationContext();
+        AlertDialog dialogAnim = new AlertDialog.Builder(activity).create();
+        LayoutInflater layoutInflater = activity.getLayoutInflater();
+        View toastView = layoutInflater.inflate(R.layout.layout_dialog_notification, null);
+
+        TextView textMessage = (TextView) toastView.findViewById(R.id.textViewMessageDialogBildirim);
+        TextView textBaslik = (TextView) toastView.findViewById(R.id.textViewBaslikDialogBildirim);
+
+        int stringResourceId = 0; // Başlık String
+        int colorTextResourceId = 0; // Yazı Rengi
+        int colorBackgroundResourceId = 0; //Background Rengi
+
+        switch (type){
+            case SUCCESS:
+                stringResourceId = R.string.dialogMesaj_basariliIslem;
+                colorTextResourceId = R.color.colorSuccessText;
+                colorBackgroundResourceId = R.color.colorSuccessBackground;
+                break;
+            case ERROR:
+                stringResourceId = R.string.dialogMesaj_basarisizIslem;
+                colorTextResourceId = R.color.colorErrorText;
+                colorBackgroundResourceId = R.color.colorErrorBackground;
+                break;
+            case INFO:
+                stringResourceId = R.string.dialogMesaj_bilgilendirme;
+                colorTextResourceId = R.color.colorInfoText;
+                colorBackgroundResourceId = R.color.colorInfoBackground;
+                break;
+            case WARNING:
+                stringResourceId = R.string.dialogMesaj_uyari;
+                colorTextResourceId = R.color.colorWarningText;
+                colorBackgroundResourceId = R.color.colorWarningBackground;
+                break;
+        }
+
+        textMessage.setText(message);
+
+        textBaslik.setText(activity.getResources().getString(stringResourceId));
+        textBaslik.setTextColor(mContext.getResources().getColor(colorTextResourceId));
+        textBaslik.setBackgroundColor(mContext.getResources().getColor(colorBackgroundResourceId));
+
+        dialogAnim.getWindow().getAttributes().windowAnimations = R.style.DialogSlideAnim;
+        dialogAnim.setView(toastView);
+        dialogAnim.show();
+
+        return dialogAnim;
 
     }
 

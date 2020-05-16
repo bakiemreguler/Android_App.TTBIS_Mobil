@@ -18,6 +18,9 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SoruKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
@@ -54,7 +57,10 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
         TesisKodu.class,
         TesisKoduKullaniciIliski.class,
         TesisUygulamaVerileri.class,
-        FormIsaretliSorular.class}
+        FormIsaretliSorular.class,
+        SinifPuanIliski.class,
+        SektorTemsilcisi.class,
+        SektorTemsilcisiTesisIliski.class}
         , version = 1, exportSchema = false)
 
 public abstract class DatabaseContext extends RoomDatabase {

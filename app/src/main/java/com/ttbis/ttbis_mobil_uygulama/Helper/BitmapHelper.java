@@ -13,22 +13,17 @@ import java.util.List;
 
 public class BitmapHelper {
 
-    public static List<Bitmap> CompressPhoto(Bitmap bitmap, Context context){
+    public static Bitmap CompressPhoto(Bitmap bitmap, Context context){
         try {
             Bitmap compressedBitmap = bitmap;
-            List<Bitmap> bitmaps = new ArrayList<>();
-
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             compressedBitmap.compress(Bitmap.CompressFormat.JPEG, 50, out);
             Bitmap decoded = BitmapFactory.decodeStream(new ByteArrayInputStream(out.toByteArray()));
-
-            bitmaps.add(bitmap);
-            bitmaps.add(decoded);
-            return bitmaps;
+            return decoded;
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
-            return null;
+            return bitmap;
         }
     }
 

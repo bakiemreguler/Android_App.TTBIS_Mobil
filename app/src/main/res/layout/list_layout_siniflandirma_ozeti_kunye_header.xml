@@ -9,8 +9,8 @@
         android:layout_height="match_parent"
         android:orientation="horizontal"
         android:weightSum="5.5"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingTop="8sp"
+        android:paddingBottom="8sp"
         android:background="@color/colorGrayLight">
 
         <LinearLayout
@@ -19,8 +19,8 @@
             android:layout_weight="0.5"
             android:orientation="vertical"
             android:gravity="center|left"
-            android:paddingTop="5dp"
-            android:paddingBottom="5dp">
+            android:paddingTop="5sp"
+            android:paddingBottom="5sp">
 
         </LinearLayout>
 
@@ -30,15 +30,15 @@
             android:layout_weight="2"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Künye Bilgisi"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
@@ -52,15 +52,15 @@
             android:layout_weight="1.5"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Belgede"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
@@ -74,15 +74,15 @@
             android:layout_weight="1.5"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Uygulamada"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"

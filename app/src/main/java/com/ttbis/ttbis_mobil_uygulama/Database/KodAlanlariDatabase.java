@@ -5,6 +5,7 @@ import android.content.Context;
 import com.ttbis.ttbis_mobil_uygulama.Dao.KodAlanlariDao;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
 import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
@@ -46,6 +47,30 @@ public class KodAlanlariDatabase {
             return false;
         }
 
+    }
+
+    public boolean SinifPuanIliskiEkle(List<SinifPuanIliski> sinifPuanIliskiListesi){
+
+        try{
+            kodAlanlariDao.InsertSinifPuanIliski(sinifPuanIliskiListesi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public List<SinifPuanIliski> GetAllSinifPuanIliski(){
+        try{
+            List<SinifPuanIliski> data = kodAlanlariDao.GetAllSinifPuanIliski();
+            return data;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
     }
 
     public KodAlanlari GetKodAlanlariById(int kodAlanlariId){

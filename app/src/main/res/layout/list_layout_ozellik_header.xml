@@ -9,8 +9,8 @@
         android:layout_height="match_parent"
         android:orientation="horizontal"
         android:weightSum="5"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingTop="8sp"
+        android:paddingBottom="8sp"
         android:background="@color/colorGrayLight">
 
         <LinearLayout
@@ -19,15 +19,15 @@
             android:layout_weight="2"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tür"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_small"
                 android:textStyle="bold"
@@ -41,15 +41,15 @@
             android:layout_weight="1.2"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Alt Tür"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_small"
                 android:textStyle="bold"
@@ -63,15 +63,15 @@
             android:layout_weight="1.3"
             android:orientation="horizontal"
             android:gravity="center|left"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Sınıf"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
                 android:textSize="@dimen/text_small"
                 android:textStyle="bold"
@@ -85,14 +85,14 @@
             android:layout_weight="0.5"
             android:orientation="horizontal"
             android:gravity="center"
-            android:paddingLeft="5dp"
-            android:paddingRight="5dp">
+            android:paddingLeft="5sp"
+            android:paddingRight="5sp">
 
             <ImageView
                 android:id="@+id/imgYeniOzellikEkle"
-                android:layout_width="30dp"
+                android:layout_width="30sp"
                 android:src="@drawable/ic_add"
-                android:layout_height="30dp"
+                android:layout_height="30sp"
                 android:layout_gravity="center_horizontal|center_vertical"
                 android:scaleType="fitXY"
                 android:onClick="OzellikEkleDialogAc"

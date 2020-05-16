@@ -5,6 +5,7 @@ import android.content.Context;
 import com.google.gson.JsonArray;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
 import org.json.JSONArray;
@@ -110,6 +111,42 @@ public class KodYonetimFunctions {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return "";
+        }
+
+    }
+
+    public static List<SinifPuanIliski> GetSinifPuanIliskiListFromJson(Context context, JSONObject jsonObject){
+
+        List<SinifPuanIliski> sinifPuanIliskiList = new ArrayList<>();
+
+        try{
+            if(jsonObject.getBoolean("isSuccess")){
+                JSONArray jsonArrayData = jsonObject.getJSONObject("sonuc").getJSONArray("data");
+
+                for (int i=0; i<jsonArrayData.length(); i++){
+
+                    JSONObject jsonKodAlanlari = jsonArrayData.getJSONObject(i);
+
+                    SinifPuanIliski sinifPuanIliski = new SinifPuanIliski();
+
+                    sinifPuanIliski.setAltTurId(jsonKodAlanlari.getInt("otelAltTuru"));
+                    sinifPuanIliski.setMinPuan(jsonKodAlanlari.getInt("minDeger"));
+                    sinifPuanIliski.setSinifId(jsonKodAlanlari.getInt("otelSinifi"));
+                    sinifPuanIliski.setTurId(jsonKodAlanlari.getInt("otelTuru"));
+
+                    sinifPuanIliskiList.add(sinifPuanIliski);
+
+                }
+
+                return sinifPuanIliskiList;
+            }
+            else{
+                return null;
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
         }
 
     }

@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
 
-    android:padding="5dp">
+    android:padding="5sp">
 
     <TextView
         android:id="@+id/section_label"
@@ -21,10 +21,10 @@
         android:layout_height="wrap_content"
         android:layout_alignParentRight="true"
         android:background="@color/colorPrimary"
-        android:paddingBottom="8dp"
-        android:paddingLeft="15dp"
-        android:paddingRight="15dp"
-        android:paddingTop="8dp"
+        android:paddingBottom="8sp"
+        android:paddingLeft="15sp"
+        android:paddingRight="15sp"
+        android:paddingTop="8sp"
         android:textAllCaps="true"
         android:textColor="@android:color/white"
         android:textSize="12sp"
@@ -36,5 +36,5 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@+id/section_show_all_button"
-        android:layout_marginTop="7dp" />
+        android:layout_marginTop="7sp" />
 </RelativeLayout>

@@ -32,6 +32,7 @@ import java.util.List;
 
 import static com.ttbis.ttbis_mobil_uygulama.Applications.NotificationChannelApplication.CHANNEL_ID;
 
+@SuppressLint("SpecifyJobSchedulerIdRange")
 public class NotificationService extends JobService {
 
     private BildirimKontroluTask bildirimKontroluTask;
@@ -120,14 +121,16 @@ public class NotificationService extends JobService {
         @Override
         protected NotificationDTO doInBackground(Void... voids) {
 
-            List<NameValuePair> params = new ArrayList<>();
-            params.add(new BasicNameValuePair("userId", String.valueOf(SessionUser.kullaniciBilgisi.getKullaniciId())));
-            ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.GET_NOTIFICATION_URL, params);
+            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                List<NameValuePair> params = new ArrayList<>();
+                params.add(new BasicNameValuePair("userId", String.valueOf(SessionUser.kullaniciBilgisi.getKullaniciId())));
+                ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.GET_NOTIFICATION_URL, params);
 
-            if(apiResult != null && apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
-                NotificationDTO notificationDTO = NotificationFunctions.GetNotificationFromJson(getApplicationContext(), apiResult.jsonObject);
-                if(notificationDTO != null){
-                    return notificationDTO;
+                if(apiResult != null && apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                    NotificationDTO notificationDTO = NotificationFunctions.GetNotificationFromJson(getApplicationContext(), apiResult.jsonObject);
+                    if(notificationDTO != null){
+                        return notificationDTO;
+                    }
                 }
             }
 

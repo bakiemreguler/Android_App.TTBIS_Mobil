@@ -9,8 +9,8 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:weightSum="5"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp"
+        android:paddingTop="8sp"
+        android:paddingBottom="8sp"
         android:background="@color/colorGraySoft">
 
         <LinearLayout
@@ -33,12 +33,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Kapasite"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimary"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
-                android:layout_marginLeft="5dp"
+                android:layout_marginLeft="5sp"
                 android:id="@+id/txtKapasiteHeader"
                 />
 
@@ -55,12 +55,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Açıklama"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimary"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
-                android:layout_marginLeft="5dp"
+                android:layout_marginLeft="5sp"
                 />
 
         </LinearLayout>
@@ -77,13 +77,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Durum"
-                android:paddingBottom="2dp"
-                android:paddingTop="2dp"
+                android:paddingBottom="2sp"
+                android:paddingTop="2sp"
                 android:textColor="@color/colorPrimary"
                 android:textSize="@dimen/text_medium"
                 android:textStyle="bold"
                 android:id="@+id/txtDurumHeader"
-                android:layout_marginLeft="5dp"
+                android:layout_marginLeft="5sp"
                 />
 
         </LinearLayout>

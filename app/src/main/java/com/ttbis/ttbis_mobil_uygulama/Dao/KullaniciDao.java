@@ -5,6 +5,8 @@ import androidx.room.Insert;
 import androidx.room.Query;
 
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
 
 import java.util.List;
 
@@ -22,5 +24,23 @@ public interface KullaniciDao {
 
     @Query("SELECT * FROM Kullanici WHERE KullaniciAd =:kullaniciAdi")
     List<Kullanici> GetKullaniciByKullaniciAdi(String kullaniciAdi);
+
+    @Insert
+    void InsertSektorTemsilcisi(SektorTemsilcisi data);
+
+    @Query("SELECT * FROM SektorTemsilcisi ORDER BY SektorTemsilcisiId")
+    List<SektorTemsilcisi> GetAllSektorTemsilcisi();
+
+    @Query("SELECT * FROM SektorTemsilcisi WHERE SektorTemsilcisiId = :id")
+    List<SektorTemsilcisi> GetSektorTemsilcisiById(int id);
+
+    @Query("SELECT * FROM SektorTemsilcisi WHERE KullaniciAdi =:kullaniciAdi")
+    List<SektorTemsilcisi> GetSektorTemsilcisiByKullaniciAdi(String kullaniciAdi);
+
+    @Insert
+    void InsertSektorTemsilcisiTesisIliski(SektorTemsilcisiTesisIliski data);
+
+    @Query("SELECT * FROM SektorTemsilcisiTesisIliski WHERE SektorTemsilcisiId = :id AND TesisKoduId =:tesisKoduId")
+    List<SektorTemsilcisiTesisIliski> GetSektorTemsilcisiTesisIliski(int id, int tesisKoduId);
 
 }
