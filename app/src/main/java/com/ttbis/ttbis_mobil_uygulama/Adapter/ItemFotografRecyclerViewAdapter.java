@@ -1,10 +1,12 @@
 package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.graphics.Bitmap;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.CheckBox;
@@ -28,6 +30,7 @@ public class ItemFotografRecyclerViewAdapter extends RecyclerView.Adapter<ItemFo
     private int parentRecyclerViewPosition;
     boolean isImageFitToScreen;
     private OnItemClick itemClick;
+    long then = 0;
 
     public boolean isDeleteMode() {
         return isDeleteMode;
@@ -74,24 +77,19 @@ public class ItemFotografRecyclerViewAdapter extends RecyclerView.Adapter<ItemFo
         String imagePath =  context.getFilesDir()+File.separator+Enums.FOTOGRAF_FILE_PATH+ File.separator+fotografDto.getFotografYolu();
         Bitmap bmImg = GeneralHelper.getImageBitmap(imagePath);
         holder.imageViewFotograf.setImageBitmap(bmImg);
-        holder.relativeLayoutFotograf.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (itemClick == null) return;
-                FotografDto fotografDto = arrayList.get(position);
-                itemClick.onItemClick(v, fotografDto,fotografDto.getCevapFotografId(),parentRecyclerViewPosition);
+        holder.relativeLayoutFotograf.setOnClickListener(v -> {
+            if (itemClick == null) return;
+            FotografDto fotografDto1 = arrayList.get(position);
+            itemClick.onItemClick(v, fotografDto1, fotografDto1.getCevapFotografId(),parentRecyclerViewPosition);
 
-            }
         });
-        holder.relativeLayoutFotograf.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View v) {
-                if(itemClick==null) return false;
+        holder.relativeLayoutFotograf.setOnLongClickListener(v -> {
+            if(itemClick==null) return false;
 
-                itemClick.onLongPress(v,arrayList.get(position),fotografDto.getCevapFotografId(),parentRecyclerViewPosition);
-                return true;
-            }
+            itemClick.onLongPress(v,arrayList.get(position),fotografDto.getCevapFotografId(),parentRecyclerViewPosition);
+            return true;
         });
+
         toggleIcon(holder,fotografDto);
     }
 

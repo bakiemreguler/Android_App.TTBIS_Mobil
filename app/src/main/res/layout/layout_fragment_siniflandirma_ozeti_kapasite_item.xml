@@ -11,7 +11,7 @@
         android:id="@+id/tvTesisOzellikAdi"
         android:text="4 Yıldızlı Otel"
         android:gravity="left|center"
-        android:paddingLeft="5sp"
+        android:paddingStart="5sp"
         android:textSize="@dimen/text_large"
         android:textStyle="bold"
         android:textColor="@color/colorPrimary"
@@ -28,10 +28,10 @@
                 android:id="@+id/cvBelgeKapasite"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="5dp"
-                android:layout_margin="5dp"
+                app:cardCornerRadius="5sp"
+                android:layout_margin="5sp"
                 app:cardBackgroundColor="@color/colorSoruCardBorder"
-                app:contentPadding="2dp">
+                app:contentPadding="2sp">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -51,10 +51,10 @@
                             android:textColor="@color/colorWhite"
                             android:singleLine="false"
                             android:background="@color/colorSecondaryDark"
-                            android:paddingTop="5dp"
-                            android:paddingBottom="5dp"
-                            android:paddingLeft="10dp"
-                            android:paddingRight="10dp"
+                            android:paddingTop="5sp"
+                            android:paddingBottom="5sp"
+                            android:paddingLeft="10sp"
+                            android:paddingRight="10sp"
                             />
                     </RelativeLayout>
                     <RelativeLayout
@@ -62,10 +62,10 @@
                         android:layout_height="wrap_content"
                         android:id="@+id/layoutBelgeKapasite"
                         android:layout_below="@+id/layoutTop"
-                        android:paddingTop="10dp"
-                        android:paddingBottom="5dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
+                        android:paddingTop="10sp"
+                        android:paddingBottom="5sp"
+                        android:paddingLeft="10sp"
+                        android:paddingRight="10sp"
                         android:background="@color/colorWhite">
 
                         <TextView
@@ -83,10 +83,10 @@
                 android:id="@+id/cvUygulamaKapasite"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="5dp"
-                android:layout_margin="5dp"
+                app:cardCornerRadius="5sp"
+                android:layout_margin="5sp"
                 app:cardBackgroundColor="@color/colorSoruCardBorder"
-                app:contentPadding="2dp">
+                app:contentPadding="2sp">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -103,10 +103,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@color/colorSecondaryDark"
-                            android:paddingLeft="10dp"
-                            android:paddingTop="5dp"
-                            android:paddingRight="10dp"
-                            android:paddingBottom="5dp"
+                            android:paddingLeft="10sp"
+                            android:paddingTop="5sp"
+                            android:paddingRight="10sp"
+                            android:paddingBottom="5sp"
                             android:singleLine="false"
                             android:text="Uygulamadaki Kapasite"
                             android:textColor="@color/colorWhite"
@@ -119,17 +119,16 @@
                         android:layout_height="wrap_content"
                         android:id="@+id/layoutUygulamaKapasite"
                         android:layout_below="@+id/layoutTop2"
-                        android:paddingTop="10dp"
-                        android:paddingBottom="5dp"
-                        android:paddingLeft="10dp"
-                        android:paddingRight="10dp"
+                        android:paddingTop="10sp"
+                        android:paddingBottom="5sp"
+                        android:paddingLeft="10sp"
+                        android:paddingRight="10sp"
                         android:background="@color/colorWhite">
 
                         <TextView
                             android:id="@+id/tvUygulamaKapasite"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text=""
                             android:textSize="@dimen/text_medium"
                             android:textColor="@color/colorBlack"
                             android:singleLine="false" />
