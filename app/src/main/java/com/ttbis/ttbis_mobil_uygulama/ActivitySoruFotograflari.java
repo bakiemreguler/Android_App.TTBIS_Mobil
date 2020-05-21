@@ -22,6 +22,7 @@ import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentOnayDialog;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -35,15 +36,14 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
     private int dX;
     private int dY;
     private Map<Integer, List<FotografDto>> soruVeFotograflar;
-
     private SoruDatabase soruDatabase;
     public int tesisKoduId = 0;
     public int aktifOzellikId = 0;
-
     public SoruFotograflariRecyclerViewAdapter getAdapter() {
         return adapter;
     }
 
+    private boolean isSelectedMode;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -60,6 +60,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
         setUpRecyclerView();
         populateRecyclerView();
     }
+
 
 
     //setup recycler view
@@ -89,10 +90,10 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
         adapter.setItemClick(new ItemFotografRecyclerViewAdapter.OnItemClick() {
             @Override
             public void onItemClick(View view, FotografDto fotografDto, int cevapFotografId,int parentPosition) {
-                if(adapter.selectedItemCount()>0){
+                if(isSelectedMode){
                     toggleActionBar(fotografDto,cevapFotografId,parentPosition);
-                    recyclerView.setX(dX);
-                    recyclerView.setY(dY);
+                    //recyclerView.setX(dX);
+                    //recyclerView.setY(dY);
                 }
                 else {
                     TamEkranFotografGoster(fotografDto.getFotografYolu());
@@ -100,6 +101,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
             }
             @Override
             public void onLongPress(View view, FotografDto fotografDto, int cevapFotografId,int parentPosition) {
+                isSelectedMode=true;
                 toggleActionBar(fotografDto,cevapFotografId,parentPosition);
             }
         });
@@ -123,20 +125,35 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
         }
         adapter.toggleSelection(fotografDto,cevapFotografId,parentPosition);
         int count = adapter.selectedItemCount();
-        if (count == 0) {
+        if (!isSelectedMode) {
             actionMode.finish();
         } else {
             actionMode.setTitle(String.format("%3d öğe seçildi",count));
             actionMode.invalidate();
         }
     }
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        MenuItem checkable = menu.findItem(R.id.chooseAllItem);
+        return true;
+    }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         switch (item.getItemId()) {
             case android.R.id.home:
+                isSelectedMode=false;
                 finish();
                 break;
+            case R.id.chooseAllItem:
+                toggleAllSelectedItems(true);
+                return true;
         }
         return super.onOptionsItemSelected(item);
     }
@@ -159,9 +176,12 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
 
         @Override
         public boolean onPrepareActionMode(ActionMode mode, Menu menu) {
-            return false;
+            MenuItem checkable = menu.findItem(R.id.chooseAllItem);
+            if(adapter.getItemCount()==adapter.selectedItemCount()){
+                checkable.setChecked(true);
+            }
+            return true;
         }
-
         @Override
         public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
             switch (item.getItemId()) {
@@ -170,19 +190,18 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
                     //mode.finish();
                     return true;
                 case R.id.chooseAllItem:
-                    toggleAllSelectedItems(item);
+                    item.setChecked(!item.isChecked());
+
+                    toggleAllSelectedItems(item.isChecked());
                     return true;
 
             }
             return false;
         }
-
-
-
-
         @Override
         public void onDestroyActionMode(ActionMode mode) {
             adapter.clearSelection();
+            isSelectedMode=false;
             actionMode = null;
         }
 
@@ -190,9 +209,11 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
 
 
 
-    private void toggleAllSelectedItems(MenuItem item) {
-        item.setChecked(!item.isChecked());
-        adapter.toggleSelectAllItem(item.isChecked());
+    private void toggleAllSelectedItems( boolean isChecked) {
+        if (actionMode == null) {
+            actionMode = startSupportActionMode(actionCallback);
+        }
+        adapter.toggleSelectAllItem(isChecked);
         int count = adapter.selectedItemCount();
         actionMode.setTitle(String.format("%3d öğe seçildi",count));
         actionMode.invalidate();
@@ -213,7 +234,8 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
     }
     private void refreshFotograflar(){
         this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari(tesisKoduId, aktifOzellikId).stream()
-                .collect(Collectors.groupingBy(FotografDto::getSoruNo));
+                .sorted(Comparator.comparing(FotografDto::getSoruNo))
+                .collect(Collectors.groupingBy(FotografDto::getSoruNo, LinkedHashMap::new,Collectors.toList()));
     }
     private void deleteFotograflar() {
         List<Integer> seciliFotografIdleri =adapter.getSeciliFotograflar().keySet().stream().collect(Collectors.toList());

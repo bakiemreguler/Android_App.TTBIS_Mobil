@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.Helper;
 import android.content.Context;
 import android.content.pm.PackageInfo;
 import android.os.Environment;
+import android.provider.MediaStore;
 import android.util.Log;
 
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
@@ -156,7 +157,7 @@ public class LogHelper {
 
     }
 
-    public static boolean WriteCrashException(Context context, Exception ex){
+     public static boolean WriteCrashException(Context context, Exception ex){
 
         try{
             //File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
@@ -191,6 +192,36 @@ public class LogHelper {
         }
 
     }
+    public static boolean WriteCrashExceptionToExternalResource(Context context, Exception ex){
+
+        try{
+            String externalResource = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).toString();
+            Path path = Paths.get(externalResource,Enums.CRASH_FILE_NAME);
+            String logText = getExceptionString(context,ex,Enums.LOG_TYPES.CRASH);
+            File file = path.toFile();
+            if(!file.exists())
+            file.createNewFile();
+            try
+            {
+                BufferedWriter buf = new BufferedWriter(new FileWriter(file, true));
+                buf.append(logText);
+                buf.newLine();
+                buf.close();
+                return true;
+            }
+            catch (Exception e){
+
+            }
+
+
+            return false;
+        }
+        catch (Exception e){
+            return false;
+        }
+
+    }
+
 
     public static boolean WriteLog_NotificationService(Context context, String txt){
 
