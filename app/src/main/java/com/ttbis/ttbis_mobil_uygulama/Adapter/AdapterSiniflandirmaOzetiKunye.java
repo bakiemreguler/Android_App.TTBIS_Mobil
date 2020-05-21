@@ -48,9 +48,9 @@ public class AdapterSiniflandirmaOzetiKunye extends ArrayAdapter<KunyeFarkDTO> {
 
 
 
-            txtKunyeAdi.setText(kunyeFarkDTO.getKunyeAdi());
-            txtBelgeVerisi.setText(kunyeFarkDTO.getBelgede());
-            txtUygulamaVerisi.setText(kunyeFarkDTO.getUygulamada());
+            txtKunyeAdi.setText(kunyeFarkDTO.getKunyeAdi().toUpperCase());
+            txtBelgeVerisi.setText(kunyeFarkDTO.getBelgede().toUpperCase());
+            txtUygulamaVerisi.setText(kunyeFarkDTO.getUygulamada().toUpperCase());
 
             return rowView;
         }

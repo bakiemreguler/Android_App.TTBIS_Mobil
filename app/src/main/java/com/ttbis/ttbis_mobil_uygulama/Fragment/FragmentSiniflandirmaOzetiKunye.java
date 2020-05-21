@@ -64,17 +64,11 @@ public class FragmentSiniflandirmaOzetiKunye extends Fragment {
 
     private void TesisKunyeBilgileriniGetir() {
         TesisDatabase tesisDatabase = new TesisDatabase(getContext());
-        List<TesisOzellik> tesisOzellikList = tesisDatabase.GetTesisOzellikListesiByTesisId(tesisId);
-        tesisOzellikList.forEach(tesisOzellik -> {
             TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisBelgeKunyeBilgisi = tesisDatabase.TesisBelgeKunyeBilgileriGetir(tesisId);
             TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisUygulamaKunyeBilgisi = tesisDatabase.TesisUygulamaKunyeBilgileriGetir(tesisId);
-
             TesisUygulamaVerileri tesisUygulamaVerileri = tesisDatabase.TesisUygulamaVerileriGetir(tesisId);
-
             this.tesisUygulamaKunye = new TesisKunyeDTO(tesisUygulamaVerileri,tesisUygulamaKunyeBilgisi, getContext());
             this.tesisBelgeKunye = new TesisKunyeDTO(tesisBelgeKunyeBilgisi, getContext());
-        });
-
 
     }
 }

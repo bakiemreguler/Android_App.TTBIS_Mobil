@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -9,32 +9,17 @@
     <TextView
         android:id="@+id/section_label"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignBaseline="@+id/section_show_all_button"
-        android:layout_alignParentLeft="true"
+        android:layout_height="30sp"
+        android:layout_marginStart="4sp"
         android:textColor="@color/colorBlack"
         android:textSize="@dimen/text_ex_large" />
 
-    <TextView
-        android:id="@+id/section_show_all_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentRight="true"
-        android:background="@color/colorPrimary"
-        android:paddingBottom="8sp"
-        android:paddingLeft="15sp"
-        android:paddingRight="15sp"
-        android:paddingTop="8sp"
-        android:textAllCaps="true"
-        android:textColor="@android:color/white"
-        android:textSize="12sp"
-        android:visibility="invisible"/>
+
 
     <!--  recycler view for items -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/item_soru_fotograflari_recycler_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/section_show_all_button"
         android:layout_marginTop="7sp" />
-</RelativeLayout>
+</LinearLayout>
