@@ -263,34 +263,4 @@ public class LogHelper {
 
     }
 
-    public static boolean WriteCrashExceptionToExternalResource(Context context, Exception ex){
-
-        try{
-            String externalResource = context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).toString();
-            Path path = Paths.get(externalResource,Enums.CRASH_FILE_NAME);
-            String logText = getExceptionString(context,ex,Enums.LOG_TYPES.CRASH);
-            File file = path.toFile();
-            if(!file.exists())
-                file.createNewFile();
-            try
-            {
-                BufferedWriter buf = new BufferedWriter(new FileWriter(file, true));
-                buf.append(logText);
-                buf.newLine();
-                buf.close();
-                return true;
-            }
-            catch (Exception e){
-
-            }
-
-
-            return false;
-        }
-        catch (Exception e){
-            return false;
-        }
-
-    }
-
 }
