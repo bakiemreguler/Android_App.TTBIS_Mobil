@@ -360,21 +360,21 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="0.4">
+                android:layout_weight="0.3">
 
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="0.6">
+                android:layout_weight="0.7">
 
                 <RelativeLayout
                     android:id="@+id/layoutFilter"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@color/colorYellowBg"
-                    android:padding="16dp"
+                    android:padding="16sp"
                     android:visibility="gone">
 
                     <LinearLayout
@@ -385,20 +385,20 @@
                         android:layout_height="wrap_content">
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="0sp"
                             android:layout_height="match_parent"
                             android:layout_weight="0.78"
-                            android:paddingRight="20dp">
+                            android:paddingRight="20sp">
 
                             <RelativeLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="100dp"
+                                android:layout_height="100sp"
                                 android:gravity="left|center">
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:textSize="@dimen/text_medium_fix"
+                                    android:textSize="@dimen/text_small"
                                     android:textStyle="bold"
                                     android:text=""
                                     android:textColor="@color/colorYellowDark"
@@ -407,13 +407,13 @@
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:textSize="@dimen/text_medium_fix"
+                                    android:textSize="@dimen/text_small"
                                     android:textStyle="bold"
                                     android:text=""
                                     android:textColor="@color/colorYellowDark"
                                     android:id="@+id/txtFiltreTesisAdi"
                                     android:layout_below="@+id/txtFiltreTesisOzellik"
-                                    android:layout_marginTop="10dp"/>
+                                    android:layout_marginTop="10sp"/>
 
                                 <LinearLayout
                                     android:layout_width="wrap_content"
@@ -421,7 +421,7 @@
                                     android:id="@+id/layoutFiltreTesisOzellikYildiz"
                                     android:layout_below="@+id/txtFiltreTesisAdi"
                                     android:orientation="horizontal"
-                                    android:layout_marginTop="10dp">
+                                    android:layout_marginTop="10sp">
 
 
                                 </LinearLayout>
@@ -431,14 +431,14 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="0sp"
                             android:layout_height="match_parent"
                             android:layout_weight="0.22">
 
                             <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
-                                android:textSize="@dimen/text_medium_fix"
+                                android:textSize="@dimen/text_small"
                                 android:textStyle="bold"
                                 android:text=""
                                 android:textColor="@color/colorYellowDark"
@@ -457,19 +457,19 @@
                         android:weightSum="3"
                         android:id="@+id/layoutButtons1"
                         android:layout_below="@+id/layoutTesisBilgileri"
-                        android:layout_marginTop="30dp">
+                        android:layout_marginTop="20dp">
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="0sp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:padding="3dp">
+                            android:padding="3sp">
 
                             <Button
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/button_radius_blue"
-                                android:textSize="@dimen/text_medium_fix"
+                                android:textSize="@dimen/text_small"
                                 android:text="Tesisler"
                                 android:textAllCaps="false"
                                 android:textColor="@color/colorInfoText"
@@ -480,16 +480,16 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="0sp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:padding="3dp">
+                            android:padding="3sp">
 
                             <Button
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/button_radius_yellow"
-                                android:textSize="@dimen/text_medium_fix"
+                                android:textSize="@dimen/text_small"
                                 android:text="Künye"
                                 android:textAllCaps="false"
                                 android:textColor="@color/colorWarningText"
@@ -500,16 +500,16 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="0sp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:padding="3dp">
+                            android:padding="3sp">
 
                             <Button
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/button_radius_pink"
-                                android:textSize="@dimen/text_medium_fix"
+                                android:textSize="@dimen/text_small"
                                 android:text="Kapasite"
                                 android:textAllCaps="false"
                                 android:textColor="@color/colorErrorText"
@@ -530,16 +530,16 @@
                         android:layout_marginTop="10dp">
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="0sp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:padding="3dp">
+                            android:padding="3sp">
 
                             <Button
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/button_radius_pink"
-                                android:textSize="@dimen/text_medium_fix"
+                                android:textSize="@dimen/text_small"
                                 android:text="Dosya"
                                 android:textAllCaps="false"
                                 android:textColor="@color/colorErrorText"
@@ -549,16 +549,16 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="0sp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:padding="3dp">
+                            android:padding="3sp">
 
                             <Button
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/button_radius_green"
-                                android:textSize="@dimen/text_medium_fix"
+                                android:textSize="@dimen/text_small"
                                 android:text="Notlar"
                                 android:textAllCaps="false"
                                 android:textColor="@color/colorSuccessText"
@@ -568,16 +568,16 @@
                         </LinearLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="0sp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:padding="3dp">
+                            android:padding="3sp">
 
                             <Button
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:background="@drawable/button_radius_blue"
-                                android:textSize="@dimen/text_medium_fix"
+                                android:textSize="@dimen/text_small"
                                 android:text="Fotoğraflar"
                                 android:textAllCaps="false"
                                 android:textColor="@color/colorInfoText"
@@ -593,14 +593,14 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@+id/layoutButtons2"
                         android:background="@drawable/background_white_layout"
-                        android:layout_marginTop="20dp"
-                        android:paddingBottom="30dp"
+                        android:layout_marginTop="20sp"
+                        android:paddingBottom="30sp"
                         android:id="@+id/layoutArama">
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textSize="@dimen/text_medium_fix"
+                            android:textSize="@dimen/text_small"
                             android:textStyle="bold"
                             android:text="Soru Arama"
                             android:textColor="@color/colorYellowDark"
@@ -616,14 +616,14 @@
                             android:weightSum="2"
                             android:id="@+id/layoutAramaBolumu"
                             android:layout_below="@+id/txtFiltreSoruAramaBaslik"
-                            android:layout_marginTop="20dp">
+                            android:layout_marginTop="20sp">
 
                             <LinearLayout
-                                android:layout_width="0dp"
+                                android:layout_width="0sp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:paddingLeft="30dp"
-                                android:paddingRight="4dp">
+                                android:paddingLeft="30sp"
+                                android:paddingRight="4sp">
 
                                 <EditText
                                     android:layout_width="match_parent"
@@ -633,17 +633,17 @@
                                     android:background="@drawable/background_aciklama"
                                     android:gravity="center"
                                     android:inputType="number"
-                                    android:textSize="@dimen/text_medium_fix"
+                                    android:textSize="@dimen/text_small"
                                     />
 
                             </LinearLayout>
 
                             <LinearLayout
-                                android:layout_width="0dp"
+                                android:layout_width="0sp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:paddingLeft="4dp"
-                                android:paddingRight="30dp">
+                                android:paddingLeft="4sp"
+                                android:paddingRight="30sp">
 
                                 <EditText
                                     android:layout_width="match_parent"
@@ -653,7 +653,7 @@
                                     android:background="@drawable/background_aciklama"
                                     android:gravity="center"
                                     android:inputType="number"
-                                    android:textSize="@dimen/text_medium_fix"/>
+                                    android:textSize="@dimen/text_small"/>
 
                             </LinearLayout>
 
@@ -667,27 +667,27 @@
                             android:background="@drawable/background_aciklama"
                             android:gravity="center"
                             android:layout_below="@+id/layoutAramaBolumu"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginLeft="30dp"
-                            android:layout_marginRight="30dp"
-                            android:textSize="@dimen/text_medium_fix"
-                            android:paddingLeft="10dp"/>
+                            android:layout_marginTop="10sp"
+                            android:layout_marginLeft="30sp"
+                            android:layout_marginRight="30sp"
+                            android:textSize="@dimen/text_small"
+                            android:paddingLeft="10sp"/>
 
                         <Button
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
+                            android:layout_height="50sp"
                             android:id="@+id/btnAramaYap"
                             android:text="Soruya Git"
                             android:background="@drawable/button_yellow_radius"
                             android:textAllCaps="false"
-                            android:paddingLeft="10dp"
-                            android:paddingRight="10dp"
+                            android:paddingLeft="10sp"
+                            android:paddingRight="10sp"
                             android:textColor="@color/colorWhite"
                             android:textStyle="bold"
-                            android:textSize="@dimen/text_medium_fix"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginLeft="30dp"
-                            android:layout_marginRight="30dp"
+                            android:textSize="@dimen/text_small"
+                            android:layout_marginTop="10sp"
+                            android:layout_marginLeft="30sp"
+                            android:layout_marginRight="30sp"
                             android:layout_below="@+id/edtAraKelime"/>
 
                     </RelativeLayout>
@@ -698,20 +698,20 @@
                         android:layout_centerHorizontal="true"
                         android:id="@+id/layoutYildiz"
                         android:layout_below="@+id/layoutArama"
-                        android:layout_marginTop="30dp"
+                        android:layout_marginTop="20dp"
                         android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:paddingLeft="20dp"
-                            android:paddingRight="20dp"
+                            android:paddingLeft="20sp"
+                            android:paddingRight="20sp"
                             android:gravity="center">
 
                             <ImageView
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="40sp"
+                                android:layout_height="40sp"
                                 android:src="@drawable/ic_star_bos"
                                 android:adjustViewBounds="true"
                                 android:id="@+id/star1"/>
@@ -719,7 +719,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="@dimen/text_small_fix"
+                                android:textSize="@dimen/text_small"
                                 android:textColor="@color/colorBlack"
                                 android:textStyle="bold"
                                 android:id="@+id/star1txt"/>
@@ -730,13 +730,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:paddingLeft="20dp"
-                            android:paddingRight="20dp"
+                            android:paddingLeft="20sp"
+                            android:paddingRight="20sp"
                             android:gravity="center">
 
                             <ImageView
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="40sp"
+                                android:layout_height="40sp"
                                 android:src="@drawable/ic_star_bos"
                                 android:adjustViewBounds="true"
                                 android:id="@+id/star2"/>
@@ -744,7 +744,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="@dimen/text_small_fix"
+                                android:textSize="@dimen/text_small"
                                 android:textColor="@color/colorBlack"
                                 android:textStyle="bold"
                                 android:id="@+id/star2txt"/>
@@ -755,13 +755,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:paddingLeft="20dp"
-                            android:paddingRight="20dp"
+                            android:paddingLeft="20sp"
+                            android:paddingRight="20sp"
                             android:gravity="center">
 
                             <ImageView
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="40sp"
+                                android:layout_height="40sp"
                                 android:src="@drawable/ic_star_bos"
                                 android:adjustViewBounds="true"
                                 android:id="@+id/star3"/>
@@ -769,7 +769,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="@dimen/text_small_fix"
+                                android:textSize="@dimen/text_small"
                                 android:textColor="@color/colorBlack"
                                 android:textStyle="bold"
                                 android:id="@+id/star3txt"/>
@@ -780,13 +780,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:paddingLeft="20dp"
-                            android:paddingRight="20dp"
+                            android:paddingLeft="20sp"
+                            android:paddingRight="20sp"
                             android:gravity="center">
 
                             <ImageView
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="40sp"
+                                android:layout_height="40sp"
                                 android:src="@drawable/ic_star_bos"
                                 android:adjustViewBounds="true"
                                 android:id="@+id/star4"/>
@@ -794,7 +794,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="@dimen/text_small_fix"
+                                android:textSize="@dimen/text_small"
                                 android:textColor="@color/colorBlack"
                                 android:textStyle="bold"
                                 android:id="@+id/star4txt"/>
@@ -805,13 +805,13 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:orientation="vertical"
-                            android:paddingLeft="20dp"
-                            android:paddingRight="20dp"
+                            android:paddingLeft="20sp"
+                            android:paddingRight="20sp"
                             android:gravity="center">
 
                             <ImageView
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
+                                android:layout_width="40sp"
+                                android:layout_height="40sp"
                                 android:src="@drawable/ic_star_bos"
                                 android:adjustViewBounds="true"
                                 android:id="@+id/star5"/>
@@ -819,7 +819,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:textSize="@dimen/text_small_fix"
+                                android:textSize="@dimen/text_small"
                                 android:textColor="@color/colorBlack"
                                 android:textStyle="bold"
                                 android:id="@+id/star5txt"
@@ -833,10 +833,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_below="@+id/layoutYildiz"
-                        android:layout_marginTop="30dp"
+                        android:layout_marginTop="20dp"
                         app:cardBackgroundColor="@color/colorWhite"
-                        app:cardElevation="4dp"
-                        app:cardCornerRadius="4dp"
+                        app:cardElevation="4sp"
+                        app:cardCornerRadius="4sp"
                         android:id="@+id/cardFiltreAlinanPuan">
 
                         <RelativeLayout
@@ -845,29 +845,29 @@
 
                             <TextView
                                 android:id="@+id/renk2"
-                                android:layout_width="10dp"
-                                android:layout_height="50dp"
+                                android:layout_width="10sp"
+                                android:layout_height="50sp"
                                 android:background="@color/colorSuccessBackground"
                                 android:layout_alignParentLeft="true"/>
 
                             <LinearLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="50dp"
+                                android:layout_height="50sp"
                                 android:orientation="horizontal"
                                 android:weightSum="2"
                                 android:layout_toRightOf="@+id/renk2">
 
                                 <LinearLayout
-                                    android:layout_width="0dp"
+                                    android:layout_width="0sp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1.3"
-                                    android:paddingLeft="30dp"
+                                    android:paddingLeft="30sp"
                                     android:gravity="left|center">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:textSize="@dimen/text_medium_fix"
+                                        android:textSize="@dimen/text_small"
                                         android:textStyle="bold"
                                         android:text="Anlık Alınan Puan"
                                         android:textColor="@color/colorBlack"
@@ -876,16 +876,16 @@
                                 </LinearLayout>
 
                                 <LinearLayout
-                                    android:layout_width="0dp"
+                                    android:layout_width="0sp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="0.7"
-                                    android:paddingRight="30dp"
+                                    android:paddingRight="30sp"
                                     android:gravity="right|center">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:textSize="@dimen/text_medium_fix"
+                                        android:textSize="@dimen/text_small"
                                         android:text=""
                                         android:textColor="@color/colorBlack"
                                         android:id="@+id/txtFiltreAnlikAlinanPuan"/>
@@ -904,8 +904,8 @@
                         android:layout_below="@+id/cardFiltreAlinanPuan"
                         android:layout_marginTop="10dp"
                         app:cardBackgroundColor="@color/colorWhite"
-                        app:cardElevation="4dp"
-                        app:cardCornerRadius="4dp"
+                        app:cardElevation="4sp"
+                        app:cardCornerRadius="4sp"
                         android:id="@+id/cardFiltreSoruSayilari">
 
                         <RelativeLayout
@@ -914,29 +914,29 @@
 
                             <TextView
                                 android:id="@+id/renk3"
-                                android:layout_width="10dp"
-                                android:layout_height="50dp"
+                                android:layout_width="10sp"
+                                android:layout_height="50sp"
                                 android:background="@color/colorInfoBackground"
                                 android:layout_alignParentLeft="true"/>
 
                             <LinearLayout
                                 android:layout_width="match_parent"
-                                android:layout_height="50dp"
+                                android:layout_height="50sp"
                                 android:orientation="horizontal"
                                 android:weightSum="2"
                                 android:layout_toRightOf="@+id/renk3">
 
                                 <LinearLayout
-                                    android:layout_width="0dp"
+                                    android:layout_width="0sp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="1.3"
-                                    android:paddingLeft="30dp"
+                                    android:paddingLeft="30sp"
                                     android:gravity="left|center">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:textSize="@dimen/text_medium_fix"
+                                        android:textSize="@dimen/text_small"
                                         android:textStyle="bold"
                                         android:text="Cevaplanan / Toplam Soru"
                                         android:textColor="@color/colorBlack"
@@ -945,16 +945,16 @@
                                 </LinearLayout>
 
                                 <LinearLayout
-                                    android:layout_width="0dp"
+                                    android:layout_width="0sp"
                                     android:layout_height="match_parent"
                                     android:layout_weight="0.7"
-                                    android:paddingRight="30dp"
+                                    android:paddingRight="30sp"
                                     android:gravity="right|center">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:textSize="@dimen/text_medium_fix"
+                                        android:textSize="@dimen/text_small"
                                         android:text=""
                                         android:textColor="@color/colorBlack"
                                         android:id="@+id/txtFiltreCevaplananToplamSoruSayisi"/>
@@ -969,30 +969,31 @@
 
                     <Button
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="50sp"
                         android:background="@drawable/button_yellow_bold"
-                        android:textSize="@dimen/text_medium_fix"
+                        android:textSize="@dimen/text_small"
                         android:text="Sınıflandırma Özeti"
                         android:textAllCaps="false"
                         android:textColor="@color/colorWhite"
-                        android:layout_below="@+id/cardFiltreSoruSayilari"
-                        android:layout_marginTop="30dp"
+                        android:layout_above="@+id/btnSiniflandirmayiTamamla"
                         android:textStyle="bold"
                         android:onClick="SiniflandirmaOzeti"
-                        android:id="@+id/btnSiniflandirmaOzeti"/>
+                        android:id="@+id/btnSiniflandirmaOzeti"
+                        android:layout_marginBottom="10dp"/>
 
                     <Button
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="50sp"
                         android:background="@drawable/button_secondary_bold"
-                        android:textSize="@dimen/text_medium_fix"
+                        android:textSize="@dimen/text_small"
                         android:text="Sınıflandırmayı Tamamla"
                         android:textAllCaps="false"
                         android:textColor="@color/colorWhite"
-                        android:layout_below="@+id/btnSiniflandirmaOzeti"
-                        android:layout_marginTop="20dp"
                         android:textStyle="bold"
-                        android:onClick="VerileriAktar"/>
+                        android:onClick="VerileriAktar"
+                        android:layout_alignParentBottom="true"
+                        android:id="@+id/btnSiniflandirmayiTamamla"
+                        android:layout_marginBottom="20dp"/>
 
                 </RelativeLayout>
 

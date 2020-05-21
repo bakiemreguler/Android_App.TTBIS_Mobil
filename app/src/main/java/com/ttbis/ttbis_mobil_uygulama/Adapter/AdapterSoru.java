@@ -37,6 +37,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ItemMoveCallback;
 import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.ArrayList;
@@ -229,17 +230,19 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
                     @Override
                     public void onClick(View view) {
 
-                        if(selectedData.listKapasiteTablosu.getHeight() == 0){
-                            RelativeLayout.LayoutParams paramsListView = new RelativeLayout.LayoutParams(
-                                    RelativeLayout.LayoutParams.MATCH_PARENT,
-                                    RelativeLayout.LayoutParams.WRAP_CONTENT);
-                            selectedData.listKapasiteTablosu.setLayoutParams(paramsListView);
-                        }
-                        else{
-                            RelativeLayout.LayoutParams paramsListView = new RelativeLayout.LayoutParams(
-                                    RelativeLayout.LayoutParams.MATCH_PARENT,
-                                    0);
-                            selectedData.listKapasiteTablosu.setLayoutParams(paramsListView);
+                        if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                            if(selectedData.listKapasiteTablosu.getHeight() == 0){
+                                RelativeLayout.LayoutParams paramsListView = new RelativeLayout.LayoutParams(
+                                        RelativeLayout.LayoutParams.MATCH_PARENT,
+                                        RelativeLayout.LayoutParams.WRAP_CONTENT);
+                                selectedData.listKapasiteTablosu.setLayoutParams(paramsListView);
+                            }
+                            else{
+                                RelativeLayout.LayoutParams paramsListView = new RelativeLayout.LayoutParams(
+                                        RelativeLayout.LayoutParams.MATCH_PARENT,
+                                        0);
+                                selectedData.listKapasiteTablosu.setLayoutParams(paramsListView);
+                            }
                         }
 
                     }
@@ -247,6 +250,9 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
                 this.imgIsaretle.setVisibility(View.GONE);
                 this.txtIsaretle.setVisibility(View.GONE);
+
+                imgNotEkle.setVisibility(View.INVISIBLE);
+                imgKamera.setVisibility(View.INVISIBLE);
             }
 
             if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.CEVAPLANMIS){
@@ -324,6 +330,15 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             }
             else{
                 txtAciklama.setText(Html.fromHtml(selectedData.aciklama));
+            }
+
+            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                imgNotEkle.setVisibility(View.VISIBLE);
+                imgKamera.setVisibility(View.VISIBLE);
+            }
+            else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+                imgNotEkle.setVisibility(View.INVISIBLE);
+                imgKamera.setVisibility(View.INVISIBLE);
             }
 
         }

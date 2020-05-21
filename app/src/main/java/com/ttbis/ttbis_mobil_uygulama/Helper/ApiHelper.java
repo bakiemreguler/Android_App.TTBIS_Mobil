@@ -114,10 +114,10 @@ public class ApiHelper {
         try{
             HttpParams httpParameters = new BasicHttpParams();
 
-            int timeoutConnection = 20000;
+            int timeoutConnection = 10000;
             HttpConnectionParams.setConnectionTimeout(httpParameters, timeoutConnection);
 
-            int timeoutSocket = 25000;
+            int timeoutSocket = 14000;
             HttpConnectionParams.setSoTimeout(httpParameters, timeoutSocket);
 
             return httpParameters;

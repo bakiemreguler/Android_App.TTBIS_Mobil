@@ -38,7 +38,7 @@ public class TesisDatabase {
 
     public TesisDatabase(Context context) {
         this.context = context;
-        dbContext = DatabaseHelper.GetDbContext(context);
+        dbContext = DatabaseContext.getInstance(context);
         tesisDao = dbContext.tesisDao();
         if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
             this.aktifKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
@@ -185,6 +185,32 @@ public class TesisDatabase {
 
         try{
             tesisDao.InsertTesisKodu(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisKoduEkle(TesisKodu data){
+
+        try{
+            tesisDao.InsertTesisKodu(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisKoduGuncelle(TesisKodu data){
+
+        try{
+            tesisDao.UpdateTesisKodu(data);
             return true;
         }
         catch (Exception ex){
@@ -987,12 +1013,13 @@ public class TesisDatabase {
 
     public List<TesisKapasite> GetKapasiteBilgisi(int tesisId,int tesisOzellikId, int degisiklikTurId){
         try{
-            int olusturanKullaniciFiltresi = 0;
-            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
-                olusturanKullaniciFiltresi = aktifKullaniciId;
-
-            List<TesisKapasite> datas = tesisDao.SelectTesisKapasite(tesisId,tesisOzellikId, degisiklikTurId, olusturanKullaniciFiltresi);
-            return datas;
+            KullaniciFiltresiModel filtreModel = KullaniciFiltresiAl(degisiklikTurId);
+            if(filtreModel.olusturanKullaniciIdFiltresi > 0)
+                return tesisDao.SelectTesisKapasite(tesisId,tesisOzellikId, degisiklikTurId, filtreModel.olusturanKullaniciIdFiltresi);
+            else if(filtreModel.olusturanSektorTemsilcisiIdFiltresi > 0)
+                return tesisDao.SelectTesisKapasite_SektorTemsilcisi(tesisId,tesisOzellikId, degisiklikTurId, filtreModel.olusturanSektorTemsilcisiIdFiltresi);
+            else
+                return tesisDao.SelectTesisKapasite(tesisId,tesisOzellikId, degisiklikTurId, 0);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
@@ -1002,22 +1029,19 @@ public class TesisDatabase {
 
     public List<TesisKapasite> GetKapasiteBilgisi(int tesisId,int tesisOzellikId, int degisiklikTurId,int kismiDurumId){
         try{
-            int olusturanKullaniciFiltresi = 0;
-            if(degisiklikTurId != Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE)
-                olusturanKullaniciFiltresi = aktifKullaniciId;
-
-            List<TesisKapasite> datas = tesisDao.SelectTesisKapasite(tesisId,tesisOzellikId, degisiklikTurId, olusturanKullaniciFiltresi,kismiDurumId);
-            return datas;
+            KullaniciFiltresiModel filtreModel = KullaniciFiltresiAl(degisiklikTurId);
+            if(filtreModel.olusturanKullaniciIdFiltresi > 0)
+                return tesisDao.SelectTesisKapasite(tesisId,tesisOzellikId, degisiklikTurId, filtreModel.olusturanKullaniciIdFiltresi, kismiDurumId);
+            else if(filtreModel.olusturanSektorTemsilcisiIdFiltresi > 0)
+                return tesisDao.SelectTesisKapasite_SektorTemsilcisi(tesisId,tesisOzellikId, degisiklikTurId, filtreModel.olusturanSektorTemsilcisiIdFiltresi, kismiDurumId);
+            else
+                return tesisDao.SelectTesisKapasite(tesisId,tesisOzellikId, degisiklikTurId, 0, kismiDurumId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
         }
     }
-
-
-
-
 
     public List<KapasiteDTO> GetKapasiteDTOByTesisId(int tesisId, int degisiklikTurId){
         try{

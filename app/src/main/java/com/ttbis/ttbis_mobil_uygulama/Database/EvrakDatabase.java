@@ -9,7 +9,6 @@ import androidx.annotation.RequiresApi;
 import com.ttbis.ttbis_mobil_uygulama.Dao.EvrakDao;
 import com.ttbis.ttbis_mobil_uygulama.Dto.EvrakDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Evrak;
-import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
@@ -26,7 +25,7 @@ public class EvrakDatabase {
 
     public EvrakDatabase(Context context) {
         this.context = context;
-        dbContext = DatabaseHelper.GetDbContext(context);
+        dbContext = DatabaseContext.getInstance(context);
         evrakDao = dbContext.evrakDao();
     }
 

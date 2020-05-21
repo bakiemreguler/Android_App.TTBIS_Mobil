@@ -12,6 +12,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.recyclerview.widget.RecyclerView;
@@ -44,11 +45,15 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
     List<KodAlanlari> kodAlanlariKapasiteListesi = new ArrayList<>();
     List<KodAlanlari> kismiDurumListesi = new ArrayList<>();
     int dosyaTuru = 0;
+    int birim1Id = 0;
+    int birim2Id = 0;
+    String birim1 = "";
+    String birim2 = "";
 
     private static final int TYPE_HEADER = 0;
     private static final int TYPE_ITEM = 1;
 
-    public AdapterSoruKapasite(Activity context, List<TesisKapasite> kapasiteListesi, List<Soru> kapasiteSorulari, int uygulamadaDosyaTuru) {
+    public AdapterSoruKapasite(Activity context, List<TesisKapasite> kapasiteListesi, List<Soru> kapasiteSorulari, int uygulamadaDosyaTuru, String birim1, String birim2, int birim1Id, int birim2Id) {
         inflater = LayoutInflater.from(context);
         this.context= (ActivitySiniflandirma) context;
         this.kapasiteSorulari = kapasiteSorulari;
@@ -63,6 +68,10 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
         kodAlanlariKapasiteListesi = kodAlanlariDatabase.GetKodAlanlariById(kapasiteBirimIds);
         this.kismiDurumListesi = kodAlanlariDatabase.GetKodAlanlariByKategoriId(Enums.KOD_KATEGORI_KISMI_DURUMLARI);
         this.dosyaTuru = uygulamadaDosyaTuru;
+        this.birim1 = birim1;
+        this.birim2 = birim2;
+        this.birim1Id = birim1Id;
+        this.birim2Id = birim2Id;
     }
 
     @Override
@@ -147,6 +156,14 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
 
         public void setData(TesisKapasite kapasiteBilgisi, int position, MyViewHolder holder) {
 
+            edtBirim1.setHint(birim1);
+            edtBirim2.setHint(birim2);
+
+            if(birim1Id == 0)
+                edtBirim1.setEnabled(false);
+            if(birim2Id == 0)
+                edtBirim2.setEnabled(false);
+
             if(kapasiteBilgisi.getDeger1() > 0){
                 edtBirim1.setText(String.valueOf(kapasiteBilgisi.getDeger1()));
             }
@@ -173,6 +190,7 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                         else
                             kapasiteBilgisi.setDeger1(Integer.parseInt(s.toString()));
 
+                        kapasiteBilgisi.setBirim1(birim1Id);
                         context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
                     }
                     catch (Exception ex){
@@ -201,6 +219,7 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                         else
                             kapasiteBilgisi.setDeger2(Integer.parseInt(s.toString()));
 
+                        kapasiteBilgisi.setBirim2(birim2Id);
                         context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
                     }
                     catch (Exception ex){
@@ -314,10 +333,16 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
         public void setDataHeader(TesisKapasite kapasiteBilgisi, int position, MyViewHolder holder) {
 
             ImageView imgYeniKapasiteEkle = holder.itemView.findViewById(R.id.imgYeniKapasiteEkle);
+            TextView txtBirim1 = holder.itemView.findViewById(R.id.txtBirim1);
+            TextView txtBirim2 = holder.itemView.findViewById(R.id.txtBirim2);
+
+            txtBirim1.setText(birim1);
+            txtBirim2.setText(birim2);
+
             imgYeniKapasiteEkle.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    context.UygulamaKapasitesiEkle(AdapterSoruKapasite.this, kapasiteListesi, kodAlanlariKapasiteListesi.get(0));
+                    context.UygulamaKapasitesiEkle(AdapterSoruKapasite.this, kapasiteListesi, kodAlanlariKapasiteListesi.get(0), birim1Id, birim2Id);
                 }
             });
 

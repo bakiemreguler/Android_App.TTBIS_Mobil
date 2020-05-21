@@ -6,7 +6,6 @@ import com.ttbis.ttbis_mobil_uygulama.Dao.FormDao;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SoruKapasite;
-import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
 import java.util.List;
@@ -19,7 +18,7 @@ public class FormDatabase {
 
     public FormDatabase(Context context) {
         this.context = context;
-        dbContext = DatabaseHelper.GetDbContext(context);
+        dbContext = DatabaseContext.getInstance(context);
         formDao = dbContext.formDao();
     }
 
@@ -57,6 +56,28 @@ public class FormDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
+        }
+    }
+
+    public FormBilgileri SelectFormBilgileri(int formBilgileriId){
+        try{
+            FormBilgileri formBilgileri = formDao.GetFormBilgileri(formBilgileriId);
+            return formBilgileri;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public boolean DeleteFormBilgisiById(int formBilgileriId){
+        try{
+            formDao.DeleteFormBilgisiById(formBilgileriId);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
         }
     }
 

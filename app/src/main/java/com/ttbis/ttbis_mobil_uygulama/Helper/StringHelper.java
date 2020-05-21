@@ -518,9 +518,6 @@ public class StringHelper {
         }
     }
 
-
-
-
     //endregion
 
 }

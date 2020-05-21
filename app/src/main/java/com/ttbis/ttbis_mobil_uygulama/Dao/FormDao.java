@@ -25,6 +25,9 @@ public interface FormDao {
     @Query("SELECT * FROM FormBilgileri WHERE TesisTurId =:tesisTurId ORDER BY FormBilgileriId DESC")
     List<FormBilgileri> GetFormBilgileriByTesisTurId(int tesisTurId);
 
+    @Query("SELECT * FROM FormBilgileri WHERE FormBilgileriId =:formBilgileriId")
+    FormBilgileri GetFormBilgileri(int formBilgileriId);
+
     @Query("SELECT * FROM FormKategoriIliski WHERE FormBilgileriId =:formBilgileriId")
     List<FormKategoriIliski> GetFormKategoriBilgileri(int formBilgileriId);
 
@@ -39,6 +42,9 @@ public interface FormDao {
 
     @Query("DELETE FROM FormBilgileri")
     void DeleteAllFormBilgileri();
+
+    @Query("DELETE FROM FormBilgileri WHERE FormBilgileriId =:formBilgileriId")
+    void DeleteFormBilgisiById(int formBilgileriId);
 
     @Query("DELETE FROM FormKategoriIliski")
     void DeleteAllFormKategoriIliski();

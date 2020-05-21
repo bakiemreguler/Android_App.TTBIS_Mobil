@@ -6,7 +6,6 @@ import com.ttbis.ttbis_mobil_uygulama.Dao.KodAlanlariDao;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
-import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
 import java.util.List;
@@ -19,7 +18,7 @@ public class KodAlanlariDatabase {
 
     public KodAlanlariDatabase(Context context) {
         this.context = context;
-        dbContext = DatabaseHelper.GetDbContext(context);
+        dbContext = DatabaseContext.getInstance(context);
         kodAlanlariDao = dbContext.kodAlanlariDao();
     }
 

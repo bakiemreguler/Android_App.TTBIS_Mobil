@@ -69,6 +69,7 @@ public class AdapterTesisListesi extends ArrayAdapter<GorevDTO> {
 
             txtTesisAdi.setText(WordUtils.capitalizeFully(gorevDTO.TesisAdi));
             txtTurSinif.setText(WordUtils.capitalizeFully(gorevDTO.TurSinif));
+            txtOncelikDurumu.setText(WordUtils.capitalizeFully(gorevDTO.getOncelikDurumu()));
 
             if(gorevDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_TIB)
                 txtDosyaTuru.setText("TİB");
@@ -81,6 +82,16 @@ public class AdapterTesisListesi extends ArrayAdapter<GorevDTO> {
                 txtTesisIlIlce.setText(WordUtils.capitalizeFully(gorevDTO.Ilce) + " / " + WordUtils.capitalizeFully(gorevDTO.Il));
             else
                 txtTesisIlIlce.setText(WordUtils.capitalizeFully(gorevDTO.Il));
+
+            if(!gorevDTO.GorevAktifMi){
+                txtBelgeNo.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
+                txtTesisAdi.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
+                txtDosyaTuru.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
+                txtOncelikDurumu.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
+                txtTurSinif.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
+                txtTesisIlIlce.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
+                txtTesisKodu.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
+            }
 
             return rowView;
         }

@@ -109,7 +109,7 @@
                 android:id="@+id/txtOncelikDurumu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Eksik Husus"
+                android:text=""
                 android:textStyle="bold"
                 android:textColor="@color/colorBlack"
                 android:textSize="@dimen/text_small"

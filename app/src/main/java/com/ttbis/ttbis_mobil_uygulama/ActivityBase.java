@@ -46,10 +46,23 @@ public class ActivityBase extends AppCompatActivity {
         }
 
     };
+    final Thread.UncaughtExceptionHandler oldHandler =
+            Thread.getDefaultUncaughtExceptionHandler();
+
     private Thread.UncaughtExceptionHandler handleAppCrash = (thread, throwable) -> {
-                Exception ex = new Exception(throwable);
-                LogHelper.WriteCrashException(getApplicationContext(),ex);
-        WorkManager workManager = WorkManager.getInstance(getApplicationContext());
+        Exception ex = new Exception(throwable);
+        LogHelper.WriteCrashExceptionToExternalResource(getApplicationContext(),ex);
+        if (oldHandler != null)
+            oldHandler.uncaughtException(
+                    thread,
+                    throwable
+            ); //Delegates to Android's error handling
+        else
+            System.exit(2); //Prevents the service/app from freezing
+
+
+
+        /*WorkManager workManager = WorkManager.getInstance(getApplicationContext());
         Constraints constraints = new Constraints.Builder()
                 .setRequiredNetworkType(NetworkType.CONNECTED)
                 .build();
@@ -57,12 +70,13 @@ public class ActivityBase extends AppCompatActivity {
                 .setConstraints(constraints)
                 //.setBackoffCriteria(BackoffPolicy.LINEAR,1, TimeUnit.SECONDS)
                 .build();
-        WorkManager.getInstance(getApplicationContext()).enqueue(sendCrashReportWork);
+        WorkManager.getInstance(getApplicationContext()).enqueue(sendCrashReportWork);*/
+
 
 
 
         //emailReport(deneme,handleAppCrash);
-                //send email here
+        //send email here
     };
 
 
@@ -73,7 +87,7 @@ public class ActivityBase extends AppCompatActivity {
                 PreferenceManager.getDefaultSharedPreferences(this);
 
         prefs.registerOnSharedPreferenceChangeListener(mPrefsFabListener);
-        //Thread.setDefaultUncaughtExceptionHandler(handleAppCrash);
+        Thread.setDefaultUncaughtExceptionHandler(handleAppCrash);
         RescaleFontSize();
 
         Toolbar toolbar = findViewById(R.id.toolbar);

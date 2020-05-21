@@ -1,5 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama.Dto;
 
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+
 public class GorevDTO {
 
     public int TesisKoduId;
@@ -18,5 +20,14 @@ public class GorevDTO {
     public String DosyaTuru;
     public int DosyaTurId;
     public String BelgeTarihi;
+    public String OncelikDurumu;
+    public boolean GorevAktifMi;
+
+    public String getOncelikDurumu(){
+        if(StringHelper.IsStringValid(OncelikDurumu))
+            return OncelikDurumu;
+
+        return "";
+    }
 
 }

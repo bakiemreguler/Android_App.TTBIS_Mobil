@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:elevation="3sp">
+
+    <TextView
+        android:id="@+id/textViewBaslikDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Verileri Gönder"
+        android:textColor="@color/cevaplanmamisSoruBaslik"
+        android:textSize="@dimen/text_medium"
+        android:paddingLeft="20sp"
+        android:paddingRight="20sp"
+        android:paddingTop="14sp"
+        android:paddingBottom="14sp"
+        android:textStyle="bold"
+        android:background="@color/cevaplanmamisSoruArkaplan"
+        />
+
+    <View android:id="@+id/separator"
+        android:background="@color/colorGraySoft"
+        android:layout_width = "match_parent"
+        android:layout_height="2dip"
+        android:layout_below="@+id/textViewBaslikDialog"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="left"
+        android:id="@+id/txtSiniflandirmaTarihiBaslik"
+        android:textSize="@dimen/text_small"
+        android:textColor="@color/colorBlack"
+        android:layout_below="@+id/separator"
+        android:layout_alignStart="@+id/btnVerileriGonder"
+        android:layout_alignEnd="@+id/btnVerileriGonder"
+        android:layout_marginTop="30sp"
+        android:textStyle="bold"
+        android:text="Sınıflandırma Tarihi:"/>
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/edtSiniflandirmaTarihi"
+        android:textSize="@dimen/text_small"
+        android:background="@drawable/edittext_input_active"
+        android:textColor="@color/colorBlack"
+        android:layout_below="@+id/txtSiniflandirmaTarihiBaslik"
+        android:layout_marginTop="10sp"
+        android:layout_alignStart="@+id/btnVerileriGonder"
+        android:layout_alignEnd="@+id/btnVerileriGonder"
+        android:hint="Sınıflandırma Tarihi Seçiniz.."
+        android:singleLine="false"
+        android:gravity="top"
+        android:focusableInTouchMode="false"
+        />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:id="@+id/txtUyariBaslik"
+        android:textSize="@dimen/text_small"
+        android:textColor="@color/colorPrimaryDark"
+        android:layout_below="@+id/edtSiniflandirmaTarihi"
+        android:layout_marginRight="20sp"
+        android:layout_marginLeft="20sp"
+        android:layout_marginTop="20sp"
+        android:textStyle="bold"
+        android:text="UYARI"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:id="@+id/txtSiniflandirmaSonlandirmaUyari"
+        android:textSize="@dimen/text_small"
+        android:textColor="@color/colorBlack"
+        android:layout_below="@+id/txtUyariBaslik"
+        android:layout_marginRight="20sp"
+        android:layout_marginLeft="20sp"
+        android:layout_marginTop="10sp"
+        android:textStyle="bold"
+        android:text="Sınıflandırma verilerinizi gönderdikten sonra bir kez daha gönderim yapamayacaksınız.\nDevam etmek istediğinize emin misiniz?"/>
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="50sp"
+        android:layout_below="@+id/txtSiniflandirmaSonlandirmaUyari"
+        android:text="Verileri Gönder"
+        android:background="@drawable/button_secondary_bold"
+        android:textColor="@color/colorWhite"
+        android:textStyle="bold"
+        android:layout_marginRight="20sp"
+        android:layout_marginLeft="20sp"
+        android:layout_marginTop="20sp"
+        android:id="@+id/btnVerileriGonder"
+        android:paddingLeft="10sp"
+        android:layout_marginBottom="20sp"
+        android:textSize="@dimen/text_small"
+        android:textAllCaps="false"
+        />
+
+</RelativeLayout>

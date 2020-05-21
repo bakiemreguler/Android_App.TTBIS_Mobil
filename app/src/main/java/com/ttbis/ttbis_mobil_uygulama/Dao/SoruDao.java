@@ -41,10 +41,10 @@ public interface SoruDao {
 
     //region Cevap Çekilen Metotlar
 
-    @Query("SELECT c.CevapId as cevapId, c.SoruId as soruId, s.SoruTipiId as soruTipiId, s.SoruAdi as soruIcerik, c.CevapDegeri as cevapDegeri, c.Aciklama as aciklama, c.OlusturanKullaniciId as olusturanKullaniciId, (k.Ad || ' ' || k.Soyad) as olusturanKullaniciAdSoyad, fk.KodAlanlariId as kategoriId, ko.KodAlanlariAd as kategoriAdi, s.MinDeger as asgariPuan, s.MaxDeger as azamiPuan, s.ArtisMiktari as artisPuan, sk.KapasiteId as kapasiteId, kok.KodAlanlariAd as kapasiteAdi FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId JOIN Kullanici k ON c.OlusturanKullaniciId = k.KullaniciId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN KodAlanlari ko ON fk.KodAlanlariId = ko.KodAlanlariId LEFT JOIN SoruKapasite sk ON s.SoruId = sk.SoruId LEFT JOIN KodAlanlari kok ON sk.KapasiteId = kok.KodAlanlariId WHERE c.OlusturanKullaniciId =:kullaniciId AND c.TesisKoduId =:tesisKoduId AND c.CevapDegeri > -1 AND c.TesisOzellikId =:ozellikId")
+    @Query("SELECT c.CevapId as cevapId, c.SoruId as soruId, s.SoruTipiId as soruTipiId, s.SoruAdi as soruIcerik, c.CevapDegeri as cevapDegeri, c.Aciklama as aciklama, c.OlusturanKullaniciId as olusturanKullaniciId, (k.Ad || ' ' || k.Soyad) as olusturanKullaniciAdSoyad, fk.KodAlanlariId as kategoriId, ko.KodAlanlariAd as kategoriAdi, s.MinDeger as asgariPuan, s.MaxDeger as azamiPuan, s.ArtisMiktari as artisPuan, sk.KapasiteId as kapasiteId, kok.KodAlanlariAd as kapasiteAdi, s.TebligNo as tebligNo FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId JOIN Kullanici k ON c.OlusturanKullaniciId = k.KullaniciId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN KodAlanlari ko ON fk.KodAlanlariId = ko.KodAlanlariId LEFT JOIN SoruKapasite sk ON s.SoruId = sk.SoruId LEFT JOIN KodAlanlari kok ON sk.KapasiteId = kok.KodAlanlariId WHERE c.OlusturanKullaniciId =:kullaniciId AND c.TesisKoduId =:tesisKoduId AND c.CevapDegeri > -1 AND c.TesisOzellikId =:ozellikId")
     List<CevapDTO> KullaniciyaAitCevaplariGetir(int kullaniciId, int tesisKoduId, int ozellikId);
 
-    @Query("SELECT c.CevapId as cevapId, c.SoruId as soruId, s.SoruTipiId as soruTipiId, s.SoruAdi as soruIcerik, c.CevapDegeri as cevapDegeri, c.Aciklama as aciklama, c.OlusturanSektorTemsilcisiId as olusturanKullaniciId, (k.Ad || ' ' || k.Soyad) as olusturanKullaniciAdSoyad, fk.KodAlanlariId as kategoriId, ko.KodAlanlariAd as kategoriAdi, s.MinDeger as asgariPuan, s.MaxDeger as azamiPuan, s.ArtisMiktari as artisPuan, sk.KapasiteId as kapasiteId, kok.KodAlanlariAd as kapasiteAdi FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId JOIN SektorTemsilcisi k ON c.OlusturanKullaniciId = k.SektorTemsilcisiId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN KodAlanlari ko ON fk.KodAlanlariId = ko.KodAlanlariId LEFT JOIN SoruKapasite sk ON s.SoruId = sk.SoruId LEFT JOIN KodAlanlari kok ON sk.KapasiteId = kok.KodAlanlariId WHERE c.OlusturanSektorTemsilcisiId =:sektorTemsilcisiId AND c.TesisKoduId =:tesisKoduId AND c.CevapDegeri > -1 AND c.TesisOzellikId =:ozellikId")
+    @Query("SELECT c.CevapId as cevapId, c.SoruId as soruId, s.SoruTipiId as soruTipiId, s.SoruAdi as soruIcerik, c.CevapDegeri as cevapDegeri, c.Aciklama as aciklama, c.OlusturanSektorTemsilcisiId as olusturanKullaniciId, (k.Ad || ' ' || k.Soyad) as olusturanKullaniciAdSoyad, fk.KodAlanlariId as kategoriId, ko.KodAlanlariAd as kategoriAdi, s.MinDeger as asgariPuan, s.MaxDeger as azamiPuan, s.ArtisMiktari as artisPuan, sk.KapasiteId as kapasiteId, kok.KodAlanlariAd as kapasiteAdi, s.TebligNo as tebligNo FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId JOIN SektorTemsilcisi k ON c.OlusturanSektorTemsilcisiId = k.SektorTemsilcisiId JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId JOIN KodAlanlari ko ON fk.KodAlanlariId = ko.KodAlanlariId LEFT JOIN SoruKapasite sk ON s.SoruId = sk.SoruId LEFT JOIN KodAlanlari kok ON sk.KapasiteId = kok.KodAlanlariId WHERE c.OlusturanSektorTemsilcisiId =:sektorTemsilcisiId AND c.TesisKoduId =:tesisKoduId AND c.CevapDegeri > -1 AND c.TesisOzellikId =:ozellikId")
     List<CevapDTO> KullaniciyaAitCevaplariGetir_SektorTemsilcisi(int sektorTemsilcisiId, int tesisKoduId, int ozellikId);
 
     @Query("SELECT * FROM Cevap c JOIN Soru s ON c.SoruId = s.SoruId" +
@@ -76,6 +76,9 @@ public interface SoruDao {
     @Query("SELECT s.Sira as soruNo,c.Aciklama as aciklama,s.TebligNo as tebligNo,c.TesisOzellikId as tesisOzellikId FROM Cevap c " +
             "JOIN Soru s ON s.SoruId=c.SoruId WHERE c.OlusturanSektorTemsilcisiId=:sektorTemsilcisiId and c.Aciklama is not null and c.Aciklama !='' ")
     List<NotDTO> GetNotlarByOlusturanKullaniciId_SektorTemsilcisi(int sektorTemsilcisiId);
+
+    @Query("SELECT fk.FormBilgileriId FROM Soru s JOIN FormKategoriIliski fk ON s.FormKategoriIliskiId = fk.FormKategoriIliskiId WHERE s.SoruId =:soruId")
+    int GetFormBilgileriIdBySoruId(int soruId);
 
     //endregion
 
@@ -122,11 +125,11 @@ public interface SoruDao {
     List<CevapFotografIliski> GetFotografByCevapId(int cevapId);
 
     @Transaction
-    @Query("SELECT s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId WHERE c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId order by lower(soruNo) asc" )
+    @Query("SELECT s.SoruId as soruId,s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId WHERE c.TesisKoduId =:tesisKoduId AND c.OlusturanKullaniciId =:kullaniciId AND c.TesisOzellikId =:ozellikId order by lower(soruNo) asc" )
     List<FotografDto> GetSorularFotograflari(int tesisKoduId, int kullaniciId, int ozellikId);
 
     @Transaction
-    @Query("SELECT s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId WHERE c.TesisKoduId =:tesisKoduId AND c.OlusturanSektorTemsilcisiId =:sektorTemsilcisiId AND c.TesisOzellikId =:ozellikId order by lower(soruNo) asc" )
+    @Query("SELECT s.SoruId as soruId,s.Sira as soruNo ,cf.DosyaYolu as fotografYolu,cf.CevapFotografIliskiId as cevapFotografId ,0 as seciliMi FROM CevapFotografIliski cf JOIN Cevap c on c.CevapId=cf.CevapId JOIN Soru s on c.SoruId=s.SoruId WHERE c.TesisKoduId =:tesisKoduId AND c.OlusturanSektorTemsilcisiId =:sektorTemsilcisiId AND c.TesisOzellikId =:ozellikId order by lower(soruNo) asc" )
     List<FotografDto> GetSorularFotograflari_SektorTemsilcisi(int tesisKoduId, int sektorTemsilcisiId, int ozellikId);
 
     @Query("delete from CevapFotografIliski  where CevapFotografIliskiId in (:cevapFotografIdList)")

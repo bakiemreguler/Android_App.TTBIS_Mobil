@@ -10,7 +10,6 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormIsaretliSorular;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
-import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelAramaSonucu;
@@ -30,7 +29,7 @@ public class SoruDatabase {
 
     public SoruDatabase(Context context) {
         this.context = context;
-        dbContext = DatabaseHelper.GetDbContext(context);
+        dbContext = DatabaseContext.getInstance(context);
         soruDao = dbContext.soruDao();
         if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
             this.aktifKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
@@ -187,6 +186,18 @@ public class SoruDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
+        }
+
+    }
+
+    public int GetFormBilgileriIdBySoruId(int soruId){
+
+        try{
+            return soruDao.GetFormBilgileriIdBySoruId(soruId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return 0;
         }
 
     }

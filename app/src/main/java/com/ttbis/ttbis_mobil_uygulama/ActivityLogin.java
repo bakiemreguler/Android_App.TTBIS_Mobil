@@ -24,6 +24,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
 
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
@@ -48,6 +49,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Helper.DateHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Decryptor;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Encryptor;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
@@ -58,6 +60,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelOzellikEklemeSonuc;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKoduTesisDurumu;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.LoginSektorTemsilcisi_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.Login_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.SektorTemsilcisiTesisKodu_PostModel;
@@ -71,6 +74,8 @@ import org.apache.http.params.HttpParams;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -90,6 +95,7 @@ public class ActivityLogin extends ActivityBase {
     KullaniciDatabase kullaniciDatabase;
     KodAlanlariDatabase kodAlanlariDatabase;
     Enum girisTipiSecimi;
+    TesisDatabase tesisDatabase;
 
     JobScheduler jobSchedulerNotificationService;
     JobInfo jobInfoNotificationService;
@@ -100,8 +106,12 @@ public class ActivityLogin extends ActivityBase {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        /*AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        getDelegate().applyDayNight();*/
+
         setContentView(R.layout.activity_login);
         ShowActionBar();
+        tesisDatabase = new TesisDatabase(getApplicationContext());
 
         InitializeComponents();
     }
@@ -119,8 +129,8 @@ public class ActivityLogin extends ActivityBase {
         kullaniciDatabase = new KullaniciDatabase(getApplicationContext());
         kodAlanlariDatabase = new KodAlanlariDatabase(getApplicationContext());
 
-        edtLoginKullaniciAd.setText("101");
-        edtLoginSifre.setText("1234");
+        /*edtLoginKullaniciAd.setText("101");
+        edtLoginSifre.setText("1234");*/
 
         girisTipiSecimi = Enums.GIRIS_TIPLERI.KONTROLOR;
 
@@ -232,6 +242,9 @@ public class ActivityLogin extends ActivityBase {
             edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_kullanici_adi));
             edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_sifre));
 
+            /*edtLoginKullaniciAd.setText("101");
+            edtLoginSifre.setText("1234");*/
+
             edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_user, 0, 0, 0);
             edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_password, 0, 0, 0);
 
@@ -250,8 +263,8 @@ public class ActivityLogin extends ActivityBase {
             edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_mail));
             edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_tesis_kodu));
 
-            edtLoginKullaniciAd.setText("g@example.com");
-            edtLoginSifre.setText("130731111");
+           /* edtLoginKullaniciAd.setText("g@example.com");
+            edtLoginSifre.setText("131082222");*/
 
             edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_mail, 0, 0, 0);
             edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_input, 0, 0, 0);
@@ -459,30 +472,8 @@ public class ActivityLogin extends ActivityBase {
         protected void onPostExecute(Boolean isSuccess) {
             try{
                 if(isSuccess) {
-
                     LogHelper.WriteLog_Information(getApplicationContext(), "Sektör Temsilcisi ile Başarılı Giriş Yapıldı. Kullanıcı Adı: " + loginSektorTemsilcisi_postModel.getUsername() + ", Tesis Kodu: " + loginSektorTemsilcisi_postModel.getOtelKodu());
-
-                    List<TesisKodu> tesisKoduList = new ArrayList<>();
-                    TesisKodu tesisKodu = new TesisKodu();
-                    tesisKodu.setGorevYazisiEvrakId(0);
-                    tesisKodu.setTesisId(3420);
-                    tesisKodu.setTesisKoduId(19);
-                    tesisKodu.setTesisKodu("130731111");
-                    tesisKoduList.add(tesisKodu);
-                    TesisDatabase tesisDatabase = new TesisDatabase(getApplicationContext());
-                    tesisDatabase.TesisKoduEkle(tesisKoduList);
-
-                    SektorTemsilcisiTesisKodu_PostModel sektorTemsilcisiTesisKodu_postModel = new SektorTemsilcisiTesisKodu_PostModel();
-                    sektorTemsilcisiTesisKodu_postModel.aktifMi = true;
-                    sektorTemsilcisiTesisKodu_postModel.iptalMi = false;
-                    sektorTemsilcisiTesisKodu_postModel.olusturanKullaniciId = 0;
-                    sektorTemsilcisiTesisKodu_postModel.olusturulmaTarihi = "2020-05-15T09:08:16.785Z";
-                    sektorTemsilcisiTesisKodu_postModel.satirEnSonDegisiklikTarihi = "2020-05-15T09:08:16.785Z";
-                    sektorTemsilcisiTesisKodu_postModel.satirEnSonDegisiklikYapanKullaniciId = 0;
-                    sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId = SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId();
-                    sektorTemsilcisiTesisKodu_postModel.tesisKoduId = 19;
-
-                    new SektorTemsilcisiOtelKoduInsertTask().execute(sektorTemsilcisiTesisKodu_postModel);
+                    new GetTesisBilgisiByTesisKoduTask().execute();
                 }
                 else
                 {
@@ -500,7 +491,67 @@ public class ActivityLogin extends ActivityBase {
 
     }
 
-    class SektorTemsilcisiOtelKoduInsertTask extends AsyncTask<SektorTemsilcisiTesisKodu_PostModel,Void,Boolean>{
+    class GetTesisBilgisiByTesisKoduTask extends AsyncTask<Void,Void,SektorTemsilcisiTesisKodu_PostModel>{
+
+        List<NameValuePair> params = new ArrayList<>();
+
+        @Override
+        protected void onPreExecute() {
+            params.add(new BasicNameValuePair("tesisKodu", edtLoginSifre.getText().toString()));
+        }
+
+        @Override
+        protected SektorTemsilcisiTesisKodu_PostModel doInBackground(Void... voids) {
+            ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.OTEL_GET_TESIS_KODU_URL, params);
+
+            if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                ModelTesisKoduTesisDurumu modelTesisKoduTesisDurumu = TesisFunctions.GetTesisKoduBilgisiFromJson(getApplicationContext(), apiResult.jsonObject);
+                if(modelTesisKoduTesisDurumu != null){
+
+                    if(!modelTesisKoduTesisDurumu.aktifMi){
+                        return null;
+                    }
+
+                    TesisKodu tesisKodu = new TesisKodu();
+                    tesisKodu.setGorevYazisiEvrakId(0);
+                    tesisKodu.setTesisId(modelTesisKoduTesisDurumu.tesisId);
+                    tesisKodu.setTesisKoduId(modelTesisKoduTesisDurumu.tesisKoduId);
+                    tesisKodu.setTesisKodu(modelTesisKoduTesisDurumu.tesisKodu);
+                    tesisKodu.setAktifMi(modelTesisKoduTesisDurumu.aktifMi);
+                    tesisKodu.setOncelikDurumu("");
+                    tesisDatabase.TesisKoduEkle(tesisKodu);
+
+                    SektorTemsilcisiTesisKodu_PostModel sektorTemsilcisiTesisKodu_postModel = new SektorTemsilcisiTesisKodu_PostModel();
+                    sektorTemsilcisiTesisKodu_postModel.aktifMi = true;
+                    sektorTemsilcisiTesisKodu_postModel.iptalMi = false;
+                    sektorTemsilcisiTesisKodu_postModel.olusturanKullaniciId = 0;
+                    sektorTemsilcisiTesisKodu_postModel.olusturulmaTarihi = DateHelper.GetISODateForJson(Calendar.getInstance().getTime());
+                    sektorTemsilcisiTesisKodu_postModel.satirEnSonDegisiklikTarihi = DateHelper.GetISODateForJson(Calendar.getInstance().getTime());
+                    sektorTemsilcisiTesisKodu_postModel.satirEnSonDegisiklikYapanKullaniciId = 0;
+                    sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId = SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId();
+                    sektorTemsilcisiTesisKodu_postModel.tesisKoduId = modelTesisKoduTesisDurumu.tesisKoduId;
+
+                    return sektorTemsilcisiTesisKodu_postModel;
+                }
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(SektorTemsilcisiTesisKodu_PostModel sektorTemsilcisiTesisKodu_PostModel) {
+            if(sektorTemsilcisiTesisKodu_PostModel != null){
+                new SektorTemsilcisiOtelKoduInsertTask().execute(sektorTemsilcisiTesisKodu_PostModel);
+            }
+            else{
+                LoadingEnd();
+                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+            }
+        }
+
+    }
+
+    class SektorTemsilcisiOtelKoduInsertTask extends AsyncTask<SektorTemsilcisiTesisKodu_PostModel,Void,Integer>{
 
         SektorTemsilcisiTesisKodu_PostModel sektorTemsilcisiTesisKodu_postModel;
 
@@ -510,7 +561,7 @@ public class ActivityLogin extends ActivityBase {
         }
 
         @Override
-        protected Boolean doInBackground(SektorTemsilcisiTesisKodu_PostModel... sektorTemsilcisiTesisKodu_PostModels) {
+        protected Integer doInBackground(SektorTemsilcisiTesisKodu_PostModel... sektorTemsilcisiTesisKodu_PostModels) {
             sektorTemsilcisiTesisKodu_postModel = sektorTemsilcisiTesisKodu_PostModels[0];
 
             List<SektorTemsilcisiTesisIliski> mevcutVeriler = kullaniciDatabase.SelectSektorTemsilcisiTesisIliski(sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId, sektorTemsilcisiTesisKodu_postModel.tesisKoduId);
@@ -523,38 +574,31 @@ public class ActivityLogin extends ActivityBase {
                     sektorTemsilcisiTesisIliski.setSektorTemsilcisiId(sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId);
                     sektorTemsilcisiTesisIliski.setApiyeAktarildiMi(true);
 
-                    if(kullaniciDatabase.SektorTemsilcisiTesisIliskiEkle(sektorTemsilcisiTesisIliski))
-                        return true;
+                    if(kullaniciDatabase.SektorTemsilcisiTesisIliskiEkle(sektorTemsilcisiTesisIliski)){
+                        TesisKodu tesisKodu = tesisDatabase.GetTesisKoduBilgisi(sektorTemsilcisiTesisKodu_postModel.tesisKoduId);
+                        if(tesisKodu != null)
+                            return tesisKodu.getTesisId();
+                    }
                 }
-
-                return false;
             }
-            return true;
+            return 0;
         }
 
         @Override
-        protected void onPostExecute(Boolean isSuccess) {
-            try{
-                if(isSuccess) {
-                    TesisDatabase tesisDatabase = new TesisDatabase(getApplicationContext());
-                    Tesis tesisBilgisi = tesisDatabase.GetTesisBilgisi(3420);
-                    if(tesisBilgisi == null)
-                        new GetTesisBilgileriTask().execute(3420);
-                    else{
-                        LoadingEnd();
-                        if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
-                            new UygulamaVersiyonKontroluTask().execute();
-                        else
-                            IlgiliSayfayaYonlendir();
-                    }
-                }
+        protected void onPostExecute(Integer tesisId) {
+            if(tesisId > 0) {
+                Tesis tesisBilgisi = tesisDatabase.GetTesisBilgisi(tesisId);
+                if(tesisBilgisi == null)
+                    new GetTesisBilgileriTask().execute(tesisId);
                 else{
                     LoadingEnd();
-                    GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), ActivityLogin.this);
+                    if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
+                        new UygulamaVersiyonKontroluTask().execute();
+                    else
+                        IlgiliSayfayaYonlendir();
                 }
             }
-            catch (Exception ex){
-                LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+            else{
                 LoadingEnd();
                 GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), ActivityLogin.this);
             }
@@ -574,7 +618,6 @@ public class ActivityLogin extends ActivityBase {
 
             try{
                 boolean isSuccess = true;
-                TesisDatabase tesisDatabase = new TesisDatabase(getApplicationContext());
 
                 List<NameValuePair> params = new ArrayList<>();
                 params.add(new BasicNameValuePair("otelId", String.valueOf(tesisIds[0])));

@@ -20,6 +20,7 @@ public class TesisBilgileriModel {
     public String siniflandirma_tarihi;
     public int sektor_temsilcisi_id; //Yeni
     public int kullanici_id; //Yeni
+    public int evrak_hareket_id; //Yeni
     public TesisKunyeBilgileriModel tesis_kunye_bilgileri_uygulamada; //Yeni
     public TesisKunyeBilgileriModel tesis_kunye_bilgileri_belgede; //Yeni
     public List<TesisAltIsletici> tesis_alt_isletmeci;

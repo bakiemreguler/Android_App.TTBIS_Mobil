@@ -22,8 +22,30 @@ public class TesisKodu {
     @ColumnInfo(name = "GorevYazisiEvrakId")
     private int GorevYazisiEvrakId;
 
+    @ColumnInfo(name = "OncelikDurumu")
+    private String OncelikDurumu;
+
+    @ColumnInfo(name = "AktifMi")
+    private boolean AktifMi;
+
     //endregion
 
+
+    public String getOncelikDurumu() {
+        return OncelikDurumu;
+    }
+
+    public void setOncelikDurumu(String oncelikDurumu) {
+        OncelikDurumu = oncelikDurumu;
+    }
+
+    public boolean isAktifMi() {
+        return AktifMi;
+    }
+
+    public void setAktifMi(boolean aktifMi) {
+        AktifMi = aktifMi;
+    }
 
     public int getTesisKoduId() {
         return TesisKoduId;

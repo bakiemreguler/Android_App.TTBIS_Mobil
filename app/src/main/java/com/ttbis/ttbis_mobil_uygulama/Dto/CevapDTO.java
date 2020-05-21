@@ -18,6 +18,7 @@ public class CevapDTO {
     public int artisPuan;
     public int kapasiteId;
     public String kapasiteAdi;
+    public String tebligNo;
 
     public int getSoruId(){
         return soruId;

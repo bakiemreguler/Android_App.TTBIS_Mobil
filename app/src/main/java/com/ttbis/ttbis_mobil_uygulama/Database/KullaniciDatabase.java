@@ -6,7 +6,6 @@ import com.ttbis.ttbis_mobil_uygulama.Dao.KullaniciDao;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
-import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
 import java.util.List;
@@ -19,7 +18,7 @@ public class KullaniciDatabase {
 
     public KullaniciDatabase(Context context) {
         this.context = context;
-        dbContext = DatabaseHelper.GetDbContext(context);
+        dbContext = DatabaseContext.getInstance(context);
         kullaniciDao = dbContext.kullaniciDao();
     }
 

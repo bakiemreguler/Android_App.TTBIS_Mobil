@@ -10,7 +10,8 @@ public class Enums {
 
     //region Api Sabitleri
 
-    private static String API_ROOT_URL = "http://ttbistest.turizm.gov.tr:82/api/";
+    //private static String API_ROOT_URL = "http://ttbistest.turizm.gov.tr:82/api/";
+    private static String API_ROOT_URL = "https://ttbis.kultur.gov.tr:82/api/";
     public static  String AUTHENTICATION_LOGIN_URL = API_ROOT_URL + "Authentication/authentication/login";
     public static  String AUTHENTICATION_LOGIN_SEKTOR_TEMSILCISI_URL = API_ROOT_URL + "Authentication/authentication/loginST";
 
@@ -36,6 +37,7 @@ public class Enums {
     public static String FORM_GET_DOWNLOAD_APK_URL = API_ROOT_URL + "Form/downloadAPKFile";
     public static String FORM_POST_SINIF_PUAN_SELECT_URL = API_ROOT_URL + "Form/postSinifPuanSelect";
     public static String VARAKA_POST_SEKTOR_TESIS_KODU_URL = API_ROOT_URL + "Varaka/postOtelKoduSektorInsert";
+    public static String OTEL_GET_TESIS_KODU_URL = API_ROOT_URL + "Otel/getSelectOtelKodu";
 
     //endregion
 

@@ -16,6 +16,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKodu;
+import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKoduTesisDurumu;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -56,6 +57,31 @@ public class TesisFunctions {
                 tesis.setTesisTipId(jsonObjectData.getInt("tesisCesidi"));
 
                 return tesis;
+            }
+            else{
+                return null;
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
+    public static ModelTesisKoduTesisDurumu GetTesisKoduBilgisiFromJson(Context context, JSONObject jsonObject){
+
+        try{
+            if(jsonObject.getBoolean("isSuccess")){
+                JSONObject jsonObjectData = (jsonObject.getJSONObject("sonuc").getJSONArray("data")).getJSONObject(0);
+
+                ModelTesisKoduTesisDurumu modelTesisKoduTesisDurumu = new ModelTesisKoduTesisDurumu();
+                modelTesisKoduTesisDurumu.tesisKoduId = jsonObjectData.getInt("tesisKoduId");
+                modelTesisKoduTesisDurumu.tesisKodu = jsonObjectData.getString("tesisKodu");
+                modelTesisKoduTesisDurumu.tesisId = jsonObjectData.getInt("tesisId");
+                modelTesisKoduTesisDurumu.aktifMi = jsonObjectData.getBoolean("aktifMi");
+
+                return modelTesisKoduTesisDurumu;
             }
             else{
                 return null;
@@ -371,6 +397,8 @@ public class TesisFunctions {
                     tesisKodu.setTesisId(object.getInt("otelId"));
                     tesisKodu.setTesisKodu(object.getString("kodAciklama"));
                     tesisKodu.setTesisKoduId(object.getInt("kod"));
+                    tesisKodu.setOncelikDurumu(object.getString("oncelikDurumu"));
+                    tesisKodu.setAktifMi(true);
 
                     TesisKoduKullaniciIliski tesisKoduKullaniciIliski = new TesisKoduKullaniciIliski();
 

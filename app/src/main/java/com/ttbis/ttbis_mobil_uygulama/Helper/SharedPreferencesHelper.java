@@ -22,6 +22,13 @@ public class SharedPreferencesHelper {
 
     }
 
+    public static boolean GetBooleanSharedPreferencesNightMode(Context ctx, String tag){
+
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+        return sharedPref.getBoolean(tag, false);
+
+    }
+
     public static int GetTextSizePreference(Context ctx){
         SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
         return sharedPref.getInt("text_size",1);

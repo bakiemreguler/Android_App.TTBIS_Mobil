@@ -7,12 +7,18 @@ import java.io.Serializable;
 
 public class FotografDto implements Parcelable, Serializable {
     private int soruNo;
+    private int soruId;
     private String fotografYolu;
     private int cevapFotografId;
     private boolean seciliMi;
 
+    public int getSoruId() {
+        return soruId;
+    }
 
-
+    public void setSoruId(int soruId) {
+        this.soruId = soruId;
+    }
 
     public int getCevapFotografId() {
         return cevapFotografId;

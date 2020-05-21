@@ -73,6 +73,7 @@
     <!--Tercihler  -->
     <string name="category_icon_appearance">Kategori İkonları</string>
     <string name="category_icon_appearance_summary">Sınıflandırma sayfasında ikonların gözüküp gözükmüyeceğini belirtir.</string>
+    <string name="gece_modu_summary">Uygulamanın renklerini gece moduna uygun şekilde günceller.</string>
     <string name="resim">Resim</string>
 
     <!-- Tercihler  -->

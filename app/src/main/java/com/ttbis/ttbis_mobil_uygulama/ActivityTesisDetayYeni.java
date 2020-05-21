@@ -188,12 +188,12 @@ public class ActivityTesisDetayYeni extends ActivityBase {
     ImageView belgeVerisineDonAdres;
     ImageView belgeVerisineDonBelgeSahibi;
     ImageView belgeVerisineDonDosyaTuru;
-    //ImageView belgeVerisineDonEkOzellik;
+    ImageView belgeVerisineDonEkOzellik;
     ImageView belgeVerisineDonIl;
     ImageView belgeVerisineDonIlce;
     ImageView belgeVerisineDonIsletmeci;
     ImageView belgeVerisineDonMalSahibi;
-    //ImageView belgeVerisineDonOzellik;
+    ImageView belgeVerisineDonOzellik;
     ImageView belgeVerisineDonRuhsatBilgisi;
     ImageView belgeVerisineDonSureYil;
 
@@ -324,12 +324,12 @@ public class ActivityTesisDetayYeni extends ActivityBase {
         belgeVerisineDonAdres = findViewById(R.id.belgeVerisineDonAdres);
         belgeVerisineDonBelgeSahibi = findViewById(R.id.belgeVerisineDonBelgeSahibi);
         belgeVerisineDonDosyaTuru = findViewById(R.id.belgeVerisineDonDosyaTuru);
-//        belgeVerisineDonEkOzellik = findViewById(R.id.belgeVerisineDonEkOzellik);
+        belgeVerisineDonEkOzellik = findViewById(R.id.belgeVerisineDonEkOzellik);
         belgeVerisineDonIl = findViewById(R.id.belgeVerisineDonIl);
         belgeVerisineDonIlce = findViewById(R.id.belgeVerisineDonIlce);
         belgeVerisineDonIsletmeci = findViewById(R.id.belgeVerisineDonIsletmeci);
         belgeVerisineDonMalSahibi = findViewById(R.id.belgeVerisineDonMalSahibi);
-//        belgeVerisineDonOzellik = findViewById(R.id.belgeVerisineDonOzellik);
+        belgeVerisineDonOzellik = findViewById(R.id.belgeVerisineDonOzellik);
         belgeVerisineDonRuhsatBilgisi = findViewById(R.id.belgeVerisineDonRuhsatBilgisi);
         belgeVerisineDonSureYil = findViewById(R.id.belgeVerisineDonSureYil);
 
@@ -715,10 +715,12 @@ public class ActivityTesisDetayYeni extends ActivityBase {
             else if(textView == iconDegisimTesisOzellik){
                 belgeVerisi = StringHelper.TesisOzellikStringAl(belgedeOzellikVerileri, getApplicationContext());
                 uygulamaVerisi = StringHelper.TesisOzellikStringAl(uygulamadaOzellikVerileri, getApplicationContext());
+                bakilacakImageViewGeriDon = belgeVerisineDonOzellik;
             }
             else if(textView == iconDegisimEkOzellikBilgileri){
                 belgeVerisi = StringHelper.TesisEkOzellikBilgisiStringAl(belgedeEkOzellikVerileri, getApplicationContext());
                 uygulamaVerisi = StringHelper.TesisEkOzellikBilgisiStringAl(uygulamadaEkOzellikVerileri, getApplicationContext());
+                bakilacakImageViewGeriDon = belgeVerisineDonEkOzellik;
             }
 
             if(!StringHelper.IsStringValid(belgeVerisi))
@@ -763,263 +765,281 @@ public class ActivityTesisDetayYeni extends ActivityBase {
 
     private void InitializeKunyeBilgileriDegisiklikIslemleri(){
 
-        //region Ad Değişikliği
+        if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
 
-        edtAd.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+            //region Ad Değişikliği
 
-            }
+            edtAd.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
 
-            @Override
-            public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
-                tesisUygulamaVerileri.setTesisAdi(girilenDeger.toString());
-                tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
-                IkonlariAta(iconDegisimTesisAdi);
-            }
+                }
 
-            @Override
-            public void afterTextChanged(Editable editable) {
+                @Override
+                public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
+                    tesisUygulamaVerileri.setTesisAdi(girilenDeger.toString());
+                    tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+                    IkonlariAta(iconDegisimTesisAdi);
+                }
 
-            }
-        });
+                @Override
+                public void afterTextChanged(Editable editable) {
 
-        //endregion
+                }
+            });
 
-        //region Adres Değişikliği
+            //endregion
 
-        edtAdres.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+            //region Adres Değişikliği
 
-            }
+            edtAdres.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
 
-            @Override
-            public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
-                tesisUygulamaVerileri.setAdres(girilenDeger.toString());
-                tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
-                IkonlariAta(iconDegisimAdres);
-            }
+                }
 
-            @Override
-            public void afterTextChanged(Editable editable) {
+                @Override
+                public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
+                    tesisUygulamaVerileri.setAdres(girilenDeger.toString());
+                    tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+                    IkonlariAta(iconDegisimAdres);
+                }
 
-            }
-        });
+                @Override
+                public void afterTextChanged(Editable editable) {
 
-        //endregion
+                }
+            });
 
-        //region İşletmeci Değişikliği
+            //endregion
 
-        edtIsletmeci.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+            //region İşletmeci Değişikliği
 
-            }
+            edtIsletmeci.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
 
-            @Override
-            public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
-                tesisUygulamaVerileri.setTesisIsletmeci(girilenDeger.toString());
-                tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
-                IkonlariAta(iconDegisimIsletmeci);
-            }
+                }
 
-            @Override
-            public void afterTextChanged(Editable editable) {
+                @Override
+                public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
+                    tesisUygulamaVerileri.setTesisIsletmeci(girilenDeger.toString());
+                    tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
+                    IkonlariAta(iconDegisimIsletmeci);
+                }
 
-            }
-        });
+                @Override
+                public void afterTextChanged(Editable editable) {
 
-        //endregion
+                }
+            });
 
-        //region Süre Yıl Değişikliği
+            //endregion
 
-        edtYatirimTamamlanmaSuresi.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+            //region Süre Yıl Değişikliği
 
-            }
+            edtYatirimTamamlanmaSuresi.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
 
-            @Override
-            public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence girilenDeger, int i, int i1, int i2) {
                     if(!girilenDeger.toString().isEmpty() && StringHelper.IsInteger(girilenDeger.toString())){
                         tesisUygulamaVerileri.setSureYil(Integer.parseInt(girilenDeger.toString()));
                         tesisDatabase.TesisUygulamaBilgileriGuncelle(tesisUygulamaVerileri);
                         IkonlariAta(iconDegisimYatirimTamamlanmaSuresi);
                     }
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-
-            }
-        });
-
-        //endregion
-
-        //region Tür ve Sınıf Değişikliği
-
-        edtTesisOzellik.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                dialogOzellikIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
-                dialogViewOzellikIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_ozellik_yonetimi, null);
-                listOzellikBilgileri = dialogViewOzellikIslemleri.findViewById(R.id.listOzellikBilgileri);
-
-                listOzellikBilgileri.setItemViewCacheSize(20);
-                listOzellikBilgileri.setHasFixedSize(true);
-                listOzellikBilgileri.setDrawingCacheEnabled(true);
-                listOzellikBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
-                LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
-                linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                listOzellikBilgileri.setLayoutManager(linearLayoutManager);
-
-                AdapterOzellik adapter = new AdapterOzellik(ActivityTesisDetayYeni.this, uygulamadaOzellikVerileri);
-                listOzellikBilgileri.setAdapter(adapter);
-
-                dialogOzellikIslemleri.setView(dialogViewOzellikIslemleri);
-                dialogOzellikIslemleri.show();
-
-                GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogOzellikIslemleri);
-
-            }
-        });
-
-        //endregion
-
-        //region Belge Sahibi Değişikliği
-
-        edtBelgeSahibi.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                dialogBelgeSahibiIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
-                dialogViewBelgeSahibiIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_belge_sahibi_yonetimi, null);
-                listBelgeSahibiBilgileri = dialogViewBelgeSahibiIslemleri.findViewById(R.id.listBelgeSahibiBilgileri);
-
-                listBelgeSahibiBilgileri.setItemViewCacheSize(20);
-                listBelgeSahibiBilgileri.setHasFixedSize(true);
-                listBelgeSahibiBilgileri.setDrawingCacheEnabled(true);
-                listBelgeSahibiBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
-                LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
-                linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                listBelgeSahibiBilgileri.setLayoutManager(linearLayoutManager);
-
-                AdapterBelgeSahibi adapter = new AdapterBelgeSahibi(ActivityTesisDetayYeni.this, uygulamadaBelgeSahibiVerileri);
-                listBelgeSahibiBilgileri.setAdapter(adapter);
-
-                dialogBelgeSahibiIslemleri.setView(dialogViewBelgeSahibiIslemleri);
-                dialogBelgeSahibiIslemleri.show();
-
-                GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogBelgeSahibiIslemleri);
-
-            }
-        });
-
-        //endregion
-
-        //region Mal Sahibi Değişikliği
-
-        edtMalSahibi.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                dialogMalSahibiIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
-                dialogViewMalSahibiIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_mal_sahibi_yonetimi, null);
-                listMalSahibiBilgileri = dialogViewMalSahibiIslemleri.findViewById(R.id.listMalSahibiBilgileri);
-
-                listMalSahibiBilgileri.setItemViewCacheSize(20);
-                listMalSahibiBilgileri.setHasFixedSize(true);
-                listMalSahibiBilgileri.setDrawingCacheEnabled(true);
-                listMalSahibiBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
-                LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
-                linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                listMalSahibiBilgileri.setLayoutManager(linearLayoutManager);
-
-                AdapterMalSahibi adapter = new AdapterMalSahibi(ActivityTesisDetayYeni.this, uygulamadaMalSahibiVerileri);
-                listMalSahibiBilgileri.setAdapter(adapter);
-
-                dialogMalSahibiIslemleri.setView(dialogViewMalSahibiIslemleri);
-                dialogMalSahibiIslemleri.show();
-
-                GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogMalSahibiIslemleri);
-
-            }
-        });
-
-        //endregion
-
-        //region Ruhsat Değişikliği
-
-        edtRuhsatBilgisi.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                dialogRuhsatBilgisiIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
-                dialogViewRuhsatBilgisiIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_ruhsat_bilgisi_yonetimi, null);
-                listRuhsatBilgileri = dialogViewRuhsatBilgisiIslemleri.findViewById(R.id.listRuhsatBilgileri);
-
-                listRuhsatBilgileri.setItemViewCacheSize(20);
-                listRuhsatBilgileri.setHasFixedSize(true);
-                listRuhsatBilgileri.setDrawingCacheEnabled(true);
-                listRuhsatBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
-                LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
-                linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                listRuhsatBilgileri.setLayoutManager(linearLayoutManager);
-
-                AdapterRuhsatBilgisi adapter = new AdapterRuhsatBilgisi(ActivityTesisDetayYeni.this, uygulamadaRuhsatBilgisiVerileri);
-                listRuhsatBilgileri.setAdapter(adapter);
-
-                dialogRuhsatBilgisiIslemleri.setView(dialogViewRuhsatBilgisiIslemleri);
-                dialogRuhsatBilgisiIslemleri.show();
-
-                GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogRuhsatBilgisiIslemleri);
-
-            }
-        });
-
-        //endregion
-
-        //region Ek Özellik Değişikliği
-
-        edtEkOzellikBilgisi.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-
-                dialogEkOzellikIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
-                dialogViewEkOzellikIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_ek_ozellik_yonetimi, null);
-                listEkOzellikBilgileri = dialogViewEkOzellikIslemleri.findViewById(R.id.listEkOzellikBilgileri);
-
-                listEkOzellikBilgileri.setItemViewCacheSize(20);
-                listEkOzellikBilgileri.setHasFixedSize(true);
-                listEkOzellikBilgileri.setDrawingCacheEnabled(true);
-                listEkOzellikBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
-                LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
-                linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-                listEkOzellikBilgileri.setLayoutManager(linearLayoutManager);
-
-                List<SpinnerModelTesisOzellik> spinnerModelTesisOzelliks = new ArrayList<>();
-                for(TesisOzellik tesisOzellik : uygulamadaOzellikVerileri){
-                    SpinnerModelTesisOzellik spinnerModelTesisOzellik = new SpinnerModelTesisOzellik();
-                    spinnerModelTesisOzellik.tesisOzellikId = tesisOzellik.getTesisOzellikId();
-                    spinnerModelTesisOzellik.tesisOzellikString = StringHelper.TesisOzellikStringAl(tesisOzellik, getApplicationContext());
-
-                    spinnerModelTesisOzelliks.add(spinnerModelTesisOzellik);
                 }
 
-                AdapterEkOzellik adapter = new AdapterEkOzellik(ActivityTesisDetayYeni.this, uygulamadaEkOzellikVerileri, spinnerModelTesisOzelliks);
-                listEkOzellikBilgileri.setAdapter(adapter);
+                @Override
+                public void afterTextChanged(Editable editable) {
 
-                dialogEkOzellikIslemleri.setView(dialogViewEkOzellikIslemleri);
-                dialogEkOzellikIslemleri.show();
+                }
+            });
 
-                GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogEkOzellikIslemleri);
+            //endregion
 
-            }
-        });
+            //region Tür ve Sınıf Değişikliği
 
-        //endregion
+            edtTesisOzellik.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    dialogOzellikIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
+                    dialogViewOzellikIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_ozellik_yonetimi, null);
+                    listOzellikBilgileri = dialogViewOzellikIslemleri.findViewById(R.id.listOzellikBilgileri);
+
+                    listOzellikBilgileri.setItemViewCacheSize(20);
+                    listOzellikBilgileri.setHasFixedSize(true);
+                    listOzellikBilgileri.setDrawingCacheEnabled(true);
+                    listOzellikBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
+                    LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
+                    linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+                    listOzellikBilgileri.setLayoutManager(linearLayoutManager);
+
+                    AdapterOzellik adapter = new AdapterOzellik(ActivityTesisDetayYeni.this, uygulamadaOzellikVerileri);
+                    listOzellikBilgileri.setAdapter(adapter);
+
+                    dialogOzellikIslemleri.setView(dialogViewOzellikIslemleri);
+                    dialogOzellikIslemleri.show();
+
+                    GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogOzellikIslemleri);
+
+                }
+            });
+
+            //endregion
+
+            //region Belge Sahibi Değişikliği
+
+            edtBelgeSahibi.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    dialogBelgeSahibiIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
+                    dialogViewBelgeSahibiIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_belge_sahibi_yonetimi, null);
+                    listBelgeSahibiBilgileri = dialogViewBelgeSahibiIslemleri.findViewById(R.id.listBelgeSahibiBilgileri);
+
+                    listBelgeSahibiBilgileri.setItemViewCacheSize(20);
+                    listBelgeSahibiBilgileri.setHasFixedSize(true);
+                    listBelgeSahibiBilgileri.setDrawingCacheEnabled(true);
+                    listBelgeSahibiBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
+                    LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
+                    linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+                    listBelgeSahibiBilgileri.setLayoutManager(linearLayoutManager);
+
+                    AdapterBelgeSahibi adapter = new AdapterBelgeSahibi(ActivityTesisDetayYeni.this, uygulamadaBelgeSahibiVerileri);
+                    listBelgeSahibiBilgileri.setAdapter(adapter);
+
+                    dialogBelgeSahibiIslemleri.setView(dialogViewBelgeSahibiIslemleri);
+                    dialogBelgeSahibiIslemleri.show();
+
+                    GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogBelgeSahibiIslemleri);
+
+                }
+            });
+
+            //endregion
+
+            //region Mal Sahibi Değişikliği
+
+            edtMalSahibi.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    dialogMalSahibiIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
+                    dialogViewMalSahibiIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_mal_sahibi_yonetimi, null);
+                    listMalSahibiBilgileri = dialogViewMalSahibiIslemleri.findViewById(R.id.listMalSahibiBilgileri);
+
+                    listMalSahibiBilgileri.setItemViewCacheSize(20);
+                    listMalSahibiBilgileri.setHasFixedSize(true);
+                    listMalSahibiBilgileri.setDrawingCacheEnabled(true);
+                    listMalSahibiBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
+                    LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
+                    linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+                    listMalSahibiBilgileri.setLayoutManager(linearLayoutManager);
+
+                    AdapterMalSahibi adapter = new AdapterMalSahibi(ActivityTesisDetayYeni.this, uygulamadaMalSahibiVerileri);
+                    listMalSahibiBilgileri.setAdapter(adapter);
+
+                    dialogMalSahibiIslemleri.setView(dialogViewMalSahibiIslemleri);
+                    dialogMalSahibiIslemleri.show();
+
+                    GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogMalSahibiIslemleri);
+
+                }
+            });
+
+            //endregion
+
+            //region Ruhsat Değişikliği
+
+            edtRuhsatBilgisi.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    dialogRuhsatBilgisiIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
+                    dialogViewRuhsatBilgisiIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_ruhsat_bilgisi_yonetimi, null);
+                    listRuhsatBilgileri = dialogViewRuhsatBilgisiIslemleri.findViewById(R.id.listRuhsatBilgileri);
+
+                    listRuhsatBilgileri.setItemViewCacheSize(20);
+                    listRuhsatBilgileri.setHasFixedSize(true);
+                    listRuhsatBilgileri.setDrawingCacheEnabled(true);
+                    listRuhsatBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
+                    LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
+                    linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+                    listRuhsatBilgileri.setLayoutManager(linearLayoutManager);
+
+                    AdapterRuhsatBilgisi adapter = new AdapterRuhsatBilgisi(ActivityTesisDetayYeni.this, uygulamadaRuhsatBilgisiVerileri);
+                    listRuhsatBilgileri.setAdapter(adapter);
+
+                    dialogRuhsatBilgisiIslemleri.setView(dialogViewRuhsatBilgisiIslemleri);
+                    dialogRuhsatBilgisiIslemleri.show();
+
+                    GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogRuhsatBilgisiIslemleri);
+
+                }
+            });
+
+            //endregion
+
+            //region Ek Özellik Değişikliği
+
+            edtEkOzellikBilgisi.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+
+                    dialogEkOzellikIslemleri = new AlertDialog.Builder(ActivityTesisDetayYeni.this).create();
+                    dialogViewEkOzellikIslemleri = getLayoutInflater().inflate(R.layout.layout_dialog_ek_ozellik_yonetimi, null);
+                    listEkOzellikBilgileri = dialogViewEkOzellikIslemleri.findViewById(R.id.listEkOzellikBilgileri);
+
+                    listEkOzellikBilgileri.setItemViewCacheSize(20);
+                    listEkOzellikBilgileri.setHasFixedSize(true);
+                    listEkOzellikBilgileri.setDrawingCacheEnabled(true);
+                    listEkOzellikBilgileri.setDrawingCacheQuality(View.DRAWING_CACHE_QUALITY_HIGH);
+                    LinearLayoutManager linearLayoutManager = new LinearLayoutManager(ActivityTesisDetayYeni.this);
+                    linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+                    listEkOzellikBilgileri.setLayoutManager(linearLayoutManager);
+
+                    List<SpinnerModelTesisOzellik> spinnerModelTesisOzelliks = new ArrayList<>();
+                    for(TesisOzellik tesisOzellik : uygulamadaOzellikVerileri){
+                        SpinnerModelTesisOzellik spinnerModelTesisOzellik = new SpinnerModelTesisOzellik();
+                        spinnerModelTesisOzellik.tesisOzellikId = tesisOzellik.getTesisOzellikId();
+                        spinnerModelTesisOzellik.tesisOzellikString = StringHelper.TesisOzellikStringAl(tesisOzellik, getApplicationContext());
+
+                        spinnerModelTesisOzelliks.add(spinnerModelTesisOzellik);
+                    }
+
+                    AdapterEkOzellik adapter = new AdapterEkOzellik(ActivityTesisDetayYeni.this, uygulamadaEkOzellikVerileri, spinnerModelTesisOzelliks);
+                    listEkOzellikBilgileri.setAdapter(adapter);
+
+                    dialogEkOzellikIslemleri.setView(dialogViewEkOzellikIslemleri);
+                    dialogEkOzellikIslemleri.show();
+
+                    GeneralHelper.SetAlertDialogWidth(ActivityTesisDetayYeni.this, 0.9f, dialogEkOzellikIslemleri);
+
+                }
+            });
+
+            //endregion
+
+        }
+        else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+            edtAd.setEnabled(false);
+            edtAdres.setEnabled(false);
+            edtIsletmeci.setEnabled(false);
+            edtYatirimTamamlanmaSuresi.setEnabled(false);
+            spnDosyaTuru.setEnabled(false);
+            spnIl.setEnabled(false);
+            spnIlce.setEnabled(false);
+            edtBelgeSahibi.setEnabled(false);
+            edtTesisOzellik.setEnabled(false);
+            edtMalSahibi.setEnabled(false);
+            edtRuhsatBilgisi.setEnabled(false);
+            edtEkOzellikBilgisi.setEnabled(false);
+        }
 
     }
 
@@ -2144,6 +2164,40 @@ public class ActivityTesisDetayYeni extends ActivityBase {
                     uygulamadaBelgeSahibiVerileri = tesisDatabase.GetBelgeSahibiListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
                 }
                 IkonlariAta(iconDegisimBelgeSahibi);
+                DegerleriAta();
+                break;
+
+            case R.id.belgeVerisineDonOzellik:
+                if(belgedeOzellikVerileri.size() == 1){
+                    uygulamadaOzellikVerileri.get(0).setTurId(belgedeOzellikVerileri.get(0).getTurId());
+                    uygulamadaOzellikVerileri.get(0).setAltTurId(belgedeOzellikVerileri.get(0).getAltTurId());
+                    uygulamadaOzellikVerileri.get(0).setSinifId(belgedeOzellikVerileri.get(0).getSinifId());
+
+                    tesisDatabase.TesisOzellikGuncelle(uygulamadaOzellikVerileri.get(0));
+                }
+
+                IkonlariAta(iconDegisimTesisOzellik);
+                DegerleriAta();
+                break;
+
+            case R.id.belgeVerisineDonEkOzellik:
+                for(TesisEkOzellik ekOzellik : uygulamadaEkOzellikVerileri){
+                    tesisDatabase.TesisEkOzellikSil(ekOzellik);
+                }
+                uygulamadaEkOzellikVerileri = tesisDatabase.GetTesisEkOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                if(uygulamadaEkOzellikVerileri.size() == 0){
+                    for(TesisEkOzellik tesisEkOzellik : belgedeEkOzellikVerileri){
+                        tesisEkOzellik.setTesisEkOzellikId(0);
+                        tesisEkOzellik.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+
+                        int ttbisOzellikId = tesisDatabase.SelectTesisOzellikByTesisOzellikId(tesisEkOzellik.getTesisOzellikId()).getTtbisOzellikId();
+
+                        tesisEkOzellik.setTesisOzellikId(uygulamadaOzellikVerileri.stream().filter(a->a.getTtbisOzellikId() == ttbisOzellikId).collect(Collectors.toList()).get(0).getTesisOzellikId());
+                        tesisDatabase.TesisEkOzellikEkle(tesisEkOzellik);
+                    }
+                    uygulamadaEkOzellikVerileri = tesisDatabase.GetTesisEkOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+                }
+                IkonlariAta(iconDegisimEkOzellikBilgileri);
                 DegerleriAta();
                 break;
 

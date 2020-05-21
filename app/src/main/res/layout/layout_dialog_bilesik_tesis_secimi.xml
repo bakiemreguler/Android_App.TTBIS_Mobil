@@ -8,7 +8,7 @@
         android:id="@+id/textViewBaslikDialog"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Sınıflandırma Seçimi"
+        android:text="Bileşik Tesis İçin Sınıflandırma Seçimi"
         android:textColor="@color/cevaplanmamisSoruBaslik"
         android:textSize="@dimen/text_medium"
         android:paddingLeft="20sp"

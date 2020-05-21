@@ -7,7 +7,6 @@ import com.ttbis.ttbis_mobil_uygulama.Dao.FormDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.KodAlanlariDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.TesisDao;
-import com.ttbis.ttbis_mobil_uygulama.Helper.DatabaseHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
 public class BaseDatabaseOperations {
@@ -15,7 +14,7 @@ public class BaseDatabaseOperations {
     public static void AktarimHatasindaVerileriTemizle(Context context){
 
         try{
-            DatabaseContext dbContext = DatabaseHelper.GetDbContext(context);
+            DatabaseContext dbContext = DatabaseContext.getInstance(context);
 
             KodAlanlariDao kodAlanlariDao = dbContext.kodAlanlariDao();
             EvrakDao evrakDao = dbContext.evrakDao();

@@ -66,4 +66,10 @@
         <item name="listPreferredItemHeightSmall">60sp</item>
     </style>
 
+    <style name="DatePickerDialogTheme" parent="Theme.AppCompat.Light.Dialog">
+        <item name="colorPrimary">@color/cevaplanmamisSoruBaslik</item>
+        <item name="colorPrimaryDark">@color/cevaplanmamisSoruBaslik</item>
+        <item name="colorAccent">@color/cevaplanmamisSoruBaslik</item>
+    </style>
+
 </resources>

@@ -6,12 +6,18 @@
             android:key="appear_preference"
             android:title="@string/category_icon_appearance"
             android:summary="@string/category_icon_appearance_summary"
-            android:icon="@drawable/ic_star_dolu"/>
+            android:icon="@drawable/ic_kategori_serit"/>
         <com.ttbis.ttbis_mobil_uygulama.Preferences.TextSizePreference
             android:key="text_size"
             android:title="Yazı boyutu"
-            android:summary="Yazıların büyüklüğünü ayarlamayı sağlar"
+            android:summary="Yazıların büyüklüğünü ayarlamayı sağlar."
             android:icon="@drawable/ic_text_fields_black_36dp"/>
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="night_mode_preference"
+            android:title="Gece Modu Teması"
+            android:summary="Uygulamanın temasını gece moduna uygun şekilde günceller."
+            android:icon="@drawable/ic_gece_modu"/>
     </PreferenceCategory>
 
 

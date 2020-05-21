@@ -1,6 +1,9 @@
 package com.ttbis.ttbis_mobil_uygulama.Database;
 
+import android.content.Context;
+
 import androidx.room.Database;
+import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
 import com.ttbis.ttbis_mobil_uygulama.Dao.EvrakDao;
@@ -71,5 +74,21 @@ public abstract class DatabaseContext extends RoomDatabase {
     public abstract TesisDao tesisDao();
     public abstract SoruDao soruDao();
     public abstract FormDao formDao();
+
+    private static volatile DatabaseContext INSTANCE;
+
+    static DatabaseContext getInstance(Context context){
+        if(INSTANCE == null){
+            synchronized (DatabaseContext.class){
+                if(INSTANCE == null){
+                    INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
+                            DatabaseContext.class, "TTBISMOBILDB")
+                            .allowMainThreadQueries()
+                            .build();
+                }
+            }
+        }
+        return INSTANCE;
+    }
 
 }

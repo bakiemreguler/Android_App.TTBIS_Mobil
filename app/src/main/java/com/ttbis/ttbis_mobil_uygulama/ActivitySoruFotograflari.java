@@ -17,7 +17,11 @@ import com.ttbis.ttbis_mobil_uygulama.Adapter.ItemFotografRecyclerViewAdapter;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.SoruFotograflariRecyclerViewAdapter;
 import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
+import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentOnayDialog;
+import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -217,11 +221,32 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
     }
     private void deleteFotograflar() {
         List<Integer> seciliFotografIdleri =adapter.getSeciliFotograflar().keySet().stream().collect(Collectors.toList());
+        List<Integer> soruIdler = adapter.getSeciliFotograflar().values().stream().map(s -> s.getSoruId()).distinct().collect(Collectors.toList());
         soruDatabase.DeleteSoruFotograflari(seciliFotografIdleri);
         refreshFotograflar();
         adapter.setSoruVeCevapFotograflari(soruVeFotograflar);
         adapter.notifyDataSetChanged();
         actionMode.finish();
+
+        SilinenFotograflaraAitSorulariGuncelle(soruIdler);
+    }
+
+    private void SilinenFotograflaraAitSorulariGuncelle(List<Integer> soruIds){
+
+        try{
+            for(Integer soruId : soruIds.stream().distinct().collect(Collectors.toList())){
+                Cevap cevapBilgisi = soruDatabase.GetCevapBySoruId(soruId, tesisKoduId, aktifOzellikId);
+                if(cevapBilgisi != null && cevapBilgisi.getCevapDegeri() == 0 && !StringHelper.IsStringValid(cevapBilgisi.getAciklama())){
+                    List<CevapFotografIliski> fotografListesi = soruDatabase.GetFotografByCevapId(cevapBilgisi.getCevapId());
+                    if(fotografListesi == null || fotografListesi.size() == 0){
+                        soruDatabase.DeleteCevap(cevapBilgisi);
+                    }
+                }
+            }
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+        }
 
     }
 

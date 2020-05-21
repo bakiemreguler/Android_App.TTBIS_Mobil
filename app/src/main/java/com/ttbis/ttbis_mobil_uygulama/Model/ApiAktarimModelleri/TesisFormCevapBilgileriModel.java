@@ -29,5 +29,7 @@ public class TesisFormCevapBilgileriModel {
     public int cevap_aktarilmis_kullanici_id;
     public List<String> resimler;
     public int stajyer;
+    public String teblig_no;
+    public String unvan;
     
 }

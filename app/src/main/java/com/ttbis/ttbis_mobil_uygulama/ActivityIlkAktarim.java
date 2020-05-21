@@ -489,7 +489,7 @@ public class ActivityIlkAktarim extends Activity {
         protected void onPostExecute(Boolean isSuccess) {
 
             if(isSuccess){
-                new GetFormVersiyonlariTask().execute();
+                new GetTesisDosyalariTask().execute();
             }
             else{
                 AktarimiDurdur();
