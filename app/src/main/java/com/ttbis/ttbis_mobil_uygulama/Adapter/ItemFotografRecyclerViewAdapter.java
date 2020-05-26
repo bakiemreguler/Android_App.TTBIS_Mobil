@@ -15,6 +15,7 @@ import android.widget.RelativeLayout;
 
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.ttbis.ttbis_mobil_uygulama.ActivitySoruFotograflari;
 import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
@@ -75,8 +76,13 @@ public class ItemFotografRecyclerViewAdapter extends RecyclerView.Adapter<ItemFo
     public void onBindViewHolder(ItemViewHolder holder, int position) {
         FotografDto fotografDto = arrayList.get(position);
         String imagePath =  context.getFilesDir()+File.separator+Enums.FOTOGRAF_FILE_PATH+ File.separator+fotografDto.getFotografYolu();
-        Bitmap bmImg = GeneralHelper.getImageBitmap(imagePath);
-        holder.imageViewFotograf.setImageBitmap(bmImg);
+
+        Glide.with(holder.imageViewFotograf)  //2
+                .load(imagePath) //3
+                .centerCrop() //4
+                .into(holder.imageViewFotograf); //8
+
+
         holder.relativeLayoutFotograf.setOnClickListener(v -> {
             if (itemClick == null) return;
             FotografDto fotografDto1 = arrayList.get(position);

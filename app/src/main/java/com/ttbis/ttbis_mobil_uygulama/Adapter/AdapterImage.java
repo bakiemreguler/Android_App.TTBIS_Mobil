@@ -2,6 +2,7 @@ package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
 import android.net.Uri;
 import android.view.LayoutInflater;
+import android.view.ScaleGestureDetector;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
@@ -20,7 +21,8 @@ import java.util.ArrayList;
 public class AdapterImage extends RecyclerView.Adapter<AdapterImage.ViewHolder>{
     private ArrayList<FotografDto> imageItems;
     private ViewPager2 viewPager2;
-
+    private ScaleGestureDetector scaleGestureDetector;
+    private float mScaleFactor = 1.0f;
     public AdapterImage(ArrayList<FotografDto> imageItems,ViewPager2 viewPager2) {
         this.imageItems = imageItems;
 
@@ -46,7 +48,9 @@ public class AdapterImage extends RecyclerView.Adapter<AdapterImage.ViewHolder>{
     }
 
     class ViewHolder extends RecyclerView.ViewHolder {
-        private ImageView imageView;
+
+
+        public  ImageView imageView;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -57,11 +61,13 @@ public class AdapterImage extends RecyclerView.Adapter<AdapterImage.ViewHolder>{
             File file = new File(getFotografFolderPath()+path);
             if(file.exists()){
                 imageView.setImageURI(Uri.fromFile(file));
-
             }
         }
         private String getFotografFolderPath(){
             return   itemView.getContext().getFilesDir()+ File.separator+ Enums.FOTOGRAF_FILE_PATH+ File.separator;
         }
     }
+
+
+
 }

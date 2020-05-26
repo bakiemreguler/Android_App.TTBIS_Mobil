@@ -21,6 +21,7 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
     TabLayout tabLayout;
     ViewPager viewPager;
 
+    TesisDatabase tesisDatabase;
     FragmentSiniflandirmaOzetiKapasite fragmentSiniflandirmaOzetiKapasite;
     FragmentSiniflandirmaOzetiKunye fragmentSiniflandirmaOzetiKunye;
     FragmentSiniflandirmaOzetiSorular fragmentSiniflandirmaOzetiSorular;
@@ -35,10 +36,13 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_siniflandirma_ozeti);
-
+        tesisDatabase = new TesisDatabase(getApplicationContext());
         InitializeComponents();
 
         TabsAdapter tabsAdapter = new TabsAdapter(getSupportFragmentManager(), tabLayout.getTabCount());
+
+        Tesis tesis = tesisDatabase.GetTesisBilgisi(tesisId);
+        getSupportActionBar().setTitle(String.format("Sınıflandırma Özeti | %s (%s)",tesis.getTesisAdi().toLowerCase(),tesis.getBelgeNo()));
 
         viewPager.setAdapter(tabsAdapter);
         viewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
@@ -59,8 +63,6 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
             }
         });
 
-        getSupportActionBar().setTitle("Sınıflandırma Özeti | Örnek Otel (1058)");
-
         if(getIntent().getIntExtra("baslangic", 0) == 3){
             viewPager.post(new Runnable() {
                 @Override
@@ -76,13 +78,12 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
 
         tabLayout = (TabLayout) findViewById(R.id.tab_layout);
         viewPager = (ViewPager) findViewById(R.id.view_pager);
-
         tabLayout.addTab(tabLayout.newTab().setText("Form Soruları"));
         tabLayout.addTab(tabLayout.newTab().setText("Künye Bilgileri"));
         tabLayout.addTab(tabLayout.newTab().setText("Kapasite Bilgileri"));
 
         tabLayout.getTabAt(0).setIcon(R.drawable.ic_kapasite);
-        tabLayout.getTabAt(1).setIcon(R.drawable.ic_kapasite);
+        tabLayout.getTabAt(1).setIcon(R.drawable.ic_sync);
         tabLayout.getTabAt(2).setIcon(R.drawable.ic_kapasite);
 
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);

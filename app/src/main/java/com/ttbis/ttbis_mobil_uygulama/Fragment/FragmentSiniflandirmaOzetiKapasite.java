@@ -148,7 +148,7 @@ public class FragmentSiniflandirmaOzetiKapasite extends Fragment {
             if(item.second){
                 new ForegroundColorSpan(Color.YELLOW);
                 BackgroundColorSpan fcsYellow = new BackgroundColorSpan(Color.YELLOW);
-                kapasite.setSpan(fcsYellow,0,item.first.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                kapasite.setSpan(fcsYellow,0,kapasite.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             sonuc[i]=(kapasite);
 
