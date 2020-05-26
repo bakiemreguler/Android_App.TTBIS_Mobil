@@ -76,13 +76,12 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
 
         tabLayout = (TabLayout) findViewById(R.id.tab_layout);
         viewPager = (ViewPager) findViewById(R.id.view_pager);
-
         tabLayout.addTab(tabLayout.newTab().setText("Form Soruları"));
         tabLayout.addTab(tabLayout.newTab().setText("Künye Bilgileri"));
         tabLayout.addTab(tabLayout.newTab().setText("Kapasite Bilgileri"));
 
         tabLayout.getTabAt(0).setIcon(R.drawable.ic_kapasite);
-        tabLayout.getTabAt(1).setIcon(R.drawable.ic_kapasite);
+        tabLayout.getTabAt(1).setIcon(R.drawable.ic_sync);
         tabLayout.getTabAt(2).setIcon(R.drawable.ic_kapasite);
 
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
