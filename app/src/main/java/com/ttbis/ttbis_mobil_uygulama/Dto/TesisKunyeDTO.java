@@ -8,6 +8,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class TesisKunyeDTO {
 
@@ -28,63 +29,64 @@ public class TesisKunyeDTO {
 
     private String ekOzellikBilgisi;
 
+    Locale trlocale= new Locale("tr", "TR");
 
 
     public TesisKunyeDTO(TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisBelgeKunyeBilgileri, Context context){
-        tesisAdi = tesisBelgeKunyeBilgileri.tesis.getTesisAdi();
+        tesisAdi = tesisBelgeKunyeBilgileri.tesis.getTesisAdi().toLowerCase();
 
         tesisId = tesisBelgeKunyeBilgileri.tesis.getTesisId();
 
-        il = tesisBelgeKunyeBilgileri.tesis.getIlAdi();
+        il = tesisBelgeKunyeBilgileri.tesis.getIlAdi().toLowerCase();
 
-        ilce = tesisBelgeKunyeBilgileri.tesis.getIlceAdi();
+        ilce = tesisBelgeKunyeBilgileri.tesis.getIlceAdi().toLowerCase();
 
-        adres = tesisBelgeKunyeBilgileri.tesis.getAdres();
+        adres = tesisBelgeKunyeBilgileri.tesis.getAdres().toLowerCase();
 
-        isletmeci = tesisBelgeKunyeBilgileri.tesis.getTesisIsletmeci();
+        isletmeci = tesisBelgeKunyeBilgileri.tesis.getTesisIsletmeci().toLowerCase();
 
-        turVeSinif = StringHelper.TesisOzellikStringAl(tesisBelgeKunyeBilgileri.tesisOzellikList,context);
+        turVeSinif = StringHelper.TesisOzellikStringAl(tesisBelgeKunyeBilgileri.tesisOzellikList,context).toLowerCase();
 
-        belgeSahibi = StringHelper.TesisBelgeSahibiStringAl(tesisBelgeKunyeBilgileri.belgeSahibiList,context);
+        belgeSahibi = StringHelper.TesisBelgeSahibiStringAl(tesisBelgeKunyeBilgileri.belgeSahibiList,context).toLowerCase();
 
-        malSahibi = StringHelper.TesisMalSahibiStringAl(tesisBelgeKunyeBilgileri.malSahibiList,context);
+        malSahibi = StringHelper.TesisMalSahibiStringAl(tesisBelgeKunyeBilgileri.malSahibiList,context).toLowerCase();
 
-        ruhsatBilgisi = StringHelper.TesisRuhsatBilgisiStringAl(tesisBelgeKunyeBilgileri.ruhsatBilgileriList,context);
+        ruhsatBilgisi = StringHelper.TesisRuhsatBilgisiStringAl(tesisBelgeKunyeBilgileri.ruhsatBilgileriList,context).toLowerCase();
 
         KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
-        dosyaTuru = kodAlanlariDatabase.GetKodAlanlariById(tesisBelgeKunyeBilgileri.tesis.getDosyaTurId()).getKodAlanlariAd();
+        dosyaTuru = kodAlanlariDatabase.GetKodAlanlariById(tesisBelgeKunyeBilgileri.tesis.getDosyaTurId()).getKodAlanlariAd().toLowerCase();
 
         yatirimTamamlamaSuresi = tesisBelgeKunyeBilgileri.tesis.getSureYil();
 
-        ekOzellikBilgisi= StringHelper.TesisEkOzellikBilgisiStringAl(tesisBelgeKunyeBilgileri.tesisEkOzellikList,context);
+        ekOzellikBilgisi= StringHelper.TesisEkOzellikBilgisiStringAl(tesisBelgeKunyeBilgileri.tesisEkOzellikList,context).toLowerCase();
     }
     public TesisKunyeDTO(TesisUygulamaVerileri tesisUygulamaVerileri, TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO tesisKunyeBilgisi, Context context) {
-        tesisAdi = tesisUygulamaVerileri.getTesisAdi();
+        tesisAdi = tesisUygulamaVerileri.getTesisAdi().toLowerCase();
 
         tesisId=tesisUygulamaVerileri.getTesisId();
 
-        il = tesisUygulamaVerileri.getIlAdi();
+        il = tesisUygulamaVerileri.getIlAdi().toLowerCase();
 
-        ilce = tesisUygulamaVerileri.getIlceAdi();
+        ilce = tesisUygulamaVerileri.getIlceAdi().toLowerCase();
 
-        adres = tesisUygulamaVerileri.getAdres();
+        adres = tesisUygulamaVerileri.getAdres().toLowerCase();
 
-        isletmeci = tesisUygulamaVerileri.getTesisIsletmeci();
+        isletmeci = tesisUygulamaVerileri.getTesisIsletmeci().toLowerCase();
 
-        turVeSinif = StringHelper.TesisOzellikStringAl(tesisKunyeBilgisi.tesisOzellikList,context);
+        turVeSinif = StringHelper.TesisOzellikStringAl(tesisKunyeBilgisi.tesisOzellikList,context).toLowerCase();
 
-        belgeSahibi = StringHelper.TesisBelgeSahibiStringAl(tesisKunyeBilgisi.belgeSahibiList,context);
+        belgeSahibi = StringHelper.TesisBelgeSahibiStringAl(tesisKunyeBilgisi.belgeSahibiList,context).toLowerCase();
 
-        malSahibi = StringHelper.TesisMalSahibiStringAl(tesisKunyeBilgisi.malSahibiList,context);
+        malSahibi = StringHelper.TesisMalSahibiStringAl(tesisKunyeBilgisi.malSahibiList,context).toLowerCase();
 
-        ruhsatBilgisi = StringHelper.TesisRuhsatBilgisiStringAl(tesisKunyeBilgisi.ruhsatBilgileriList,context);
+        ruhsatBilgisi = StringHelper.TesisRuhsatBilgisiStringAl(tesisKunyeBilgisi.ruhsatBilgileriList,context).toLowerCase();
 
         KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(context);
-        dosyaTuru = kodAlanlariDatabase.GetKodAlanlariById(tesisUygulamaVerileri.getDosyaTurId()).getKodAlanlariAd();
+        dosyaTuru = kodAlanlariDatabase.GetKodAlanlariById(tesisUygulamaVerileri.getDosyaTurId()).getKodAlanlariAd().toLowerCase();
 
         yatirimTamamlamaSuresi = tesisUygulamaVerileri.getSureYil();
 
-        ekOzellikBilgisi = StringHelper.TesisEkOzellikBilgisiStringAl(tesisKunyeBilgisi.tesisEkOzellikList,context);
+        ekOzellikBilgisi = StringHelper.TesisEkOzellikBilgisiStringAl(tesisKunyeBilgisi.tesisEkOzellikList,context).toLowerCase();
     }
 
 
@@ -193,7 +195,7 @@ public class TesisKunyeDTO {
     }
     public List<KunyeFarkDTO> farklariBul(TesisKunyeDTO kunyeDTO){
         List<KunyeFarkDTO> farkListesi = new ArrayList<KunyeFarkDTO>();
-        if(!this.getTesisAdi().equals(kunyeDTO.getTesisAdi())){
+        if(!this.getTesisAdi().toLowerCase(trlocale).equals(kunyeDTO.getTesisAdi().toLowerCase(trlocale))){
 
             new  KunyeFarkDTO("Tesis Adı",this.getTesisAdi(),kunyeDTO.getTesisAdi());
             farkListesi.add(new  KunyeFarkDTO("Tesis Adı",this.getTesisAdi(),kunyeDTO.getTesisAdi()));
@@ -207,7 +209,7 @@ public class TesisKunyeDTO {
             farkListesi.add(new  KunyeFarkDTO("İlçe Adı",this.getIlce(),kunyeDTO.getIlce()));
         }
 
-        if(!this.getAdres().equals(kunyeDTO.getAdres())){
+        if(!this.getAdres().toLowerCase(trlocale).equals(kunyeDTO.getAdres().toLowerCase(trlocale))){
             farkListesi.add(new  KunyeFarkDTO("Adres",this.getAdres(),kunyeDTO.getAdres()));
         }
 
