@@ -1025,6 +1025,8 @@ public class ActivityTesisDetayYeni extends ActivityBase {
 
             //endregion
 
+            edtBelgeSahibi.setEnabled(false);
+
         }
         else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
             edtAd.setEnabled(false);

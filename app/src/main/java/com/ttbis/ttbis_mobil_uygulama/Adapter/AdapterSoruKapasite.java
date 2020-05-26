@@ -138,6 +138,8 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
         ImageView imgKapasiteSil;
         LinearLayout layoutKismiDurum;
         LinearLayout layoutKapasiteBirimi;
+        LinearLayout layoutBirim1;
+        LinearLayout layoutBirim2;
 
         public MyViewHolder(View itemView) {
 
@@ -151,6 +153,8 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
             imgKapasiteSil = rowView.findViewById(R.id.imgKapasiteSil);
             layoutKismiDurum = rowView.findViewById(R.id.layoutKismiDurum);
             layoutKapasiteBirimi = rowView.findViewById(R.id.layoutKapasiteBirimi);
+            layoutBirim1 = rowView.findViewById(R.id.layoutBirim1);
+            layoutBirim2 = rowView.findViewById(R.id.layoutBirim2);
 
         }
 
@@ -159,10 +163,7 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
             edtBirim1.setHint(birim1);
             edtBirim2.setHint(birim2);
 
-            if(birim1Id == 0)
-                edtBirim1.setEnabled(false);
-            if(birim2Id == 0)
-                edtBirim2.setEnabled(false);
+            SetBirimVeriGirisAlanlari();
 
             if(kapasiteBilgisi.getDeger1() > 0){
                 edtBirim1.setText(String.valueOf(kapasiteBilgisi.getDeger1()));
@@ -185,13 +186,14 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                 public void onTextChanged(CharSequence s, int start,
                                           int before, int count) {
                     try{
-                        if(s.toString().isEmpty())
-                            kapasiteBilgisi.setDeger1(0);
-                        else
+                        if(s.toString().isEmpty() || Integer.parseInt(s.toString()) <= 0)
+                            edtBirim1.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered_error));
+                        else{
+                            edtBirim1.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered));
                             kapasiteBilgisi.setDeger1(Integer.parseInt(s.toString()));
-
-                        kapasiteBilgisi.setBirim1(birim1Id);
-                        context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
+                            kapasiteBilgisi.setBirim1(birim1Id);
+                            context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
+                        }
                     }
                     catch (Exception ex){
                         LogHelper.WriteLog_Exception(context.getApplicationContext(), ex);
@@ -214,13 +216,14 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                                           int before, int count) {
 
                     try{
-                        if(s.toString().isEmpty())
-                            kapasiteBilgisi.setDeger2(0);
-                        else
+                        if(s.toString().isEmpty() || Integer.parseInt(s.toString()) <= 0)
+                            edtBirim2.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered_error));
+                        else{
+                            edtBirim2.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered));
                             kapasiteBilgisi.setDeger2(Integer.parseInt(s.toString()));
-
-                        kapasiteBilgisi.setBirim2(birim2Id);
-                        context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
+                            kapasiteBilgisi.setBirim2(birim2Id);
+                            context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
+                        }
                     }
                     catch (Exception ex){
                         LogHelper.WriteLog_Exception(context.getApplicationContext(), ex);
@@ -321,6 +324,15 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                 layoutKapasiteBirimi.setLayoutParams(param2);
             }
 
+            if(birim1Id > 0 && kapasiteBilgisi.getDeger1() <= 0)
+                edtBirim1.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered_error));
+
+            if(birim2Id > 0 && kapasiteBilgisi.getDeger2() <= 0)
+                edtBirim2.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered_error));
+
+            /*if(kapasiteBilgisi.getBirim3() > 0 && kapasiteBilgisi.getDeger3() <= 0)
+                edtBirim1.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered_error));*/
+
             imgKapasiteSil.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
@@ -396,6 +408,39 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
             }
             catch (Exception ex){
                 LogHelper.WriteLog_Exception(context, ex);
+            }
+        }
+
+        public void SetBirimVeriGirisAlanlari(){
+            if(birim1Id > 0 && birim2Id > 0){
+                LinearLayout.LayoutParams paramBirim1 = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        0.7f
+                );
+                layoutBirim1.setLayoutParams(paramBirim1);
+
+                LinearLayout.LayoutParams paramBirim2 = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        0.7f
+                );
+                layoutBirim2.setLayoutParams(paramBirim2);
+            }
+            else if(birim1Id > 0){
+                LinearLayout.LayoutParams paramBirim1 = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        1.4f
+                );
+                layoutBirim1.setLayoutParams(paramBirim1);
+
+                LinearLayout.LayoutParams paramBirim2 = new LinearLayout.LayoutParams(
+                        0,
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        0f
+                );
+                layoutBirim2.setLayoutParams(paramBirim2);
             }
         }
 

@@ -39,7 +39,7 @@ public class JsonHelper {
             return str;
         }
         catch (Exception ex){
-
+            int a = 0;
         }
 
         return "";

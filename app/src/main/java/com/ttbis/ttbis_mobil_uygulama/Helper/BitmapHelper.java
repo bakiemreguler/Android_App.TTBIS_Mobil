@@ -20,7 +20,7 @@ public class BitmapHelper {
         try {
             Bitmap compressedBitmap = bitmap;
             ByteArrayOutputStream out = new ByteArrayOutputStream();
-            compressedBitmap.compress(Bitmap.CompressFormat.JPEG, 50, out);
+            compressedBitmap.compress(Bitmap.CompressFormat.JPEG, 30, out);
             Bitmap decoded = BitmapFactory.decodeStream(new ByteArrayInputStream(out.toByteArray()));
             return decoded;
         }
@@ -30,7 +30,7 @@ public class BitmapHelper {
         }
     }
 
-    public static Bitmap SetOriantationFixed(String path, Bitmap bitmap){
+    public static Bitmap SetOriantationFixedAndResize(String path, Bitmap bitmap){
 
         try{
             path = path.replace("file:///", "");
@@ -52,8 +52,8 @@ public class BitmapHelper {
 
             Matrix matrix = new Matrix();
             matrix.postRotate(rotationInDegrees);
-            Bitmap scaledBitmap = Bitmap.createScaledBitmap(bitmap, bitmap.getWidth(), bitmap.getHeight(), false);
-            Bitmap rotatedBitmap = Bitmap.createBitmap(scaledBitmap, 0, 0, scaledBitmap.getWidth(), scaledBitmap.getHeight(), matrix, false);
+            Bitmap scaledBitmap = Bitmap.createScaledBitmap(bitmap, (int)(bitmap.getWidth() * 0.2), (int)(bitmap.getHeight() * 0.2), false);
+            Bitmap rotatedBitmap = Bitmap.createBitmap(scaledBitmap, 0, 0, (int)(bitmap.getWidth() * 0.2), (int)(bitmap.getHeight() * 0.2), matrix, false);
 
             return rotatedBitmap;
         }

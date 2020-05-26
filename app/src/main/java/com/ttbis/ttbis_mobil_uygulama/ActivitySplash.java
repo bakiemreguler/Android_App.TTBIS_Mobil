@@ -1,11 +1,16 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.WallpaperManager;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
+import android.widget.Toast;
 
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.KodYonetimFunctions;
@@ -20,6 +25,8 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
+import java.io.IOException;
+
 public class ActivitySplash extends Activity {
 
     @Override
@@ -33,9 +40,28 @@ public class ActivitySplash extends Activity {
         handler.postDelayed(new Runnable(){
             @Override
             public void run(){
+                SetBackground();
                 StartNextPage();
             }
         }, 500);
+
+    }
+
+    @SuppressLint("ResourceType")
+    private void SetBackground() {
+
+        try{
+            Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.devicebg);
+            WallpaperManager manager = WallpaperManager.getInstance(getApplicationContext());
+            try{
+                manager.setBitmap(bitmap);
+            } catch (IOException e) {
+
+            }
+        }
+        catch (Exception ex){
+
+        }
 
     }
 

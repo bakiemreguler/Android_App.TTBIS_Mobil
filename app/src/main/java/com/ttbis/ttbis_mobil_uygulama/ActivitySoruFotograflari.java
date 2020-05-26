@@ -19,7 +19,9 @@ import com.ttbis.ttbis_mobil_uygulama.Dto.FotografDto;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentOnayDialog;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 
@@ -43,6 +45,7 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
     private SoruDatabase soruDatabase;
     public int tesisKoduId = 0;
     public int aktifOzellikId = 0;
+    public int formBilgileriId = 0;
     public SoruFotograflariRecyclerViewAdapter getAdapter() {
         return adapter;
     }
@@ -54,11 +57,11 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
         setContentView(R.layout.activity_soru_fotograflari);
         tesisKoduId = getIntent().getIntExtra("tesisKoduId", 0);
         aktifOzellikId = getIntent().getIntExtra("aktifOzellikId", 0);
+        formBilgileriId = getIntent().getIntExtra("formBilgileriId", 0);
 
         ActionBar actionBar = getSupportActionBar();
         actionBar.setTitle("Fotoğraflar");
-
-
+        
         this.actionCallback = new ActionCallback();
         this.soruDatabase = new SoruDatabase(ActivitySoruFotograflari.this);
         setUpRecyclerView();
@@ -257,11 +260,13 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
 
         try{
             for(Integer soruId : soruIds.stream().distinct().collect(Collectors.toList())){
+                Soru soruBilgisi = soruDatabase.GetSoruBySoruId(soruId, formBilgileriId);
                 Cevap cevapBilgisi = soruDatabase.GetCevapBySoruId(soruId, tesisKoduId, aktifOzellikId);
                 if(cevapBilgisi != null && cevapBilgisi.getCevapDegeri() == 0 && !StringHelper.IsStringValid(cevapBilgisi.getAciklama())){
                     List<CevapFotografIliski> fotografListesi = soruDatabase.GetFotografByCevapId(cevapBilgisi.getCevapId());
                     if(fotografListesi == null || fotografListesi.size() == 0){
-                        soruDatabase.DeleteCevap(cevapBilgisi);
+                        if(soruBilgisi.getSoruTipiId() != Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE)
+                            soruDatabase.DeleteCevap(cevapBilgisi);
                     }
                 }
             }

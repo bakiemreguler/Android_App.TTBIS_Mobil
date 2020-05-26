@@ -1097,11 +1097,24 @@ public class TesisDatabase {
     public TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO TesisUygulamaKunyeBilgileriGetir(int tesisId){
         try{
             TesisOzelliklerBelgeSahipleriMalSahipleriveRuhsatBilgileriDTO data = tesisDao.SelectTesisBelgeKunyeBilgileri(tesisId);
-            data.belgeSahibiList = data.belgeSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
-            data.malSahibiList = data.malSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
-            data.ruhsatBilgileriList = data.ruhsatBilgileriList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
-            data.tesisOzellikList = data.tesisOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
-            data.tesisEkOzellikList = data.tesisEkOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA).collect(Collectors.toList());
+
+            KullaniciFiltresiModel filtreModel = KullaniciFiltresiAl(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
+
+            if(filtreModel.olusturanKullaniciIdFiltresi > 0){
+                data.belgeSahibiList = data.belgeSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanKullaniciId() == filtreModel.olusturanKullaniciIdFiltresi).collect(Collectors.toList());
+                data.malSahibiList = data.malSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanKullaniciId() == filtreModel.olusturanKullaniciIdFiltresi).collect(Collectors.toList());
+                data.ruhsatBilgileriList = data.ruhsatBilgileriList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanKullaniciId() == filtreModel.olusturanKullaniciIdFiltresi).collect(Collectors.toList());
+                data.tesisOzellikList = data.tesisOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanKullaniciId() == filtreModel.olusturanKullaniciIdFiltresi).collect(Collectors.toList());
+                data.tesisEkOzellikList = data.tesisEkOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanKullaniciId() == filtreModel.olusturanKullaniciIdFiltresi).collect(Collectors.toList());
+            }
+            else if(filtreModel.olusturanSektorTemsilcisiIdFiltresi > 0){
+                data.belgeSahibiList = data.belgeSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanSektorTemsilcisiId() == filtreModel.olusturanSektorTemsilcisiIdFiltresi).collect(Collectors.toList());
+                data.malSahibiList = data.malSahibiList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanSektorTemsilcisiId() == filtreModel.olusturanSektorTemsilcisiIdFiltresi).collect(Collectors.toList());
+                data.ruhsatBilgileriList = data.ruhsatBilgileriList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanSektorTemsilcisiId() == filtreModel.olusturanSektorTemsilcisiIdFiltresi).collect(Collectors.toList());
+                data.tesisOzellikList = data.tesisOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanSektorTemsilcisiId() == filtreModel.olusturanSektorTemsilcisiIdFiltresi).collect(Collectors.toList());
+                data.tesisEkOzellikList = data.tesisEkOzellikList.stream().filter(t->t.getDegisiklikTurId()==Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA && t.getOlusturanSektorTemsilcisiId() == filtreModel.olusturanSektorTemsilcisiIdFiltresi).collect(Collectors.toList());
+            }
+
             return data;
         }
         catch (Exception ex){

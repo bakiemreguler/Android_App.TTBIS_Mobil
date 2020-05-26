@@ -1,7 +1,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <stroke
-        android:width="1sp"
-        android:color="@color/colorErrorText" />
+        android:width="2sp"
+        android:color="@color/colorPrimary" />
     <solid
         android:color="@color/colorWhite"
         android:paddingLeft="10sp"

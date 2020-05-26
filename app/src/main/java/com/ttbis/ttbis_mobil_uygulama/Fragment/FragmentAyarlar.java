@@ -52,12 +52,7 @@ public class FragmentAyarlar extends PreferenceFragmentCompat implements SharedP
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
         if(key.equals("night_mode_preference")){
-            /*if(SharedPreferencesHelper.GetBooleanSharedPreferencesNightMode(getActivity().getApplicationContext(), "night_mode_preference")){
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-            }
-            else{
-                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
-            }*/
+
         }
     }
 }

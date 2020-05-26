@@ -166,6 +166,18 @@ public class SoruDatabase {
 
     }
 
+    public Soru GetSoruBySoruId(int soruId, int formBilgileriId){
+
+        try{
+            return soruDao.GetSoruBySoruId(soruId, formBilgileriId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
     public List<Soru> SorulariGetirBySoruId(List<Integer> soruIds, int formBilgileriId){
 
         try{
@@ -416,6 +428,25 @@ public class SoruDatabase {
     {
         try {
             soruDao.deleteFotograflar(fotografIdleriList);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context,ex);
+        }
+    }
+
+    public void DeleteFotografByCevapId(int cevapId)
+    {
+        try {
+            soruDao.DeleteFotografByCevapId(cevapId);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context,ex);
+        }
+    }
+
+    public void UpdateFotograflar_KapasiteSilmeSonrasi(int yeniCevapId, int eskiCevapId){
+        try {
+            soruDao.UpdateFotograflar_KapasiteSilmeSonrasi(yeniCevapId, eskiCevapId);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context,ex);

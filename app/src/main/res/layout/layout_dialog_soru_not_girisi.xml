@@ -2,7 +2,8 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical" android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:elevation="3sp">
+    android:elevation="3sp"
+    android:paddingBottom="20sp">
 
     <TextView
         android:id="@+id/textViewBaslikDialog"
@@ -54,9 +55,26 @@
         android:layout_marginTop="10sp"
         android:id="@+id/btnKaydet"
         android:paddingLeft="10sp"
-        android:layout_marginBottom="20sp"
         android:textSize="@dimen/text_small"
         android:textAllCaps="false"
+        />
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="50sp"
+        android:layout_below="@+id/btnKaydet"
+        android:text="Notu Sil"
+        android:background="@drawable/button_secondary_light"
+        android:textColor="@color/colorSecondary"
+        android:textStyle="bold"
+        android:layout_marginRight="20sp"
+        android:layout_marginLeft="20sp"
+        android:layout_marginTop="10sp"
+        android:id="@+id/btnSil"
+        android:paddingLeft="10sp"
+        android:textSize="@dimen/text_small"
+        android:textAllCaps="false"
+        android:visibility="gone"
         />
 
 </RelativeLayout>

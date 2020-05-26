@@ -195,4 +195,13 @@ public class Enums {
 
     public static String KEY_STORE_ALIAS_PASSWORD = "aliasPass";
 
+    //region Görev Durumlari
+
+    public int siniflandirma_baslamadi = 1;
+    public int siniflandirma_asamasinda = 2;
+    public int veriler_gonderildi = 3;
+    public int gecmis_gorev = 4;
+
+    //endregion
+
 }

@@ -31,5 +31,6 @@ public class TesisFormCevapBilgileriModel {
     public int stajyer;
     public String teblig_no;
     public String unvan;
-    
+    public int soru_sira_no;
+
 }

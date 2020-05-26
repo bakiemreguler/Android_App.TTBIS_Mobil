@@ -129,8 +129,8 @@ public class ActivityLogin extends ActivityBase {
         kullaniciDatabase = new KullaniciDatabase(getApplicationContext());
         kodAlanlariDatabase = new KodAlanlariDatabase(getApplicationContext());
 
-        /*edtLoginKullaniciAd.setText("101");
-        edtLoginSifre.setText("1234");*/
+        edtLoginKullaniciAd.setText("101");
+        edtLoginSifre.setText("1234");
 
         girisTipiSecimi = Enums.GIRIS_TIPLERI.KONTROLOR;
 
@@ -263,8 +263,8 @@ public class ActivityLogin extends ActivityBase {
             edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_mail));
             edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_tesis_kodu));
 
-           /* edtLoginKullaniciAd.setText("g@example.com");
-            edtLoginSifre.setText("131082222");*/
+            edtLoginKullaniciAd.setText("a@example.com");
+            edtLoginSifre.setText("193354117");
 
             edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_mail, 0, 0, 0);
             edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_input, 0, 0, 0);
@@ -565,6 +565,7 @@ public class ActivityLogin extends ActivityBase {
             sektorTemsilcisiTesisKodu_postModel = sektorTemsilcisiTesisKodu_PostModels[0];
 
             List<SektorTemsilcisiTesisIliski> mevcutVeriler = kullaniciDatabase.SelectSektorTemsilcisiTesisIliski(sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId, sektorTemsilcisiTesisKodu_postModel.tesisKoduId);
+
             if(mevcutVeriler == null || mevcutVeriler.size() == 0){
                 ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(),Enums.VARAKA_POST_SEKTOR_TESIS_KODU_URL,sektorTemsilcisiTesisKodu_postModel);
 
@@ -581,6 +582,12 @@ public class ActivityLogin extends ActivityBase {
                     }
                 }
             }
+            else{
+                TesisKodu tesisKodu = tesisDatabase.GetTesisKoduBilgisi(mevcutVeriler.get(0).getTesisKoduId());
+                if(tesisKodu != null)
+                    return tesisKodu.getTesisId();
+            }
+
             return 0;
         }
 
