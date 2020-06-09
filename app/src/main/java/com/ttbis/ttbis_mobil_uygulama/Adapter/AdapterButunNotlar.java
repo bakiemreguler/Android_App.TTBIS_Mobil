@@ -18,6 +18,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ttbis.ttbis_mobil_uygulama.Entity.Model;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.ArrayList;
@@ -46,14 +47,21 @@ public class AdapterButunNotlar extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         if(holder instanceof TesisViewHolder)
-        bindTesisViewHolder(holder,position);
+            bindTesisViewHolder(holder,position);
         else if(holder instanceof  NotViewholder){
             NotViewholder notViewholder = (NotViewholder) holder;
             final Model model = modelsAll.get(position);
 
             notViewholder.textAciklama.setText(model.name);
             notViewholder.textSoruNo.setText(String.format("Soru %3d",model.identifier));
-            notViewholder.textTebligNo.setVisibility(View.INVISIBLE);
+            String[] designations = model.designation.split(",");
+            if(designations[1].equals(String.valueOf(Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE))){
+                notViewholder.textTebligNo.setText(String.format("Kapasite Sorusu"));
+            }
+            else notViewholder.textTebligNo.setText(String.format("Tebliğ No:%4s",designations[0]));
+
+
+
 
         }
     }
@@ -98,10 +106,10 @@ public class AdapterButunNotlar extends RecyclerView.Adapter<RecyclerView.ViewHo
     }
 
     private class NotViewholder extends RecyclerView.ViewHolder{
-            TextView textSoruNo;
-            TextView textAciklama;
-            TextView textTebligNo;
-            CardView container;
+        TextView textSoruNo;
+        TextView textAciklama;
+        TextView textTebligNo;
+        CardView container;
 
         public NotViewholder(@NonNull View itemView) {
             super(itemView);

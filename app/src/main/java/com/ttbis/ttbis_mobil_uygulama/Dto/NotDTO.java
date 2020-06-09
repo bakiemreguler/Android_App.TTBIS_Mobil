@@ -3,11 +3,13 @@ package com.ttbis.ttbis_mobil_uygulama.Dto;
 public class NotDTO {
 
     private int soruNo;
-
     private String aciklama;
-
     private String tebligNo;
     private int tesisOzellikId;
+
+
+    private int soruTipId;
+
 
 
     public int getTesisOzellikId() {
@@ -48,5 +50,12 @@ public class NotDTO {
         this.tebligNo = tebligNo;
     }
 
+    public int getSoruTipId() {
+        return soruTipId;
+    }
+
+    public void setSoruTipId(int soruTipId) {
+        this.soruTipId = soruTipId;
+    }
 
 }
