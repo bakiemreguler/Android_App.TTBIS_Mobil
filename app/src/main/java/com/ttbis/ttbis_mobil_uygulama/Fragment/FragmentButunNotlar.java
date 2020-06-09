@@ -56,7 +56,7 @@ public class FragmentButunNotlar extends FragmentBase {
 
 
         this.notlar = soruDatabase.GetNotlarByOlusturanKullaniciId()
-                        .stream().collect(Collectors.groupingBy(NotDTO::getTesisOzellikId));
+                .stream().collect(Collectors.groupingBy(NotDTO::getTesisOzellikId));
         LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
         DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(rvList.getContext(),
                 linearLayoutManager.getOrientation());
@@ -76,32 +76,35 @@ public class FragmentButunNotlar extends FragmentBase {
             tesis.models = new ArrayList<>();
 
             if(tesisOzellikList.size()>1){
-            tesisOzellikList.forEach(to-> {
-                String tesisOzellikString = StringHelper.TesisOzellikStringAl(to, getContext());
-                Model tesisOzellik = new Model(to.getTesisOzellikId(), tesisOzellikString, 2, "", Model.TYPE.TESISLER);
-                List<NotDTO> notlarModel=  notlar.get(to.getTesisOzellikId());
-                if(notlarModel!=null&&notlarModel.size()>0){
-                    tesisOzellik.models = new ArrayList<>();
-                    Model.TYPE type = Model.TYPE.NOTLAR;
-                    notlarModel.forEach(n->tesisOzellik.models.add(new Model(n.getSoruNo(),n.getAciklama(),3,"", type)));
-                    tesis.models.add(tesisOzellik);
-                }
+                tesisOzellikList.forEach(to-> {
+                    String tesisOzellikString = StringHelper.TesisOzellikStringAl(to, getContext());
+                    Model tesisOzellik = new Model(to.getTesisOzellikId(), tesisOzellikString, 2, "", Model.TYPE.TESISLER);
+                    List<NotDTO> notlarModel=  notlar.get(to.getTesisOzellikId());
+                    if(notlarModel!=null&&notlarModel.size()>0){
+                        tesisOzellik.models = new ArrayList<>();
+                        Model.TYPE type = Model.TYPE.NOTLAR;
+                        notlarModel.forEach(n->tesisOzellik.models.add(new Model(n.getSoruNo(),n.getAciklama(),3,String.valueOf(n.getSoruTipId()), type)));
+                        tesis.models.add(tesisOzellik);
+                    }
 
-            });
+                });
             }
             else if(tesisOzellikList.size()==1){
                 TesisOzellik tesisOzellik = tesisOzellikList.get(0);
                 List<NotDTO> notlarModel=  notlar.get(tesisOzellik.getTesisOzellikId());
                 if(notlarModel!=null&&notlarModel.size()>0){
                     Model.TYPE type = Model.TYPE.NOTLAR;
+                    notlarModel.forEach(n->{
+                        String designations = n.getTebligNo() +","+ n.getSoruTipId();
+                        tesis.models.add(new Model(n.getSoruNo(),n.getAciklama(),2,designations,type));
 
-                    notlarModel.forEach(n->tesis.models.add(new Model(n.getSoruNo(),n.getAciklama(),2,"",type)));
+                    });
 
                 }
 
             }
             if(tesis.models.size()>0)
-            modelArrayList.add(tesis);
+                modelArrayList.add(tesis);
         });
         return modelArrayList;
     }

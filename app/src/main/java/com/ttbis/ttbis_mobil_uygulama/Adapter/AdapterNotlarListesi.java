@@ -11,15 +11,16 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotDTO;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class AdapterNotlarListesi extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    private List<NotDTO> notlar = new ArrayList();
+    private List<NotDTO> notlar;
     private Context context;
-    
+
     public AdapterNotlarListesi(List<NotDTO> notlar, Context context) {
         this.notlar = notlar;
         this.context = context;
@@ -30,14 +31,14 @@ public class AdapterNotlarListesi extends RecyclerView.Adapter<RecyclerView.View
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_layout_notlar_listesi_item, parent, false);
-            itemView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Toast.makeText(context,"Tıkladı",Toast.LENGTH_LONG);
-                }
-            });
-            return new ItemViewHolder(itemView);
+        View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.list_layout_notlar_listesi_item, parent, false);
+        itemView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                //Toast.makeText(context,"Tıkladı",Toast.LENGTH_LONG);
+            }
+        });
+        return new ItemViewHolder(itemView);
 
 
     }
@@ -57,7 +58,7 @@ public class AdapterNotlarListesi extends RecyclerView.Adapter<RecyclerView.View
         return notlar.size();
     }
 
-     class ItemViewHolder extends RecyclerView.ViewHolder{
+    class ItemViewHolder extends RecyclerView.ViewHolder{
         TextView textSoruNo;
         TextView textAciklama;
         TextView textTebligNo;
@@ -73,7 +74,11 @@ public class AdapterNotlarListesi extends RecyclerView.Adapter<RecyclerView.View
 
             textAciklama.setText(notDTO.getAciklama());
             textSoruNo.setText(String.valueOf(notDTO.getSoruNo()));
-            textTebligNo.setText(String.format("Tebliğ No:%4s",notDTO.getTebligNo()));
+
+            if(notDTO.getSoruTipId()== Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE)
+                textTebligNo.setText("Kapasite Sorusu");
+
+            else textTebligNo.setText(String.format("Tebliğ No:%4s",notDTO.getTebligNo()));
         }
     }
 
