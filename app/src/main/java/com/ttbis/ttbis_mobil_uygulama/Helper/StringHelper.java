@@ -402,7 +402,6 @@ public class StringHelper {
             int toplamOdaSayisi = 0;
             int toplamYatakSayisi = 0;
             boolean toplamBilgisiYazildiMi = false;
-
             for (Pair<TesisKapasite,Boolean> eleman : kapasiteListesi)
             {
                 TesisKapasite item = eleman.first;
@@ -437,57 +436,62 @@ public class StringHelper {
             {
                 TesisKapasite item = eleman.first;
                 String eklenecekStr = "";
-
-                if (item.getDeger1() > 0 && item.getBirim1() != 8207 && (item.getDeger2() <= 0))
+                int birim1=item.getBirim1();
+                int birim2=item.getBirim2();
+                int birim3=item.getBirim3();
+                int deger1=item.getDeger1();
+                int deger2=item.getDeger2();
+                int deger3=item.getDeger3();
+                if (deger1 > 0 && birim1 != 8207 && (deger2 <= 0))
                 {
-                    int tempBirim1 = item.getBirim1();
-                    int tempDeger1 = item.getDeger1();
+                    int tempBirim1 = birim1;
+                    int tempDeger1 = deger1;
 
-                    item.setBirim1(8207);
-                    item.setDeger1(1);
+                    birim1  = 8207;
+                    deger1 = 1;
 
-                    item.setBirim2(tempBirim1);
-                    item.setDeger2(tempDeger1);
+                    birim2 = tempBirim1;
+                    deger2 = tempDeger1;
                 }
 
-                if (item.getDeger1() > 0)
+                if (deger1 > 0)
                 {
                     boolean basaYazildiMi = false;
 
-                    if (item.getBirim1() == 8207 && kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariParentId() != 7921)
+                    if (birim1 == 8207 && kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariParentId() != 7921)
                     {
-                        if (item.getDeger1() <= 1)
+                        if (deger1 <= 1)
                             eklenecekStr += kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariAd();
                         else
                             eklenecekStr += kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariAd() + "(" + item.getDeger1() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim1()).getKodAlanlariAd() + ")";
                     }
                     else
                     {
-                        eklenecekStr += item.getDeger1() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariAd();
+                        eklenecekStr += deger1 + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getKapasiteBirimId()).getKodAlanlariAd();
                         basaYazildiMi = true;
                     }
 
-                    if (item.getDeger2() > 0)
+                    if (deger2 > 0)
                     {
                         if (basaYazildiMi == false)
                         {
-                            eklenecekStr = item.getDeger2() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim2()).getKodAlanlariAd() + " " + eklenecekStr;
+                            eklenecekStr = deger2 + " " + kodAlanlariDatabase.GetKodAlanlariById(birim2).getKodAlanlariAd() + " " + eklenecekStr;
 
-                            if (item.getDeger3() > 0)
+                            if (deger3 > 0)
                             {
                                 eklenecekStr += ", ";
-                                eklenecekStr += item.getDeger3() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim3()).getKodAlanlariAd();
+                                eklenecekStr += deger3 + " " + kodAlanlariDatabase.GetKodAlanlariById(birim3).getKodAlanlariAd();
                             }
                         }
                         else
                         {
                             eklenecekStr += " (";
-                            eklenecekStr += item.getDeger2() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim2()).getKodAlanlariAd();
+                            eklenecekStr += deger2 + " " + kodAlanlariDatabase.GetKodAlanlariById(birim2).getKodAlanlariAd();
 
                             if (item.getDeger3() > 0)
                             {
                                 eklenecekStr += ", ";
-                                eklenecekStr += item.getDeger3() + " " + kodAlanlariDatabase.GetKodAlanlariById(item.getBirim3()).getKodAlanlariAd();
+                                eklenecekStr += deger3 + " " + kodAlanlariDatabase.GetKodAlanlariById(birim3).getKodAlanlariAd();
                             }
 
                             eklenecekStr += ")";
@@ -495,7 +499,7 @@ public class StringHelper {
                     }
                 }
 
-                if (item.getBirim2() != 8210 && toplamBilgisiYazildiMi == false)
+                if (birim2 != 8210 && toplamBilgisiYazildiMi == false)
                 {
                     if (toplamOdaSayisi > 0 && toplamYatakSayisi > 0)
                     {
