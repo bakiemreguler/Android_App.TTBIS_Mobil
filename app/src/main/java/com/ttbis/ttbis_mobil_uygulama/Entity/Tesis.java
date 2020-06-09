@@ -4,6 +4,8 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+
 @Entity(tableName = "Tesis")
 public class Tesis {
 
@@ -114,7 +116,10 @@ public class Tesis {
     }
 
     public String getTesisAdi() {
-        return TesisAdi;
+        if(StringHelper.IsStringValid(TesisAdi))
+            return TesisAdi;
+
+        return "";
     }
 
     public void setTesisAdi(String tesisAdi) {
@@ -122,9 +127,10 @@ public class Tesis {
     }
 
     public String getTesisIsletmeci() {
-        if(TesisIsletmeci.equals("null"))
-            return "";
-        return TesisIsletmeci;
+        if(StringHelper.IsStringValid(TesisIsletmeci))
+            return TesisIsletmeci;
+
+        return "";
     }
 
     public void setTesisIsletmeci(String tesisIsletmeci) {
@@ -148,7 +154,10 @@ public class Tesis {
     }
 
     public String getIlKodu() {
-        return IlKodu;
+        if(StringHelper.IsStringValid(IlKodu))
+            return IlKodu;
+
+        return "";
     }
 
     public void setIlKodu(String ilKodu) {
@@ -164,7 +173,10 @@ public class Tesis {
     }
 
     public String getIlceKodu() {
-        return IlceKodu;
+        if(StringHelper.IsStringValid(IlceKodu))
+            return IlceKodu;
+
+        return "";
     }
 
     public void setIlceKodu(String ilceKodu) {
@@ -180,7 +192,10 @@ public class Tesis {
     }
 
     public String getAdres() {
-        return Adres;
+        if(StringHelper.IsStringValid(Adres))
+            return Adres;
+
+        return "";
     }
 
     public void setAdres(String adres) {

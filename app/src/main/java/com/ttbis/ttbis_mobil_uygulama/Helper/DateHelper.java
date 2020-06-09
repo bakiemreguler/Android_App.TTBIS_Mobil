@@ -18,6 +18,22 @@ public class DateHelper {
         return strDate;
     }
 
+    public static String FormatIsoDate(String dateInput){
+        try{
+            String datePart = dateInput.split("T")[0];
+            String timePart = (dateInput.split("T")[1]).split("\\.")[0];
+
+            String day = datePart.split("-")[2];
+            String month = datePart.split("-")[1];
+            String year = datePart.split("-")[0];
+
+            return day + "." + month + "." + year + "," + timePart;
+        }
+        catch (Exception ex){
+            return "";
+        }
+    }
+
     public static Date ConvertStringToDate(String strInput){
         SimpleDateFormat inputFormat = new SimpleDateFormat("dd.MM.yyyy");
         Date date = null;

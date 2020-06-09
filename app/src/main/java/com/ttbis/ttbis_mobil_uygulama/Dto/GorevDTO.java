@@ -21,7 +21,9 @@ public class GorevDTO {
     public int DosyaTurId;
     public String BelgeTarihi;
     public String OncelikDurumu;
-    public boolean GorevAktifMi;
+    public String BelgeDurumu;
+    public int GorevDurumu;
+    public boolean SektorApiyeAktardiMi;
 
     public String getOncelikDurumu(){
         if(StringHelper.IsStringValid(OncelikDurumu))

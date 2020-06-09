@@ -193,7 +193,7 @@ public class StringHelper {
                 }
 
                 if(IsStringValid(tesisBelgeSahibi.getVergiDairesi())){
-                    sonuc += ", " + WordUtils.capitalize(tesisBelgeSahibi.getVergiDairesi());
+                    sonuc += ", " + tesisBelgeSahibi.getVergiDairesi();
                 }
 
                 sonuc += ")";

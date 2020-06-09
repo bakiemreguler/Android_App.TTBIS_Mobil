@@ -398,13 +398,13 @@ public class TesisFunctions {
                     tesisKodu.setTesisKodu(object.getString("kodAciklama"));
                     tesisKodu.setTesisKoduId(object.getInt("kod"));
                     tesisKodu.setOncelikDurumu(object.getString("oncelikDurumu"));
-                    tesisKodu.setAktifMi(true);
 
                     TesisKoduKullaniciIliski tesisKoduKullaniciIliski = new TesisKoduKullaniciIliski();
 
                     tesisKoduKullaniciIliski.setGorevOnayiEvrakId(object.getInt("varakaIdGorevOnayi"));
                     tesisKoduKullaniciIliski.setKullaniciId(object.getInt("kullanici"));
                     tesisKoduKullaniciIliski.setTesisKoduId(object.getInt("kod"));
+                    tesisKoduKullaniciIliski.setGorevDurumu(Enums.durum_siniflandirma_baslamadi);
 
                     ModelTesisKodu modelTesisKodu = new ModelTesisKodu();
                     modelTesisKodu.tesisKodu = tesisKodu;

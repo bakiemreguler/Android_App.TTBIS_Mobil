@@ -109,6 +109,7 @@ public class FileHelper {
             File folderApp = new File(context.getFilesDir(), Enums.LOG_FILE_PATH);
             File logZipFile = new File(folderApp, Enums.LOG_ZIP_NAME);
             File logFile = new File(folderApp, Enums.LOG_FILE_NAME_ERRORS);
+            File logFileInfo = new File(folderApp, Enums.LOG_FILE_NAME_INFO);
 
             BufferedInputStream origin = null;
             ZipOutputStream out = new ZipOutputStream(new BufferedOutputStream(new FileOutputStream(logZipFile.getAbsolutePath())));
@@ -124,6 +125,26 @@ public class FileHelper {
                     int count;
                     while ((count = origin.read(data, 0, BUFFER_SIZE)) != -1) {
                         out.write(data, 0, count);
+                    }
+                }
+                catch (Exception ex){
+                    LogHelper.WriteLog_Exception(context, ex);
+                }
+                finally {
+                    origin.close();
+                }
+
+
+                byte data2[] = new byte[BUFFER_SIZE];
+
+                FileInputStream fi2 = new FileInputStream(logFileInfo.getAbsolutePath());
+                origin = new BufferedInputStream(fi2, BUFFER_SIZE);
+                try {
+                    ZipEntry entry = new ZipEntry(logFileInfo.getAbsolutePath().substring(logFileInfo.getAbsolutePath().lastIndexOf("/") + 1));
+                    out.putNextEntry(entry);
+                    int count;
+                    while ((count = origin.read(data2, 0, BUFFER_SIZE)) != -1) {
+                        out.write(data2, 0, count);
                     }
                 }
                 catch (Exception ex){

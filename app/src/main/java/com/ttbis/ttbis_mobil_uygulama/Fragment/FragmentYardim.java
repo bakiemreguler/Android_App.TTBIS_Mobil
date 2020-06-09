@@ -11,6 +11,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -22,6 +23,23 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
+
+import java.io.File;
+import java.util.Properties;
+
+import javax.activation.DataHandler;
+import javax.activation.DataSource;
+import javax.activation.FileDataSource;
+import javax.mail.BodyPart;
+import javax.mail.Message;
+import javax.mail.Multipart;
+import javax.mail.PasswordAuthentication;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
 
 public class FragmentYardim extends Fragment {
 
@@ -47,9 +65,9 @@ public class FragmentYardim extends Fragment {
                 @Override
                 public void onClick(View view) {
 
-//                    new SendMailTask().execute();
+                    new SendMailTask().execute();
 
-                    String a = "";
+                    /*String a = "";
                     if(ValidationHelper.IsJobServiceOn(Enums.JOB_ID_Notification_Service, getActivity().getApplicationContext())){
                         a = "Servis Çalışıyor. \n\n";
                     }
@@ -57,7 +75,7 @@ public class FragmentYardim extends Fragment {
                         a = "Servis Çalışmıyor. \n\n";
                     }
                     a = a + FileHelper.readFile(getActivity().getApplicationContext());
-                    edtIcerik.setText(a);
+                    edtIcerik.setText(a);*/
 
                 }
             });
@@ -84,12 +102,13 @@ public class FragmentYardim extends Fragment {
             LoadingStart("Mesajınız Gönderiliyor...");
             konu = edtKonu.getText().toString();
             icerik = edtIcerik.getText().toString();
+            FileHelper.ZipLogFile(getContext());
         }
 
         protected Boolean doInBackground(Void... Params) {
 
             try {
-                /*File folderApp = new File(getActivity().getApplicationContext().getFilesDir(), Enums.LOG_FILE_PATH);
+                File folderApp = new File(getActivity().getApplicationContext().getFilesDir(), Enums.LOG_FILE_PATH);
                 File logZipFile = new File(folderApp, Enums.LOG_ZIP_NAME);
 
                 Properties props = new Properties();
@@ -124,14 +143,13 @@ public class FragmentYardim extends Fragment {
 
                 message.setContent(multipart);
 
-                Transport.send(message);*/
-
+                Transport.send(message);
                 return true;
 
             }
             catch (Exception ex)
             {
-                LogHelper.WriteCrashException(getActivity().getApplicationContext(), ex);
+                LogHelper.WriteLog_Exception(getActivity().getApplicationContext(), ex);
                 return false;
             }
 

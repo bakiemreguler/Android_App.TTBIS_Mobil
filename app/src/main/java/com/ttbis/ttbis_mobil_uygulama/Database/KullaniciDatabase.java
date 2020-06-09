@@ -38,6 +38,18 @@ public class KullaniciDatabase {
 
     }
 
+    public List<Kullanici> GetAllKullanicilar(){
+
+        try{
+            return kullaniciDao.GetAllKullanicilar();
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
     public Kullanici KullaniciBilgisiAl(int kullaniciId){
 
         try{
@@ -125,6 +137,19 @@ public class KullaniciDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
+        }
+
+    }
+
+    public boolean SektorTemsilcisiTesisIliskiGuncelle(SektorTemsilcisiTesisIliski sektorTemsilcisiTesisIliski){
+
+        try{
+            kullaniciDao.UpdateSektorTemsilcisiTesisIliski(sektorTemsilcisiTesisIliski);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
         }
 
     }

@@ -6,12 +6,14 @@ import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
+import com.ttbis.ttbis_mobil_uygulama.Dao.BildirimDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.EvrakDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.FormDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.KodAlanlariDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.KullaniciDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.SoruDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.TesisDao;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Bildirim;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.CevapFotografIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Evrak;
@@ -63,7 +65,8 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
         FormIsaretliSorular.class,
         SinifPuanIliski.class,
         SektorTemsilcisi.class,
-        SektorTemsilcisiTesisIliski.class}
+        SektorTemsilcisiTesisIliski.class,
+        Bildirim.class}
         , version = 1, exportSchema = false)
 
 public abstract class DatabaseContext extends RoomDatabase {
@@ -74,6 +77,7 @@ public abstract class DatabaseContext extends RoomDatabase {
     public abstract TesisDao tesisDao();
     public abstract SoruDao soruDao();
     public abstract FormDao formDao();
+    public abstract BildirimDao bildirimDao();
 
     private static volatile DatabaseContext INSTANCE;
 

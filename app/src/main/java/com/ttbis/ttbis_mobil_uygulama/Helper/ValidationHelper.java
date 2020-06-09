@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.Helper;
 import android.app.job.JobInfo;
 import android.app.job.JobScheduler;
 import android.content.Context;
+import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.view.View;
@@ -37,6 +38,22 @@ public class ValidationHelper {
             return true;
         }
         return false;
+    }
+
+    public static boolean IsLocationEnabled(Context mContext) {
+        LocationManager lm = (LocationManager)mContext.getSystemService(Context.LOCATION_SERVICE);
+        boolean gps_enabled = false;
+
+        try
+        {
+            gps_enabled = lm.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        }
+        catch(Exception ex)
+        {
+            return false;
+        }
+
+        return gps_enabled;
     }
 
     public static boolean VknDogrulama(String vkn) {

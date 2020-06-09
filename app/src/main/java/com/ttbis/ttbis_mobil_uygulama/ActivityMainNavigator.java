@@ -1,7 +1,11 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
 import android.annotation.SuppressLint;
+import android.app.job.JobInfo;
+import android.app.job.JobScheduler;
+import android.content.ComponentName;
 import android.content.Intent;
+import android.os.AsyncTask;
 import android.os.Bundle;
 
 import android.transition.Slide;
@@ -16,14 +20,23 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
 import com.google.android.material.navigation.NavigationView;
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
+import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.KodYonetimFunctions;
+import com.ttbis.ttbis_mobil_uygulama.Database.BildirimDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Bildirim;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAyarlar;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentBildirimler;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentButunNotlar;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentYardim;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
+import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
+import com.ttbis.ttbis_mobil_uygulama.Services.NotificationService;
 
 import androidx.drawerlayout.widget.DrawerLayout;
 
@@ -38,6 +51,9 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
     TextView txtAdSoyad;
     TextView txtUnvan;
     KodAlanlariDatabase kodAlanlariDatabase;
+
+    JobScheduler jobSchedulerNotificationService;
+    JobInfo jobInfoNotificationService;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,6 +79,11 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         txtAdSoyad = headerView.findViewById(R.id.txtAdSoyad);
         txtUnvan = headerView.findViewById(R.id.txtUnvan);
 
+        if(!ValidationHelper.IsJobServiceOn(Enums.JOB_ID_Notification_Service, getApplicationContext())){
+            InitilizeService_NotificationService();
+            jobSchedulerNotificationService.schedule(jobInfoNotificationService);
+        }
+
         if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
             txtAdSoyad.setText(SessionUser.kullaniciBilgisi.getAd() + " " + SessionUser.kullaniciBilgisi.getSoyad().toUpperCase());
             txtUnvan.setText(kodAlanlariDatabase.GetKodAlanlariById(SessionUser.kullaniciBilgisi.getUnvanId()).getKodAlanlariAd());
@@ -72,12 +93,30 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
             txtUnvan.setText("Sektör Temsilcisi");
         }
 
+        //GenerateBildirimler();
+
         FragmentManager fragmentManager = getSupportFragmentManager();
         Fragment fragmentToOpen = new FragmentTesisListesi();
         fragmentToOpen.setEnterTransition(new Slide(Gravity.RIGHT));
         fragmentToOpen.setExitTransition(new Slide(Gravity.LEFT));
 
         fragmentManager.beginTransaction().replace(R.id.content_frame, fragmentToOpen, "").commit();
+
+        new UygulamaVersiyonKontroluTask().execute();
+    }
+
+    public void InitilizeService_NotificationService() {
+
+        ComponentName componentNameNotificationService = new ComponentName(this, NotificationService.class);
+        JobInfo.Builder builderNotificationService = new JobInfo.Builder(Enums.JOB_ID_Notification_Service, componentNameNotificationService);
+
+        builderNotificationService.setPeriodic(900000);
+        builderNotificationService.setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY);
+        builderNotificationService.setPersisted(true);
+
+        jobInfoNotificationService = builderNotificationService.build();
+        jobSchedulerNotificationService = (JobScheduler) getSystemService(JOB_SCHEDULER_SERVICE);
+
     }
 
     @Override
@@ -123,6 +162,9 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         else if(id==R.id.nav_notlar){
             fragmentToOpen = new FragmentButunNotlar();
         }
+        else if(id==R.id.nav_bildirimler){
+            fragmentToOpen = new FragmentBildirimler();
+        }
         else if(id== R.id.nav_cikis_yap){
             SharedPreferencesHelper.PutIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId, 0);
             SessionUser.kullaniciTipi = null;
@@ -144,6 +186,82 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         drawer.closeDrawer(GravityCompat.START);
         return true;
 
+    }
+
+    class UygulamaVersiyonKontroluTask extends AsyncTask<Void, Void, Integer> {
+
+        @Override
+        protected void onPreExecute() {
+
+        }
+
+        @Override
+        protected Integer doInBackground(Void... voids) {
+
+            if(ValidationHelper.IsInternetConnectionExist(getApplicationContext())){
+
+                ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.KODYONETIM_GET_MOBIL_GUNCEL_VERSIYON_URL, null);
+
+                if(apiResult != null && apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                    String guncelVersiyon = KodYonetimFunctions.GetMobilGuncelVersiyonFromJson(getApplicationContext(), apiResult.jsonObject);
+                    String mevcutVersiyon = BuildConfig.VERSION_NAME;
+                    if(!guncelVersiyon.isEmpty() && !mevcutVersiyon.isEmpty() && !guncelVersiyon.trim().equals(mevcutVersiyon.trim())){
+                        return 1;
+                    }
+                }
+
+            }
+
+            return 0;
+
+        }
+
+        @Override
+        protected void onPostExecute(Integer result) {
+
+            if(result > 0){
+                startActivity(new Intent(ActivityMainNavigator.this, ActivityVersiyonGuncellemesi.class));
+            }
+
+        }
+
+    }
+
+    public void GenerateBildirimler(){
+        BildirimDatabase bildirimDatabase = new BildirimDatabase(getApplicationContext());
+        for(int i=0; i<20; i++){
+            Bildirim bildirim = new Bildirim();
+            bildirim.setBaslik("");
+            bildirim.setBildirimId(i+1);
+            bildirim.setBildirimTipId(0);
+            bildirim.setEvrakId(0);
+            bildirim.setIcerik("");
+            bildirim.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+            bildirim.setTarih("05.06.2020");
+
+            if(i%4 == 0){
+                bildirim.setBaslik("Yeni Görev Bildirimi");
+                bildirim.setIcerik("Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.It has survived not only five centuries, but also the leap into. Five centuries, but also the leap into.");
+                bildirim.setTarih("2020-06-05T16:00:37.128Z");
+            }
+            else if(i%4 == 1){
+                bildirim.setBaslik("Yapılan Duyuru");
+                bildirim.setIcerik("It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.");
+                bildirim.setTarih("2020-04-22T12:41:04.2");
+            }
+            else if(i%4 == 2){
+                bildirim.setBaslik("Mobil Uygulama Versiyon Güncellemesi");
+                bildirim.setIcerik("Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident.");
+                bildirim.setTarih("2020-06-05T16:00:37.128Z");
+            }
+            else{
+                bildirim.setBaslik("Sistem Verileri Güncellemesi");
+                bildirim.setIcerik("There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly.");
+                bildirim.setTarih("2020-04-22T12:41:04.2");
+            }
+
+            bildirimDatabase.InsertBildirim(bildirim);
+        }
     }
 
 }

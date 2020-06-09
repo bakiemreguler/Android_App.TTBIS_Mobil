@@ -38,10 +38,6 @@ public interface TesisDao {
     @Query("SELECT * FROM Tesis WHERE TesisId = :tesisId")
     Tesis SelectTesisBilgisi(int tesisId);
 
-
-
-
-
     @Query("SELECT * FROM Tesis")
     List<Tesis> SelectTesisListesi();
 
@@ -322,8 +318,14 @@ public interface TesisDao {
     @Update
     void UpdateTesisKodu(TesisKodu data);
 
+    @Update
+    void UpdateTesisKoduKullaniciIliski(TesisKoduKullaniciIliski data);
+
     @Insert
     void InsertTesisKoduKullaniciIliski(List<TesisKoduKullaniciIliski> data);
+
+    @Insert
+    void InsertTesisKoduKullaniciIliski(TesisKoduKullaniciIliski data);
 
     @Query("SELECT * FROM TesisKoduKullaniciIliski WHERE TesisKoduId =:tesisKoduId AND KullaniciId =:kullaniciId")
     List<TesisKoduKullaniciIliski> SelectTesisKoduKullaniciIliski(int tesisKoduId, int kullaniciId);
@@ -334,10 +336,10 @@ public interface TesisDao {
     @Query("SELECT * FROM TesisKodu WHERE TesisKoduId =:tesisKoduId")
     TesisKodu GetTesisKoduBilgisi(int tesisKoduId);
 
-    @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, ki.GorevOnayiEvrakId as GorevOnayiId, ki.KullaniciId as KullaniciId, 0 as SektorTemsilcisiId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi, tk.AktifMi as GorevAktifMi, tk.OncelikDurumu as OncelikDurumu FROM TesisKodu tk JOIN TesisKoduKullaniciIliski ki ON tk.TesisKoduId = ki.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId WHERE ki.KullaniciId =:kullaniciId")
+    @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, ki.GorevOnayiEvrakId as GorevOnayiId, ki.KullaniciId as KullaniciId, 0 as SektorTemsilcisiId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi, tk.OncelikDurumu as OncelikDurumu, k2.KodAlanlariAd as BelgeDurumu, ki.GorevDurumu as GorevDurumu, 0 as SektorApiyeAktardiMi FROM TesisKodu tk JOIN TesisKoduKullaniciIliski ki ON tk.TesisKoduId = ki.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId JOIN KodAlanlari k2 ON t.BelgeDurumId = k2.KodAlanlariId WHERE ki.KullaniciId =:kullaniciId ORDER BY ki.GorevDurumu")
     List<GorevDTO> SelectGorevDTOListesi(int kullaniciId);
 
-    @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, 0 as GorevOnayiId, 0 as KullaniciId, si.SektorTemsilcisiId as SektorTemsilcisiId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi, tk.AktifMi as GorevAktifMi, tk.OncelikDurumu as OncelikDurumu FROM TesisKodu tk JOIN SektorTemsilcisiTesisIliski si ON tk.TesisKoduId = si.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId WHERE si.SektorTemsilcisiId =:sektorTemsilcisiId")
+    @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, 0 as GorevOnayiId, 0 as KullaniciId, si.SektorTemsilcisiId as SektorTemsilcisiId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi, tk.OncelikDurumu as OncelikDurumu, k2.KodAlanlariAd as BelgeDurumu, 1 as GorevDurumu, si.ApiyeAktarildiMi as SektorApiyeAktardiMi FROM TesisKodu tk JOIN SektorTemsilcisiTesisIliski si ON tk.TesisKoduId = si.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId JOIN KodAlanlari k2 ON t.BelgeDurumId = k2.KodAlanlariId WHERE si.SektorTemsilcisiId =:sektorTemsilcisiId")
     List<GorevDTO> SelectGorevDTOListesi_SektorTemsilcisi(int sektorTemsilcisiId);
 
     //endregion

@@ -251,12 +251,14 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
                 layoutCevap.addView(selectedData.listKapasiteTablosu);
 
-                layoutSoru.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        KapasiteSorulariToogle(selectedData);
-                    }
-                });
+                if(selectedData.soruGorunumu != Enums.SORU_GORUNUMLERI.PASIF){
+                    layoutSoru.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            KapasiteSorulariToogle(selectedData);
+                        }
+                    });
+                }
 
                 this.imgIsaretle.setVisibility(View.GONE);
                 this.txtIsaretle.setVisibility(View.GONE);
@@ -266,6 +268,13 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
                     this.imgKamera.setVisibility(View.INVISIBLE);
                 }
 
+            }
+
+            if(!StringHelper.IsStringValid(selectedData.aciklama)){
+                imgSoruAciklamasi.setVisibility(View.INVISIBLE);
+            }
+            else{
+                txtAciklama.setText(Html.fromHtml(selectedData.aciklama));
             }
 
             if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.CEVAPLANMIS){
@@ -304,6 +313,26 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
                 txtIsaretle.setText("Cevaplandı");
                 imgIsaretle.setImageDrawable(context.getDrawable(R.drawable.ic_swipe_cevaplandi));
             }
+            else if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.PASIF){
+                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruTopMenu));
+                txtSoruNumarasi.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruBaslik));
+                rowView.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruBaslik));
+                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruArkaplan));
+                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruArkaplan));
+                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruTopMenu));
+
+                imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
+                imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
+                rowBG.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslik));
+                txtIsaretle.setText("Cevaplandı");
+                imgIsaretle.setImageDrawable(context.getDrawable(R.drawable.ic_swipe_cevaplandi));
+
+                imgNotEkle.setVisibility(View.INVISIBLE);
+                imgKamera.setVisibility(View.INVISIBLE);
+                imgSoruAciklamasi.setVisibility(View.INVISIBLE);
+                this.imgIsaretle.setVisibility(View.GONE);
+                this.txtIsaretle.setVisibility(View.GONE);
+            }
 
             imgNotEkle.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -337,13 +366,6 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
                     activitySiniflandirma.SoruyaFotografGirisi(selectedData);
                 }
             });
-
-            if(!StringHelper.IsStringValid(selectedData.aciklama)){
-                imgSoruAciklamasi.setVisibility(View.INVISIBLE);
-            }
-            else{
-                txtAciklama.setText(Html.fromHtml(selectedData.aciklama));
-            }
 
         }
 

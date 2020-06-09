@@ -16,6 +16,8 @@ import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiKapasit
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiKunye;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiSorular;
 
+import org.apache.commons.text.WordUtils;
+
 public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
 
     TabLayout tabLayout;
@@ -42,7 +44,7 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
         TabsAdapter tabsAdapter = new TabsAdapter(getSupportFragmentManager(), tabLayout.getTabCount());
 
         Tesis tesis = tesisDatabase.GetTesisBilgisi(tesisId);
-        getSupportActionBar().setTitle(String.format("Sınıflandırma Özeti | %s (%s)",tesis.getTesisAdi().toLowerCase(),tesis.getBelgeNo()));
+        getSupportActionBar().setTitle(String.format("Sınıflandırma Özeti | %s (%s)", WordUtils.capitalizeFully(tesis.getTesisAdi()),tesis.getBelgeNo()));
 
         viewPager.setAdapter(tabsAdapter);
         viewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));

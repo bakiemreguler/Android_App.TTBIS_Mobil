@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.Dao;
 import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
+import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
@@ -39,6 +40,9 @@ public interface KullaniciDao {
 
     @Insert
     void InsertSektorTemsilcisiTesisIliski(SektorTemsilcisiTesisIliski data);
+
+    @Update
+    void UpdateSektorTemsilcisiTesisIliski(SektorTemsilcisiTesisIliski data);
 
     @Query("SELECT * FROM SektorTemsilcisiTesisIliski WHERE SektorTemsilcisiId = :id AND TesisKoduId =:tesisKoduId")
     List<SektorTemsilcisiTesisIliski> GetSektorTemsilcisiTesisIliski(int id, int tesisKoduId);

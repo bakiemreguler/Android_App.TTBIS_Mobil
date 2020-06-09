@@ -51,6 +51,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisKoduKullaniciIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisMalSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisOzellik;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisRuhsatBilgileri;
+import com.ttbis.ttbis_mobil_uygulama.Helper.DummyPdf;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
@@ -251,6 +252,50 @@ public class ActivityIlkAktarim extends Activity {
         @Override
         protected ApiResult doInBackground(Void... voids) {
             return ApiFunctions.DoHttpGet(getApplicationContext(), Enums.KODYONETIM_GET_KOD_ALANLARI_URL, null);
+        }
+
+        @Override
+        protected void onPostExecute(ApiResult apiResult) {
+
+            try{
+                if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                    List<KodAlanlari> kodAlanlariList = KodYonetimFunctions.GetKodAlanlariListFromJson(getApplicationContext(), apiResult.jsonObject);
+                    if(kodAlanlariDatabase.KodAlanlariEkle(kodAlanlariList)){
+                        new GetKodAlanlariKapasiteTask().execute();
+                    }
+                    else{
+                        AktarimiDurdur();
+                        GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.aktarim_hatasi), ActivityIlkAktarim.this);
+                    }
+                }
+                else{
+                    AktarimiDurdur();
+                    GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.aktarim_hatasi), ActivityIlkAktarim.this);
+                }
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+                AktarimiDurdur();
+                GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.aktarim_hatasi), ActivityIlkAktarim.this);
+            }
+            finally {
+
+            }
+
+        }
+
+    }
+
+    class GetKodAlanlariKapasiteTask extends AsyncTask<Void, Void, ApiResult> {
+
+        @Override
+        protected void onPreExecute() {
+
+        }
+
+        @Override
+        protected ApiResult doInBackground(Void... voids) {
+            return ApiFunctions.DoHttpGet(getApplicationContext(), Enums.KODYONETIM_GET_KOD_ALANLARI_KAPASITE_URL, null);
         }
 
         @Override
@@ -489,7 +534,7 @@ public class ActivityIlkAktarim extends Activity {
         protected void onPostExecute(Boolean isSuccess) {
 
             if(isSuccess){
-                new GetFormVersiyonlariTask().execute();
+                new GetTesisDosyalariTask().execute();
             }
             else{
                 AktarimiDurdur();
@@ -521,7 +566,7 @@ public class ActivityIlkAktarim extends Activity {
 
                     if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
                         List<Evrak> evrakList = EvrakFunctions.GetEvrakListFromJson(getApplicationContext(), apiResult.jsonObject);
-                        if(!evrakDatabase.EvrakEkle(evrakList)){
+                        if(evrakList != null && !evrakDatabase.EvrakEkle(evrakList)){
                             isSuccess = false;
                             break;
                         }
@@ -760,6 +805,10 @@ public class ActivityIlkAktarim extends Activity {
                     }
                 }
 
+                if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                    GenerateDummyTesis();
+                }
+
                 return isSuccess;
             }
             catch (Exception ex){
@@ -791,6 +840,386 @@ public class ActivityIlkAktarim extends Activity {
                 GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.aktarim_hatasi), ActivityIlkAktarim.this);
             }
 
+        }
+
+    }
+
+    public void GenerateDummyTesis(){
+
+        Tesis mevcutDummy = tesisDatabase.GetTesisBilgisi(1);
+        if(mevcutDummy == null){
+            Tesis tesis = new Tesis();
+            tesis.setTesisId(1);
+            tesis.setBelgeNo("1");
+            tesis.setBelgeTarihi("08.06.2018");
+            tesis.setTesisTipId(7138);
+            tesis.setBelgeDurumId(7141);
+            tesis.setDosyaTurId(7144);
+            tesis.setTesisAdi("TTBİS Test Tesisi");
+            tesis.setTesisIsletmeci("");
+            tesis.setTesisIsletmeciTcVkn("");
+            tesis.setSureYil(0);
+            tesis.setIlKodu("78");
+            tesis.setIlAdi("KARABÜK");
+            tesis.setIlceKodu("1587");
+            tesis.setIlceAdi("SAFRANBOLU");
+            tesis.setAdres("Bağlarbaşı Mahallesi Harmanlar Sokak No:97");
+
+            tesisDatabase.TesisEkle(tesis);
+
+            TesisKodu tesisKodu = new TesisKodu();
+            tesisKodu.setTesisId(1);
+            tesisKodu.setTesisKodu("123456789");
+            tesisKodu.setTesisKoduId(9999);
+            tesisKodu.setGorevYazisiEvrakId(1);
+
+            tesisDatabase.TesisKoduEkle(tesisKodu);
+
+            TesisKoduKullaniciIliski tesisKoduKullaniciIliski = new TesisKoduKullaniciIliski();
+            tesisKoduKullaniciIliski.setGorevDurumu(Enums.durum_siniflandirma_baslamadi);
+            tesisKoduKullaniciIliski.setTesisKoduId(9999);
+            tesisKoduKullaniciIliski.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+            tesisKoduKullaniciIliski.setGorevOnayiEvrakId(2);
+
+            tesisDatabase.TesisKoduKullaniciIliskiEkle(tesisKoduKullaniciIliski);
+
+            List<TesisBelgeSahibi> tesisBelgeSahibiList = new ArrayList<>();
+
+            TesisBelgeSahibi tesisBelgeSahibi = new TesisBelgeSahibi();
+            tesisBelgeSahibi.setBelgeSahibiAdi("Örnek Turizm ve Otelcilik A.Ş.");
+            tesisBelgeSahibi.setBelgeSahibiVkn("2086933456");
+            tesisBelgeSahibi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+            tesisBelgeSahibi.setTesisId(1);
+            tesisBelgeSahibi.setVergiDairesi("Safranbolu");
+
+            tesisBelgeSahibiList.add(tesisBelgeSahibi);
+            tesisDatabase.TesisBelgeSahibiEkle(tesisBelgeSahibiList);
+
+            List<TesisMalSahibi> tesisMalSahibiList = new ArrayList<>();
+
+            TesisMalSahibi tesisMalSahibi = new TesisMalSahibi();
+            tesisMalSahibi.setMalSahibiAdi("Kültür ve Turizm Bakanlığı");
+            tesisMalSahibi.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+            tesisMalSahibi.setTesisId(1);
+
+            tesisMalSahibiList.add(tesisMalSahibi);
+            tesisDatabase.TesisMalSahibiEkle(tesisMalSahibiList);
+
+            List<TesisRuhsatBilgileri> tesisRuhsatBilgileriList = new ArrayList<>();
+
+            TesisRuhsatBilgileri tesisRuhsatBilgileri = new TesisRuhsatBilgileri();
+            tesisRuhsatBilgileri.setAda("259");
+            tesisRuhsatBilgileri.setPafta("562");
+            tesisRuhsatBilgileri.setParsel("254");
+            tesisRuhsatBilgileri.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+            tesisRuhsatBilgileri.setTesisId(1);
+
+            tesisRuhsatBilgileriList.add(tesisRuhsatBilgileri);
+            tesisDatabase.TesisRuhsatBilgileriEkle(tesisRuhsatBilgileriList);
+
+            List<TesisOzellik> tesisOzellikList = new ArrayList<>();
+
+            TesisOzellik tesisOzellik = new TesisOzellik();
+            tesisOzellik.setSinifId(7164);
+            tesisOzellik.setAltTurId(7154);
+            tesisOzellik.setTurId(7147);
+            tesisOzellik.setTtbisOzellikId(1234);
+            tesisOzellik.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+            tesisOzellik.setTesisId(1);
+
+            tesisOzellikList.add(tesisOzellik);
+            ModelOzellikEklemeSonuc modelOzellikEklemeSonuc = tesisDatabase.TesisOzellikEkle(tesisOzellikList).get(0);
+
+            int eklenenOzellikId = modelOzellikEklemeSonuc.yeniOzellikId;
+
+            List<TesisKapasite> tesisKapasiteList = new ArrayList<>();
+
+            for(int i=0; i<39; i++){
+                TesisKapasite tesisKapasite = new TesisKapasite();
+
+                tesisKapasite.setKismiDurumId(0);
+                tesisKapasite.setTesisOzellikId(eklenenOzellikId);
+                tesisKapasite.setDegisiklikTurId(Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+                tesisKapasite.setTesisId(1);
+
+                if(i == 0){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setBirim2(8210);
+                    tesisKapasite.setDeger1(66);
+                    tesisKapasite.setDeger2(2);
+                    tesisKapasite.setKapasiteBirimId(8066);
+                    tesisKapasite.setKapasiteTurId(7921);
+                }
+                else if(i == 1){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setBirim2(8210);
+                    tesisKapasite.setDeger1(111);
+                    tesisKapasite.setDeger2(4);
+                    tesisKapasite.setKapasiteBirimId(8087);
+                    tesisKapasite.setKapasiteTurId(7921);
+                }
+                else if(i == 2){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setBirim2(8210);
+                    tesisKapasite.setDeger1(114);
+                    tesisKapasite.setDeger2(3);
+                    tesisKapasite.setKapasiteBirimId(7960);
+                    tesisKapasite.setKapasiteTurId(7921);
+                }
+                else if(i == 3){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setBirim2(8210);
+                    tesisKapasite.setDeger1(56);
+                    tesisKapasite.setDeger2(6);
+                    tesisKapasite.setKapasiteBirimId(7973);
+                    tesisKapasite.setKapasiteTurId(7921);
+                }
+                else if(i == 4){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setBirim2(8210);
+                    tesisKapasite.setDeger1(67);
+                    tesisKapasite.setDeger2(5);
+                    tesisKapasite.setKapasiteBirimId(7959);
+                    tesisKapasite.setKapasiteTurId(7921);
+                }
+                else if(i == 5){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setBirim2(8210);
+                    tesisKapasite.setDeger1(98);
+                    tesisKapasite.setDeger2(4);
+                    tesisKapasite.setKapasiteBirimId(7959);
+                    tesisKapasite.setKapasiteTurId(7921);
+                }
+                else if(i == 6){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(450);
+                    tesisKapasite.setKapasiteBirimId(7981);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 7){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(200);
+                    tesisKapasite.setKapasiteBirimId(9836);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 8){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(60);
+                    tesisKapasite.setKapasiteBirimId(9836);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 9){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(100);
+                    tesisKapasite.setKapasiteBirimId(9836);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 10){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(200);
+                    tesisKapasite.setKapasiteBirimId(7945);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 11){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(150);
+                    tesisKapasite.setKapasiteBirimId(7945);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 12){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(100);
+                    tesisKapasite.setKapasiteBirimId(7945);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 13){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(100);
+                    tesisKapasite.setKapasiteBirimId(10882);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 14){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(105);
+                    tesisKapasite.setKapasiteBirimId(8002);
+                    tesisKapasite.setKapasiteTurId(14373);
+                }
+                else if(i == 15){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(80);
+                    tesisKapasite.setKapasiteBirimId(7971);
+                    tesisKapasite.setKapasiteTurId(14373);
+                }
+                else if(i == 16){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(9841);
+                    tesisKapasite.setKapasiteTurId(14374);
+                }
+                else if(i == 17){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(8082);
+                    tesisKapasite.setKapasiteTurId(14374);
+                }
+                else if(i == 18){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(10881);
+                    tesisKapasite.setKapasiteTurId(14374);
+                }
+                else if(i == 19){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(100);
+                    tesisKapasite.setKapasiteBirimId(7962);
+                    tesisKapasite.setKapasiteTurId(14375);
+                }
+                else if(i == 20){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(250);
+                    tesisKapasite.setKapasiteBirimId(7949);
+                    tesisKapasite.setKapasiteTurId(7922);
+                }
+                else if(i == 21){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(900);
+                    tesisKapasite.setKapasiteBirimId(8095);
+                    tesisKapasite.setKapasiteTurId(7929);
+                }
+                else if(i == 22){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(900);
+                    tesisKapasite.setKapasiteBirimId(8051);
+                    tesisKapasite.setKapasiteTurId(7929);
+                }
+                else if(i == 23){
+                    tesisKapasite.setBirim1(8208);
+                    tesisKapasite.setDeger1(30);
+                    tesisKapasite.setKapasiteBirimId(8080);
+                    tesisKapasite.setKapasiteTurId(7929);
+                }
+                else if(i == 24){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(2);
+                    tesisKapasite.setKapasiteBirimId(9825);
+                    tesisKapasite.setKapasiteTurId(14377);
+                }
+                else if(i == 25){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(9826);
+                    tesisKapasite.setKapasiteTurId(14377);
+                }
+                else if(i == 26){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(9828);
+                    tesisKapasite.setKapasiteTurId(7926);
+                }
+                else if(i == 27){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(18);
+                    tesisKapasite.setKapasiteBirimId(7966);
+                    tesisKapasite.setKapasiteTurId(7926);
+                }
+                else if(i == 28){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(8099);
+                    tesisKapasite.setKapasiteTurId(7926);
+                }
+                else if(i == 29){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(8076);
+                    tesisKapasite.setKapasiteTurId(7926);
+                }
+                else if(i == 30){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(7986);
+                    tesisKapasite.setKapasiteTurId(7926);
+                }
+                else if(i == 31){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(3);
+                    tesisKapasite.setKapasiteBirimId(7990);
+                    tesisKapasite.setKapasiteTurId(7926);
+                }
+                else if(i == 32){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(14);
+                    tesisKapasite.setKapasiteBirimId(8061);
+                    tesisKapasite.setKapasiteTurId(7926);
+                }
+                else if(i == 33){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(7955);
+                    tesisKapasite.setKapasiteTurId(7926);
+                }
+                else if(i == 34){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(8102);
+                    tesisKapasite.setKapasiteTurId(7923);
+                }
+                else if(i == 35){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(7994);
+                    tesisKapasite.setKapasiteTurId(7930);
+                }
+                else if(i == 36){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(1);
+                    tesisKapasite.setKapasiteBirimId(7972);
+                    tesisKapasite.setKapasiteTurId(7927);
+                }
+                else if(i == 37){
+                    tesisKapasite.setBirim1(8207);
+                    tesisKapasite.setDeger1(6);
+                    tesisKapasite.setKapasiteBirimId(8075);
+                    tesisKapasite.setKapasiteTurId(7928);
+                }
+                else if(i == 38){
+                    tesisKapasite.setBirim1(8211);
+                    tesisKapasite.setDeger1(30);
+                    tesisKapasite.setKapasiteBirimId(10923);
+                    tesisKapasite.setKapasiteTurId(7932);
+                }
+
+                tesisKapasiteList.add(tesisKapasite);
+            }
+
+            tesisDatabase.TesisKapasiteEkle(tesisKapasiteList);
+
+            List<Evrak> evrakList = new ArrayList<>();
+
+            for(int i=0; i<3; i++){
+                Evrak evrak = new Evrak();
+                evrak.setTesisId(1);
+                evrak.setEvrakId(i+1);
+                evrak.setEvrakSayi("KTB-2020_" + String.valueOf(i+1));
+                evrak.setEvrakTarihi("2020-06-08T00:00:00");
+
+                if(i==0){
+                    evrak.setEvrakTipiId(8471);
+                    evrak.setDosyaYolu(DummyPdf.dummy1);
+                }
+                else if(i==1){
+                    evrak.setEvrakTipiId(7173);
+                    evrak.setDosyaYolu(DummyPdf.dummy2);
+                }
+                else if(i==2){
+                    evrak.setEvrakTipiId(8196);
+                    evrak.setDosyaYolu(DummyPdf.dummy3);
+                }
+
+                evrakList.add(evrak);
+            }
+
+            evrakDatabase.EvrakEkle(evrakList);
         }
 
     }

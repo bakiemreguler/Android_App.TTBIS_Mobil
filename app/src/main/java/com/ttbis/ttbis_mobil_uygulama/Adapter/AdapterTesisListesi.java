@@ -4,61 +4,96 @@ import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.cardview.widget.CardView;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
-import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
-import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import org.apache.commons.text.WordUtils;
 
 import java.util.List;
 
-public class AdapterTesisListesi extends ArrayAdapter<GorevDTO> {
+public class AdapterTesisListesi extends RecyclerView.Adapter<AdapterTesisListesi.MyViewHolder> {
 
     Activity context;
-    List<GorevDTO> gorevDTOListesi;
-
-    TextView txtBelgeNo;
-    TextView txtTesisAdi;
-    TextView txtTesisIlIlce;
-    TextView txtTurSinif;
-    TextView txtDosyaTuru;
-    TextView txtOncelikDurumu;
-    TextView txtTesisKodu;
-
+    List<GorevDTO> gorevDTOList;
+    FragmentTesisListesi fragmentTesisListesi;
     View rowView;
     LayoutInflater inflater;
 
-    public AdapterTesisListesi(Activity context, List<GorevDTO> gorevDTOListesi) {
+    public AdapterTesisListesi(Activity context, List<GorevDTO> gorevDTOList, FragmentTesisListesi fragmentTesisListesi) {
 
-        super(context, R.layout.list_layout_tesis_listesi, gorevDTOListesi);
+        inflater = LayoutInflater.from(context);
+        this.context = context;
+        this.gorevDTOList = gorevDTOList;
+        this.fragmentTesisListesi = fragmentTesisListesi;
+    }
 
-        this.context=context;
-        this.gorevDTOListesi = gorevDTOListesi;
+    @Override
+    public void onBindViewHolder(MyViewHolder holder, int position) {
+        GorevDTO gorevDTO = gorevDTOList.get(position);
+        holder.setData(gorevDTO, position, holder);
+        holder.setIsRecyclable(false);
+    }
+
+    @Override
+    public int getItemCount() {
+        return gorevDTOList.size();
+    }
+
+    @Override
+    public MyViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+
+        View view = inflater.inflate(R.layout.list_layout_tesis_recycler, parent, false);
+        MyViewHolder holder = new MyViewHolder(view);
+        return holder;
 
     }
 
-    public View getView(int position, View view, ViewGroup parent) {
+    public class MyViewHolder extends RecyclerView.ViewHolder {
 
-        try{
-            inflater = context.getLayoutInflater();
-            rowView = inflater.inflate(R.layout.list_layout_tesis_listesi, null, true);
+        View rowView;
+        FrameLayout cardLeftBorder;
+        TextView txtBelgeNoVeTesisAdi;
+        TextView txtBelgeTuru;
+        TextView txtTurSinif;
+        TextView txtIlIlce;
+        ImageView imgDurum;
+        TextView txtDurum;
+        TextView txtTesisKodu;
+        CardView cardViewTesis;
 
-            txtBelgeNo = (TextView) rowView.findViewById(R.id.txtBelgeNo);
-            txtTesisAdi = (TextView) rowView.findViewById(R.id.txtTesisAdi);
-            txtTesisIlIlce = (TextView) rowView.findViewById(R.id.txtTesisIlIlce);
-            txtTurSinif = (TextView) rowView.findViewById(R.id.txtTurSinif);
-            txtDosyaTuru = (TextView) rowView.findViewById(R.id.txtDosyaTuru);
-            txtOncelikDurumu = (TextView) rowView.findViewById(R.id.txtOncelikDurumu);
-            txtTesisKodu = (TextView) rowView.findViewById(R.id.txtTesisKodu);
+        public MyViewHolder(View itemView) {
 
-            GorevDTO gorevDTO = gorevDTOListesi.get(position);
+            super(itemView);
 
-            txtBelgeNo.setText(gorevDTO.BelgeNo);
+            rowView = itemView;
+            cardLeftBorder = rowView.findViewById(R.id.cardLeftBorder);
+            txtBelgeNoVeTesisAdi = rowView.findViewById(R.id.txtBelgeNoVeTesisAdi);
+            txtBelgeTuru = rowView.findViewById(R.id.txtBelgeTuru);
+            txtTurSinif = rowView.findViewById(R.id.txtTurSinif);
+            txtIlIlce = rowView.findViewById(R.id.txtIlIlce);
+            imgDurum = rowView.findViewById(R.id.imgDurum);
+            txtDurum = rowView.findViewById(R.id.txtDurum);
+            txtTesisKodu = rowView.findViewById(R.id.txtTesisKodu);
+            cardViewTesis = rowView.findViewById(R.id.cardViewTesis);
+
+        }
+
+        public void setData(GorevDTO gorevDTO, int position, MyViewHolder holder) {
+
+            txtBelgeNoVeTesisAdi.setText(gorevDTO.BelgeNo + " - " + WordUtils.capitalizeFully(gorevDTO.TesisAdi));
+            txtBelgeTuru.setText(WordUtils.capitalizeFully(gorevDTO.BelgeDurumu));
+            txtTurSinif.setText(WordUtils.capitalizeFully(gorevDTO.TurSinif) + " / " + WordUtils.capitalizeFully(gorevDTO.DosyaTuru));
+            txtIlIlce.setText(WordUtils.capitalizeFully(gorevDTO.Ilce) + " / " + WordUtils.capitalizeFully(gorevDTO.Il));
 
             if(gorevDTO.TesisKodu.length() == 9){
                 txtTesisKodu.setText(gorevDTO.TesisKodu.substring(0,3) + " " + gorevDTO.TesisKodu.substring(3,6) + " " + gorevDTO.TesisKodu.substring(6,9));
@@ -67,38 +102,50 @@ public class AdapterTesisListesi extends ArrayAdapter<GorevDTO> {
                 txtTesisKodu.setText(gorevDTO.TesisKodu);
             }
 
-            txtTesisAdi.setText(WordUtils.capitalizeFully(gorevDTO.TesisAdi));
-            txtTurSinif.setText(WordUtils.capitalizeFully(gorevDTO.TurSinif));
-            txtOncelikDurumu.setText(WordUtils.capitalizeFully(gorevDTO.getOncelikDurumu()));
-
-            if(gorevDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_TIB)
-                txtDosyaTuru.setText("TİB");
-            else if(gorevDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_TYB)
-                txtDosyaTuru.setText("TYB");
-            else if(gorevDTO.DosyaTurId == Enums.KOD_ALANLARI_DOSYA_TURU_KTIB)
-                txtDosyaTuru.setText("KTİB");
-
-            if(StringHelper.IsStringValid(gorevDTO.Ilce))
-                txtTesisIlIlce.setText(WordUtils.capitalizeFully(gorevDTO.Ilce) + " / " + WordUtils.capitalizeFully(gorevDTO.Il));
-            else
-                txtTesisIlIlce.setText(WordUtils.capitalizeFully(gorevDTO.Il));
-
-            if(!gorevDTO.GorevAktifMi){
-                txtBelgeNo.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
-                txtTesisAdi.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
-                txtDosyaTuru.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
-                txtOncelikDurumu.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
-                txtTurSinif.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
-                txtTesisIlIlce.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
-                txtTesisKodu.setTextColor(context.getResources().getColor(R.color.colorGrayBold));
+            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                if(gorevDTO.GorevDurumu == Enums.durum_siniflandirma_baslamadi){
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik), android.graphics.PorterDuff.Mode.SRC_IN);
+                    txtDurum.setText(context.getResources().getString(R.string.siniflandirma_baslamadi));
+                }
+                else if(gorevDTO.GorevDurumu == Enums.durum_siniflandirma_asamasinda){
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorWarningText));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorWarningText), android.graphics.PorterDuff.Mode.SRC_IN);
+                    txtDurum.setText(context.getResources().getString(R.string.siniflandirma_asamasinda));
+                }
+                else if(gorevDTO.GorevDurumu == Enums.durum_veriler_gonderildi){
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorYellow));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorYellow), android.graphics.PorterDuff.Mode.SRC_IN);
+                    txtDurum.setText(context.getResources().getString(R.string.veriler_gonderildi));
+                }
+                else if(gorevDTO.GorevDurumu == Enums.durum_gecmis_gorev){
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorGrayBold));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorGrayBold), android.graphics.PorterDuff.Mode.SRC_IN);
+                    txtDurum.setText(context.getResources().getString(R.string.gecmis_gorev));
+                }
+            }
+            else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+                if(gorevDTO.SektorApiyeAktardiMi){
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorGrayBold));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorGrayBold), android.graphics.PorterDuff.Mode.SRC_IN);
+                    txtDurum.setText("Sınıflandırma Tamamlandı.");
+                }
+                else {
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorWarningText));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorWarningText), android.graphics.PorterDuff.Mode.SRC_IN);
+                    txtDurum.setText(context.getResources().getString(R.string.siniflandirma_asamasinda));
+                }
             }
 
-            return rowView;
+            cardViewTesis.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    fragmentTesisListesi.DetayaGit(gorevDTO);
+                }
+            });
+
         }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(context, ex);
-            return null;
-        }
+
     }
 
 }

@@ -8,4 +8,5 @@ public class NotificationDTO {
     public int evrakId;
     public String baslik;
     public String icerik;
+    public String createdDate;
 }

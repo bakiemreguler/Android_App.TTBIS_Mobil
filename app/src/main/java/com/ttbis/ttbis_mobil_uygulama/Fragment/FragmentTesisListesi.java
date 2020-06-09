@@ -7,15 +7,14 @@ import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.Button;
-import android.widget.ListView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
-import com.ttbis.ttbis_mobil_uygulama.ActivityIlkAktarim;
 import com.ttbis.ttbis_mobil_uygulama.ActivityTesisDetayYeni;
 import com.ttbis.ttbis_mobil_uygulama.Adapter.AdapterTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
@@ -24,7 +23,7 @@ import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.TesisFunctions;
 import com.ttbis.ttbis_mobil_uygulama.Database.FormDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
-import com.ttbis.ttbis_mobil_uygulama.Dto.CevapDTO;
+import com.ttbis.ttbis_mobil_uygulama.Dto.CevapTaslakDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.GorevDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
@@ -47,6 +46,7 @@ import com.ttbis.ttbis_mobil_uygulama.Model.ModelOzellikEklemeSonuc;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelSoruBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKodu;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelTesisKoduTesisDurumu;
+import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.CevapTaslagiAl_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.FormBilgileri_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.FormKategori_PostModel;
 import com.ttbis.ttbis_mobil_uygulama.Model.PostModel.GorevBilgileri_PostModel;
@@ -70,10 +70,11 @@ public class FragmentTesisListesi extends FragmentBase {
     TesisDatabase tesisDatabase;
     SoruDatabase soruDatabase;
     FormDatabase formDatabase;
-    ListView listTesisler;
     ViewGroup headerView;
     Button btnTesisleriSenkronizeEt;
     List<Map<Integer, Integer>> guncellenecekVersiyonListesi = new ArrayList<>();
+
+    RecyclerView listTesisler;
 
     @Nullable
     @Override
@@ -84,20 +85,14 @@ public class FragmentTesisListesi extends FragmentBase {
 
             new LoadPage().execute();
 
-            listTesisler.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            /*listTesisler.setOnItemClickListener(new AdapterView.OnItemClickListener() {
                 @Override
                 public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
 
-                    GorevDTO selectedGorev = (GorevDTO) listTesisler.getItemAtPosition(i);
-                    if(selectedGorev.GorevAktifMi){
-                        Intent intent = new Intent(getActivity().getApplicationContext(), ActivityTesisDetayYeni.class);
-                        intent.putExtra("tesisKoduId", selectedGorev.TesisKoduId);
-                        intent.putExtra("tesisId", selectedGorev.TesisId);
-                        startActivity(intent);
-                    }
+
 
                 }
-            });
+            });*/
 
             btnTesisleriSenkronizeEt.setOnClickListener(view -> {
 
@@ -131,6 +126,13 @@ public class FragmentTesisListesi extends FragmentBase {
             formDatabase = new FormDatabase(getActivity().getApplicationContext());
             listTesisler = view.findViewById(R.id.listTesisler);
             btnTesisleriSenkronizeEt = view.findViewById(R.id.btnTesisleriSenkronizeEt);
+
+            LinearLayoutManager linearLayoutManager = new LinearLayoutManager(getActivity());
+            linearLayoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+            listTesisler.setLayoutManager(linearLayoutManager);
+
+            //listTesisler.addItemDecoration(new DividerItemDecoration(getActivity(), DividerItemDecoration.VERTICAL));
+
             LoadingStart("Yükleniyor..");
         }
 
@@ -148,29 +150,102 @@ public class FragmentTesisListesi extends FragmentBase {
 
                 if(ValidationHelper.IsInternetConnectionExist(getActivity().getApplicationContext())){
                     gorevDTOList = GorevBilgilerininAktifliginiKontrolEt(gorevDTOList);
+                    gorevDTOList = GorevBilgilerininDurumunuKontrolEt(gorevDTOList);
                 }
 
-                gorevDTOList.sort(Comparator.comparing(o -> o.GorevAktifMi));
-                Collections.reverse(gorevDTOList);
-                AdapterTesisListesi adapter = new AdapterTesisListesi(getActivity(), gorevDTOList);
+                AdapterTesisListesi adapter = new AdapterTesisListesi(getActivity(), gorevDTOList, FragmentTesisListesi.this);
                 return adapter;
             }
+
             return null;
         }
 
         private List<GorevDTO> GorevBilgilerininAktifliginiKontrolEt(List<GorevDTO> gorevDTOList) {
             try{
-                for(GorevDTO gorevBilgisi : gorevDTOList){
+                for(GorevDTO gorevBilgisi : gorevDTOList.stream().filter(a->a.TesisId != 1).collect(Collectors.toList())){
                     List<NameValuePair> params = new ArrayList<>();
                     params.add(new BasicNameValuePair("tesisKodu", gorevBilgisi.TesisKodu));
                     ApiResult apiResult = ApiFunctions.DoHttpGet(getActivity().getApplicationContext(), Enums.OTEL_GET_TESIS_KODU_URL, params);
                     if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
                         ModelTesisKoduTesisDurumu modelTesisKoduTesisDurumu = TesisFunctions.GetTesisKoduBilgisiFromJson(getActivity().getApplicationContext(), apiResult.jsonObject);
+                        TesisKodu mevcutTesisKodu = tesisDatabase.GetTesisKoduBilgisi(gorevBilgisi.TesisKoduId);
+
                         if(modelTesisKoduTesisDurumu != null){
-                            TesisKodu mevcutTesisKodu = tesisDatabase.GetTesisKoduBilgisi(modelTesisKoduTesisDurumu.tesisKoduId);
-                            mevcutTesisKodu.setAktifMi(modelTesisKoduTesisDurumu.aktifMi);
-                            tesisDatabase.TesisKoduGuncelle(mevcutTesisKodu);
-                            gorevBilgisi.GorevAktifMi = modelTesisKoduTesisDurumu.aktifMi;
+                            if(modelTesisKoduTesisDurumu.aktifMi){
+                                if(gorevBilgisi.GorevDurumu == Enums.durum_gecmis_gorev){
+                                    gorevBilgisi.GorevDurumu = Enums.durum_veriler_gonderildi;
+                                    GorevDurumuGuncelle(mevcutTesisKodu.getTesisKoduId(), Enums.durum_veriler_gonderildi);
+                                }
+                            }
+                            else{
+                                GorevDurumuGuncelle(mevcutTesisKodu.getTesisKoduId(), Enums.durum_gecmis_gorev);
+                                gorevBilgisi.GorevDurumu = Enums.durum_gecmis_gorev;
+                            }
+                        }
+                        else{
+                            GorevDurumuGuncelle(mevcutTesisKodu.getTesisKoduId(), Enums.durum_gecmis_gorev);
+                            gorevBilgisi.GorevDurumu = Enums.durum_gecmis_gorev;
+                        }
+                    }
+                }
+                return gorevDTOList;
+            }
+            catch (Exception ex){
+                return gorevDTOList;
+            }
+        }
+
+        private List<GorevDTO> GorevBilgilerininDurumunuKontrolEt(List<GorevDTO> gorevDTOList) {
+            try{
+                for(GorevDTO gorevBilgisi : gorevDTOList.stream().filter(a->a.GorevDurumu != Enums.durum_gecmis_gorev && a.TesisId != 1).collect(Collectors.toList())){
+
+                    CevapTaslagiAl_PostModel cevapTaslagiAl_postModel = new CevapTaslagiAl_PostModel();
+
+                    List<TesisOzellik> belgedeOzellikler = new ArrayList<>();
+                    belgedeOzellikler = tesisDatabase.GetTesisOzellikListesi(gorevBilgisi.TesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+
+                    boolean verilerGonderilmisMi = true;
+                    boolean verilerEnAzBirOzellikIcinGonderilmisMi = false;
+                    boolean islemBasariliMi = true;
+
+                    for(TesisOzellik tesisOzellik : belgedeOzellikler){
+                        cevapTaslagiAl_postModel.olusturanKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
+                        cevapTaslagiAl_postModel.tesisKoduId = gorevBilgisi.TesisKoduId;
+                        cevapTaslagiAl_postModel.tesisOzellikId = tesisOzellik.getTtbisOzellikId();
+                        cevapTaslagiAl_postModel.aktifMi = true;
+                        cevapTaslagiAl_postModel.iptalMi = false;
+
+                        ApiResult resultPost = ApiFunctions.DoHttpPost(getContext(), Enums.FORM_POST_GET_CEVAP_TASLAK_FROM_API_URL, cevapTaslagiAl_postModel);
+                        if(resultPost.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                            CevapTaslakDTO cevapTaslakDTO = FormFunctions.GetCevapTaslakDTOFromJson(getContext(), resultPost.jsonObject);
+                            if(cevapTaslakDTO != null){
+                                if(cevapTaslakDTO.mobildeDuzenlenmeyeAcikMi){
+                                    verilerGonderilmisMi = false;
+                                }
+                                else{
+                                    verilerEnAzBirOzellikIcinGonderilmisMi = true;
+                                }
+                            }
+                            else
+                                islemBasariliMi = false;
+                        }
+                    }
+
+                    if(belgedeOzellikler.size() == 0)
+                        islemBasariliMi = false;
+
+                    if(islemBasariliMi){
+                        if(verilerGonderilmisMi){
+                            gorevBilgisi.GorevDurumu = Enums.durum_veriler_gonderildi;
+                            GorevDurumuGuncelle(gorevBilgisi.TesisKoduId, Enums.durum_veriler_gonderildi);
+                        }
+                        else if(verilerEnAzBirOzellikIcinGonderilmisMi){
+                            gorevBilgisi.GorevDurumu = Enums.durum_siniflandirma_asamasinda;
+                            GorevDurumuGuncelle(gorevBilgisi.TesisKoduId, Enums.durum_siniflandirma_asamasinda);
+                        }
+                        else{
+                            gorevBilgisi.GorevDurumu = Enums.durum_siniflandirma_asamasinda;
+                            GorevDurumuGuncelle(gorevBilgisi.TesisKoduId, Enums.durum_siniflandirma_asamasinda);
                         }
                     }
                 }
@@ -183,10 +258,6 @@ public class FragmentTesisListesi extends FragmentBase {
 
         @Override
         protected void onPostExecute(AdapterTesisListesi adapter) {
-            if(headerView == null){
-                headerView = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_tesis_listesi_header, listTesisler, false);
-                listTesisler.addHeaderView(headerView);
-            }
 
             listTesisler.setAdapter(adapter);
 
@@ -202,6 +273,50 @@ public class FragmentTesisListesi extends FragmentBase {
                 }, 1000);
             }
 
+        }
+
+    }
+
+    public void Listele(){
+        List<GorevDTO> gorevDTOList = new ArrayList<>();
+
+        if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+            gorevDTOList = tesisDatabase.SelectGorevDTOListesi();
+        else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+            gorevDTOList = tesisDatabase.SelectGorevDTOListesi_SektorTemsilcisi();
+        }
+
+        if(gorevDTOList != null && gorevDTOList.size() > 0){
+            AdapterTesisListesi adapter = new AdapterTesisListesi(getActivity(), gorevDTOList, FragmentTesisListesi.this);
+            listTesisler.setAdapter(adapter);
+        }
+    }
+
+    public void GorevDurumuGuncelle(int tesisKoduId, int durum){
+        if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+            TesisKoduKullaniciIliski tesisKoduKullaniciIliski = tesisDatabase.SelectTesisKoduKullaniciIliski(tesisKoduId, SessionUser.kullaniciBilgisi.getKullaniciId());
+            tesisKoduKullaniciIliski.setGorevDurumu(durum);
+            tesisDatabase.UpdateTesisKoduKullaniciIliski(tesisKoduKullaniciIliski);
+        }
+    }
+
+    public void DetayaGit(GorevDTO selectedGorev){
+
+        if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+            if(selectedGorev.GorevDurumu != Enums.durum_gecmis_gorev){
+                Intent intent = new Intent(getActivity().getApplicationContext(), ActivityTesisDetayYeni.class);
+                intent.putExtra("tesisKoduId", selectedGorev.TesisKoduId);
+                intent.putExtra("tesisId", selectedGorev.TesisId);
+                startActivity(intent);
+            }
+        }
+        else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+            if(!selectedGorev.SektorApiyeAktardiMi){
+                Intent intent = new Intent(getActivity().getApplicationContext(), ActivityTesisDetayYeni.class);
+                intent.putExtra("tesisKoduId", selectedGorev.TesisKoduId);
+                intent.putExtra("tesisId", selectedGorev.TesisId);
+                startActivity(intent);
+            }
         }
 
     }
@@ -243,8 +358,12 @@ public class FragmentTesisListesi extends FragmentBase {
                             }
                         }
 
-                        tesisDatabase.TesisKoduEkle(tesisKoduList);
-                        tesisDatabase.TesisKoduKullaniciIliskiEkle(tesisKoduKullaniciIliskiList);
+                        for(TesisKodu tesisKodu : tesisKoduList){
+                            tesisDatabase.TesisKoduEkle(tesisKodu);
+                        }
+                        for(TesisKoduKullaniciIliski tesisKoduKullaniciIliski : tesisKoduKullaniciIliskiList){
+                            tesisDatabase.TesisKoduKullaniciIliskiEkle(tesisKoduKullaniciIliski);
+                        }
                     }
 
                 }
@@ -346,6 +465,16 @@ public class FragmentTesisListesi extends FragmentBase {
 
                 }
 
+                if(isSuccess){
+                    List<GorevDTO> gorevDTOList = tesisDatabase.SelectGorevDTOListesi();
+                    if(gorevDTOList != null && gorevDTOList.size() > 0){
+                        if(ValidationHelper.IsInternetConnectionExist(getActivity().getApplicationContext())){
+                            gorevDTOList = GorevBilgilerininAktifliginiKontrolEt(gorevDTOList);
+                            gorevDTOList = GorevBilgilerininDurumunuKontrolEt(gorevDTOList);
+                        }
+                    }
+                }
+
                 return isSuccess;
             }
             catch (Exception ex){
@@ -359,15 +488,9 @@ public class FragmentTesisListesi extends FragmentBase {
 
             if(isSuccess){
                 List<GorevDTO> gorevDTOList = tesisDatabase.SelectGorevDTOListesi();
-                if(gorevDTOList != null && gorevDTOList.size() > 0){
-                    AdapterTesisListesi adapter = new AdapterTesisListesi(getActivity(), gorevDTOList);
-                    if(headerView == null){
-                        headerView = (ViewGroup) getActivity().getLayoutInflater().inflate(R.layout.list_layout_tesis_listesi_header, listTesisler, false);
-                        listTesisler.addHeaderView(headerView);
-                    }
 
-                    listTesisler.setAdapter(adapter);
-                }
+                AdapterTesisListesi adapter = new AdapterTesisListesi(getActivity(), gorevDTOList, FragmentTesisListesi.this);
+                listTesisler.setAdapter(adapter);
 
                 Handler handler = new Handler();
                 handler.postDelayed(new Runnable(){
@@ -383,6 +506,108 @@ public class FragmentTesisListesi extends FragmentBase {
             }
         }
 
+        private List<GorevDTO> GorevBilgilerininAktifliginiKontrolEt(List<GorevDTO> gorevDTOList) {
+            try{
+                for(GorevDTO gorevBilgisi : gorevDTOList){
+                    List<NameValuePair> params = new ArrayList<>();
+                    params.add(new BasicNameValuePair("tesisKodu", gorevBilgisi.TesisKodu));
+                    ApiResult apiResult = ApiFunctions.DoHttpGet(getActivity().getApplicationContext(), Enums.OTEL_GET_TESIS_KODU_URL, params);
+                    if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                        ModelTesisKoduTesisDurumu modelTesisKoduTesisDurumu = TesisFunctions.GetTesisKoduBilgisiFromJson(getActivity().getApplicationContext(), apiResult.jsonObject);
+                        TesisKodu mevcutTesisKodu = tesisDatabase.GetTesisKoduBilgisi(gorevBilgisi.TesisKoduId);
+
+                        if(modelTesisKoduTesisDurumu != null){
+                            if(modelTesisKoduTesisDurumu.aktifMi){
+                                if(gorevBilgisi.GorevDurumu == Enums.durum_gecmis_gorev){
+                                    gorevBilgisi.GorevDurumu = Enums.durum_veriler_gonderildi;
+                                    GorevDurumuGuncelle(mevcutTesisKodu.getTesisKoduId(), Enums.durum_veriler_gonderildi);
+                                }
+                            }
+                            else{
+                                GorevDurumuGuncelle(mevcutTesisKodu.getTesisKoduId(), Enums.durum_gecmis_gorev);
+                                gorevBilgisi.GorevDurumu = Enums.durum_gecmis_gorev;
+                            }
+                        }
+                        else{
+                            GorevDurumuGuncelle(mevcutTesisKodu.getTesisKoduId(), Enums.durum_gecmis_gorev);
+                            gorevBilgisi.GorevDurumu = Enums.durum_gecmis_gorev;
+                        }
+                    }
+                }
+                return gorevDTOList;
+            }
+            catch (Exception ex){
+                return gorevDTOList;
+            }
+        }
+
+        private List<GorevDTO> GorevBilgilerininDurumunuKontrolEt(List<GorevDTO> gorevDTOList) {
+            try{
+                for(GorevDTO gorevBilgisi : gorevDTOList.stream().filter(a->a.GorevDurumu != Enums.durum_gecmis_gorev).collect(Collectors.toList())){
+
+                    CevapTaslagiAl_PostModel cevapTaslagiAl_postModel = new CevapTaslagiAl_PostModel();
+
+                    List<TesisOzellik> belgedeOzellikler = new ArrayList<>();
+                    belgedeOzellikler = tesisDatabase.GetTesisOzellikListesi(gorevBilgisi.TesisId, Enums.KOD_ALANLARI_DEGISIKLIK_TURU_BELGEDE);
+
+                    boolean verilerGonderilmisMi = true;
+                    boolean verilerEnAzBirOzellikIcinGonderilmisMi = false;
+                    boolean islemBasariliMi = true;
+
+                    for(TesisOzellik tesisOzellik : belgedeOzellikler){
+                        cevapTaslagiAl_postModel.olusturanKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
+                        cevapTaslagiAl_postModel.tesisKoduId = gorevBilgisi.TesisKoduId;
+                        cevapTaslagiAl_postModel.tesisOzellikId = tesisOzellik.getTtbisOzellikId();
+                        cevapTaslagiAl_postModel.aktifMi = true;
+                        cevapTaslagiAl_postModel.iptalMi = false;
+
+                        ApiResult resultPost = ApiFunctions.DoHttpPost(getContext(), Enums.FORM_POST_GET_CEVAP_TASLAK_FROM_API_URL, cevapTaslagiAl_postModel);
+                        if(resultPost.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                            CevapTaslakDTO cevapTaslakDTO = FormFunctions.GetCevapTaslakDTOFromJson(getContext(), resultPost.jsonObject);
+                            if(cevapTaslakDTO != null){
+                                if(cevapTaslakDTO.mobildeDuzenlenmeyeAcikMi){
+                                    verilerGonderilmisMi = false;
+                                }
+                                else{
+                                    verilerEnAzBirOzellikIcinGonderilmisMi = true;
+                                }
+                            }
+                            else
+                                islemBasariliMi = false;
+                        }
+                    }
+
+                    if(belgedeOzellikler.size() == 0)
+                        islemBasariliMi = false;
+
+                    if(islemBasariliMi){
+                        if(verilerGonderilmisMi){
+                            gorevBilgisi.GorevDurumu = Enums.durum_veriler_gonderildi;
+                            GorevDurumuGuncelle(gorevBilgisi.TesisKoduId, Enums.durum_veriler_gonderildi);
+                        }
+                        else if(verilerEnAzBirOzellikIcinGonderilmisMi){
+                            gorevBilgisi.GorevDurumu = Enums.durum_siniflandirma_asamasinda;
+                            GorevDurumuGuncelle(gorevBilgisi.TesisKoduId, Enums.durum_siniflandirma_asamasinda);
+                        }
+                        else{
+                            gorevBilgisi.GorevDurumu = Enums.durum_siniflandirma_asamasinda;
+                            GorevDurumuGuncelle(gorevBilgisi.TesisKoduId, Enums.durum_siniflandirma_asamasinda);
+                        }
+                    }
+                }
+                return gorevDTOList;
+            }
+            catch (Exception ex){
+                return gorevDTOList;
+            }
+        }
+
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        Listele();
     }
 
     //region Online Durumda Form Versiyonu Kontrolü

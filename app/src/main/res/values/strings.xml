@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Ttbis_Mobil_Uygulama</string>
+    <string name="app_name">Ttbis Mobil</string>
 
     <string name="no_internet_connection">Lütfen İnternet Bağlantınızı Kontrol Ediniz!</string>
     <string name="bir_hata_olustu">Bir Şeyler Ters Gitti, Lütfen Tekrar Deneyiniz!</string>
@@ -70,17 +70,27 @@
 
     <string name="delete">Sil</string>
 
-    <!--Tercihler  -->
+    <!--endregion Activity TesisDetay-->
+
+    <!--region Tercihler  -->
     <string name="category_icon_appearance">Kategori İkonları</string>
     <string name="category_icon_appearance_summary">Sınıflandırma sayfasında ikonların gözüküp gözükmüyeceğini belirtir.</string>
     <string name="gece_modu_summary">Uygulamanın renklerini gece moduna uygun şekilde günceller.</string>
     <string name="resim">Resim</string>
 
-    <!-- Tercihler  -->
+    <!--endregion Tercihler-->
 
-    <!--Resim   -->
+    <!--region Resim   -->
     <string name="MODEL">list</string>
     <string name="position">position</string>
 
-    <!-- Resim -->
+    <!-- endregion Resim -->
+
+    <string name="siniflandirma_baslamadi">Sınıflandırmaya Henüz Başlamadınız.</string>
+    <string name="siniflandirma_asamasinda">Sınıflandırma Aşamasındasınız.</string>
+    <string name="veriler_gonderildi">Veriler TTBİS Platformuna Gönderildi.</string>
+    <string name="gecmis_gorev">Sınıflandırma Tamamlandı ve Rapor Yazıldı.</string>
+
+    <string name="text_belge_verisine_don">  <u>Belge Verisine Dön</u></string>
+
 </resources>

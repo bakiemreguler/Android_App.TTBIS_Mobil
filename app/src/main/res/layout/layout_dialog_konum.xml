@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:elevation="3sp">
+
+    <TextView
+        android:id="@+id/textViewBaslikDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Konum Bilgileri"
+        android:textColor="@color/cevaplanmamisSoruBaslik"
+        android:textSize="@dimen/text_medium"
+        android:paddingLeft="20sp"
+        android:paddingRight="20sp"
+        android:paddingTop="14sp"
+        android:paddingBottom="14sp"
+        android:textStyle="bold"
+        android:background="@color/cevaplanmamisSoruArkaplan"
+        />
+
+    <View android:id="@+id/separator"
+        android:background="@color/colorGraySoft"
+        android:layout_width = "match_parent"
+        android:layout_height="2dip"
+        android:layout_below="@+id/textViewBaslikDialog"/>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="200sp"
+        android:id="@+id/rltMap"
+        android:layout_below="@+id/separator"
+        android:layout_margin="10sp">
+
+        <fragment
+            android:id="@+id/map"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </RelativeLayout>
+
+    <Button
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/btnKonumuAl"
+        android:background="@drawable/button_secondary_bold"
+        android:textColor="@color/colorWhite"
+        android:textSize="@dimen/text_small"
+        android:textStyle="bold"
+        android:text="Tesis Konumu Olarak Ayarla"
+        android:textAllCaps="false"
+        android:layout_below="@+id/rltMap"
+        android:layout_marginLeft="10sp"
+        android:layout_marginRight="10sp"
+        android:layout_marginBottom="10sp"/>
+
+</RelativeLayout>

@@ -233,6 +233,19 @@ public class TesisDatabase {
 
     }
 
+    public boolean TesisKoduKullaniciIliskiEkle(TesisKoduKullaniciIliski data){
+
+        try{
+            tesisDao.InsertTesisKoduKullaniciIliski(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
     public TesisKodu GetTesisKoduBilgisi(int tesisKoduId){
         try{
             TesisKodu data = tesisDao.GetTesisKoduBilgisi(tesisKoduId);
@@ -296,6 +309,17 @@ public class TesisDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return null;
+        }
+    }
+
+    public boolean UpdateTesisKoduKullaniciIliski(TesisKoduKullaniciIliski data){
+        try{
+            tesisDao.UpdateTesisKoduKullaniciIliski(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
         }
     }
 

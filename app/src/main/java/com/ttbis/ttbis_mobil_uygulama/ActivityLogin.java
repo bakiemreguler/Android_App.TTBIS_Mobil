@@ -57,6 +57,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.ModelOzellikEklemeSonuc;
@@ -129,12 +130,11 @@ public class ActivityLogin extends ActivityBase {
         kullaniciDatabase = new KullaniciDatabase(getApplicationContext());
         kodAlanlariDatabase = new KodAlanlariDatabase(getApplicationContext());
 
-        edtLoginKullaniciAd.setText("101");
-        edtLoginSifre.setText("1234");
+        /*edtLoginKullaniciAd.setText("101");
+        edtLoginSifre.setText("1234");*/
 
         girisTipiSecimi = Enums.GIRIS_TIPLERI.KONTROLOR;
 
-        InitilizeService_NotificationService();
 
     }
 
@@ -168,21 +168,45 @@ public class ActivityLogin extends ActivityBase {
 
     public void GirisYap(View view) {
 
-        if(!IzinKontroluYap(ActivityLogin.this, Enums.PERMISSIONS)){
-            ActivityCompat.requestPermissions(ActivityLogin.this, Enums.PERMISSIONS, 1);
-        }
-        else{
-            if(girisTipiSecimi == Enums.GIRIS_TIPLERI.KONTROLOR){
-                if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
-                    new KontrolorLoginTask().execute();
-                else
-                    KontrolorLoginOffline(edtLoginKullaniciAd.getText().toString(), edtLoginSifre.getText().toString());
+        if(ZorunluAlanKontrolu()){
+            if(!IzinKontroluYap(ActivityLogin.this, Enums.PERMISSIONS)){
+                ActivityCompat.requestPermissions(ActivityLogin.this, Enums.PERMISSIONS, 1);
             }
-            else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
-                new SektorTemsilcisiLoginTask().execute();
+            else{
+                if(girisTipiSecimi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                    if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
+                        new KontrolorLoginTask().execute();
+                    else
+                        KontrolorLoginOffline(edtLoginKullaniciAd.getText().toString(), edtLoginSifre.getText().toString());
+                }
+                else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+                    if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
+                        new SektorTemsilcisiLoginTask().execute();
+                    else
+                        GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.no_internet_connection), ActivityLogin.this);
+                }
             }
         }
 
+    }
+
+    private boolean ZorunluAlanKontrolu() {
+        List<EditText> zorunluAlanlar = new ArrayList<>();
+        zorunluAlanlar.add(edtLoginKullaniciAd);
+        zorunluAlanlar.add(edtLoginSifre);
+
+        boolean isOk = true;
+
+        for(EditText editText : zorunluAlanlar){
+            if(!StringHelper.IsStringValid(editText.getText().toString())){
+                isOk = false;
+                editText.setBackground(getResources().getDrawable(R.drawable.edittext_bordered_error));
+            }
+            else
+                editText.setBackground(getResources().getDrawable(R.drawable.edittext_bordered));
+        }
+
+        return isOk;
     }
 
     @Override
@@ -201,7 +225,10 @@ public class ActivityLogin extends ActivityBase {
                     KontrolorLoginOffline(edtLoginKullaniciAd.getText().toString(), edtLoginSifre.getText().toString());
             }
             else if(girisTipiSecimi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
-                new SektorTemsilcisiLoginTask().execute();
+                if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
+                    new SektorTemsilcisiLoginTask().execute();
+                else
+                    GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.no_internet_connection), ActivityLogin.this);
             }
         }
         else{
@@ -263,8 +290,8 @@ public class ActivityLogin extends ActivityBase {
             edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_mail));
             edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_tesis_kodu));
 
-            edtLoginKullaniciAd.setText("a@example.com");
-            edtLoginSifre.setText("193354117");
+            /*edtLoginKullaniciAd.setText("a@example.com");
+            edtLoginSifre.setText("193372677");*/
 
             edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_mail, 0, 0, 0);
             edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_input, 0, 0, 0);
@@ -339,10 +366,7 @@ public class ActivityLogin extends ActivityBase {
                     kullaniciBilgisi.setSifre(Sifrele(edtLoginSifre.getText().toString()));
                     kullaniciBilgisi.setSifreIv(SessionUser.iv);
                     if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
-                        if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
-                            new UygulamaVersiyonKontroluTask().execute();
-                        else
-                            IlgiliSayfayaYonlendir();
+                        IlgiliSayfayaYonlendir();
                     }
                     else{
                         GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
@@ -378,6 +402,14 @@ public class ActivityLogin extends ActivityBase {
     }
 
     public void KontrolorLoginOffline(String kullaniciAdi, String sifre){
+
+        List<Kullanici> sistemdeKayitliOlanKullanicilar = kullaniciDatabase.GetAllKullanicilar();
+
+        if(sistemdeKayitliOlanKullanicilar == null || sistemdeKayitliOlanKullanicilar.size() == 0){
+            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.no_internet_connection), ActivityLogin.this);
+            return;
+        }
+
         Kullanici kullanici = kullaniciDatabase.KullaniciBilgisiAl(kullaniciAdi);
 
         try{
@@ -414,13 +446,8 @@ public class ActivityLogin extends ActivityBase {
     private void IlgiliSayfayaYonlendir() {
 
         if(!ValidationHelper.IsJobServiceOn(Enums.JOB_ID_Notification_Service, getApplicationContext())){
-            int result = jobSchedulerNotificationService.schedule(jobInfoNotificationService);
-            if(result == 1){
-                LogHelper.WriteLog_NotificationService(getApplicationContext(), "Servis Başladı!");
-            }
-            else{
-                LogHelper.WriteLog_NotificationService(getApplicationContext(), "Servis Başlamadı!");
-            }
+            InitilizeService_NotificationService();
+            jobSchedulerNotificationService.schedule(jobInfoNotificationService);
         }
 
         if(kodAlanlariDatabase.VerilerMevcutMu()){
@@ -517,7 +544,6 @@ public class ActivityLogin extends ActivityBase {
                     tesisKodu.setTesisId(modelTesisKoduTesisDurumu.tesisId);
                     tesisKodu.setTesisKoduId(modelTesisKoduTesisDurumu.tesisKoduId);
                     tesisKodu.setTesisKodu(modelTesisKoduTesisDurumu.tesisKodu);
-                    tesisKodu.setAktifMi(modelTesisKoduTesisDurumu.aktifMi);
                     tesisKodu.setOncelikDurumu("");
                     tesisDatabase.TesisKoduEkle(tesisKodu);
 
@@ -573,7 +599,7 @@ public class ActivityLogin extends ActivityBase {
                     SektorTemsilcisiTesisIliski sektorTemsilcisiTesisIliski = new SektorTemsilcisiTesisIliski();
                     sektorTemsilcisiTesisIliski.setTesisKoduId(sektorTemsilcisiTesisKodu_postModel.tesisKoduId);
                     sektorTemsilcisiTesisIliski.setSektorTemsilcisiId(sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId);
-                    sektorTemsilcisiTesisIliski.setApiyeAktarildiMi(true);
+                    sektorTemsilcisiTesisIliski.setApiyeAktarildiMi(false);
 
                     if(kullaniciDatabase.SektorTemsilcisiTesisIliskiEkle(sektorTemsilcisiTesisIliski)){
                         TesisKodu tesisKodu = tesisDatabase.GetTesisKoduBilgisi(sektorTemsilcisiTesisKodu_postModel.tesisKoduId);
@@ -599,10 +625,7 @@ public class ActivityLogin extends ActivityBase {
                     new GetTesisBilgileriTask().execute(tesisId);
                 else{
                     LoadingEnd();
-                    if(ValidationHelper.IsInternetConnectionExist(getApplicationContext()))
-                        new UygulamaVersiyonKontroluTask().execute();
-                    else
-                        IlgiliSayfayaYonlendir();
+                    IlgiliSayfayaYonlendir();
                 }
             }
             else{
@@ -733,7 +756,7 @@ public class ActivityLogin extends ActivityBase {
         this.finishAffinity();
     }
 
-    class UygulamaVersiyonKontroluTask extends AsyncTask<Void, Void, Integer> {
+    /*class UygulamaVersiyonKontroluTask extends AsyncTask<Void, Void, Integer> {
 
         @Override
         protected void onPreExecute() {
@@ -774,5 +797,5 @@ public class ActivityLogin extends ActivityBase {
             }
         }
 
-    }
+    }*/
 }

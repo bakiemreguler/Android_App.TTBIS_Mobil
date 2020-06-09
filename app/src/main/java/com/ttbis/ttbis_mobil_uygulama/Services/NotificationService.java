@@ -13,13 +13,18 @@ import android.os.AsyncTask;
 import androidx.core.app.NotificationCompat;
 
 import com.ttbis.ttbis_mobil_uygulama.ActivityLogin;
+import com.ttbis.ttbis_mobil_uygulama.ActivitySplash;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.NotificationFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.TesisFunctions;
+import com.ttbis.ttbis_mobil_uygulama.Database.BildirimDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotificationDTO;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Bildirim;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
@@ -46,25 +51,19 @@ public class NotificationService extends JobService {
         bildirimKontroluTask = new BildirimKontroluTask(){
 
             @Override
-            protected void onPostExecute(NotificationDTO notificationDTO) {
-                if(notificationDTO == null){
-                    LogHelper.WriteLog_NotificationService(getApplicationContext(), "Notification Yok!");
+            protected void onPostExecute(List<NotificationDTO> notifications) {
+                if(notifications != null){
+                    KodAlanlariDatabase kodAlanlariDatabase = new KodAlanlariDatabase(getApplicationContext());
+                    if(kodAlanlariDatabase.VerilerMevcutMu()){
+                        if(notifications != null && notifications.size() > 0){
+                            for(NotificationDTO notificationDTO : notifications){
+                                InsertNotification(notificationDTO);
+                                CreateNotification(notificationDTO);
+                            }
+                            new BildirimOkunduYapTask().execute(notifications.get(0).userId);
+                        }
+                    }
                 }
-                else{
-                    LogHelper.WriteLog_NotificationService(getApplicationContext(), "Notification Var!");
-                    CreateNotification(notificationDTO);
-                }
-
-                /*NotificationDTO notificationDTO_Test = new NotificationDTO();
-                notificationDTO_Test.userId = 59;
-                notificationDTO_Test.notificationTipId = 0;
-                notificationDTO_Test.notificationTipi = "";
-                notificationDTO_Test.icerik = "Mobil Uygulama Versiyonu Güncellenmiştir. Uygulamayı Kullanabilmeniz İçin Güncel Versiyonu İndirmeniz Gerekmektedir.";
-                notificationDTO_Test.baslik = "Mobil Uygulama Versiyonu Hakkında";
-                notificationDTO_Test.evrakId = 0;
-                notificationDTO_Test.notificationId = 0;
-
-                CreateNotification(notificationDTO_Test);*/
 
                 jobFinished(jobParameters, false);
             }
@@ -89,7 +88,7 @@ public class NotificationService extends JobService {
     public boolean CreateNotification(NotificationDTO notificationDTO){
 
         try{
-            Intent intent = new Intent(getApplicationContext(), ActivityLogin.class);
+            Intent intent = new Intent(getApplicationContext(), ActivitySplash.class);
             PendingIntent pendingIntent = PendingIntent.getActivity(getApplicationContext(), 0, intent, PendingIntent.FLAG_UPDATE_CURRENT);
 
             Uri alarmSound = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
@@ -97,7 +96,7 @@ public class NotificationService extends JobService {
             NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
 
             NotificationCompat.Builder notification = new NotificationCompat.Builder(getApplicationContext(), CHANNEL_ID)
-                    .setContentTitle(notificationDTO.baslik)
+                    .setContentTitle(notificationDTO.notificationTipi)
                     .setContentText(notificationDTO.icerik)
                     .setSmallIcon(R.drawable.kulturlogo)
                     .setAutoCancel(true)
@@ -106,7 +105,7 @@ public class NotificationService extends JobService {
                     .setSound(alarmSound)
                     .setVibrate(new long[] { 1000, 1000, 1000, 1000, 1000 });
 
-            manager.notify(1, notification.build());
+            manager.notify(notificationDTO.notificationId, notification.build());
             return true;
         }
         catch (Exception ex){
@@ -116,27 +115,77 @@ public class NotificationService extends JobService {
 
     }
 
-    class BildirimKontroluTask extends AsyncTask<Void, Void, NotificationDTO> {
+    public boolean InsertNotification(NotificationDTO notificationDTO){
+        try{
+            Bildirim bildirim = new Bildirim();
+
+            bildirim.setBildirimId(notificationDTO.notificationId);
+            bildirim.setTarih(notificationDTO.createdDate);
+            bildirim.setKullaniciId(notificationDTO.userId);
+            bildirim.setIcerik(notificationDTO.icerik);
+            bildirim.setEvrakId(notificationDTO.evrakId);
+            bildirim.setBildirimTipId(notificationDTO.notificationTipId);
+            bildirim.setBaslik(notificationDTO.baslik);
+
+            BildirimDatabase bildirimDatabase = new BildirimDatabase(getApplicationContext());
+            return bildirimDatabase.InsertBildirim(bildirim);
+        }
+        catch (Exception ex){
+            return false;
+        }
+    }
+
+    class BildirimKontroluTask extends AsyncTask<Void, Void, List<NotificationDTO>> {
 
         @Override
-        protected NotificationDTO doInBackground(Void... voids) {
+        protected List<NotificationDTO> doInBackground(Void... voids) {
 
-            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
-                List<NameValuePair> params = new ArrayList<>();
-                params.add(new BasicNameValuePair("userId", String.valueOf(SessionUser.kullaniciBilgisi.getKullaniciId())));
-                ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.GET_NOTIFICATION_URL, params);
+            try{
+                int varsayilanKullaniciId = SharedPreferencesHelper.GetIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId);
+                if(varsayilanKullaniciId > 0){
+                    List<NameValuePair> params = new ArrayList<>();
+                    params.add(new BasicNameValuePair("userId", String.valueOf(varsayilanKullaniciId)));
+                    ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.GET_NOTIFICATION_URL, params);
 
-                if(apiResult != null && apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
-                    NotificationDTO notificationDTO = NotificationFunctions.GetNotificationFromJson(getApplicationContext(), apiResult.jsonObject);
-                    if(notificationDTO != null){
-                        return notificationDTO;
+                    if(apiResult != null && apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
+                        List<NotificationDTO> notifications = NotificationFunctions.GetNotificationFromJson(getApplicationContext(), apiResult.jsonObject);
+                        return notifications;
                     }
                 }
+            }
+            catch (Exception ex){
+                LogHelper.WriteLog_NotificationService(getApplicationContext(), ex.getMessage());
             }
 
             return null;
         }
 
+    }
+
+    class BildirimOkunduYapTask extends AsyncTask<Integer, Void, Void> {
+
+        @Override
+        protected Void doInBackground(Integer... integers) {
+
+            try{
+                int userId = integers[0];
+                if(userId > 0){
+                    List<NameValuePair> params = new ArrayList<>();
+                    params.add(new BasicNameValuePair("userId", String.valueOf(userId)));
+                    ApiResult apiResult = ApiFunctions.DoHttpGet(getApplicationContext(), Enums.GET_NOTIFICATION_MOBILE_ALINDI, params);
+                }
+            }
+            catch (Exception ex){
+
+            }
+
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(Void aVoid) {
+            super.onPostExecute(aVoid);
+        }
     }
 
 }

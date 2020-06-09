@@ -18,6 +18,7 @@ import androidx.annotation.RequiresApi;
 import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.util.List;
@@ -34,14 +35,16 @@ public class TvAdapter extends ArrayAdapter<Integer> {
     SoruDatabase soruDatabase;
     TextView currentCevapTextView = null;
     View globalView = null;
+    int gorevDurumu;
 
-    public TvAdapter(Activity context, List<Integer> alinacakDegerler) {
+    public TvAdapter(Activity context, List<Integer> alinacakDegerler, int gorevDurumu) {
 
         super(context, R.layout.test_layout, alinacakDegerler);
 
         this.context=context;
         this.alinacakDegerler = alinacakDegerler;
         this.soruDatabase = new SoruDatabase(context);
+        this.gorevDurumu = gorevDurumu;
 
     }
 
@@ -74,18 +77,25 @@ public class TvAdapter extends ArrayAdapter<Integer> {
         if(alinacakDegerler.get(position) > 0 && alinacakDegerler.get(position) == cevapDegeri){
             txtBaslik.setBackground(context.getResources().getDrawable(R.drawable.background_cevap_buton_cevaplanmis));
             txtBaslik.setTextColor(context.getResources().getColor(R.color.colorWhite));
+
+            if(gorevDurumu == Enums.durum_veriler_gonderildi){
+                txtBaslik.setBackground(context.getResources().getDrawable(R.drawable.background_cevap_buton_cevaplanmis_pasif));
+                txtBaslik.setTextColor(context.getResources().getColor(R.color.colorWhite));
+            }
+
             currentCevapTextView = txtBaslik;
         }
 
-        txtBaslik.setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.N)
-            @Override
-            public void onClick(View view) {
-                ActivitySiniflandirma activitySiniflandirma = (ActivitySiniflandirma) context;
-                activitySiniflandirma.CevapKaydet(sId, alinacakDegerler.get(position));
+        if(gorevDurumu != Enums.durum_veriler_gonderildi){
+            txtBaslik.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    ActivitySiniflandirma activitySiniflandirma = (ActivitySiniflandirma) context;
+                    activitySiniflandirma.CevapKaydet(sId, alinacakDegerler.get(position));
 
-            }
-        });
+                }
+            });
+        }
 
         return rowView;
 

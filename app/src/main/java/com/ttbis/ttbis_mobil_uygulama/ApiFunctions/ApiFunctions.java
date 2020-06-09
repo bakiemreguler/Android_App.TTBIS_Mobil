@@ -3,10 +3,13 @@ package com.ttbis.ttbis_mobil_uygulama.ApiFunctions;
 import android.content.Context;
 import android.util.Base64;
 
+import com.ttbis.ttbis_mobil_uygulama.Database.KullaniciDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ApiHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Decryptor;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
@@ -108,7 +111,7 @@ public class ApiFunctions {
             if(statusCode == HttpStatus.SC_UNAUTHORIZED){
                 boolean refreshTokenIsSuccess = false;
 
-                if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                if(SessionUser.kullaniciTipi == null || SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
                     refreshTokenIsSuccess = RefreshToken(context);
                 else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
                     refreshTokenIsSuccess = RefreshToken_SektorTemsilcisi(context);
@@ -176,10 +179,23 @@ public class ApiFunctions {
     public static boolean RefreshToken(Context context){
         try{
             Login_PostModel login_postModel = new Login_PostModel();
-            login_postModel.userName = SessionUser.kullaniciBilgisi.getKullaniciAd();
+
+            Kullanici kullaniciBilgisi = SessionUser.kullaniciBilgisi;
+
+            if(kullaniciBilgisi == null){
+                int varsayilanKullaniciId = SharedPreferencesHelper.GetIntegerSharedPreferences(context, Enums.SharedTagKullaniciId);
+                KullaniciDatabase kullaniciDatabase = new KullaniciDatabase(context);
+                if(varsayilanKullaniciId > 0)
+                    kullaniciBilgisi = kullaniciDatabase.KullaniciBilgisiAl(varsayilanKullaniciId);
+
+                if(kullaniciBilgisi == null)
+                    return false;
+            }
+
+            login_postModel.userName = kullaniciBilgisi.getKullaniciAd();
 
             Decryptor decryptor = new Decryptor();
-            String decryptedPassword = decryptor.decryptData(Enums.KEY_STORE_ALIAS_PASSWORD, Base64.decode(SessionUser.kullaniciBilgisi.getSifre(), 0), Base64.decode(SessionUser.kullaniciBilgisi.getSifreIv(), 0));
+            String decryptedPassword = decryptor.decryptData(Enums.KEY_STORE_ALIAS_PASSWORD, Base64.decode(kullaniciBilgisi.getSifre(), 0), Base64.decode(kullaniciBilgisi.getSifreIv(), 0));
             login_postModel.password = decryptedPassword;
 
             HttpPost httpPost = ApiHelper.GetDefaultHttpPostObject(Enums.AUTHENTICATION_LOGIN_URL, login_postModel);

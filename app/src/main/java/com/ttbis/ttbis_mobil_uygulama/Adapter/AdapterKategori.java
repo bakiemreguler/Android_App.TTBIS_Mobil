@@ -76,6 +76,8 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
                 activitySiniflandirma.KategoriyeGoreSoruGetir(selectedKategori, false);
             }
         });
+
+        holder.setIsRecyclable(false);
     }
 
     @Override

@@ -22,6 +22,9 @@ public class TesisKoduKullaniciIliski {
     @ColumnInfo(name = "GorevOnayiEvrakId")
     private int GorevOnayiEvrakId;
 
+    @ColumnInfo(name = "GorevDurumu")
+    private int GorevDurumu;
+
     //endregion
 
 
@@ -55,5 +58,13 @@ public class TesisKoduKullaniciIliski {
 
     public void setGorevOnayiEvrakId(int gorevOnayiEvrakId) {
         GorevOnayiEvrakId = gorevOnayiEvrakId;
+    }
+
+    public int getGorevDurumu() {
+        return GorevDurumu;
+    }
+
+    public void setGorevDurumu(int gorevDurumu) {
+        GorevDurumu = gorevDurumu;
     }
 }

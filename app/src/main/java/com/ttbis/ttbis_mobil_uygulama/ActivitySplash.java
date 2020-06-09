@@ -40,7 +40,7 @@ public class ActivitySplash extends Activity {
         handler.postDelayed(new Runnable(){
             @Override
             public void run(){
-                SetBackground();
+                //SetBackground();
                 StartNextPage();
             }
         }, 500);

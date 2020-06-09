@@ -18,6 +18,7 @@ public class Enums {
     public static String USER_GET_KULLANICI_BILGILERI_URL = API_ROOT_URL + "User/getKullaniciBilgileri";
     public static String KODYONETIM_GET_KOD_KATEGORI_URL = API_ROOT_URL + "KodYonetim/getKategori";
     public static String KODYONETIM_GET_KOD_ALANLARI_URL = API_ROOT_URL + "KodYonetim/getKodluDeger";
+    public static String KODYONETIM_GET_KOD_ALANLARI_KAPASITE_URL = API_ROOT_URL + "KodYonetim/getKapasite";
     public static String OTEL_GET_TESIS_BILGILERI_URL = API_ROOT_URL + "Otel/getOtelBilgileriGenel";
     public static String VARAKA_GET_TESIS_DOSYALARI_URL = API_ROOT_URL + "Varaka/getOteleAitVarakaBilgileri";
     public static String VARAKA_GET_EVRAK_LISTESI_ICERIKSIZ_URL = API_ROOT_URL + "Varaka/getOteleAitVarakaListesiIcereksiz";
@@ -32,6 +33,7 @@ public class Enums {
     public static String VARAKA_POST_GOREV_BILGILERI = API_ROOT_URL + "Varaka/getGorevliOlduguOtelBilgileri";
     public static String FORM_POST_CEVAP = API_ROOT_URL + "Form/postCevapTaslakJSONDataInsert";
     public static String GET_NOTIFICATION_URL = API_ROOT_URL + "Notification/getNotification";
+    public static String GET_NOTIFICATION_MOBILE_ALINDI = API_ROOT_URL + "Notification/getNotificationMobileAlindi";
     public static String KODYONETIM_GET_MOBIL_GUNCEL_VERSIYON_URL = API_ROOT_URL + "KodYonetim/getMobilGuncelVersiyon";
     public static String FORM_POST_GET_CEVAP_TASLAK_FROM_API_URL = API_ROOT_URL + "Form/selectCevapTaslakByTesisKoduIdVeTesisOzellikIdVeKullaniciId";
     public static String FORM_GET_DOWNLOAD_APK_URL = API_ROOT_URL + "Form/downloadAPKFile";
@@ -121,12 +123,13 @@ public class Enums {
     //region Mail Sabitleri
 
     public static String MAIL_USERNAME = "bakiemreguler@hotmail.com";
-    public static String MAIL_PASSWORD = "xxxxx";
+    public static String MAIL_PASSWORD = "Bkmrglr.94";
 
     //endregion
 
     public static int INTENT_REQUEST_CAMERA = 201;
     public static int INTENT_REQUEST_GALLERY = 202;
+    public static int REQUEST_LOCATION = 203;
 
     //region İzin Sabitleri
 
@@ -146,7 +149,7 @@ public class Enums {
     public enum SORU_GORUNUMLERI{
         CEVAPLANMIS,
         CEVAPLANMAMIS,
-        SECILMIS
+        PASIF
     };
 
     public enum YAZI_BOYUTLARI {
@@ -197,10 +200,20 @@ public class Enums {
 
     //region Görev Durumlari
 
-    public int siniflandirma_baslamadi = 1;
-    public int siniflandirma_asamasinda = 2;
-    public int veriler_gonderildi = 3;
-    public int gecmis_gorev = 4;
+    public static int durum_siniflandirma_baslamadi = 1;
+    public static int durum_siniflandirma_asamasinda = 2;
+    public static int durum_veriler_gonderildi = 3;
+    public static int durum_gecmis_gorev = 4;
+
+    //endregion
+
+    //region Duyuru Sabitleri
+
+    public static int DuyuruTipi_GorevOnayi = 14343;
+    public static int DuyuruTipi_Duyuru = 14344;
+    public static int DuyuruTipi_MobilUygulamaVersiyonGuncellemesi = 14346;
+    public static int DuyuruTipi_FormVersiyonGuncellemesi = 14347;
+    public static int DuyuruTipi_SistemVerileriGuncellemesi = 14348;
 
     //endregion
 

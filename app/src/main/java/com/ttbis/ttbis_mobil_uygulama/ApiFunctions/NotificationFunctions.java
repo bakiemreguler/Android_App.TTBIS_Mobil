@@ -5,27 +5,42 @@ import android.content.Context;
 import com.ttbis.ttbis_mobil_uygulama.Dto.NotificationDTO;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class NotificationFunctions {
 
-    public static NotificationDTO GetNotificationFromJson(Context context, JSONObject jsonObject){
+    public static List<NotificationDTO> GetNotificationFromJson(Context context, JSONObject jsonObject){
 
         try{
+            List<NotificationDTO> notificationDTOS = new ArrayList<>();
             if(jsonObject.getBoolean("isSuccess")){
-                JSONObject jsonObjectData = jsonObject.getJSONObject("sonuc").getJSONObject("data");
+                JSONArray jsonArrayData = jsonObject.getJSONObject("sonuc").getJSONArray("data");
 
-                NotificationDTO notificationDTO = new NotificationDTO();
+                for(int i=0; i<jsonArrayData.length(); i++){
+                    NotificationDTO notificationDTO = new NotificationDTO();
 
-                notificationDTO.baslik = jsonObjectData.getString("baslik");
-                notificationDTO.evrakId = jsonObjectData.getInt("varakaId");
-                notificationDTO.icerik = jsonObjectData.getString("icerik");
-                notificationDTO.notificationId = jsonObjectData.getInt("notificationId");
-                notificationDTO.notificationTipi = jsonObjectData.getString("notificationTipi");
-                notificationDTO.notificationTipId = jsonObjectData.getInt("notificationTipiId");
-                notificationDTO.userId = jsonObjectData.getInt("userId");
+                    JSONObject jsonObjectNotification = jsonArrayData.getJSONObject(i);
 
-                return notificationDTO;
+                    notificationDTO.baslik = jsonObjectNotification.getString("baslik");
+                    notificationDTO.evrakId = 0;
+                    if(!jsonObjectNotification.isNull("varakaId"))
+                        notificationDTO.evrakId = jsonObjectNotification.getInt("varakaId");
+
+                    notificationDTO.icerik = jsonObjectNotification.getString("icerik");
+                    notificationDTO.notificationId = jsonObjectNotification.getInt("notificationId");
+                    notificationDTO.notificationTipi = jsonObjectNotification.getString("notificationTipi");
+                    notificationDTO.notificationTipId = jsonObjectNotification.getInt("notificationTipiId");
+                    notificationDTO.userId = jsonObjectNotification.getInt("userId");
+                    notificationDTO.createdDate = jsonObjectNotification.getString("createdDate");
+
+                    notificationDTOS.add(notificationDTO);
+                }
+
+                return notificationDTOS;
             }
             else{
                 return null;

@@ -25,9 +25,6 @@ public class TesisKodu {
     @ColumnInfo(name = "OncelikDurumu")
     private String OncelikDurumu;
 
-    @ColumnInfo(name = "AktifMi")
-    private boolean AktifMi;
-
     //endregion
 
 
@@ -37,14 +34,6 @@ public class TesisKodu {
 
     public void setOncelikDurumu(String oncelikDurumu) {
         OncelikDurumu = oncelikDurumu;
-    }
-
-    public boolean isAktifMi() {
-        return AktifMi;
-    }
-
-    public void setAktifMi(boolean aktifMi) {
-        AktifMi = aktifMi;
     }
 
     public int getTesisKoduId() {

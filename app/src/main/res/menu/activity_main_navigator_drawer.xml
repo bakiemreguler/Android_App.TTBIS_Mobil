@@ -25,6 +25,10 @@
     <item android:title="Bilgilendirme">
         <menu>
             <item
+                android:id="@+id/nav_bildirimler"
+                android:icon="@drawable/ic_nav_menu_bildirim"
+                android:title="Bildirimler" />
+            <item
                 android:id="@+id/nav_yardim"
                 android:icon="@drawable/ic_nav_menu_yardim"
                 android:title="Yardım" />

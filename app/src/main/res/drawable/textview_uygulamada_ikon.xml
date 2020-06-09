@@ -1,0 +1,15 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <stroke
+        android:width="1sp"
+        android:color="@color/colorInputBorder" />
+    <solid
+        android:color="@color/cevaplanmisSoruArkaplan"
+        android:paddingLeft="10sp"
+        android:paddingTop="10sp"/>
+    <padding
+        android:left="8sp"
+        android:top="8sp"
+        android:right="8sp"
+        android:bottom="8sp" />
+
+</shape>

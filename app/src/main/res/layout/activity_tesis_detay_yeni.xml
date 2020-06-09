@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:fab="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,1329 +10,1114 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:id="@+id/layoutContainer">
 
-        <LinearLayout
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:weightSum="3"
-            android:orientation="horizontal"
-            android:background="@color/colorPrimary">
-
-            <LinearLayout
-                android:layout_width="0sp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:paddingTop="20sp"
-                android:paddingBottom="20sp"
-                android:id="@+id/layoutTabKunyeBilgileri"
-                android:onClick="TabDegistir"
-                android:background="@color/colorSecondary">
-
-                <ImageView
-                    android:layout_width="25sp"
-                    android:layout_height="25sp"
-                    android:src="@drawable/ic_sync"
-                    android:adjustViewBounds="true"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/colorWhite"
-                    android:id="@+id/txtTabKunyeBilgileri"
-                    android:text="Künye Bilgileri"
-                    android:textSize="@dimen/text_medium"
-                    android:textStyle="bold"
-                    android:layout_marginTop="10sp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0sp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:paddingTop="20sp"
-                android:paddingBottom="20sp"
-                android:id="@+id/layoutTabKapasiteBilgileri"
-                android:onClick="TabDegistir">
-
-                <ImageView
-                    android:layout_width="25sp"
-                    android:layout_height="25sp"
-                    android:src="@drawable/ic_kapasite"
-                    android:adjustViewBounds="true"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/colorWhite"
-                    android:id="@+id/txtTabKapasiteBilgileri"
-                    android:text="Kapasite Bilgileri"
-                    android:textSize="@dimen/text_medium"
-                    android:textStyle="bold"
-                    android:layout_marginTop="10sp"/>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0sp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:gravity="center"
-                android:paddingTop="20sp"
-                android:paddingBottom="20sp"
-                android:id="@+id/layoutTabDosyaArsivi"
-                android:onClick="TabDegistir">
-
-                <ImageView
-                    android:layout_width="25sp"
-                    android:layout_height="25sp"
-                    android:src="@drawable/ic_file"
-                    android:adjustViewBounds="true"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/colorWhite"
-                    android:id="@+id/txtTabDosyaArsivi"
-                    android:text="Dosya Arşivi"
-                    android:textSize="@dimen/text_medium"
-                    android:textStyle="bold"
-                    android:layout_marginTop="10sp"/>
-
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/layoutKunyeBilgileri"
-            android:visibility="visible"
-            android:orientation="vertical"
-            android:layout_marginTop="20sp">
+            android:layout_height="match_parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="match_parent"
+                android:orientation="vertical">
 
-                <RelativeLayout
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:weightSum="3"
+                    android:orientation="horizontal"
+                    android:background="@color/colorPrimary">
+
+                    <LinearLayout
+                        android:layout_width="0sp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingTop="20sp"
+                        android:paddingBottom="20sp"
+                        android:id="@+id/layoutTabKunyeBilgileri"
+                        android:onClick="TabDegistir"
+                        android:background="@color/colorSecondary">
+
+                        <ImageView
+                            android:layout_width="25sp"
+                            android:layout_height="25sp"
+                            android:src="@drawable/ic_sync"
+                            android:adjustViewBounds="true"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorWhite"
+                            android:id="@+id/txtTabKunyeBilgileri"
+                            android:text="Künye Bilgileri"
+                            android:textSize="@dimen/text_medium"
+                            android:textStyle="bold"
+                            android:layout_marginTop="10sp"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0sp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingTop="20sp"
+                        android:paddingBottom="20sp"
+                        android:id="@+id/layoutTabKapasiteBilgileri"
+                        android:onClick="TabDegistir">
+
+                        <ImageView
+                            android:layout_width="25sp"
+                            android:layout_height="25sp"
+                            android:src="@drawable/ic_kapasite"
+                            android:adjustViewBounds="true"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorWhite"
+                            android:id="@+id/txtTabKapasiteBilgileri"
+                            android:text="Kapasite Bilgileri"
+                            android:textSize="@dimen/text_medium"
+                            android:textStyle="bold"
+                            android:layout_marginTop="10sp"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0sp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingTop="20sp"
+                        android:paddingBottom="20sp"
+                        android:id="@+id/layoutTabDosyaArsivi"
+                        android:onClick="TabDegistir">
+
+                        <ImageView
+                            android:layout_width="25sp"
+                            android:layout_height="25sp"
+                            android:src="@drawable/ic_file"
+                            android:adjustViewBounds="true"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorWhite"
+                            android:id="@+id/txtTabDosyaArsivi"
+                            android:text="Dosya Arşivi"
+                            android:textSize="@dimen/text_medium"
+                            android:textStyle="bold"
+                            android:layout_marginTop="10sp"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <ScrollView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
-                    <Button
-                        android:layout_width="wrap_content"
-                        android:layout_height="50sp"
-                        android:id="@+id/btnSenkronizeEt"
-                        android:text="Belge Verilerini Senkronize Et"
-                        android:background="@drawable/button_yellow_bold"
-                        android:textAllCaps="false"
-                        android:layout_alignParentLeft="true"
-                        android:layout_marginLeft="24sp"
-                        android:paddingLeft="10sp"
-                        android:paddingRight="10sp"
-                        android:textColor="@color/colorWhite"
-                        android:textStyle="bold"
-                        android:textSize="@dimen/text_small"
-                        android:onClick="BilgileriSenkronizeEt"/>
-
-                    <Button
-                        android:layout_width="wrap_content"
-                        android:layout_height="50sp"
-                        android:id="@+id/btnSiniflandirmayaGit"
-                        android:text="Sınıflandırmaya Git!"
-                        android:background="@drawable/button_primary_bold"
-                        android:textAllCaps="false"
-                        android:layout_alignParentRight="true"
-                        android:paddingLeft="10sp"
-                        android:paddingRight="10sp"
-                        android:textColor="@color/colorWhite"
-                        android:textStyle="bold"
-                        android:textSize="@dimen/text_small"
-                        android:layout_marginRight="30sp"
-                        android:onClick="SiniflandirmayaGit"/>
-
-                </RelativeLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="20sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:textColor="@color/colorRedBold"
-                        android:textStyle="bold"
-                        android:text="B"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:textSize="@dimen/text_small"
-                        android:gravity="center"
-                        android:id="@+id/iconDegisimTesisAdi"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Tesis Adı"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtAd"
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="textNoSuggestions"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonTesisAdi"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:textColor="@color/colorRedBold"
-                        android:textStyle="bold"
-                        android:text="B"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:textSize="@dimen/text_small"
-                        android:gravity="center"
-                        android:id="@+id/iconDegisimDosyaTuru"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Dosya Türü"
-                        android:textSize="@dimen/text_small"/>
+                        android:id="@+id/layoutKunyeBilgileri"
+                        android:visibility="visible"
+                        android:orientation="vertical"
+                        android:layout_margin="20sp">
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Tesis Adı"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonTesisAdi"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimTesisAdi"/>
+
+                            <EditText
+                                android:id="@+id/edtAd"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:inputType="textNoSuggestions"
+                                android:layout_toRightOf="@+id/iconDegisimTesisAdi"
+                                />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Dosya Türü"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:visibility="invisible"
+                                android:id="@+id/belgeVerisineDonDosyaTuru"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimDosyaTuru"/>
+
+                            <Spinner
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:id="@+id/spnDosyaTuru"
+                                android:textSize="@dimen/text_small"
+                                android:background="@drawable/spinner_active"
+                                android:spinnerMode="dropdown"
+                                android:enabled="false"
+                                android:textColor="@color/colorBlack"
+                                android:layout_toRightOf="@+id/iconDegisimDosyaTuru"
+                                />
+
+                        </RelativeLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginRight="10dp">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/colorBlack"
+                                        android:textStyle="bold"
+                                        android:text="İl"
+                                        android:textSize="@dimen/text_small"
+                                        android:layout_alignParentLeft="true"/>
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/colorBlack"
+                                        android:textStyle="bold"
+                                        android:text="@string/text_belge_verisine_don"
+                                        android:textSize="@dimen/text_small"
+                                        android:layout_alignParentRight="true"
+                                        android:drawableLeft="@drawable/ic_undo_button"
+                                        android:id="@+id/belgeVerisineDonIl"
+                                        android:visibility="invisible"
+                                        android:onClick="BelgeVerisineDon"/>
+
+
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40sp"
+                                    android:layout_marginTop="5dp"
+                                    android:layout_marginRight="10dp">
+
+                                    <TextView
+                                        android:layout_width="40sp"
+                                        android:layout_height="match_parent"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/colorPrimary"
+                                        android:gravity="center"
+                                        android:background="@drawable/textview_belgede_ikon"
+                                        android:textSize="@dimen/text_small"
+                                        android:id="@+id/iconDegisimIl"/>
+
+                                    <Spinner
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:id="@+id/spnIl"
+                                        android:textSize="@dimen/text_small"
+                                        android:background="@drawable/spinner_active"
+                                        android:spinnerMode="dropdown"
+                                        android:enabled="false"
+                                        android:textColor="@color/colorBlack"
+                                        android:layout_toRightOf="@+id/iconDegisimIl"
+                                        />
+
+                                </RelativeLayout>
+
+
+
+
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:layout_marginLeft="10dp">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/colorBlack"
+                                        android:textStyle="bold"
+                                        android:text="İlçe"
+                                        android:textSize="@dimen/text_small"
+                                        android:layout_alignParentLeft="true"/>
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:textColor="@color/colorBlack"
+                                        android:textStyle="bold"
+                                        android:text="@string/text_belge_verisine_don"
+                                        android:textSize="@dimen/text_small"
+                                        android:layout_alignParentRight="true"
+                                        android:drawableLeft="@drawable/ic_undo_button"
+                                        android:id="@+id/belgeVerisineDonIlce"
+                                        android:visibility="invisible"
+                                        android:onClick="BelgeVerisineDon"/>
+
+
+                                </RelativeLayout>
+
+                                <RelativeLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40sp"
+                                    android:layout_marginTop="5dp"
+                                    android:layout_marginLeft="10dp">
+
+                                    <TextView
+                                        android:layout_width="40sp"
+                                        android:layout_height="match_parent"
+                                        android:textStyle="bold"
+                                        android:textColor="@color/colorPrimary"
+                                        android:gravity="center"
+                                        android:background="@drawable/textview_belgede_ikon"
+                                        android:textSize="@dimen/text_small"
+                                        android:id="@+id/iconDegisimIlce"/>
+
+                                    <Spinner
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:id="@+id/spnIlce"
+                                        android:textSize="@dimen/text_small"
+                                        android:background="@drawable/spinner_active"
+                                        android:spinnerMode="dropdown"
+                                        android:enabled="false"
+                                        android:textColor="@color/colorBlack"
+                                        android:layout_toRightOf="@+id/iconDegisimIlce"
+                                        />
+
+                                </RelativeLayout>
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Adres"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonAdres"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimAdres"/>
+
+                            <EditText
+                                android:id="@+id/edtAdres"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:inputType="textNoSuggestions"
+                                android:layout_toRightOf="@+id/iconDegisimAdres"
+                                />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:id="@+id/layoutIsletmeciBaslik">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="İşletmeci"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonIsletmeci"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp"
+                            android:id="@+id/layoutIsletmeci">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimIsletmeci"/>
+
+                            <EditText
+                                android:id="@+id/edtIsletmeci"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:inputType="textNoSuggestions"
+                                android:layout_toRightOf="@+id/iconDegisimIsletmeci"
+                                />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:id="@+id/layoutYatiriminTamamlanmaSuresiBaslik">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Yat. Tam. Süresi"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonSureYil"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp"
+                            android:id="@+id/layoutYatiriminTamamlanmaSuresi">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimYatirimTamamlanmaSuresi"/>
+
+                            <EditText
+                                android:id="@+id/edtYatirimTamamlanmaSuresi"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:inputType="number"
+                                android:layout_toRightOf="@+id/iconDegisimYatirimTamamlanmaSuresi"
+                                />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Tür ve Sınıf"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonOzellik"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimTesisOzellik"/>
+
+                            <EditText
+                                android:id="@+id/edtTesisOzellik"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:focusableInTouchMode="false"
+                                android:layout_toRightOf="@+id/iconDegisimTesisOzellik"
+                                />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Belge Sahibi"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonBelgeSahibi"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimBelgeSahibi"/>
+
+                            <EditText
+                                android:id="@+id/edtBelgeSahibi"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:focusableInTouchMode="false"
+                                android:layout_toRightOf="@+id/iconDegisimBelgeSahibi"
+                                />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Mal Sahibi"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonMalSahibi"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimMalSahibi"/>
+
+                            <EditText
+                                android:id="@+id/edtMalSahibi"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:focusableInTouchMode="false"
+                                android:layout_toRightOf="@+id/iconDegisimMalSahibi"
+                                />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Ruhsat Bilgisi"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonRuhsatBilgisi"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimRuhsatBilgileri"/>
+
+                            <EditText
+                                android:id="@+id/edtRuhsatBilgisi"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:focusableInTouchMode="false"
+                                android:layout_toRightOf="@+id/iconDegisimRuhsatBilgileri"
+                                />
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="Ek Özellik Bilgisi"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentLeft="true"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/colorBlack"
+                                android:textStyle="bold"
+                                android:text="@string/text_belge_verisine_don"
+                                android:textSize="@dimen/text_small"
+                                android:layout_alignParentRight="true"
+                                android:drawableLeft="@drawable/ic_undo_button"
+                                android:id="@+id/belgeVerisineDonEkOzellik"
+                                android:visibility="invisible"
+                                android:onClick="BelgeVerisineDon"/>
+
+
+                        </RelativeLayout>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="40sp"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:layout_width="40sp"
+                                android:layout_height="match_parent"
+                                android:textStyle="bold"
+                                android:textColor="@color/colorPrimary"
+                                android:gravity="center"
+                                android:background="@drawable/textview_belgede_ikon"
+                                android:textSize="@dimen/text_small"
+                                android:id="@+id/iconDegisimEkOzellikBilgileri"/>
+
+                            <EditText
+                                android:id="@+id/edtEkOzellikBilgisi"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/edittext_input_active"
+                                android:textColor="@color/colorBlack"
+                                android:textSize="@dimen/text_small"
+                                android:focusedByDefault="false"
+                                android:focusableInTouchMode="false"
+                                android:layout_toRightOf="@+id/iconDegisimEkOzellikBilgileri"
+                                />
+
+                        </RelativeLayout>
+
+                    </LinearLayout>
+
+                </ScrollView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutKapasiteBilgileri"
+                    android:visibility="gone"
+                    android:orientation="vertical"
+                    android:layout_marginTop="20sp">
+
+
 
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutDosyaArsivi"
+                    android:visibility="gone"
+                    android:orientation="vertical"
+                    android:layout_marginTop="20sp">
 
-                    <Spinner
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:id="@+id/spnDosyaTuru"
-                        android:textSize="@dimen/text_small"
-                        android:background="@drawable/spinner_active"
-                        android:spinnerMode="dropdown"
-                        android:enabled="false"
-                        android:textColor="@color/colorBlack"
-                        android:layout_marginRight="10sp"
-                        />
+                        android:layout_height="match_parent">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="40sp"
+                            android:layout_alignParentLeft="true"
+                            android:text=""
+                            android:textColor="@color/colorBlack"
+                            android:textStyle="bold"
+                            android:textSize="@dimen/text_small"
+                            android:id="@+id/txtDosyaArsiviAciklamasi"
+                            android:gravity="center"
+                            android:layout_marginLeft="20sp"/>
+
+                        <Button
+                            android:layout_width="wrap_content"
+                            android:layout_height="40sp"
+                            android:onClick="IndirilebilirDosyalariGoruntule"
+                            android:text="Diğer Evraklar"
+                            android:background="@drawable/button_primary_light"
+                            android:textAllCaps="false"
+                            android:layout_alignParentRight="true"
+                            android:textColor="@color/colorPrimary"
+                            android:textStyle="bold"
+                            android:drawablePadding="10sp"
+                            android:paddingRight="10sp"
+                            android:paddingLeft="10sp"
+                            android:layout_marginRight="20sp"/>
+
+                        <ListView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:persistentDrawingCache="animation|scrolling"
+                            android:layoutAnimation="@anim/list_anim"
+                            android:id="@+id/listDosyalar"
+                            android:layout_below="@+id/txtDosyaArsiviAciklamasi"
+                            android:layout_marginTop="10sp"
+                            />
+
+                    </RelativeLayout>
 
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutOnizleme"
+                    android:visibility="gone"
+                    android:orientation="vertical"
+                    android:layout_marginTop="20sp">
 
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonDosyaTuru"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <Button
+                            android:layout_width="wrap_content"
+                            android:layout_height="40sp"
+                            android:id="@+id/btnListeyiGoster"
+                            android:text="Dosya Listesi"
+                            android:background="@drawable/button_primary_light"
+                            android:paddingLeft="10sp"
+                            android:paddingRight="10sp"
+                            android:textAllCaps="false"
+                            android:textColor="@color/colorPrimary"
+                            android:textStyle="bold"
+                            android:drawablePadding="10sp"
+                            android:onClick="DosyaListesineDon"
+                            android:layout_marginLeft="20sp"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="40sp"
+                            android:layout_toRightOf="@+id/btnListeyiGoster"
+                            android:textColor="@color/colorBlack"
+                            android:text=""
+                            android:id="@+id/txtDosyaAciklama"
+                            android:layout_alignParentRight="true"
+                            android:gravity="right|center"
+                            android:layout_marginRight="20sp"/>
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/btnListeyiGoster"
+                            android:layout_marginTop="10sp"
+                            android:background="@drawable/bordered_background_gray">
+
+                            <com.github.barteksc.pdfviewer.PDFView
+                                android:id="@+id/pdfOnizleme"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginLeft="20sp"
+                                android:layout_marginRight="20sp"/>
+
+                        </RelativeLayout>
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/layoutIndirilebilirDosyalar"
+                    android:visibility="gone"
+                    android:orientation="vertical"
+                    android:layout_marginTop="20sp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <Button
+                            android:layout_width="wrap_content"
+                            android:layout_height="40sp"
+                            android:text="Dosya Listesi"
+                            android:background="@drawable/button_primary_light"
+                            android:paddingLeft="10sp"
+                            android:paddingRight="10sp"
+                            android:textAllCaps="false"
+                            android:textColor="@color/colorPrimary"
+                            android:textStyle="bold"
+                            android:drawablePadding="10sp"
+                            android:onClick="DosyaListesineDon"
+                            android:layout_marginLeft="20sp"/>
+
+                        <Button
+                            android:layout_width="wrap_content"
+                            android:layout_height="40sp"
+                            android:id="@+id/btnDosyalariIndir"
+                            android:text="Seçilen Dosyaları İndir"
+                            android:background="@drawable/button_primary_light"
+                            android:paddingLeft="10sp"
+                            android:paddingRight="10sp"
+                            android:textAllCaps="false"
+                            android:layout_alignParentRight="true"
+                            android:textColor="@color/colorPrimary"
+                            android:textStyle="bold"
+                            android:drawablePadding="10sp"
+                            android:onClick="SecilenEvraklariIndir"
+                            android:layout_marginRight="20sp"/>
+
+                        <ListView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:persistentDrawingCache="animation|scrolling"
+                            android:layoutAnimation="@anim/list_anim"
+                            android:id="@+id/listIndirilebilirDosyalar"
+                            android:layout_below="@+id/btnDosyalariIndir"
+                            android:layout_marginTop="10sp"
+                            />
+
+                    </RelativeLayout>
 
                 </LinearLayout>
 
             </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:textColor="@color/colorRedBold"
-                        android:textStyle="bold"
-                        android:text="B"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:textSize="@dimen/text_small"
-                        android:gravity="center"
-                        android:id="@+id/iconDegisimIl"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="İl"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <Spinner
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:id="@+id/spnIl"
-                        android:textSize="@dimen/text_small"
-                        android:background="@drawable/spinner_active"
-                        android:spinnerMode="dropdown"
-                        android:enabled="false"
-                        android:textColor="@color/colorBlack"
-                        android:layout_marginRight="10sp"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonIl"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimIlce"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="İlçe"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <Spinner
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:id="@+id/spnIlce"
-                        android:textSize="@dimen/text_small"
-                        android:background="@drawable/spinner_active"
-                        android:spinnerMode="dropdown"
-                        android:enabled="false"
-                        android:textColor="@color/colorBlack"
-                        android:layout_marginRight="10sp"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonIlce"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimAdres"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Adres"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtAdres"
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="textNoSuggestions"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonAdres"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp"
-                android:id="@+id/layoutIsletmeci">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimIsletmeci"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="İşletmeci"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtIsletmeci"
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="textNoSuggestions"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonIsletmeci"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp"
-                android:id="@+id/layoutYatiriminTamamlanmaSuresi">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimYatirimTamamlanmaSuresi"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Yat. Tam. Süresi"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtYatirimTamamlanmaSuresi"
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="number"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonSureYil"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimTesisOzellik"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Tür ve Sınıf"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtTesisOzellik"
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:focusableInTouchMode="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="textNoSuggestions"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonOzellik"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimBelgeSahibi"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Belge Sahibi"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtBelgeSahibi"
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:focusableInTouchMode="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="textNoSuggestions"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonBelgeSahibi"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimMalSahibi"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Mal Sahibi"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtMalSahibi"
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:focusableInTouchMode="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="textNoSuggestions"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonMalSahibi"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimRuhsatBilgileri"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Ruhsat Bilgisi"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtRuhsatBilgisi"
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:focusableInTouchMode="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="textNoSuggestions"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonRuhsatBilgisi"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="2"
-                android:orientation="horizontal"
-                android:layout_marginTop="10sp">
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/iconDegisimEkOzellikBilgileri"
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:background="@drawable/textview_kunye_belgede"
-                        android:gravity="center"
-                        android:text="B"
-                        android:textColor="@color/colorRedBold"
-                        android:textSize="@dimen/text_small"
-                        android:textStyle="bold" />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.4"
-                    android:gravity="left|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/colorBlack"
-                        android:textStyle="bold"
-                        android:text="Ek Özellik Bilgisi"
-                        android:textSize="@dimen/text_small"/>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1.2"
-                    android:focusable="true" android:focusableInTouchMode="true">
-
-                    <EditText
-                        android:id="@+id/edtEkOzellikBilgisi"
-                        android:layout_width="match_parent"
-                        android:layout_height="40sp"
-                        android:background="@drawable/edittext_input_active"
-                        android:textColor="@color/colorBlack"
-                        android:textSize="@dimen/text_small"
-                        android:focusedByDefault="false"
-                        android:focusableInTouchMode="false"
-                        android:layout_marginRight="10sp"
-                        android:inputType="textNoSuggestions"
-                        />
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dip"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.2"
-                    android:gravity="left|center">
-
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:src="@drawable/ic_geridon"
-                        android:background="@drawable/background_geridon"
-                        android:padding="5sp"
-                        android:id="@+id/belgeVerisineDonEkOzellik"
-                        android:onClick="BelgeVerisineDon"
-                        android:visibility="gone"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/layoutKapasiteBilgileri"
-            android:visibility="gone"
-            android:orientation="vertical"
-            android:layout_marginTop="20sp">
-
-
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/layoutDosyaArsivi"
-            android:visibility="gone"
-            android:orientation="vertical"
-            android:layout_marginTop="20sp">
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="match_parent"
+                android:background="#ccffffff"
+                android:id="@+id/layoutPasif"
+                android:visibility="gone"/>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="40sp"
-                    android:layout_alignParentLeft="true"
-                    android:text=""
-                    android:textColor="@color/colorBlack"
-                    android:textStyle="bold"
-                    android:textSize="@dimen/text_small"
-                    android:id="@+id/txtDosyaArsiviAciklamasi"
-                    android:gravity="center"
-                    android:layout_marginLeft="20sp"/>
-
-                <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="40sp"
-                    android:onClick="IndirilebilirDosyalariGoruntule"
-                    android:text="Diğer Evraklar"
-                    android:background="@drawable/button_primary_light"
-                    android:textAllCaps="false"
-                    android:layout_alignParentRight="true"
-                    android:textColor="@color/colorPrimary"
-                    android:textStyle="bold"
-                    android:drawablePadding="10sp"
-                    android:paddingRight="10sp"
-                    android:paddingLeft="10sp"
-                    android:layout_marginRight="20sp"/>
-
-                <ListView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:persistentDrawingCache="animation|scrolling"
-                    android:layoutAnimation="@anim/list_anim"
-                    android:id="@+id/listDosyalar"
-                    android:layout_below="@+id/txtDosyaArsiviAciklamasi"
-                    android:layout_marginTop="10sp"
-                    />
-
-            </RelativeLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/layoutOnizleme"
-            android:visibility="gone"
-            android:orientation="vertical"
-            android:layout_marginTop="20sp">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="40sp"
-                    android:id="@+id/btnListeyiGoster"
-                    android:text="Dosya Listesi"
-                    android:background="@drawable/button_primary_light"
-                    android:paddingLeft="10sp"
-                    android:paddingRight="10sp"
-                    android:textAllCaps="false"
-                    android:textColor="@color/colorPrimary"
-                    android:textStyle="bold"
-                    android:drawablePadding="10sp"
-                    android:onClick="DosyaListesineDon"
-                    android:layout_marginLeft="20sp"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="40sp"
-                    android:layout_toRightOf="@+id/btnListeyiGoster"
-                    android:textColor="@color/colorBlack"
-                    android:text=""
-                    android:id="@+id/txtDosyaAciklama"
-                    android:layout_alignParentRight="true"
-                    android:gravity="right|center"
-                    android:layout_marginRight="20sp"/>
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/btnListeyiGoster"
-                    android:layout_marginTop="10sp"
-                    android:background="@drawable/bordered_background_gray">
-
-                    <com.github.barteksc.pdfviewer.PDFView
-                        android:id="@+id/pdfOnizleme"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_marginLeft="20sp"
-                        android:layout_marginRight="20sp"/>
-
-                </RelativeLayout>
-
-            </RelativeLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/layoutIndirilebilirDosyalar"
-            android:visibility="gone"
-            android:orientation="vertical"
-            android:layout_marginTop="20sp">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="40sp"
-                    android:text="Dosya Listesi"
-                    android:background="@drawable/button_primary_light"
-                    android:paddingLeft="10sp"
-                    android:paddingRight="10sp"
-                    android:textAllCaps="false"
-                    android:textColor="@color/colorPrimary"
-                    android:textStyle="bold"
-                    android:drawablePadding="10sp"
-                    android:onClick="DosyaListesineDon"
-                    android:layout_marginLeft="20sp"/>
-
-                <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="40sp"
-                    android:id="@+id/btnDosyalariIndir"
-                    android:text="Seçilen Dosyaları İndir"
-                    android:background="@drawable/button_primary_light"
-                    android:paddingLeft="10sp"
-                    android:paddingRight="10sp"
-                    android:textAllCaps="false"
-                    android:layout_alignParentRight="true"
-                    android:textColor="@color/colorPrimary"
-                    android:textStyle="bold"
-                    android:drawablePadding="10sp"
-                    android:onClick="SecilenEvraklariIndir"
-                    android:layout_marginRight="20sp"/>
-
-                <ListView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:persistentDrawingCache="animation|scrolling"
-                    android:layoutAnimation="@anim/list_anim"
-                    android:id="@+id/listIndirilebilirDosyalar"
-                    android:layout_below="@+id/btnDosyalariIndir"
-                    android:layout_marginTop="10sp"
-                    />
-
-            </RelativeLayout>
-
-        </LinearLayout>
+        </RelativeLayout>
 
     </LinearLayout>
 
-</LinearLayout>
+    <com.github.clans.fab.FloatingActionMenu
+        android:id="@+id/islemlerMenu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:paddingBottom="24dp"
+        android:paddingRight="24dp"
+        fab:menu_labels_textColor="@color/colorBlack"
+        fab:menu_backgroundColor="@android:color/transparent"
+        fab:menu_fab_label=""
+        fab:fab_colorNormal="@color/colorPrimary"
+        fab:fab_colorPressed="@color/colorPrimaryDark"
+        fab:fab_colorRipple="#99FFFFFF"
+        fab:fab_showShadow="false"
+        fab:menu_labels_colorNormal="@color/colorWhite"
+        fab:menu_labels_colorPressed="@color/colorWhite"
+        fab:menu_labels_colorRipple="@color/colorWhite"
+        fab:menu_labels_showShadow="true"
+        fab:menu_labels_maxLines="-1"
+        fab:menu_labels_position="left"
+        fab:menu_openDirection="up"
+        fab:fab_shadowColor="@color/colorPrimary"
+        fab:menu_labels_ellipsize="end"
+        fab:menu_labels_singleLine="true"
+        fab:menu_labels_paddingTop="10dp"
+        fab:menu_labels_paddingBottom="10dp">
+
+        <com.github.clans.fab.FloatingActionButton
+            android:id="@+id/fabSenkronizeEt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_fab_senkronize"
+            fab:fab_size="normal"
+            fab:fab_colorNormal="@color/colorSecondary"
+            fab:fab_colorPressed="@color/colorSecondaryDark"
+            fab:fab_label="Senkronize Et"/>
+
+        <com.github.clans.fab.FloatingActionButton
+            android:id="@+id/fabSiniflandirmayaGit"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_fab_siniflandirma"
+            fab:fab_size="normal"
+            fab:fab_colorNormal="@color/colorSecondary"
+            fab:fab_colorPressed="@color/colorSecondaryDark"
+            fab:fab_label="Sınıflandırmaya Git"/>
+
+    </com.github.clans.fab.FloatingActionMenu>
+
+
+</RelativeLayout>
