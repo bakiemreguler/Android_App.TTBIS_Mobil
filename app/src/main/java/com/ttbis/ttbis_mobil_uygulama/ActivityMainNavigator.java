@@ -28,6 +28,8 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Bildirim;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAyarlar;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentBildirimler;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentButunNotlar;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentHakkinda;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentKilavuz;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisListesi;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentYardim;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
@@ -164,6 +166,12 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         }
         else if(id==R.id.nav_bildirimler){
             fragmentToOpen = new FragmentBildirimler();
+        }
+        else if(id==R.id.nav_hakkinda){
+            fragmentToOpen = new FragmentHakkinda();
+        }
+        else if(id==R.id.nav_kilavuz){
+            fragmentToOpen = new FragmentKilavuz();
         }
         else if(id== R.id.nav_cikis_yap){
             SharedPreferencesHelper.PutIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId, 0);

@@ -6,88 +6,154 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="5sp"
     android:layout_marginTop="5sp"
+    app:contentPadding="2sp"
+    app:cardBackgroundColor="@color/renkKategoriBorder"
     app:cardCornerRadius="5sp">
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:weightSum="1">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:animateLayoutChanges="true"
+        android:id="@+id/layoutMain">
 
         <LinearLayout
-            android:layout_width="0sp"
+            android:id="@+id/rowBGKategori"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="0.08"
-            android:layout_gravity="center_vertical"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:id="@+id/layoutLogo">
+            android:layout_alignParentLeft="true"
+            android:gravity="right"
+            android:background="@color/renkKategoriBorder"
+            android:orientation="horizontal"
+            android:focusableInTouchMode="false"
+            android:clickable="false">
 
-            <ImageView
-                android:layout_width="40sp"
-                android:layout_height="40sp"
-                android:src="@drawable/ic_dot_black"
-                android:id="@+id/ikonKategori"
-                android:adjustViewBounds="true"
-                android:padding="5sp"/>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0sp"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.82"
-            android:orientation="vertical"
-            android:gravity="left|center">
-
-            <TextView
-                android:id="@+id/txtKategoriAdi"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="15sp"
-                android:text="Kategori Adı Buraya"
-                android:textSize="@dimen/text_small"
-                android:textStyle="bold"
-                android:textColor="@color/colorBlack"
-                android:fontFamily="@font/fontregular"/>
-
-            <TextView
-                android:id="@+id/txtKategoriAciklamasi"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="15sp"
-                android:text="Kaç soru cevaplandığı buraya"
-                android:textSize="@dimen/text_ex_small"
-                android:textStyle="italic"
-                android:textColor="@color/colorBlack"
-                android:fontFamily="@font/fontregular"/>
-
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0sp"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.1"
-            android:layout_gravity="center_vertical"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <TextView
-                android:id="@+id/txtAlinanPuan"
-                android:layout_width="match_parent"
+            <RelativeLayout
+                android:id="@+id/edit_task"
+                android:layout_width="200sp"
                 android:layout_height="match_parent"
-                android:text="00"
-                android:textSize="@dimen/text_large"
-                android:textStyle="bold"
-                android:textColor="@color/colorBlack"
-                android:gravity="center"
-                android:fontFamily="@font/fontregular"/>
+                android:clickable="false"
+                android:focusable="false"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:clickable="false">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="false">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Cevaplandı Yap"
+                            android:textStyle="bold"
+                            android:layout_below="@+id/imgIsaretle"
+                            android:textColor="@color/colorWhite"
+                            android:layout_centerHorizontal="true"
+                            android:textSize="@dimen/text_small"
+                            android:layout_marginTop="5sp"
+                            android:id="@+id/txtIsaretle"
+                            android:fontFamily="@font/fontregular"
+                            android:clickable="false"/>
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+            </RelativeLayout>
 
         </LinearLayout>
 
-    </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:weightSum="1"
+            android:background="@color/colorWhite"
+            android:id="@+id/layoutBackgroundKategori"
+            android:paddingTop="4sp"
+            android:paddingBottom="4sp">
 
+            <LinearLayout
+                android:layout_width="0sp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.08"
+                android:layout_gravity="center_vertical"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:id="@+id/layoutLogo">
+
+                <ImageView
+                    android:layout_width="40sp"
+                    android:layout_height="40sp"
+                    android:src="@drawable/ic_dot_black"
+                    android:id="@+id/ikonKategori"
+                    android:adjustViewBounds="true"
+                    android:padding="5sp"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0sp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.82"
+                android:orientation="vertical"
+                android:gravity="left|center">
+
+                <TextView
+                    android:id="@+id/txtKategoriAdi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="15sp"
+                    android:text=""
+                    android:textSize="@dimen/text_small"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorBlack"
+                    android:fontFamily="@font/fontregular"/>
+
+                <TextView
+                    android:id="@+id/txtKategoriAciklamasi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="15sp"
+                    android:text=""
+                    android:textSize="@dimen/text_ex_small"
+                    android:textStyle="italic"
+                    android:textColor="@color/colorBlack"
+                    android:fontFamily="@font/fontregular"/>
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0sp"
+                android:layout_height="wrap_content"
+                android:layout_weight="0.1"
+                android:layout_gravity="center_vertical"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <TextView
+                    android:id="@+id/txtAlinanPuan"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="00"
+                    android:textSize="@dimen/text_large"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorBlack"
+                    android:gravity="center"
+                    android:fontFamily="@font/fontregular"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </RelativeLayout>
 
 </androidx.cardview.widget.CardView>

@@ -26,9 +26,6 @@ public class Enums {
     public static String FORM_GET_VERSIYON_NUMARALARI = API_ROOT_URL + "Form/getFormVersiyonSelect";
     public static String FORM_POST_FORM_BILGILERI = API_ROOT_URL + "Form/postFormSelect";
     public static String FORM_POST_KATEGORI_SELECT = API_ROOT_URL + "Form/postFormKategoriSelect";
-    public static String FORM_POST_SINIF_SELECT = API_ROOT_URL + "Form/postKategoriSinifSelect";
-    public static String FORM_POST_SORU_SELECT = API_ROOT_URL + "Form/postSoruSelect";
-    public static String FORM_POST_SORU_KAPASITE_SELECT = API_ROOT_URL + "Form/postSoruKapasiteSelect";
     public static String FORM_POST_VIEW_SORU_SELECT = API_ROOT_URL + "Form/postViewSoruSelect";
     public static String VARAKA_POST_GOREV_BILGILERI = API_ROOT_URL + "Varaka/getGorevliOlduguOtelBilgileri";
     public static String FORM_POST_CEVAP = API_ROOT_URL + "Form/postCevapTaslakJSONDataInsert";

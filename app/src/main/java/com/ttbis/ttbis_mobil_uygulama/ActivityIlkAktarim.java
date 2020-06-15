@@ -336,9 +336,9 @@ public class ActivityIlkAktarim extends Activity {
 
         @Override
         protected void onPreExecute() {
-            sinifPuanSelect_postModel.sinifId = 0;
-            sinifPuanSelect_postModel.tesisAltTuruId = 0;
-            sinifPuanSelect_postModel.tesisTurId = 0;
+            sinifPuanSelect_postModel.otelSinifi = 0;
+            sinifPuanSelect_postModel.otelAltTuru = 0;
+            sinifPuanSelect_postModel.otelTuru = 0;
         }
 
         @Override
@@ -390,9 +390,7 @@ public class ActivityIlkAktarim extends Activity {
             txtProgress.setText("Görevli Olunan Tesis Bilgileri Alınıyor...");
 
             if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
-                gorevBilgileri_postModel.gorevliKullaniciId = kullaniciBilgisi.getKullaniciId();
-            else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
-                gorevBilgileri_postModel.gorevliSektorTemsilcisiId = sektorTemsilcisiBilgisi.getSektorTemsilcisiId();
+                gorevBilgileri_postModel.kullanici = kullaniciBilgisi.getKullaniciId();
 
             gorevliOlunanTesisler = new ArrayList<>();
         }
@@ -666,7 +664,7 @@ public class ActivityIlkAktarim extends Activity {
                     }
 
                     FormBilgileri_PostModel model = new FormBilgileri_PostModel();
-                    model.formBilgileriId = formId;
+                    model.form = formId;
 
                     ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(), Enums.FORM_POST_FORM_BILGILERI, model);
 
@@ -723,7 +721,7 @@ public class ActivityIlkAktarim extends Activity {
                     }
 
                     FormKategori_PostModel model = new FormKategori_PostModel();
-                    model.formBilgileriId = formId;
+                    model.form = formId;
 
                     ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(), Enums.FORM_POST_KATEGORI_SELECT, model);
 
@@ -781,7 +779,7 @@ public class ActivityIlkAktarim extends Activity {
                     }
 
                     FormKategori_PostModel model = new FormKategori_PostModel();
-                    model.formBilgileriId = formId;
+                    model.form = formId;
 
                     ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(), Enums.FORM_POST_VIEW_SORU_SELECT, model);
 

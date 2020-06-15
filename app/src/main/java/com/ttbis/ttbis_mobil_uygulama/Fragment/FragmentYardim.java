@@ -20,6 +20,7 @@ import androidx.fragment.app.Fragment;
 
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
@@ -65,17 +66,10 @@ public class FragmentYardim extends Fragment {
                 @Override
                 public void onClick(View view) {
 
-                    new SendMailTask().execute();
-
-                    /*String a = "";
-                    if(ValidationHelper.IsJobServiceOn(Enums.JOB_ID_Notification_Service, getActivity().getApplicationContext())){
-                        a = "Servis Çalışıyor. \n\n";
-                    }
-                    else{
-                        a = "Servis Çalışmıyor. \n\n";
-                    }
-                    a = a + FileHelper.readFile(getActivity().getApplicationContext());
-                    edtIcerik.setText(a);*/
+                    if(ValidationHelper.IsInternetConnectionExist(getContext()))
+                        new SendMailTask().execute();
+                    else
+                        GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getContext().getResources().getString(R.string.no_internet_connection), getActivity());
 
                 }
             });
@@ -156,6 +150,12 @@ public class FragmentYardim extends Fragment {
         }
 
         protected void onPostExecute(Boolean result) {
+            if(result){
+                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.SUCCESS, "Mesajınız Gönderildi, Teşekkür Ederiz.", getActivity());
+            }
+            else{
+                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getContext().getResources().getString(R.string.bir_hata_olustu), getActivity());
+            }
             LoadingEnd();
         }
 

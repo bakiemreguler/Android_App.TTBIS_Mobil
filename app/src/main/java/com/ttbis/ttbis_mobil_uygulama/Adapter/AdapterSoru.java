@@ -47,7 +47,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> {
+public class AdapterSoru extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     //region Tanımlamalar
 
@@ -62,6 +62,8 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
     KodAlanlariDatabase kodAlanlariDatabase;
     TesisDatabase tesisDatabase;
     float scale = 0f;
+
+    private static final int FOOTER_VIEW = 1;
 
     //endregion
 
@@ -89,22 +91,50 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
     @RequiresApi(api = Build.VERSION_CODES.N)
     @Override
-    public void onBindViewHolder(MyViewHolder holder, int position) {
-        SoruDTO selectedSoru = soruListesi.get(position);
-        holder.setData(selectedSoru, position, holder);
-        holder.setIsRecyclable(false);
+    public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
+
+        if(holder instanceof MyViewHolder){
+            SoruDTO selectedSoru = soruListesi.get(position);
+            MyViewHolder viewHolder = (MyViewHolder) holder;
+            viewHolder.setData(selectedSoru, position, viewHolder);
+            viewHolder.setIsRecyclable(false);
+        }
+        else if(holder instanceof FooterViewHolder)
+        {
+            FooterViewHolder viewHolder = (FooterViewHolder) holder;
+            viewHolder.setData();
+        }
     }
 
     @Override
     public int getItemCount() {
-        return soruListesi.size();
+        return soruListesi.size() + 1;
     }
 
     @Override
-    public MyViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        View view = inflater.inflate(R.layout.list_layout_card_soru, parent, false);
-        MyViewHolder holder = new MyViewHolder(view);
-        return holder;
+    public int getItemViewType(int position) {
+        if (position == soruListesi.size()) {
+            return FOOTER_VIEW;
+        }
+
+        return super.getItemViewType(position);
+    }
+
+
+    @Override
+    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+
+        View v;
+
+        if (viewType == FOOTER_VIEW) {
+            v = LayoutInflater.from(context).inflate(R.layout.list_layout_card_soru_footer, parent, false);
+            FooterViewHolder vh = new FooterViewHolder(v);
+            return vh;
+        }
+
+        v = LayoutInflater.from(context).inflate(R.layout.list_layout_card_soru, parent, false);
+        MyViewHolder vh = new MyViewHolder(v);
+        return vh;
     }
 
     //endregion
@@ -147,6 +177,9 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
         RelativeLayout layoutSoru;
         RelativeLayout layoutTop;
         RelativeLayout layoutAciklama;
+        RelativeLayout rltNotEkle;
+        RelativeLayout rltSoruAciklamasi;
+        RelativeLayout rltKamera;
         View rowView;
         ViewGroup listKapasiteHeader;
         LinearLayout rowBG;
@@ -171,6 +204,9 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             layoutSoru = (RelativeLayout) itemView.findViewById(R.id.layoutSoru);
             layoutTop = (RelativeLayout) itemView.findViewById(R.id.layoutTop);
             layoutAciklama = (RelativeLayout) itemView.findViewById(R.id.layoutAciklama);
+            rltNotEkle = (RelativeLayout) itemView.findViewById(R.id.rltNotEkle);
+            rltKamera = (RelativeLayout) itemView.findViewById(R.id.rltKamera);
+            rltSoruAciklamasi = (RelativeLayout) itemView.findViewById(R.id.rltSoruAciklamasi);
             txtAciklama = (TextView) itemView.findViewById(R.id.txtAciklama);
             rowView = itemView;
             rowBG = (LinearLayout) itemView.findViewById(R.id.rowBG);
@@ -204,7 +240,6 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             imgKamera.setLayoutParams(layoutParamsIkonKamera);
         }
 
-        @RequiresApi(api = Build.VERSION_CODES.N)
         public void setData(SoruDTO selectedData, int position, MyViewHolder holder) {
 
             this.txtSoruNumarasi.setText(String.valueOf(selectedData.sira));
@@ -237,12 +272,12 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
             else if(soruTipiId == Enums.KOD_ALANLARI_SORU_TIPI_KAPASITE){
                 this.txtSoruNumarasi.setText("Kapasite Bilgisi");
 
-                this.txtSoruBaslik.setText(Html.fromHtml("<b>" + WordUtils.capitalizeFully(selectedData.soruAdi) + "</b><br>" + selectedData.belgeKapasitesi.replaceAll(", $", "")));
+                this.txtSoruBaslik.setText(Html.fromHtml("<b>" + WordUtils.capitalizeFully(selectedData.soruAdi) + "</b><br>" + selectedData.belgeKapasitesi.replaceAll(", $", "") + "<br><b>Kapasite eklemek veya düzenlemek için dokununuz.</b>"));
 
                 if(selectedData.belgeKapasitesi.isEmpty()){
-                    this.txtSoruBaslik.setText("Belge Kapasitesi Mevcut Değil.");
+                    this.txtSoruBaslik.setText(Html.fromHtml("Belge Kapasitesi Mevcut Değil." + "<br><b>Kapasite eklemek veya düzenlemek için dokununuz.</b>"));
                     if(!selectedData.soruAdi.isEmpty())
-                        this.txtSoruBaslik.setText(Html.fromHtml("<b>" + WordUtils.capitalizeFully(selectedData.soruAdi) + "</b><br>Belge Kapasitesi Mevcut Değil."));
+                        this.txtSoruBaslik.setText(Html.fromHtml("<b>" + WordUtils.capitalizeFully(selectedData.soruAdi) + "</b><br>Belge Kapasitesi Mevcut Değil." + "<br><b>Kapasite eklemek veya düzenlemek için dokununuz.</b>"));
                 }
 
                 if(selectedData.listKapasiteTablosu.getParent() != null) {
@@ -272,6 +307,7 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
             if(!StringHelper.IsStringValid(selectedData.aciklama)){
                 imgSoruAciklamasi.setVisibility(View.INVISIBLE);
+                rltSoruAciklamasi.setVisibility(View.INVISIBLE);
             }
             else{
                 txtAciklama.setText(Html.fromHtml(selectedData.aciklama));
@@ -279,39 +315,57 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
 
             if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.CEVAPLANMIS){
 
-                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruTopMenu));
-                txtSoruNumarasi.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslik));
-                rowView.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslik));
-                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruArkaplan));
-                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruArkaplan));
-                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruTopMenu));
+                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruTopMenuYeni));
+                txtSoruNumarasi.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmis));
+                txtSoruNumarasi.setTextColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslikYeni));
+                rowView.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslikYeni));
+                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruArkaplanYeni));
+                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruArkaplanYeni));
+                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruTopMenuYeni));
 
                 if(selectedData.cevapBilgisi.getCevapDegeri() < 0){
-                    rowBG.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+                    rowBG.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslikYeni));
                     txtIsaretle.setText("Geri Al");
                     imgIsaretle.setImageDrawable(context.getDrawable(R.drawable.ic_swipe_geri_al));
                 }
 
-                if(selectedData.cevapBilgisi.getAciklama() != null && !selectedData.cevapBilgisi.getAciklama().isEmpty())
-                    imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_active));
+                rltNotEkle.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmis));
+                imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_active));
+                rltKamera.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmis));
+                imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_active));
+                rltSoruAciklamasi.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmis));
+                imgSoruAciklamasi.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_info_active));
 
-                if(selectedData.fotograflar !=null && selectedData.fotograflar.size() > 0)
-                    imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_active));
+                if(selectedData.cevapBilgisi.getAciklama() != null && !selectedData.cevapBilgisi.getAciklama().isEmpty()){
+                    imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_active_isaretli));
+                    rltNotEkle.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmis_isaretli));
+                }
+
+                if(selectedData.fotograflar !=null && selectedData.fotograflar.size() > 0){
+                    imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_active_isaretli));
+                    rltKamera.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmis_isaretli));
+                }
 
             }
             else if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.CEVAPLANMAMIS){
-                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruTopMenu));
-                txtSoruNumarasi.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
-                rowView.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
-                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruArkaplan));
-                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruArkaplan));
-                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruTopMenu));
+                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruTopMenuYeni));
+                txtSoruNumarasi.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmamis));
+                txtSoruNumarasi.setTextColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslikYeni));
+                rowView.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslikYeni));
+                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruArkaplanYeni));
+                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruArkaplanYeni));
+                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruTopMenuYeni));
 
-                imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
-                imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
-                rowBG.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslik));
+                rowBG.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmisSoruBaslikYeni));
                 txtIsaretle.setText("Cevaplandı");
                 imgIsaretle.setImageDrawable(context.getDrawable(R.drawable.ic_swipe_cevaplandi));
+
+                rltNotEkle.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmamis));
+                imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
+                rltKamera.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmamis));
+                imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
+                rltSoruAciklamasi.setBackground(context.getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmamis));
+                imgSoruAciklamasi.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_info_passive));
             }
             else if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.PASIF){
                 layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruTopMenu));
@@ -386,6 +440,26 @@ public class AdapterSoru extends RecyclerView.Adapter<AdapterSoru.MyViewHolder> 
                             0);
                     selectedData.listKapasiteTablosu.setLayoutParams(paramsListView);
                 }
+            }
+        }
+
+    }
+
+    public class FooterViewHolder extends RecyclerView.ViewHolder {
+
+        TextView txtAciklamaFooter;
+
+        public FooterViewHolder(View itemView) {
+            super(itemView);
+            txtAciklamaFooter = itemView.findViewById(R.id.txtAciklamaFooter);
+        }
+
+        public void setData(){
+            if(soruListesi.size() == 0){
+                txtAciklamaFooter.setText("Bu Kategoriye Ait Çoktan Seçmeli Soru Bulunmamaktadır.");
+            }
+            else{
+                txtAciklamaFooter.setText("Bu Kategorideki Soruları Tamamladınız. Cevaplarınızı Kontrol Ediniz.");
             }
         }
 

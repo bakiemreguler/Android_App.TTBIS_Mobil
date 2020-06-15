@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -97,6 +98,7 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.ItemMoveCallback;
 import com.ttbis.ttbis_mobil_uygulama.Helper.KeyboardHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.RecyclerTouchListener;
+import com.ttbis.ttbis_mobil_uygulama.Helper.RecyclerTouchListenerKategori;
 import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
@@ -141,12 +143,15 @@ public class ActivitySiniflandirma extends ActivityBase {
     List<SoruDTO> goruntulenenSoruListesi = new ArrayList<>();
     List<SoruDTO> tempGoruntulenenSoruListesi = new ArrayList<>();
 
-    TextView lblToplamSorular;
+    /*TextView lblToplamSorular;
     TextView lblCevaplananSorular;
-    TextView lblCevaplanmayanSorular;
+    TextView lblCevaplanmayanSorular;*/
     TextView txtToplamSoruSayisi;
     TextView txtCevaplananSoruSayisi;
     TextView txtCevaplanmayanSoruSayisi;
+    ImageView imgToplamSorular;
+    ImageView imgCevaplananSorular;
+    ImageView imgCevaplanmayanSorular;
     TextView txtKategoriBasligi;
     LinearLayout linkToplamSorular;
     LinearLayout linkCevaplananSorular;
@@ -220,6 +225,7 @@ public class ActivitySiniflandirma extends ActivityBase {
     String arananKelime = "";
 
     RecyclerTouchListener touchListener;
+    RecyclerTouchListenerKategori touchListenerKategori;
     LinearLayout currentClickedLink;
 
     List<SinifPuanIliski> sinifPuanIliskiListesi;
@@ -853,19 +859,20 @@ public class ActivitySiniflandirma extends ActivityBase {
                 soruAdapter.setHasStableIds(true);
                 listSorular.setAdapter(soruAdapter);
 
-                txtToplamSoruSayisi.setText(String.valueOf(aramaSonucuSoruListesi.size()));
+                txtToplamSoruSayisi.setText("Tüm Sorular: " + String.valueOf(aramaSonucuSoruListesi.size()));
                 txtKategoriBasligi.setText(Html.fromHtml("<b>'" + arananKelime + "'</b>") + " İçeren " + String.valueOf(aramaSonucuSoruListesi.size()) + " Adet Soru Bulundu.");
 
                 KaydirilmayacakSorulariAyarla();
+                KaydirilmayacakKategorileriAyarla();
 
-                txtCevaplananSoruSayisi.setText(String.valueOf(listeCevaplar.size()));
-                txtCevaplanmayanSoruSayisi.setText(String.valueOf(aramaSonucuSoruListesi.size() - listeCevaplar.size()));
+                txtCevaplananSoruSayisi.setText("Cevaplanan: " + String.valueOf(listeCevaplar.size()));
+                txtCevaplanmayanSoruSayisi.setText("Cevaplanmayan: " + String.valueOf(aramaSonucuSoruListesi.size() - listeCevaplar.size()));
 
                 layoutFilter.setVisibility(View.GONE);
                 arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
                 arkaPlanLayout.setVisibility(View.GONE);
 
-                linkCevaplananSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_passive));
+                /*linkCevaplananSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_passive));
                 linkCevaplanmayanSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplanmayanlar_passive));
                 linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_passive));
                 lblToplamSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
@@ -877,7 +884,25 @@ public class ActivitySiniflandirma extends ActivityBase {
 
                 lblToplamSorular.setTextColor(getResources().getColor(R.color.colorWhite));
                 txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
-                linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_active));
+                linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_active));*/
+
+                imgToplamSorular.setZ(3);
+                imgCevaplanmayanSorular.setZ(2);
+                imgCevaplananSorular.setZ(1);
+
+                linkToplamSorular.setZ(3);
+                linkCevaplananSorular.setZ(2);
+                linkCevaplanmayanSorular.setZ(1);
+
+                imgToplamSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgCevaplanmayanSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgCevaplananSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                txtToplamSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                txtCevaplananSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                txtCevaplanmayanSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+
+                txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
 
                 currentKategoriId = -1;
 
@@ -1064,13 +1089,14 @@ public class ActivitySiniflandirma extends ActivityBase {
                 soruAdapter.setHasStableIds(true);
                 listSorular.setAdapter(soruAdapter);
 
-                txtToplamSoruSayisi.setText(String.valueOf(isaretlenenSoruListesi.size()));
+                txtToplamSoruSayisi.setText("Tüm Sorular: " + String.valueOf(isaretlenenSoruListesi.size()));
                 txtKategoriBasligi.setText("İşaretlediğiniz " + String.valueOf(isaretlenenSoruListesi.size()) + " Adet Soru Bulundu.");
 
                 KaydirilmayacakSorulariAyarla();
+                KaydirilmayacakKategorileriAyarla();
 
-                txtCevaplananSoruSayisi.setText(String.valueOf(listeCevaplar.size()));
-                txtCevaplanmayanSoruSayisi.setText(String.valueOf(isaretlenenSoruListesi.size() - listeCevaplar.size()));
+                txtCevaplananSoruSayisi.setText("Cevaplanan: " + String.valueOf(listeCevaplar.size()));
+                txtCevaplanmayanSoruSayisi.setText("Cevaplanmayan: " + String.valueOf(isaretlenenSoruListesi.size() - listeCevaplar.size()));
 
                 if(!isOnCreate)
                     KategoriAcKapat();
@@ -1079,7 +1105,7 @@ public class ActivitySiniflandirma extends ActivityBase {
                 arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
                 arkaPlanLayout.setVisibility(View.GONE);
 
-                linkCevaplananSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_passive));
+                /*linkCevaplananSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_passive));
                 linkCevaplanmayanSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplanmayanlar_passive));
                 linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_passive));
                 lblToplamSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
@@ -1091,7 +1117,25 @@ public class ActivitySiniflandirma extends ActivityBase {
 
                 lblToplamSorular.setTextColor(getResources().getColor(R.color.colorWhite));
                 txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
-                linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_active));
+                linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_active));*/
+
+                imgToplamSorular.setZ(3);
+                imgCevaplanmayanSorular.setZ(2);
+                imgCevaplananSorular.setZ(1);
+
+                linkToplamSorular.setZ(3);
+                linkCevaplananSorular.setZ(2);
+                linkCevaplanmayanSorular.setZ(1);
+
+                imgToplamSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgCevaplanmayanSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgCevaplananSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                txtToplamSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                txtCevaplananSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                txtCevaplanmayanSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+
+                txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
 
                 currentKategoriId = -2;
             }
@@ -1297,13 +1341,14 @@ public class ActivitySiniflandirma extends ActivityBase {
                 soruAdapter.setHasStableIds(true);
                 listSorular.setAdapter(soruAdapter);
 
-                txtToplamSoruSayisi.setText(String.valueOf(sorular.size()));
+                txtToplamSoruSayisi.setText("Tüm Sorular: " + String.valueOf(sorular.size()));
                 txtKategoriBasligi.setText(WordUtils.capitalizeFully(kategoriDTO.kategoriAd));
 
                 KaydirilmayacakSorulariAyarla();
+                KaydirilmayacakKategorileriAyarla();
 
-                txtCevaplananSoruSayisi.setText(String.valueOf(listeCevaplar.size()));
-                txtCevaplanmayanSoruSayisi.setText(String.valueOf(sorular.size() - listeCevaplar.size()));
+                txtCevaplananSoruSayisi.setText("Cevaplanan: " + String.valueOf(listeCevaplar.size()));
+                txtCevaplanmayanSoruSayisi.setText("Cevaplanmayan: " + String.valueOf(sorular.size() - listeCevaplar.size()));
                 if(!isOnCreate)
                     KategoriAcKapat();
 
@@ -1311,7 +1356,7 @@ public class ActivitySiniflandirma extends ActivityBase {
                 arananKelime = "";
                 tempGoruntulenenSoruListesi = new ArrayList<>();
 
-                linkCevaplananSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_passive));
+                /*linkCevaplananSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_passive));
                 linkCevaplanmayanSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplanmayanlar_passive));
                 linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_passive));
                 lblToplamSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
@@ -1323,7 +1368,25 @@ public class ActivitySiniflandirma extends ActivityBase {
 
                 lblToplamSorular.setTextColor(getResources().getColor(R.color.colorWhite));
                 txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
-                linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_active));
+                linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_active));*/
+
+                imgToplamSorular.setZ(3);
+                imgCevaplanmayanSorular.setZ(2);
+                imgCevaplananSorular.setZ(1);
+
+                linkToplamSorular.setZ(3);
+                linkCevaplananSorular.setZ(2);
+                linkCevaplanmayanSorular.setZ(1);
+
+                imgToplamSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgCevaplanmayanSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgCevaplananSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                txtToplamSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                txtCevaplananSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                txtCevaplanmayanSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+
+                txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
 
             }
 
@@ -1427,12 +1490,13 @@ public class ActivitySiniflandirma extends ActivityBase {
                             RelativeLayout layoutSoru = holder.itemView.findViewById(R.id.layoutSoru);
                             TextView txtSoruNumarasi = holder.itemView.findViewById(R.id.txtSoruNumarasi);
 
-                            layoutAciklama.setBackgroundColor(getResources().getColor(R.color.colorRedSoft));
-                            txtSoruNumarasi.setBackgroundColor(getResources().getColor(R.color.colorRedBold));
-                            holder.itemView.setBackgroundColor(getResources().getColor(R.color.colorRedBold));
-                            layoutCevap.setBackgroundColor(getResources().getColor(R.color.colorRedLight));
-                            layoutSoru.setBackgroundColor(getResources().getColor(R.color.colorRedLight));
-                            layoutTop.setBackgroundColor(getResources().getColor(R.color.colorRedSoft));
+                            layoutAciklama.setBackgroundColor(getResources().getColor(R.color.aramaSoruTopMenuYeni));
+                            txtSoruNumarasi.setBackground(getResources().getDrawable(R.drawable.background_soru_numarasi_cevaplanmis));
+                            txtSoruNumarasi.setTextColor(getResources().getColor(R.color.aramaSoruBaslikYeni));
+                            holder.itemView.setBackgroundColor(getResources().getColor(R.color.aramaSoruBaslikYeni));
+                            layoutCevap.setBackgroundColor(getResources().getColor(R.color.aramaSoruArkaplanYeni));
+                            layoutSoru.setBackgroundColor(getResources().getColor(R.color.aramaSoruArkaplanYeni));
+                            layoutTop.setBackgroundColor(getResources().getColor(R.color.aramaSoruTopMenuYeni));
                         }
                     }
                 }, 400);
@@ -1457,6 +1521,9 @@ public class ActivitySiniflandirma extends ActivityBase {
         listSorular.setLayoutManager(linearLayoutManager);
 
         listSorular.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
+
+        listSorular.setNestedScrollingEnabled(false);
+
     }
 
     private void ShowActionBar() {
@@ -1523,12 +1590,20 @@ public class ActivitySiniflandirma extends ActivityBase {
         btnSiniflandirmayiTamamla = findViewById(R.id.btnSiniflandirmayiTamamla);
         layoutButtons1 = findViewById(R.id.layoutButtons1);
         edtKategoriArama = findViewById(R.id.edtKategoriArama);
-        lblToplamSorular = findViewById(R.id.lblToplamSorular);
+        /*lblToplamSorular = findViewById(R.id.lblToplamSorular);
         lblCevaplananSorular = findViewById(R.id.lblCevaplananSorular);
-        lblCevaplanmayanSorular = findViewById(R.id.lblCevaplanmayanSorular);
+        lblCevaplanmayanSorular = findViewById(R.id.lblCevaplanmayanSorular);*/
         txtToplamSoruSayisi = findViewById(R.id.txtToplamSoruSayisi);
         txtCevaplananSoruSayisi = findViewById(R.id.txtCevaplananSoruSayisi);
         txtCevaplanmayanSoruSayisi = findViewById(R.id.txtCevaplanmayanSoruSayisi);
+
+        txtToplamSoruSayisi.setZ(10);
+        txtCevaplananSoruSayisi.setZ(10);
+        txtCevaplanmayanSoruSayisi.setZ(10);
+
+        imgCevaplananSorular = findViewById(R.id.imgCevaplananSorular);
+        imgCevaplanmayanSorular = findViewById(R.id.imgCevaplanmayanSorular);
+        imgToplamSorular = findViewById(R.id.imgToplamSorular);
         linkToplamSorular = findViewById(R.id.linkToplamSorular);
         linkCevaplananSorular = findViewById(R.id.linkCevaplananSorular);
         linkCevaplanmayanSorular = findViewById(R.id.linkCevaplanmayanSorular);
@@ -1673,30 +1748,51 @@ public class ActivitySiniflandirma extends ActivityBase {
             if (currentClickedLink != clickedLink) {
                 currentClickedLink = clickedLink;
 
-                linkCevaplananSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_passive));
-                linkCevaplanmayanSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplanmayanlar_passive));
-                linkToplamSorular.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_passive));
-                lblToplamSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
-                txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
-                lblCevaplananSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
-                txtCevaplananSoruSayisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
-                lblCevaplanmayanSorular.setTextColor(getResources().getColor(R.color.colorGrayBold));
-                txtCevaplanmayanSoruSayisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
-
                 if (tempGoruntulenenSoruListesi.size() > 0)
                     goruntulenenSoruListesi = tempGoruntulenenSoruListesi;
 
                 if (clickedLink == linkToplamSorular) {
-                    lblToplamSorular.setTextColor(getResources().getColor(R.color.colorWhite));
+
+                    imgToplamSorular.setZ(3);
+                    imgCevaplanmayanSorular.setZ(2);
+                    imgCevaplananSorular.setZ(1);
+
+                    linkToplamSorular.setZ(3);
+                    linkCevaplananSorular.setZ(2);
+                    linkCevaplanmayanSorular.setZ(1);
+
+                    imgToplamSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                    imgCevaplanmayanSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                    imgCevaplananSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                    txtToplamSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                    txtCevaplananSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                    txtCevaplanmayanSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+
                     txtToplamSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
-                    clickedLink.setBackground(getResources().getDrawable(R.drawable.background_tab_tum_sorular_active));
 
                     goruntulenenSoruListesi = tempGoruntulenenSoruListesi;
                     tempGoruntulenenSoruListesi = new ArrayList<>();
-                } else if (clickedLink == linkCevaplananSorular) {
-                    lblCevaplananSorular.setTextColor(getResources().getColor(R.color.colorWhite));
+                }
+                else if (clickedLink == linkCevaplananSorular) {
+
+                    imgToplamSorular.setZ(1);
+                    imgCevaplananSorular.setZ(3);
+                    imgCevaplanmayanSorular.setZ(2);
+
+                    linkToplamSorular.setZ(1);
+                    linkCevaplananSorular.setZ(3);
+                    linkCevaplanmayanSorular.setZ(2);
+
+                    imgCevaplananSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                    imgCevaplanmayanSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                    imgToplamSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                    txtToplamSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                    txtCevaplananSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                    txtCevaplanmayanSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+
                     txtCevaplananSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
-                    clickedLink.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplananlar_active));
 
                     List<SoruDTO> soruListesi = new ArrayList<>();
                     for (SoruDTO soru : goruntulenenSoruListesi) {
@@ -1706,10 +1802,26 @@ public class ActivitySiniflandirma extends ActivityBase {
 
                     tempGoruntulenenSoruListesi = goruntulenenSoruListesi;
                     goruntulenenSoruListesi = soruListesi;
-                } else if (clickedLink == linkCevaplanmayanSorular) {
-                    lblCevaplanmayanSorular.setTextColor(getResources().getColor(R.color.colorWhite));
+                }
+                else if (clickedLink == linkCevaplanmayanSorular) {
+
+                    imgToplamSorular.setZ(1);
+                    imgCevaplananSorular.setZ(2);
+                    imgCevaplanmayanSorular.setZ(3);
+
+                    linkToplamSorular.setZ(1);
+                    linkCevaplananSorular.setZ(2);
+                    linkCevaplanmayanSorular.setZ(3);
+
+                    imgCevaplanmayanSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                    imgCevaplananSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                    imgToplamSorular.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                    txtToplamSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                    txtCevaplananSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+                    txtCevaplanmayanSoruSayisi.setTextColor(Color.parseColor("#7f7f7f"));
+
                     txtCevaplanmayanSoruSayisi.setTextColor(getResources().getColor(R.color.colorWhite));
-                    clickedLink.setBackground(getResources().getDrawable(R.drawable.background_tab_cevaplanmayanlar_active));
 
                     List<SoruDTO> soruListesi = new ArrayList<>();
                     for (SoruDTO soru : goruntulenenSoruListesi) {
@@ -1726,6 +1838,7 @@ public class ActivitySiniflandirma extends ActivityBase {
                 listSorular.setAdapter(soruAdapter);
 
                 KaydirilmayacakSorulariAyarla();
+                KaydirilmayacakKategorileriAyarla();
             }
         }
     }
@@ -1882,7 +1995,7 @@ public class ActivitySiniflandirma extends ActivityBase {
             Intent intent = new Intent(ActivitySiniflandirma.this, ActivityTesisDetayYeni.class);
             intent.putExtra("tesisKoduId", tesisKoduBilgisi.getTesisKoduId());
             intent.putExtra("tesisId", tesisBilgisi.getTesisId());
-            intent.putExtra("siniflandirmadanGeldi", true);
+            //intent.putExtra("siniflandirmadanGeldi", true);
             startActivity(intent);
         }
     }
@@ -2010,6 +2123,41 @@ public class ActivitySiniflandirma extends ActivityBase {
         }
 
         KaydirmaIslemiSonrasiVerileriGuncelle(soru.soruId);
+
+    }
+
+    public void KaydirmaIslemiYapKategori(int position){
+
+        AdapterKategori adapterKategori = (AdapterKategori) listeKategori.getAdapter();
+        KategoriDTO kategoriDTO = adapterKategori.getItem(position);
+
+        List<Soru> kategoriyeAitSorular = soruDatabase.SorulariGetirByKategoriId(kategoriDTO.kategoriId, formBilgileri.getFormBilgileriId());
+
+        for(Soru soru : kategoriyeAitSorular){
+            Cevap mevcutCevap = soruDatabase.GetCevapBySoruId(soru.getSoruId(), tesisKoduBilgisi.getTesisKoduId(), aktifOzellikId);
+            if(mevcutCevap == null){
+                Cevap cevap = new Cevap();
+
+                cevap.setCevapDegeri(-1);
+                cevap.setAciklama("");
+                cevap.setSoruId(soru.getSoruId());
+                cevap.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+
+                if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                    cevap.setOlusturanKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+                else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                    cevap.setOlusturanSektorTemsilcisiId(SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId());
+
+                cevap.setTesisOzellikId(aktifOzellikId);
+
+                soruDatabase.CevapEkle(cevap);
+            }
+            else if(mevcutCevap.getCevapDegeri() == -1){
+                soruDatabase.DeleteCevap(mevcutCevap);
+            }
+        }
+
+        KaydirmaIslemiSonrasiVerileriGuncelleKategori(kategoriDTO.kategoriId, kategoriyeAitSorular);
 
     }
 
@@ -2331,6 +2479,7 @@ public class ActivitySiniflandirma extends ActivityBase {
         UstIstatistikGuncelle();
         FiltreIstatistikGuncelle();
         KaydirilmayacakSorulariAyarla();
+        KaydirilmayacakKategorileriAyarla();
         KategoriIstatistikGuncelle(soruId);
     }
 
@@ -2360,6 +2509,7 @@ public class ActivitySiniflandirma extends ActivityBase {
         UstIstatistikGuncelle();
         FiltreIstatistikGuncelle();
         KaydirilmayacakSorulariAyarla();
+        KaydirilmayacakKategorileriAyarla();
         KategoriIstatistikGuncelle(soruId);
     }
 
@@ -2391,6 +2541,7 @@ public class ActivitySiniflandirma extends ActivityBase {
         UstIstatistikGuncelle();
         FiltreIstatistikGuncelle();
         KaydirilmayacakSorulariAyarla();
+        KaydirilmayacakKategorileriAyarla();
         KategoriIstatistikGuncelle(soruId);
     }
 
@@ -2420,7 +2571,42 @@ public class ActivitySiniflandirma extends ActivityBase {
         UstIstatistikGuncelle();
         FiltreIstatistikGuncelle();
         KaydirilmayacakSorulariAyarla();
+        KaydirilmayacakKategorileriAyarla();
         KategoriIstatistikGuncelle(soruId);
+    }
+
+    public void KaydirmaIslemiSonrasiVerileriGuncelleKategori(int kategoriId, List<Soru> sorular){
+
+        for(Soru soru : sorular){
+            for(int i=0; i<goruntulenenSoruListesi.size(); i++){
+                if(goruntulenenSoruListesi.get(i).soruId == soru.getSoruId()){
+                    Cevap yeniCevap = soruDatabase.GetCevapBySoruId(soru.getSoruId(), tesisKoduBilgisi.getTesisKoduId(), aktifOzellikId);
+                    goruntulenenSoruListesi.get(i).cevapBilgisi = yeniCevap;
+                    if(yeniCevap != null){
+                        goruntulenenSoruListesi.get(i).soruGorunumu = Enums.SORU_GORUNUMLERI.CEVAPLANMIS;
+                        if(yeniCevap.getCevapDegeri() > -1){
+                            goruntulenenSoruListesi.get(i).kaydirilabilirMi = false;
+                        }
+                    }
+                    else{
+                        goruntulenenSoruListesi.get(i).soruGorunumu = Enums.SORU_GORUNUMLERI.CEVAPLANMAMIS;
+                        goruntulenenSoruListesi.get(i).kaydirilabilirMi = true;
+                    }
+
+                    break;
+                }
+            }
+        }
+
+        ((AdapterSoru) listSorular.getAdapter()).soruListesi = goruntulenenSoruListesi;
+        listSorular.getAdapter().notifyDataSetChanged();
+
+        UstIstatistikGuncelle();
+        FiltreIstatistikGuncelle();
+        KaydirilmayacakSorulariAyarla();
+        KaydirilmayacakKategorileriAyarla();
+        KategoriIstatistikGuncelle_Kategori(kategoriId);
+
     }
 
     public void UstIstatistikGuncelle(){
@@ -2436,9 +2622,9 @@ public class ActivitySiniflandirma extends ActivityBase {
                 cevaplananSoruSayisi++;
         }
 
-        txtCevaplananSoruSayisi.setText(String.valueOf(cevaplananSoruSayisi));
-        txtToplamSoruSayisi.setText(String.valueOf(islemYapilacakSoruListesi.size()));
-        txtCevaplanmayanSoruSayisi.setText(String.valueOf(islemYapilacakSoruListesi.size() - cevaplananSoruSayisi));
+        txtCevaplananSoruSayisi.setText("Cevaplanan: " + String.valueOf(cevaplananSoruSayisi));
+        txtToplamSoruSayisi.setText("Tüm Sorular: " + String.valueOf(islemYapilacakSoruListesi.size()));
+        txtCevaplanmayanSoruSayisi.setText("Cevaplanmayan: " + String.valueOf(islemYapilacakSoruListesi.size() - cevaplananSoruSayisi));
 
     }
 
@@ -2504,6 +2690,8 @@ public class ActivitySiniflandirma extends ActivityBase {
                 kaydirilmayacakSorular.add(i);
         }
 
+        kaydirilmayacakSorular.add(goruntulenenSoruListesi.size());
+
         touchListener = new RecyclerTouchListener(this,listSorular);
         touchListener
                 .setSwipeOptionViews(R.id.edit_task)
@@ -2523,6 +2711,28 @@ public class ActivitySiniflandirma extends ActivityBase {
 
     }
 
+    public void KaydirilmayacakKategorileriAyarla(){
+
+        touchListenerKategori = new RecyclerTouchListenerKategori(this,listeKategori);
+        //touchListenerKategori.setSwipeable(R.id.layoutBackgroundKategori, R.id.rowBGKategori);
+        touchListenerKategori
+                .setSwipeOptionViews(R.id.edit_task)
+                .setSwipeable(R.id.layoutBackgroundKategori, R.id.rowBGKategori, new RecyclerTouchListenerKategori.OnSwipeOptionsClickListener() {
+                    @Override
+                    public void onSwipeOptionClicked(int viewID, int position) {
+                        switch (viewID){
+                            case R.id.edit_task:
+                                Toast.makeText(getApplicationContext(),"Edit Not Available",Toast.LENGTH_SHORT).show();
+                                break;
+
+                        }
+                    }
+                });
+
+        listeKategori.addOnItemTouchListener(touchListenerKategori);
+
+    }
+
     public void KategoriIstatistikGuncelle(int soruId){
 
         int islemYapilacakKategoriId = currentKategoriId;
@@ -2534,6 +2744,23 @@ public class ActivitySiniflandirma extends ActivityBase {
 
         for(int i=0; i<kategoriListesi.size(); i++){
             if(kategoriListesi.get(i).kategoriId == islemYapilacakKategoriId){
+                kategoriListesi.get(i).puan = alinanToplamPuan;
+                kategoriListesi.get(i).cevaplananSoruSayisi = cevaplananSoruSayisi;
+                break;
+            }
+        }
+
+        ((AdapterKategori) listeKategori.getAdapter()).kategoriListesi = kategoriListesi;
+        listeKategori.getAdapter().notifyDataSetChanged();
+    }
+
+    public void KategoriIstatistikGuncelle_Kategori(int kategoriId){
+
+        int alinanToplamPuan = soruDatabase.ToplamAlinanPuaniGetirByKategoriId(kategoriId, formBilgileri.getFormBilgileriId(), tesisKoduBilgisi.getTesisKoduId(), aktifOzellikId);
+        int cevaplananSoruSayisi = soruDatabase.ToplamCevaplananSoruSayisiGetirByKategoriId(kategoriId, formBilgileri.getFormBilgileriId(), tesisKoduBilgisi.getTesisKoduId(), aktifOzellikId);
+
+        for(int i=0; i<kategoriListesi.size(); i++){
+            if(kategoriListesi.get(i).kategoriId == kategoriId){
                 kategoriListesi.get(i).puan = alinanToplamPuan;
                 kategoriListesi.get(i).cevaplananSoruSayisi = cevaplananSoruSayisi;
                 break;
@@ -3406,8 +3633,25 @@ public class ActivitySiniflandirma extends ActivityBase {
 
     @Override
     public void onBackPressed() {
-        if(KapasiteDegerKontrolu())
-            super.onBackPressed();
-        else return;
+
+        if(layoutKategori.getVisibility() == View.VISIBLE){
+            layoutKategori.setVisibility(View.GONE);
+            arkaPlanLayout.setVisibility(View.GONE);
+            listeKategoriIkon.setVisibility(View.VISIBLE);
+            arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
+            return;
+        }
+        else if(layoutFilter.getVisibility() == View.VISIBLE){
+            layoutFilter.setVisibility(View.GONE);
+            arkaPlanLayout.setVisibility(View.GONE);
+            arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
+            return;
+        }
+        else{
+            if(KapasiteDegerKontrolu())
+                super.onBackPressed();
+            else return;
+        }
+
     }
 }

@@ -524,7 +524,7 @@ public class ActivityLogin extends ActivityBase {
 
         @Override
         protected void onPreExecute() {
-            params.add(new BasicNameValuePair("tesisKodu", edtLoginSifre.getText().toString()));
+            params.add(new BasicNameValuePair("otelKodu", edtLoginSifre.getText().toString()));
         }
 
         @Override
@@ -548,14 +548,10 @@ public class ActivityLogin extends ActivityBase {
                     tesisDatabase.TesisKoduEkle(tesisKodu);
 
                     SektorTemsilcisiTesisKodu_PostModel sektorTemsilcisiTesisKodu_postModel = new SektorTemsilcisiTesisKodu_PostModel();
-                    sektorTemsilcisiTesisKodu_postModel.aktifMi = true;
-                    sektorTemsilcisiTesisKodu_postModel.iptalMi = false;
-                    sektorTemsilcisiTesisKodu_postModel.olusturanKullaniciId = 0;
-                    sektorTemsilcisiTesisKodu_postModel.olusturulmaTarihi = DateHelper.GetISODateForJson(Calendar.getInstance().getTime());
-                    sektorTemsilcisiTesisKodu_postModel.satirEnSonDegisiklikTarihi = DateHelper.GetISODateForJson(Calendar.getInstance().getTime());
-                    sektorTemsilcisiTesisKodu_postModel.satirEnSonDegisiklikYapanKullaniciId = 0;
-                    sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId = SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId();
-                    sektorTemsilcisiTesisKodu_postModel.tesisKoduId = modelTesisKoduTesisDurumu.tesisKoduId;
+                    sektorTemsilcisiTesisKodu_postModel.aktif = 1;
+                    sektorTemsilcisiTesisKodu_postModel.iptal = 0;
+                    sektorTemsilcisiTesisKodu_postModel.sektor = SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId();
+                    sektorTemsilcisiTesisKodu_postModel.otelKodu = modelTesisKoduTesisDurumu.tesisKoduId;
 
                     return sektorTemsilcisiTesisKodu_postModel;
                 }
@@ -590,19 +586,19 @@ public class ActivityLogin extends ActivityBase {
         protected Integer doInBackground(SektorTemsilcisiTesisKodu_PostModel... sektorTemsilcisiTesisKodu_PostModels) {
             sektorTemsilcisiTesisKodu_postModel = sektorTemsilcisiTesisKodu_PostModels[0];
 
-            List<SektorTemsilcisiTesisIliski> mevcutVeriler = kullaniciDatabase.SelectSektorTemsilcisiTesisIliski(sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId, sektorTemsilcisiTesisKodu_postModel.tesisKoduId);
+            List<SektorTemsilcisiTesisIliski> mevcutVeriler = kullaniciDatabase.SelectSektorTemsilcisiTesisIliski(sektorTemsilcisiTesisKodu_postModel.sektor, sektorTemsilcisiTesisKodu_postModel.otelKodu);
 
             if(mevcutVeriler == null || mevcutVeriler.size() == 0){
                 ApiResult apiResult = ApiFunctions.DoHttpPost(getApplicationContext(),Enums.VARAKA_POST_SEKTOR_TESIS_KODU_URL,sektorTemsilcisiTesisKodu_postModel);
 
                 if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL) {
                     SektorTemsilcisiTesisIliski sektorTemsilcisiTesisIliski = new SektorTemsilcisiTesisIliski();
-                    sektorTemsilcisiTesisIliski.setTesisKoduId(sektorTemsilcisiTesisKodu_postModel.tesisKoduId);
-                    sektorTemsilcisiTesisIliski.setSektorTemsilcisiId(sektorTemsilcisiTesisKodu_postModel.sektorTemsilcisiId);
+                    sektorTemsilcisiTesisIliski.setTesisKoduId(sektorTemsilcisiTesisKodu_postModel.otelKodu);
+                    sektorTemsilcisiTesisIliski.setSektorTemsilcisiId(sektorTemsilcisiTesisKodu_postModel.sektor);
                     sektorTemsilcisiTesisIliski.setApiyeAktarildiMi(false);
 
                     if(kullaniciDatabase.SektorTemsilcisiTesisIliskiEkle(sektorTemsilcisiTesisIliski)){
-                        TesisKodu tesisKodu = tesisDatabase.GetTesisKoduBilgisi(sektorTemsilcisiTesisKodu_postModel.tesisKoduId);
+                        TesisKodu tesisKodu = tesisDatabase.GetTesisKoduBilgisi(sektorTemsilcisiTesisKodu_postModel.otelKodu);
                         if(tesisKodu != null)
                             return tesisKodu.getTesisId();
                     }

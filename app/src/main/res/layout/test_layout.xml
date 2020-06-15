@@ -14,7 +14,7 @@
             android:id="@+id/txtBaslik"
             android:layout_marginTop="5sp"
             android:layout_marginBottom="5sp"
-            android:textSize="@dimen/text_large"
+            android:textSize="@dimen/text_small"
             android:gravity="center"
             android:textColor="@color/colorBlack"
             android:textStyle="bold"

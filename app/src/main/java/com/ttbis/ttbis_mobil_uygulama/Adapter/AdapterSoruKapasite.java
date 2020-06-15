@@ -29,8 +29,12 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.security.PublicKey;
+import java.text.Collator;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 
 public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasite.MyViewHolder> {
@@ -366,6 +370,16 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
         public void FillKapasiteSpinner(TesisKapasite tk){
 
             try{
+                //kodAlanlariKapasiteListesi = kodAlanlariKapasiteListesi.stream().sorted(Comparator.comparing(KodAlanlari::getKodAlanlariAd)).collect(Collectors.toList());
+
+                Collections.sort(kodAlanlariKapasiteListesi,new Comparator<KodAlanlari>(){
+                    @Override
+                    public int compare(KodAlanlari s1,KodAlanlari s2){
+                        Collator collator = Collator.getInstance(new Locale("tr", "TR"));
+                        return collator.compare(s1.getKodAlanlariAd(), s2.getKodAlanlariAd());
+                    }
+                });
+
                 ArrayAdapter adapter = new ArrayAdapter(context, R.layout.layout_spinner_text, kodAlanlariKapasiteListesi);
                 adapter.setDropDownViewResource(R.layout.layout_spinner_dropdown);
                 spnKapasite.setAdapter(adapter);

@@ -5,120 +5,120 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical">
+    android:padding="20sp">
 
     <LinearLayout
-        android:id="@+id/rowBG"
-        android:layout_width="wrap_content"
-        android:layout_height="60sp"
-        android:layout_alignParentRight="true"
-        android:gravity="right"
-        android:padding="10sp"
-        android:background="#d65819"
-        android:orientation="horizontal">
-
-        <RelativeLayout
-            android:id="@+id/edit_task"
-            android:layout_width="40sp"
-            android:layout_height="match_parent"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_centerInParent="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:id="@+id/img_edit"
-                    android:layout_width="30sp"
-                    android:layout_height="30sp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_search"
-                    android:tint="@android:color/white"/>
-            </LinearLayout>
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/delete_task"
-            android:layout_width="40sp"
-            android:layout_height="match_parent"
-            android:clickable="true"
-            android:focusable="true"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_centerInParent="true"
-                android:gravity="center"
-                android:orientation="vertical">
-
-                <ImageView
-                    android:id="@+id/img_delete"
-                    android:layout_width="30sp"
-                    android:layout_height="30sp"
-                    android:layout_gravity="center"
-                    android:src="@drawable/ic_star_dolu"
-                    android:tint="@android:color/white"/>
-            </LinearLayout>
-        </RelativeLayout>
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/rowFG"
         android:layout_width="match_parent"
-        android:layout_height="60sp"
-        android:background="@android:color/white"
-        android:clickable="true"
-        android:elevation="4sp"
-        android:focusable="true"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:visibility="visible">
+        android:weightSum="3"
+        android:id="@+id/layoutTab">
 
-        <androidx.constraintlayout.widget.ConstraintLayout xmlns:app="http://schemas.android.com/apk/res-auto"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:foreground="?attr/selectableItemBackground">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/ly1">
 
-            <TextView
-                android:id="@+id/task_name"
-                android:layout_width="0sp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8sp"
-                android:layout_marginLeft="8sp"
-                android:layout_marginRight="8sp"
-                android:layout_marginStart="8sp"
-                android:text="dfdfdfgfgfg"
-                android:textColor="#ee1111"
-                android:textSize="14sp"
-                app:layout_constraintBottom_toTopOf="@+id/task_desc"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="70sp">
 
-            <TextView
-                android:id="@+id/task_desc"
-                android:layout_width="0sp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8sp"
-                android:layout_marginLeft="8sp"
-                android:layout_marginRight="8sp"
-                android:layout_marginStart="8sp"
-                android:text="dezsc"
-                android:lines="1"
-                android:textSize="12sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="@+id/task_name"
-                app:layout_constraintTop_toBottomOf="@+id/task_name" />
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="70sp"
+                    android:src="@drawable/ic_vector_tab"
+                    android:adjustViewBounds="true"
+                    android:tint="@color/cevaplanmamisSoruTopMenuYeni"
+                    android:id="@+id/img1"/>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="70sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/colorWhite"
+                    android:text="Tüm Sorular: 9"
+                    android:gravity="center"
+                    android:textSize="@dimen/text_small"
+                    android:id="@+id/txtTumSorular"/>
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="-60dp"
+            android:id="@+id/ly2">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="70sp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="70sp"
+                    android:src="@drawable/ic_vector_tab"
+                    android:adjustViewBounds="true"
+                    android:tint="@color/colorGraySoft"
+                    android:id="@+id/img2"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="70sp"
+                    android:textStyle="bold"
+                    android:textColor="#777"
+                    android:text="Cevaplanmış: 2"
+                    android:gravity="center"
+                    android:textSize="@dimen/text_small"
+                    android:id="@+id/txtCevaplanmis"/>
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="-60dp"
+            android:id="@+id/ly3">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="70sp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="70sp"
+                    android:src="@drawable/ic_vector_tab"
+                    android:adjustViewBounds="true"
+                    android:tint="@color/colorGrayLight"
+                    android:id="@+id/img3"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="70sp"
+                    android:textStyle="bold"
+                    android:textColor="#777"
+                    android:text="Cevaplanmamış: 7"
+                    android:gravity="center"
+                    android:textSize="@dimen/text_small"
+                    android:id="@+id/txtCevaplanmamis"/>
+
+            </RelativeLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
+
+    <View android:id="@+id/separator"
+        android:background="@color/cevaplanmamisSoruTopMenuYeni"
+        android:layout_width = "match_parent"
+        android:layout_height="3dp"
+        android:layout_below="@+id/layoutTab"
+        android:layout_marginTop="-8sp"/>
 
 </RelativeLayout>

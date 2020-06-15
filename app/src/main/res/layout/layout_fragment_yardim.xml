@@ -54,7 +54,7 @@
 
             <EditText
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="200sp"
                 android:id="@+id/edtIcerik"
                 android:hint="İçeriği Buraya Yazınız.."
                 android:textSize="@dimen/text_small"
@@ -72,11 +72,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="40sp"
                 android:text="GÖNDER"
-                android:background="@drawable/button_primary_light"
+                android:background="@drawable/button_primary_bold"
                 android:layout_below="@+id/edtIcerik"
                 android:id="@+id/btnMesajGonder"
                 android:textSize="@dimen/text_small"
-                android:textColor="@color/colorPrimary"
+                android:textColor="@color/colorWhite"
                 android:textStyle="bold"
                 android:layout_marginTop="10sp"
                 />

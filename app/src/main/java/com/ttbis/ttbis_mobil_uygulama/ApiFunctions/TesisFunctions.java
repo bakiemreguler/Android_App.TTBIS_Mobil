@@ -76,10 +76,10 @@ public class TesisFunctions {
                 JSONObject jsonObjectData = (jsonObject.getJSONObject("sonuc").getJSONArray("data")).getJSONObject(0);
 
                 ModelTesisKoduTesisDurumu modelTesisKoduTesisDurumu = new ModelTesisKoduTesisDurumu();
-                modelTesisKoduTesisDurumu.tesisKoduId = jsonObjectData.getInt("tesisKoduId");
-                modelTesisKoduTesisDurumu.tesisKodu = jsonObjectData.getString("tesisKodu");
-                modelTesisKoduTesisDurumu.tesisId = jsonObjectData.getInt("tesisId");
-                modelTesisKoduTesisDurumu.aktifMi = jsonObjectData.getBoolean("aktifMi");
+                modelTesisKoduTesisDurumu.tesisKoduId = jsonObjectData.getInt("otelKodu");
+                modelTesisKoduTesisDurumu.tesisKodu = jsonObjectData.getString("otelKoduAdi");
+                modelTesisKoduTesisDurumu.tesisId = jsonObjectData.getInt("otel");
+                modelTesisKoduTesisDurumu.aktifMi = jsonObjectData.getBoolean("varakaYazilsinMi");
 
                 return modelTesisKoduTesisDurumu;
             }

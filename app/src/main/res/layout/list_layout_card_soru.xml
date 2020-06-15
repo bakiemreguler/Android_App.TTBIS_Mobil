@@ -25,24 +25,27 @@
             android:layout_alignParentLeft="true"
             android:gravity="right"
             android:background="@color/colorYellow"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:clickable="false">
 
             <RelativeLayout
                 android:id="@+id/edit_task"
                 android:layout_width="200sp"
                 android:layout_height="match_parent"
-                android:clickable="true"
-                android:focusable="true"
-                android:orientation="vertical">
+                android:focusable="false"
+                android:orientation="vertical"
+                android:clickable="false">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:gravity="center">
+                    android:gravity="center"
+                    android:clickable="false">
 
                     <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
+                        android:layout_height="wrap_content"
+                        android:clickable="false">
 
                         <ImageView
                             android:layout_width="50sp"
@@ -50,7 +53,8 @@
                             android:adjustViewBounds="true"
                             android:src="@drawable/ic_swipe_cevaplandi"
                             android:id="@+id/imgIsaretle"
-                            android:layout_centerHorizontal="true"/>
+                            android:layout_centerHorizontal="true"
+                            android:clickable="false"/>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -62,7 +66,8 @@
                             android:layout_centerHorizontal="true"
                             android:textSize="@dimen/text_medium"
                             android:layout_marginTop="10sp"
-                            android:id="@+id/txtIsaretle"/>
+                            android:id="@+id/txtIsaretle"
+                            android:clickable="false"/>
 
                     </RelativeLayout>
 
@@ -84,7 +89,7 @@
 
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="50sp"
                     android:id="@+id/layoutTop"
                     android:background="@color/colorGrayLight"
                     >
@@ -92,51 +97,82 @@
                     <TextView
                         android:id="@+id/txtSoruNumarasi"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text=""
-                        android:textSize="@dimen/text_large"
+                        android:layout_height="30sp"
+                        android:text="5"
+                        android:textSize="@dimen/text_medium"
                         android:textStyle="bold"
-                        android:textColor="@color/colorWhite"
+                        android:textColor="@color/cevaplanmamisSoruBaslikYeni"
                         android:singleLine="false"
-                        android:background="@color/colorSecondaryDark"
-                        android:paddingTop="5sp"
-                        android:paddingBottom="5sp"
+                        android:background="@drawable/background_soru_numarasi_cevaplanmamis"
+                        android:fontFamily="@font/fontregular"
+                        android:layout_centerVertical="true"
+                        android:gravity="center"
+                        android:layout_marginLeft="10sp"
                         android:paddingLeft="10sp"
-                        android:paddingRight="10sp"
-                        android:fontFamily="@font/fontregular"/>
+                        android:paddingRight="10sp"/>
 
-                    <ImageView
-                        android:layout_width="30sp"
+                    <RelativeLayout
+                        android:layout_width="40sp"
                         android:layout_height="30sp"
-                        android:adjustViewBounds="true"
-                        android:src="@drawable/ic_soru_yorum_passive"
-                        android:id="@+id/imgNotEkle"
-                        android:layout_toLeftOf="@+id/imgKamera"
-                        android:layout_marginRight="60sp"
-                        android:layout_marginTop="5sp"
-                        android:layout_marginBottom="5sp"/>
+                        android:id="@+id/rltSoruAciklamasi"
+                        android:layout_toLeftOf="@+id/rltNotEkle"
+                        android:layout_marginRight="20sp"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/background_soru_numarasi_cevaplanmamis">
 
-                    <ImageView
-                        android:layout_width="30sp"
-                        android:layout_height="30sp"
-                        android:adjustViewBounds="true"
-                        android:src="@drawable/ic_soru_photo_passive"
-                        android:id="@+id/imgKamera"
-                        android:layout_toLeftOf="@+id/imgSoruAciklamasi"
-                        android:layout_marginRight="60sp"
-                        android:layout_marginTop="5sp"
-                        android:layout_marginBottom="5sp"/>
+                        <ImageView
+                            android:layout_width="30sp"
+                            android:layout_height="30sp"
+                            android:src="@drawable/ic_soru_info_passive"
+                            android:id="@+id/imgSoruAciklamasi"
+                            android:layout_centerVertical="true"
+                            android:layout_centerHorizontal="true"
+                            android:padding="5sp"
+                            />
 
-                    <ImageView
-                        android:layout_width="30sp"
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="40sp"
                         android:layout_height="30sp"
-                        android:adjustViewBounds="true"
-                        android:src="@drawable/ic_soru_info_passive"
-                        android:id="@+id/imgSoruAciklamasi"
+                        android:id="@+id/rltNotEkle"
+                        android:layout_toLeftOf="@+id/rltKamera"
+                        android:layout_marginRight="20sp"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/background_soru_numarasi_cevaplanmamis">
+
+                        <ImageView
+                            android:layout_width="30sp"
+                            android:layout_height="30sp"
+                            android:src="@drawable/ic_soru_yorum_passive"
+                            android:id="@+id/imgNotEkle"
+                            android:layout_centerVertical="true"
+                            android:layout_centerHorizontal="true"
+                            android:padding="5sp"
+                            />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="40sp"
+                        android:layout_height="30sp"
+                        android:id="@+id/rltKamera"
                         android:layout_alignParentRight="true"
-                        android:layout_marginTop="5sp"
-                        android:layout_marginBottom="5sp"
-                        android:layout_marginRight="10sp"/>
+                        android:layout_marginRight="10sp"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/background_soru_numarasi_cevaplanmamis">
+
+                        <ImageView
+                            android:layout_width="30sp"
+                            android:layout_height="30sp"
+                            android:src="@drawable/ic_soru_photo_passive"
+                            android:id="@+id/imgKamera"
+                            android:layout_centerVertical="true"
+                            android:layout_centerHorizontal="true"
+                            android:padding="5sp"
+                            />
+
+                    </RelativeLayout>
 
                 </RelativeLayout>
 
@@ -156,7 +192,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text=""
-                        android:textSize="@dimen/text_large"
+                        android:textSize="@dimen/text_small"
                         android:textColor="@color/colorBlack"
                         android:singleLine="false"
                         android:fontFamily="@font/fontregular"/>

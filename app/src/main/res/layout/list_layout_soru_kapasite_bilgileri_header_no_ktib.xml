@@ -29,7 +29,7 @@
                 android:paddingBottom="2sp"
                 android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
-                android:textSize="@dimen/text_medium"
+                android:textSize="@dimen/text_small"
                 android:textStyle="bold"
                 />
 
@@ -52,7 +52,7 @@
                 android:paddingBottom="2sp"
                 android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
-                android:textSize="@dimen/text_medium"
+                android:textSize="@dimen/text_small"
                 android:textStyle="bold"
                 />
 
@@ -75,7 +75,7 @@
                 android:paddingBottom="2sp"
                 android:paddingTop="2sp"
                 android:textColor="@color/colorPrimaryDark"
-                android:textSize="@dimen/text_medium"
+                android:textSize="@dimen/text_small"
                 android:textStyle="bold"
                 />
 

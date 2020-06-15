@@ -24,6 +24,7 @@
 
     <item android:title="Bilgilendirme">
         <menu>
+            <group android:checkableBehavior="single">
             <item
                 android:id="@+id/nav_bildirimler"
                 android:icon="@drawable/ic_nav_menu_bildirim"
@@ -33,6 +34,10 @@
                 android:icon="@drawable/ic_nav_menu_yardim"
                 android:title="Yardım" />
             <item
+                 android:id="@+id/nav_kilavuz"
+                 android:icon="@drawable/ic_kilavuz"
+                 android:title="Kullanıcı Kılavuzu" />
+            <item
                 android:id="@+id/nav_hakkinda"
                 android:icon="@drawable/ic_nav_menu_hakkinda"
                 android:title="Hakkında" />
@@ -40,6 +45,7 @@
                 android:id="@+id/nav_cikis_yap"
                 android:icon="@drawable/ic_nav_menu_cikis_yap"
                 android:title="Çıkış Yap" />
+            </group>
         </menu>
     </item>
 

@@ -424,9 +424,9 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
             if(getIntent().getIntExtra("baslangic", 0) == 3){
                 TabDegistir(layoutTabDosyaArsivi);
             }
-            if(getIntent().getBooleanExtra("siniflandirmadanGeldi", false)){
+            /*if(getIntent().getBooleanExtra("siniflandirmadanGeldi", false)){
                 btnSiniflandirmayaGit.setText("Sınıflandırmaya Devam Et!");
-            }
+            }*/
 
             Handler handler = new Handler();
             handler.postDelayed(new Runnable(){

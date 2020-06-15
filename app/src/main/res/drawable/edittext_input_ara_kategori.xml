@@ -1,9 +1,9 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <stroke
         android:width="1sp"
-        android:color="@color/colorInputBorder" />
+        android:color="@color/renkKategoriAcik" />
     <solid
-        android:color="@color/cevaplanmamisSoruArkaplan"
+        android:color="@color/renkKategoriArama"
         android:paddingLeft="10sp"
         android:paddingTop="10sp"/>
     <padding

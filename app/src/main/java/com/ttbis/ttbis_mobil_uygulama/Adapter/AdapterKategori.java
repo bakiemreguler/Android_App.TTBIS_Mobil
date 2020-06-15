@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KategoriDTO;
+import com.ttbis.ttbis_mobil_uygulama.Dto.SoruDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Cevap;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
@@ -61,6 +62,10 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
         View view = inflater.inflate(R.layout.list_layout_card_kategori, parent, false);
         MyViewHolder holder = new MyViewHolder(view);
         return holder;
+    }
+
+    public KategoriDTO getItem(int position) {
+        return kategoriListesi.get(position);
     }
 
     @Override
@@ -107,6 +112,9 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
         ImageView ikonKategori;
         View rowView;
         LinearLayout layoutLogo;
+        LinearLayout layoutBackgroundKategori;
+        LinearLayout rowBGKategori;
+        TextView txtIsaretle;
 
         public MyViewHolder(View itemView) {
 
@@ -117,6 +125,9 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
             kategoriAlinanPuan = (TextView) itemView.findViewById(R.id.txtAlinanPuan);
             ikonKategori = (ImageView) itemView.findViewById(R.id.ikonKategori);
             layoutLogo = (LinearLayout) itemView.findViewById(R.id.layoutLogo);
+            layoutBackgroundKategori = (LinearLayout) itemView.findViewById(R.id.layoutBackgroundKategori);
+            rowBGKategori = (LinearLayout) itemView.findViewById(R.id.rowBGKategori);
+            txtIsaretle = (TextView) itemView.findViewById(R.id.txtIsaretle);
             rowView = itemView;
 
             kategoriAciklama.setTextSize((kategoriAciklama.getTextSize() / context.getResources().getDisplayMetrics().scaledDensity) * scale);
@@ -144,11 +155,24 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
             this.kategoriAlinanPuan.setText(String.valueOf(selectedKategori.puan));
             this.ikonKategori.setImageDrawable(selectedKategori.ikon);
 
-            try{
+            /*try{
                 holder.rowView.setBackgroundColor(Color.parseColor(selectedKategori.renk));
             }
             catch (Exception ex){
                 holder.rowView.setBackgroundColor(context.getResources().getColor(R.color.colorGrayLight));
+            }*/
+
+            if(selectedKategori.cevaplananSoruSayisi == selectedKategori.toplamSoruSayisi && selectedKategori.toplamSoruSayisi > 0){
+                layoutBackgroundKategori.setBackgroundColor(context.getResources().getColor(R.color.renkKategoriKapali));
+                rowBGKategori.setBackgroundColor(context.getResources().getColor(R.color.renkKategoriAcik));
+                txtIsaretle.setText("Geri Al");
+                txtIsaretle.setTextColor(context.getResources().getColor(R.color.renkKategoriBorder));
+            }
+            else{
+                layoutBackgroundKategori.setBackgroundColor(context.getResources().getColor(R.color.renkKategoriAcik));
+                rowBGKategori.setBackgroundColor(context.getResources().getColor(R.color.renkKategoriBorder));
+                txtIsaretle.setText("Cevaplandı Yap");
+                txtIsaretle.setTextColor(context.getResources().getColor(R.color.renkKategoriAcik));
             }
 
             if(selectedKategori.kategoriId == -2){
@@ -193,13 +217,13 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
 
     @Override
     public void onRowSelected(AdapterKategori.MyViewHolder myViewHolder) {
-        temp = ((ColorDrawable)myViewHolder.rowView.getBackground()).getColor();
-        myViewHolder.rowView.setBackgroundColor(Color.WHITE);
+        temp = ((ColorDrawable)myViewHolder.layoutBackgroundKategori.getBackground()).getColor();
+        myViewHolder.layoutBackgroundKategori.setBackgroundColor(Color.WHITE);
     }
 
     @Override
     public void onRowClear(AdapterKategori.MyViewHolder myViewHolder) {
-        myViewHolder.rowView.setBackgroundColor(temp);
+        myViewHolder.layoutBackgroundKategori.setBackgroundColor(temp);
     }
 
     int temp;

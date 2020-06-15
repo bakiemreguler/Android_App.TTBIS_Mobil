@@ -8,15 +8,15 @@
 
             <stroke
                 android:width="1sp"
-                android:color="@color/cevaplanmamisSoruBaslik"/>
+                android:color="@color/cevaplanmamisSoruBaslikYeni"/>
 
             <solid
-                android:color="@color/cevaplanmamisSoruArkaplan"/>
+                android:color="@color/cevaplanmamisSoruBaslikYeni"/>
 
-            <corners android:topLeftRadius="15sp"
-                android:bottomLeftRadius="0sp"
-                android:topRightRadius="15sp"
-                android:bottomRightRadius="0sp" />
+            <corners android:topLeftRadius="5sp"
+                android:bottomLeftRadius="5sp"
+                android:topRightRadius="5sp"
+                android:bottomRightRadius="5sp" />
 
         </shape>
 

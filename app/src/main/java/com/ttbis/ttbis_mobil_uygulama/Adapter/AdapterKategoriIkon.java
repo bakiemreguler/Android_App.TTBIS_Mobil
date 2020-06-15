@@ -109,12 +109,14 @@ public class AdapterKategoriIkon extends RecyclerView.Adapter<AdapterKategoriIko
 
             this.kategoriIkon.setImageDrawable(selectedKategori.ikon);
 
-            try{
+            /*try{
                 this.layoutTes.setBackgroundColor(Color.parseColor(selectedKategori.renk));
             }
             catch (Exception ex){
                 this.layoutTes.setBackgroundColor(context.getResources().getColor(R.color.colorGrayLight));
-            }
+            }*/
+
+            holder.rowView.setBackgroundColor(context.getResources().getColor(R.color.renkKategoriAcik));
 
             rowView.setOnClickListener(new View.OnClickListener() {
                 @Override

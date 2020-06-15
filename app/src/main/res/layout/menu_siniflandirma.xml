@@ -27,7 +27,7 @@
             android:layout_height="62dp"
             android:layout_alignParentLeft="true"
             android:adjustViewBounds="true"
-            android:background="@color/colorSecondary"
+            android:background="@color/renkKategoriBorder"
             android:padding="15dp"
             android:src="@drawable/ic_open_list"
             android:fitsSystemWindows="true"/>
@@ -41,13 +41,13 @@
                 android:layout_width="wrap_content"
                 android:layout_height="62dp">
 
-                <ImageView
+                <!--<ImageView
                     android:layout_width="62dp"
                     android:layout_height="62dp"
                     android:padding="5dp"
                     android:src="@drawable/kulturlogo"
                     android:id="@+id/imgLogo"
-                    />
+                    />-->
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -55,10 +55,10 @@
                     android:id="@+id/txtKategoriBasligi"
                     android:text="Turizm Tesisleri Bilgi Sistemi (TTBİS) Mobil"
                     android:textSize="@dimen/text_medium_fix"
-                    android:textColor="@color/colorPrimaryDark"
+                    android:textColor="@color/renkKategoriBorder"
                     android:textStyle="bold"
                     android:gravity="center"
-                    android:layout_toRightOf="@+id/imgLogo"
+                    android:layout_centerHorizontal="true"
                     android:layout_marginLeft="20dp"/>
 
             </RelativeLayout>
@@ -71,7 +71,7 @@
             android:layout_height="62dp"
             android:layout_alignParentRight="true"
             android:adjustViewBounds="true"
-            android:background="@color/colorYellow"
+            android:background="@color/renkKategoriBorder"
             android:padding="15dp"
             android:src="@drawable/ic_filter"
             android:fitsSystemWindows="true"/>

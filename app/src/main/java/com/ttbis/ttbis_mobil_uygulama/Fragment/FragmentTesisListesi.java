@@ -164,7 +164,7 @@ public class FragmentTesisListesi extends FragmentBase {
             try{
                 for(GorevDTO gorevBilgisi : gorevDTOList.stream().filter(a->a.TesisId != 1).collect(Collectors.toList())){
                     List<NameValuePair> params = new ArrayList<>();
-                    params.add(new BasicNameValuePair("tesisKodu", gorevBilgisi.TesisKodu));
+                    params.add(new BasicNameValuePair("otelKodu", gorevBilgisi.TesisKodu));
                     ApiResult apiResult = ApiFunctions.DoHttpGet(getActivity().getApplicationContext(), Enums.OTEL_GET_TESIS_KODU_URL, params);
                     if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
                         ModelTesisKoduTesisDurumu modelTesisKoduTesisDurumu = TesisFunctions.GetTesisKoduBilgisiFromJson(getActivity().getApplicationContext(), apiResult.jsonObject);
@@ -332,7 +332,7 @@ public class FragmentTesisListesi extends FragmentBase {
             LoadingStart("Senkronize Ediliyor..");
             mevcutGorevBilgileri = tesisDatabase.SelectTesisKoduKullaniciIliski(SessionUser.kullaniciBilgisi.getKullaniciId());
             mevcutTesisKoduIds = mevcutGorevBilgileri.stream().map(TesisKoduKullaniciIliski::getTesisKoduId).collect(Collectors.toList());
-            gorevBilgileri_postModel.gorevliKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
+            gorevBilgileri_postModel.kullanici = SessionUser.kullaniciBilgisi.getKullaniciId();
         }
 
         @Override
@@ -510,7 +510,7 @@ public class FragmentTesisListesi extends FragmentBase {
             try{
                 for(GorevDTO gorevBilgisi : gorevDTOList){
                     List<NameValuePair> params = new ArrayList<>();
-                    params.add(new BasicNameValuePair("tesisKodu", gorevBilgisi.TesisKodu));
+                    params.add(new BasicNameValuePair("otelKodu", gorevBilgisi.TesisKodu));
                     ApiResult apiResult = ApiFunctions.DoHttpGet(getActivity().getApplicationContext(), Enums.OTEL_GET_TESIS_KODU_URL, params);
                     if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
                         ModelTesisKoduTesisDurumu modelTesisKoduTesisDurumu = TesisFunctions.GetTesisKoduBilgisiFromJson(getActivity().getApplicationContext(), apiResult.jsonObject);
@@ -667,7 +667,7 @@ public class FragmentTesisListesi extends FragmentBase {
                                 formDatabase.DeleteFormBilgisiById(eskiVersiyon.getFormBilgileriId());*/
 
                             FormBilgileri_PostModel model = new FormBilgileri_PostModel();
-                            model.formBilgileriId = formId;
+                            model.form = formId;
 
                             ApiResult apiResultFormBilgisi = ApiFunctions.DoHttpPost(getContext(), Enums.FORM_POST_FORM_BILGILERI, model);
 
@@ -691,7 +691,7 @@ public class FragmentTesisListesi extends FragmentBase {
                             }
 
                             FormKategori_PostModel model = new FormKategori_PostModel();
-                            model.formBilgileriId = formId;
+                            model.form = formId;
 
                             ApiResult apiResultKategori = ApiFunctions.DoHttpPost(getContext(), Enums.FORM_POST_KATEGORI_SELECT, model);
 
@@ -716,7 +716,7 @@ public class FragmentTesisListesi extends FragmentBase {
                             }
 
                             FormKategori_PostModel model = new FormKategori_PostModel();
-                            model.formBilgileriId = formId;
+                            model.form = formId;
 
                             ApiResult apiResultSoruBilgileri = ApiFunctions.DoHttpPost(getContext(), Enums.FORM_POST_VIEW_SORU_SELECT, model);
 

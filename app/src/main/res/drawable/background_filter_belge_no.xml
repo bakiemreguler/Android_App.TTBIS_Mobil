@@ -1,7 +1,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <stroke
         android:width="3sp"
-        android:color="@color/colorYellowDark" />
+        android:color="@color/renkKategoriBorder" />
     <solid
         android:color="#E6FFFFFF"
         android:paddingLeft="10sp"
