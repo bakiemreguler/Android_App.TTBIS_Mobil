@@ -15,6 +15,8 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiKapasite;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiKunye;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSiniflandirmaOzetiSorular;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import org.apache.commons.text.WordUtils;
 
@@ -81,12 +83,16 @@ public class ActivitySiniflandirmaOzeti extends AppCompatActivity {
         tabLayout = (TabLayout) findViewById(R.id.tab_layout);
         viewPager = (ViewPager) findViewById(R.id.view_pager);
         tabLayout.addTab(tabLayout.newTab().setText("Form Soruları"));
-        tabLayout.addTab(tabLayout.newTab().setText("Künye Bilgileri"));
-        tabLayout.addTab(tabLayout.newTab().setText("Kapasite Bilgileri"));
-
         tabLayout.getTabAt(0).setIcon(R.drawable.ic_kapasite);
-        tabLayout.getTabAt(1).setIcon(R.drawable.ic_sync);
-        tabLayout.getTabAt(2).setIcon(R.drawable.ic_kapasite);
+
+        if(SessionUser.kullaniciTipi != Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+            tabLayout.addTab(tabLayout.newTab().setText("Künye Bilgileri"));
+            tabLayout.addTab(tabLayout.newTab().setText("Kapasite Bilgileri"));
+
+            tabLayout.getTabAt(1).setIcon(R.drawable.ic_sync);
+            tabLayout.getTabAt(2).setIcon(R.drawable.ic_kapasite);
+
+        }
 
         tabLayout.setTabGravity(TabLayout.GRAVITY_FILL);
 

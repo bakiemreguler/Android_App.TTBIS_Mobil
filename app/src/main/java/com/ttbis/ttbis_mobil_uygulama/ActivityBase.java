@@ -22,6 +22,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.preference.PreferenceManager;
 import androidx.work.BackoffPolicy;
 import androidx.work.Constraints;
+import androidx.work.Data;
 import androidx.work.ExistingWorkPolicy;
 import androidx.work.NetworkType;
 import androidx.work.OneTimeWorkRequest;
@@ -30,6 +31,7 @@ import androidx.work.WorkManager;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.Workers.SendCrashReportWorker;
 
 import java.util.concurrent.TimeUnit;
@@ -51,7 +53,38 @@ public class ActivityBase extends AppCompatActivity {
 
     private Thread.UncaughtExceptionHandler handleAppCrash = (thread, throwable) -> {
         Exception ex = new Exception(throwable);
+        LogHelper.WriteCrashException(getApplicationContext(),ex);
         LogHelper.WriteCrashExceptionToExternalResource(getApplicationContext(),ex);
+
+        Constraints constraints = new Constraints.Builder()
+                .setRequiredNetworkType(NetworkType.CONNECTED)
+                .build();
+
+        Data.Builder dataBuilder = new Data.Builder();
+        if(SessionUser.kullaniciTipi!=null){
+            int kullaniciTipi = SessionUser.kullaniciTipi.ordinal();
+            dataBuilder.putInt("kullaniciTipi",kullaniciTipi);
+            if(SessionUser.kullaniciTipi==Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+                dataBuilder.putInt("kullaniciId",SessionUser.sektorTemsilcisiBilgisi.getSektorTemsilcisiId());
+            }
+            else {
+                dataBuilder.putInt("kullaniciId",SessionUser.kullaniciBilgisi.getKullaniciId());
+
+            }
+
+        }
+        OneTimeWorkRequest sendCrashReportWork = new OneTimeWorkRequest.Builder(SendCrashReportWorker.class)
+                .setConstraints(constraints)
+                .setInputData(dataBuilder.build())
+                //.setBackoffCriteria(BackoffPolicy.LINEAR,1, TimeUnit.SECONDS)
+                .build();
+
+        WorkManager.getInstance(getApplicationContext()).enqueue(sendCrashReportWork);
+
+
+
+
+
         if (oldHandler != null)
             oldHandler.uncaughtException(
                     thread,
@@ -62,29 +95,13 @@ public class ActivityBase extends AppCompatActivity {
 
 
 
-        /*WorkManager workManager = WorkManager.getInstance(getApplicationContext());
-        Constraints constraints = new Constraints.Builder()
-                .setRequiredNetworkType(NetworkType.CONNECTED)
-                .build();
-        OneTimeWorkRequest sendCrashReportWork = new OneTimeWorkRequest.Builder(SendCrashReportWorker.class)
-                .setConstraints(constraints)
-                //.setBackoffCriteria(BackoffPolicy.LINEAR,1, TimeUnit.SECONDS)
-                .build();
-        WorkManager.getInstance(getApplicationContext()).enqueue(sendCrashReportWork);*/
-
-
-
-
-        //emailReport(deneme,handleAppCrash);
-        //send email here
     };
 
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        this.prefs =
-                PreferenceManager.getDefaultSharedPreferences(this);
+        this.prefs = PreferenceManager.getDefaultSharedPreferences(this);
 
         prefs.registerOnSharedPreferenceChangeListener(mPrefsFabListener);
         Thread.setDefaultUncaughtExceptionHandler(handleAppCrash);

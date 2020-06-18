@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.Workers;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
+import androidx.work.Data;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
@@ -12,10 +13,14 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import org.apache.commons.io.FileUtils;
 
 import java.io.File;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class SendCrashReportWorker extends Worker {
     private Context context;
@@ -24,11 +29,11 @@ public class SendCrashReportWorker extends Worker {
         super(context, workerParams);
         this.context = context;
     }
-    private static final String TAG = SendCrashReportWorker.class.getSimpleName();
 
     @NonNull
     @Override
     public Result doWork() {
+
         if(getRunAttemptCount()>5){
             return Result.failure();
         }
@@ -38,16 +43,30 @@ public class SendCrashReportWorker extends Worker {
         File crashFile = new File(folderApp, Enums.CRASH_FILE_NAME);
 
         try{
-            File tempFile = File.createTempFile("crashes", ".txt", context.getCacheDir());
+            Date guncellemeTarihi = new Date(crashFile.lastModified());
+            DateFormat dateFormat = new SimpleDateFormat("ddmmyyyy");
+            String tarihString = dateFormat.format(guncellemeTarihi);
+            File tempFile = File.createTempFile(tarihString+"_crashLogs", ".txt", context.getCacheDir());
             byte[] encryptedBytes = FileUtils.readFileToByteArray(crashFile);
             byte[] decryptedBytes = cryptHelper.decode(encryptedBytes);
-            String deneme = new String(decryptedBytes);
             FileUtils.writeByteArrayToFile(tempFile,decryptedBytes);
-            ApiResult result = ApiFunctions.DoHttpPostWithFile(context, "http://192.168.1.29:3000/api/deneme/deneme", tempFile);
+            Data data = getInputData();
+            int kullaniciId = data.getInt("kullaniciId",0);
+            int kullaniciTipi = data.getInt("kullaniciTipi",-1);
+            String queryString =String.format("?userId=%d",kullaniciId);
+            if(kullaniciTipi==Enums.GIRIS_TIPLERI.KONTROLOR.ordinal()){
+                queryString = String.format("?userId=%d&userType=%d",kullaniciId,Enums.GIRIS_TIPLERI.KONTROLOR.ordinal());
+
+            }
+            else if(kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI.ordinal()){
+                queryString = String.format("?userId=%d&userType=%d",kullaniciId,Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI.ordinal());
+
+            }
+
+            ApiResult result = ApiFunctions.DoHttpPostWithFile(context, Enums.SEND_CRASH_URL+queryString, tempFile);
             if(result.isSuccess){
                 FileUtils.cleanDirectory(tempFile.getParentFile());
-                FileUtils.cleanDirectory(crashFile.getParentFile());
-
+                crashFile.delete();
                 return Result.success();
             }
             else {
@@ -61,7 +80,8 @@ public class SendCrashReportWorker extends Worker {
         }
 
 
-       }
+
+    }
 
 
     }

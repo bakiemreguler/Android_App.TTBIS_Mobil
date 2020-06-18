@@ -46,6 +46,8 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
     public int tesisKoduId = 0;
     public int aktifOzellikId = 0;
     public int formBilgileriId = 0;
+    private int fotografSayisi = 0;
+
     public SoruFotograflariRecyclerViewAdapter getAdapter() {
         return adapter;
     }
@@ -59,13 +61,16 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
         aktifOzellikId = getIntent().getIntExtra("aktifOzellikId", 0);
         formBilgileriId = getIntent().getIntExtra("formBilgileriId", 0);
 
-        ActionBar actionBar = getSupportActionBar();
-        actionBar.setTitle("Fotoğraflar");
-        
+
         this.actionCallback = new ActionCallback();
         this.soruDatabase = new SoruDatabase(ActivitySoruFotograflari.this);
         setUpRecyclerView();
         populateRecyclerView();
+
+        ActionBar actionBar = getSupportActionBar();
+        actionBar.setTitle("Fotoğraflar");
+        actionBar.setSubtitle(String.format("%d gorüntü",fotografSayisi));
+
     }
 
 
@@ -240,7 +245,9 @@ public class ActivitySoruFotograflari extends AppCompatActivity implements Fragm
         startActivity(fullScreenIntent);
     }
     private void refreshFotograflar(){
-        this.soruVeFotograflar = soruDatabase.GetSorularVeFotograflari(tesisKoduId, aktifOzellikId).stream()
+        List<FotografDto> fotografList = soruDatabase.GetSorularVeFotograflari(tesisKoduId, aktifOzellikId);
+        this.fotografSayisi = fotografList.size();
+        this.soruVeFotograflar = fotografList.stream()
                 .sorted(Comparator.comparing(FotografDto::getSoruNo))
                 .collect(Collectors.groupingBy(FotografDto::getSoruNo, LinkedHashMap::new,Collectors.toList()));
     }

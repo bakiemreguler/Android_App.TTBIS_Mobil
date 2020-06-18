@@ -6,6 +6,7 @@ import java.util.Map;
 
 public class Enums {
 
+    public static final String SEND_CRASH_URL = "http://192.168.1.154:3000/api/Form/fileLogToSaveRest";
     public static int JOB_ID_Notification_Service = 501;
 
     //region Api Sabitleri
