@@ -1,35 +1,29 @@
 package com.ttbis.ttbis_mobil_uygulama;
 
-import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
-
-import android.app.Activity;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
 import android.content.pm.PackageInstaller;
-import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.StrictMode;
 import android.text.Html;
-import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.ActionBar;
+
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
-import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -77,6 +71,9 @@ public class ActivityVersiyonGuncellemesi extends ActivityBase {
 
         ImageView btnFiltreAcKapat = v.findViewById(R.id.btnFiltreAcKapat);
         btnFiltreAcKapat.setVisibility(View.GONE);
+
+        ImageView btnDefterAcKapat = v.findViewById(R.id.btnDefterAcKapat);
+        btnDefterAcKapat.setVisibility(View.GONE);
     }
 
     public void VersiyonGuncellemesiniIndir(View view) {
@@ -188,5 +185,10 @@ public class ActivityVersiyonGuncellemesi extends ActivityBase {
             LoadingEnd();
         }
 
+    }
+
+    @Override
+    public void onBackPressed() {
+        return;
     }
 }

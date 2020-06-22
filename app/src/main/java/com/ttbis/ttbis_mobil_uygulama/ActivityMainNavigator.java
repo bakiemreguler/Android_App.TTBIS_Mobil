@@ -86,6 +86,10 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
             jobSchedulerNotificationService.schedule(jobInfoNotificationService);
         }
 
+        Menu menu = navigationView.getMenu();
+        MenuItem menuItemBildirimler = menu.findItem(R.id.nav_bildirimler);
+        MenuItem menuItemNotlar = menu.findItem(R.id.nav_notlar);
+
         if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
             txtAdSoyad.setText(SessionUser.kullaniciBilgisi.getAd() + " " + SessionUser.kullaniciBilgisi.getSoyad().toUpperCase());
             txtUnvan.setText(kodAlanlariDatabase.GetKodAlanlariById(SessionUser.kullaniciBilgisi.getUnvanId()).getKodAlanlariAd());
@@ -93,6 +97,8 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
             txtAdSoyad.setText(SessionUser.sektorTemsilcisiBilgisi.getAd() + " " + SessionUser.sektorTemsilcisiBilgisi.getSoyad().toUpperCase());
             txtUnvan.setText("Sektör Temsilcisi");
+            menuItemBildirimler.setVisible(false);
+            menuItemNotlar.setVisible(false);
         }
 
         //GenerateBildirimler();
@@ -131,13 +137,15 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
     @Override
     public void onBackPressed() {
         DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
+        Intent intent = getIntent();
+
         if (drawer.isDrawerOpen(GravityCompat.START)) {
             drawer.closeDrawer(GravityCompat.START);
-        } else {
-
         }
-
-        if(getSupportFragmentManager().getBackStackEntryCount() > 0){
+        else if(intent.getBooleanExtra("siniflandirma", false)){
+            super.onBackPressed();
+        }
+        else if(getSupportFragmentManager().getBackStackEntryCount() > 0){
             getSupportFragmentManager().popBackStackImmediate();
         }
     }
@@ -247,24 +255,29 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
             bildirim.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
             bildirim.setTarih("05.06.2020");
 
-            if(i%4 == 0){
+            if(i%5 == 0){
                 bildirim.setBaslik("Yeni Görev Bildirimi");
-                bildirim.setIcerik("Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.It has survived not only five centuries, but also the leap into. Five centuries, but also the leap into.");
+                bildirim.setIcerik("Yeni bir görev onayınız var.");
                 bildirim.setTarih("2020-06-05T16:00:37.128Z");
             }
-            else if(i%4 == 1){
+            else if(i%5 == 1){
                 bildirim.setBaslik("Yapılan Duyuru");
-                bildirim.setIcerik("It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.");
+                bildirim.setIcerik("2020/6 sıra sayılı konaklama tesislerinde kontrollü normalleşme süreci genelgesi değişikliği konulu 2020/9 sayılı bakanlık genelgemiz mevzuat sayfasında yayımlanmıştır.");
                 bildirim.setTarih("2020-04-22T12:41:04.2");
             }
-            else if(i%4 == 2){
+            else if(i%5 == 2){
                 bildirim.setBaslik("Mobil Uygulama Versiyon Güncellemesi");
-                bildirim.setIcerik("Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident.");
+                bildirim.setIcerik("Mobil uygulama versiyonu güncellenmiştir. Yeni versiyonu indirip uygulamayı güncelleyebilirsiniz.");
                 bildirim.setTarih("2020-06-05T16:00:37.128Z");
             }
-            else{
+            else if(i%5 == 3){
                 bildirim.setBaslik("Sistem Verileri Güncellemesi");
-                bildirim.setIcerik("There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly.");
+                bildirim.setIcerik("Sistem verilerinde güncelleme yapılmıştır. Online durumda senkronize edebilirsiniz.");
+                bildirim.setTarih("2020-04-22T12:41:04.2");
+            }
+            else{
+                bildirim.setBaslik("Form Versiyon Güncellemesi");
+                bildirim.setIcerik("Yeni bir form versiyonu yayınlanmıştır. Sınıflandırma formunu görüntüleyebilirsiniz.");
                 bildirim.setTarih("2020-04-22T12:41:04.2");
             }
 

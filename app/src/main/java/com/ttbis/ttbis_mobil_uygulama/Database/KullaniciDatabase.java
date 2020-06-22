@@ -4,9 +4,12 @@ import android.content.Context;
 
 import com.ttbis.ttbis_mobil_uygulama.Dao.KullaniciDao;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KullaniciNot;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
+import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import java.util.List;
 
@@ -15,11 +18,15 @@ public class KullaniciDatabase {
     Context context;
     DatabaseContext dbContext;
     KullaniciDao kullaniciDao;
+    int aktifKullaniciId = 0;
 
     public KullaniciDatabase(Context context) {
         this.context = context;
         dbContext = DatabaseContext.getInstance(context);
         kullaniciDao = dbContext.kullaniciDao();
+
+        if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+            aktifKullaniciId = SessionUser.kullaniciBilgisi.getKullaniciId();
     }
 
     public boolean KullaniciEkle(Kullanici kullanici){
@@ -150,6 +157,44 @@ public class KullaniciDatabase {
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);
             return false;
+        }
+
+    }
+
+    public boolean KullaniciNotEkleGuncelle(KullaniciNot kullaniciNot){
+
+        try{
+            if(aktifKullaniciId > 0){
+                List<KullaniciNot> notlar = kullaniciDao.GetKullaniciNot(aktifKullaniciId, kullaniciNot.getTesisKoduId());
+                if(notlar != null && notlar.size() > 0){
+                    kullaniciDao.UpdateKullaniciNot(kullaniciNot);
+                }
+                else{
+                    kullaniciDao.InsertKullaniciNot(kullaniciNot);
+                }
+            }
+
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public KullaniciNot GetKullaniciNot(int tesisKoduId){
+
+        try{
+            if(aktifKullaniciId > 0){
+                return kullaniciDao.GetKullaniciNot(aktifKullaniciId, tesisKoduId).get(0);
+            }
+
+            return null;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
         }
 
     }

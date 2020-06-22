@@ -20,6 +20,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Decryptor;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Encryptor;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
+import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.SharedPreferencesHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.ApiResult;

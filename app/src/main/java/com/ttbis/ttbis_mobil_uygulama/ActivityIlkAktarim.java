@@ -1222,4 +1222,9 @@ public class ActivityIlkAktarim extends Activity {
 
     }
 
+    @Override
+    public void onBackPressed() {
+        return;
+    }
+
 }

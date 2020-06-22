@@ -5,6 +5,8 @@ import android.content.Context;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.migration.Migration;
+import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import com.ttbis.ttbis_mobil_uygulama.Dao.BildirimDao;
 import com.ttbis.ttbis_mobil_uygulama.Dao.EvrakDao;
@@ -23,6 +25,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KullaniciNot;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
@@ -66,8 +69,9 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
         SinifPuanIliski.class,
         SektorTemsilcisi.class,
         SektorTemsilcisiTesisIliski.class,
-        Bildirim.class}
-        , version = 1, exportSchema = false)
+        Bildirim.class,
+        KullaniciNot.class}
+        , version = 2, exportSchema = false)
 
 public abstract class DatabaseContext extends RoomDatabase {
 
@@ -88,11 +92,19 @@ public abstract class DatabaseContext extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                             DatabaseContext.class, "TTBISMOBILDB")
                             .allowMainThreadQueries()
+                            .addMigrations(MIGRATION_1_2)
                             .build();
                 }
             }
         }
         return INSTANCE;
     }
+
+    static final Migration MIGRATION_1_2 = new Migration(1, 2) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE KullaniciNot (KullaniciNotId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, KullaniciId INTEGER NOT NULL DEFAULT 0, TesisKoduId INTEGER NOT NULL DEFAULT 0, Metin TEXT)");
+        }
+    };
 
 }

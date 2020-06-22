@@ -9,6 +9,8 @@
         <item name="android:fontFamily">@font/fontregular</item>
         <item name="fontFamily">@font/fontregular</item>
         <item name="android:activatedBackgroundIndicator">@drawable/drawer_list_selector</item>
+        <item name="android:actionBarSize">50dp</item>
+        <item name="actionBarSize">50dp</item>
         <!--<item name="android:textSize">?attr/textSize</item>
         <item name="textSize">?attr/textSize</item>-->
     </style>

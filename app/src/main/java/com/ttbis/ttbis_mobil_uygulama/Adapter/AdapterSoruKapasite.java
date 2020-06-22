@@ -190,8 +190,12 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                 public void onTextChanged(CharSequence s, int start,
                                           int before, int count) {
                     try{
-                        if(s.toString().isEmpty() || Integer.parseInt(s.toString()) <= 0)
+                        if(s.toString().isEmpty() || Integer.parseInt(s.toString()) <= 0){
                             edtBirim1.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered_error));
+                            kapasiteBilgisi.setDeger1(0);
+                            kapasiteBilgisi.setBirim1(birim1Id);
+                            context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
+                        }
                         else{
                             edtBirim1.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered));
                             kapasiteBilgisi.setDeger1(Integer.parseInt(s.toString()));
@@ -220,8 +224,12 @@ public class AdapterSoruKapasite extends RecyclerView.Adapter<AdapterSoruKapasit
                                           int before, int count) {
 
                     try{
-                        if(s.toString().isEmpty() || Integer.parseInt(s.toString()) <= 0)
+                        if(s.toString().isEmpty() || Integer.parseInt(s.toString()) <= 0){
                             edtBirim2.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered_error));
+                            kapasiteBilgisi.setDeger2(0);
+                            kapasiteBilgisi.setBirim2(birim2Id);
+                            context.UygulamaKapasitesiGuncelle(kapasiteBilgisi);
+                        }
                         else{
                             edtBirim2.setBackground(context.getResources().getDrawable(R.drawable.edittext_bordered));
                             kapasiteBilgisi.setDeger2(Integer.parseInt(s.toString()));

@@ -6,6 +6,7 @@ import androidx.room.Query;
 import androidx.room.Update;
 
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KullaniciNot;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
 
@@ -46,5 +47,14 @@ public interface KullaniciDao {
 
     @Query("SELECT * FROM SektorTemsilcisiTesisIliski WHERE SektorTemsilcisiId = :id AND TesisKoduId =:tesisKoduId")
     List<SektorTemsilcisiTesisIliski> GetSektorTemsilcisiTesisIliski(int id, int tesisKoduId);
+
+    @Insert
+    void InsertKullaniciNot(KullaniciNot data);
+
+    @Update
+    void UpdateKullaniciNot(KullaniciNot data);
+
+    @Query("SELECT * FROM KullaniciNot WHERE KullaniciId = :kullaniciId AND TesisKoduId =:tesisKoduId")
+    List<KullaniciNot> GetKullaniciNot(int kullaniciId, int tesisKoduId);
 
 }

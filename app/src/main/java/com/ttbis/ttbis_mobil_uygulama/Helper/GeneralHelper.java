@@ -27,6 +27,7 @@ import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 import java.io.File;
+import java.security.MessageDigest;
 
 public class GeneralHelper {
 
@@ -255,6 +256,21 @@ public class GeneralHelper {
             LogHelper.WriteLog_Exception(context.getApplicationContext(), ex);
         }
 
+    }
+
+    public static String SifreleSha(String input){
+        try{
+            String inputSha = "";
+            MessageDigest md = MessageDigest.getInstance("SHA-512");
+            byte[] messageDigest = md.digest(input.getBytes());
+            for(byte b : messageDigest){
+                inputSha += String.format("%02x", b);
+            }
+            return inputSha;
+        }
+        catch (Exception ex){
+            return "";
+        }
     }
 
 }

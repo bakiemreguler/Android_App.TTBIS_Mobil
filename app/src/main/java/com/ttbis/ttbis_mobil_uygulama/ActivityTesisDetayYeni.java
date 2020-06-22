@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -11,6 +12,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.IntentSender;
+import android.graphics.Color;
 import android.location.Location;
 import android.os.AsyncTask;
 import android.os.Build;
@@ -74,6 +76,7 @@ import com.ttbis.ttbis_mobil_uygulama.Dto.EvrakDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Evrak;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
+import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
@@ -235,6 +238,14 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
 
     RelativeLayout layoutPasif;
 
+    ImageView imgTabKunyeBilgileri;
+    ImageView imgTabKapasiteBilgileri;
+    ImageView imgTabDosya;
+
+    TextView txtTabKunyeBilgileri;
+    TextView txtTabKapasiteBilgileri;
+    TextView txtTabDosya;
+
     //endregion
 
     //region Sayfa Açılırken Çalışacak Metotlar
@@ -265,6 +276,9 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
 
         ImageView btnFiltreAcKapat = v.findViewById(R.id.btnFiltreAcKapat);
         btnFiltreAcKapat.setVisibility(View.GONE);
+
+        ImageView btnDefterAcKapat = v.findViewById(R.id.btnDefterAcKapat);
+        btnDefterAcKapat.setVisibility(View.GONE);
     }
 
     private void InitializeComponents(){
@@ -330,6 +344,17 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
         btnSiniflandirmayaGit = findViewById(R.id.btnSiniflandirmayaGit);
         layoutContainer = findViewById(R.id.layoutContainer);
         layoutPasif = findViewById(R.id.layoutPasif);
+
+        imgTabKunyeBilgileri = findViewById(R.id.imgTabKunyeBilgileri);
+        imgTabKapasiteBilgileri = findViewById(R.id.imgTabKapasiteBilgileri);
+        imgTabDosya = findViewById(R.id.imgTabDosya);
+        txtTabKunyeBilgileri = findViewById(R.id.txtTabKunyeBilgileri);
+        txtTabKapasiteBilgileri = findViewById(R.id.txtTabKapasiteBilgileri);
+        txtTabDosya = findViewById(R.id.txtTabDosya);
+
+        txtTabKunyeBilgileri.setZ(10);
+        txtTabKapasiteBilgileri.setZ(10);
+        txtTabDosya.setZ(10);
 
         fabSiniflandirmayaGit = (FloatingActionButton) findViewById(R.id.fabSiniflandirmayaGit);
         fabSenkronizeEt = (FloatingActionButton) findViewById(R.id.fabSenkronizeEt);
@@ -424,9 +449,7 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
             if(getIntent().getIntExtra("baslangic", 0) == 3){
                 TabDegistir(layoutTabDosyaArsivi);
             }
-            /*if(getIntent().getBooleanExtra("siniflandirmadanGeldi", false)){
-                btnSiniflandirmayaGit.setText("Sınıflandırmaya Devam Et!");
-            }*/
+            SektorTemsilcisiIcinKisitla();
 
             Handler handler = new Handler();
             handler.postDelayed(new Runnable(){
@@ -436,6 +459,24 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
                     isOnCreate = false;
                 }
             }, 1000);
+        }
+    }
+
+    private void SektorTemsilcisiIcinKisitla() {
+        if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
+            layoutTabDosyaArsivi.setVisibility(View.GONE);
+
+            LinearLayout.LayoutParams paramsDosyaArsivi = (LinearLayout.LayoutParams) layoutTabDosyaArsivi.getLayoutParams();
+            paramsDosyaArsivi.weight = 0.0f;
+            layoutTabDosyaArsivi.setLayoutParams(paramsDosyaArsivi);
+
+            LinearLayout.LayoutParams paramsKapasite = (LinearLayout.LayoutParams) layoutTabKapasiteBilgileri.getLayoutParams();
+            paramsKapasite.weight = 1.5f;
+            layoutTabKapasiteBilgileri.setLayoutParams(paramsKapasite);
+
+            LinearLayout.LayoutParams paramsKunye = (LinearLayout.LayoutParams) layoutTabKunyeBilgileri.getLayoutParams();
+            paramsKunye.weight = 1.5f;
+            layoutTabKunyeBilgileri.setLayoutParams(paramsKunye);
         }
     }
 
@@ -2499,10 +2540,6 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
         LinearLayout clickedLayout = (LinearLayout) view;
         if(clickedLayout != currentTab){
             currentTab = clickedLayout;
-            layoutTabKunyeBilgileri.setBackgroundColor(getResources().getColor(R.color.colorPrimary));
-            layoutTabKapasiteBilgileri.setBackgroundColor(getResources().getColor(R.color.colorPrimary));
-            layoutTabDosyaArsivi.setBackgroundColor(getResources().getColor(R.color.colorPrimary));
-            view.setBackgroundColor(getResources().getColor(R.color.colorSecondary));
 
             layoutKunyeBilgileri.setVisibility(View.GONE);
             layoutKapasiteBilgileri.setVisibility(View.GONE);
@@ -2516,6 +2553,64 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
                 layoutKapasiteBilgileri.setVisibility(View.VISIBLE);
             else if(view.getId() == R.id.layoutTabDosyaArsivi)
                 layoutDosyaArsivi.setVisibility(View.VISIBLE);
+
+            if (clickedLayout == layoutTabKunyeBilgileri) {
+                imgTabKunyeBilgileri.setZ(3);
+                imgTabDosya.setZ(2);
+                imgTabKapasiteBilgileri.setZ(1);
+
+                layoutTabKunyeBilgileri.setZ(3);
+                layoutTabKapasiteBilgileri.setZ(2);
+                layoutTabDosyaArsivi.setZ(1);
+
+                imgTabKunyeBilgileri.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgTabDosya.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgTabKapasiteBilgileri.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                txtTabKunyeBilgileri.setTextColor(Color.parseColor("#7f7f7f"));
+                txtTabKapasiteBilgileri.setTextColor(Color.parseColor("#7f7f7f"));
+                txtTabDosya.setTextColor(Color.parseColor("#7f7f7f"));
+
+                txtTabKunyeBilgileri.setTextColor(getResources().getColor(R.color.colorWhite));
+            }
+            else if (clickedLayout == layoutTabKapasiteBilgileri) {
+                imgTabKunyeBilgileri.setZ(1);
+                imgTabKapasiteBilgileri.setZ(3);
+                imgTabDosya.setZ(2);
+
+                layoutTabKunyeBilgileri.setZ(1);
+                layoutTabKapasiteBilgileri.setZ(3);
+                layoutTabDosyaArsivi.setZ(2);
+
+                imgTabKapasiteBilgileri.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgTabDosya.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgTabKunyeBilgileri.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                txtTabKunyeBilgileri.setTextColor(Color.parseColor("#7f7f7f"));
+                txtTabKapasiteBilgileri.setTextColor(Color.parseColor("#7f7f7f"));
+                txtTabDosya.setTextColor(Color.parseColor("#7f7f7f"));
+
+                txtTabKapasiteBilgileri.setTextColor(getResources().getColor(R.color.colorWhite));
+            }
+            else if (clickedLayout == layoutTabDosyaArsivi) {
+                imgTabKunyeBilgileri.setZ(1);
+                imgTabKapasiteBilgileri.setZ(2);
+                imgTabDosya.setZ(3);
+
+                layoutTabKunyeBilgileri.setZ(1);
+                layoutTabKapasiteBilgileri.setZ(2);
+                layoutTabDosyaArsivi.setZ(3);
+
+                imgTabDosya.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.cevaplanmamisSoruTopMenuYeni), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgTabKapasiteBilgileri.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGraySoft), android.graphics.PorterDuff.Mode.SRC_IN);
+                imgTabKunyeBilgileri.setColorFilter(ContextCompat.getColor(getApplicationContext(), R.color.colorGrayC), android.graphics.PorterDuff.Mode.SRC_IN);
+
+                txtTabKunyeBilgileri.setTextColor(Color.parseColor("#7f7f7f"));
+                txtTabKapasiteBilgileri.setTextColor(Color.parseColor("#7f7f7f"));
+                txtTabDosya.setTextColor(Color.parseColor("#7f7f7f"));
+
+                txtTabDosya.setTextColor(getResources().getColor(R.color.colorWhite));
+            }
         }
     }
 

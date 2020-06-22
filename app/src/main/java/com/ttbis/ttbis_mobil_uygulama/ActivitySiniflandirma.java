@@ -74,6 +74,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormIsaretliSorular;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KullaniciNot;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
@@ -158,6 +159,8 @@ public class ActivitySiniflandirma extends ActivityBase {
     LinearLayout linkCevaplanmayanSorular;
     RelativeLayout layoutKategori;
     ScrollView layoutFilter;
+    LinearLayout layoutDefter;
+    EditText edtDefter;
     RelativeLayout layoutWhileLoading;
     FrameLayout arkaPlanLayout;
     RelativeLayout arkaPlanLayoutRelative;
@@ -173,6 +176,7 @@ public class ActivitySiniflandirma extends ActivityBase {
     SoruDatabase soruDatabase;
     TesisDatabase tesisDatabase;
     FormDatabase formDatabase;
+    KullaniciDatabase kullaniciDatabase;
 
     AlertDialog dialogNotEkle;
     View dialogViewNotEkle;
@@ -266,6 +270,7 @@ public class ActivitySiniflandirma extends ActivityBase {
             KategoriIkonlariListele();
             InitializeFiltreAlani();
             GorevDurumuGuncelle();
+            KullaniciNotGetir();
             if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR && ValidationHelper.IsInternetConnectionExist(getApplicationContext())){
                 new CevapTaslagiAl().execute();
             }
@@ -285,9 +290,13 @@ public class ActivitySiniflandirma extends ActivityBase {
                     }
                 }, 1000);
             }
-
-
         }
+    }
+
+    private void KullaniciNotGetir() {
+        KullaniciNot not = kullaniciDatabase.GetKullaniciNot(tesisKoduBilgisi.getTesisKoduId());
+        if(not != null)
+            edtDefter.setText(not.getMetin());
     }
 
     @Override
@@ -708,6 +717,38 @@ public class ActivitySiniflandirma extends ActivityBase {
             }
         });
 
+        edtDefter.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+                if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                    KullaniciNot kullaniciNot = kullaniciDatabase.GetKullaniciNot(tesisKoduBilgisi.getTesisKoduId());
+                    if(kullaniciNot != null){
+                        kullaniciNot.setMetin(charSequence.toString());
+                        kullaniciDatabase.KullaniciNotEkleGuncelle(kullaniciNot);
+                    }
+                    else{
+                        kullaniciNot = new KullaniciNot();
+                        kullaniciNot.setMetin(charSequence.toString());
+                        kullaniciNot.setKullaniciId(SessionUser.kullaniciBilgisi.getKullaniciId());
+                        kullaniciNot.setTesisKoduId(tesisKoduBilgisi.getTesisKoduId());
+                        kullaniciDatabase.KullaniciNotEkleGuncelle(kullaniciNot);
+                    }
+                }
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
     }
 
     private void InitializeKategoriArama() {
@@ -869,6 +910,7 @@ public class ActivitySiniflandirma extends ActivityBase {
                 txtCevaplanmayanSoruSayisi.setText("Cevaplanmayan: " + String.valueOf(aramaSonucuSoruListesi.size() - listeCevaplar.size()));
 
                 layoutFilter.setVisibility(View.GONE);
+                layoutDefter.setVisibility(View.GONE);
                 arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
                 arkaPlanLayout.setVisibility(View.GONE);
 
@@ -1102,6 +1144,7 @@ public class ActivitySiniflandirma extends ActivityBase {
                     KategoriAcKapat();
 
                 layoutFilter.setVisibility(View.GONE);
+                layoutDefter.setVisibility(View.GONE);
                 arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
                 arkaPlanLayout.setVisibility(View.GONE);
 
@@ -1475,6 +1518,7 @@ public class ActivitySiniflandirma extends ActivityBase {
                 super.onStop();
 
                 layoutFilter.setVisibility(View.GONE);
+                layoutDefter.setVisibility(View.GONE);
                 arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
                 arkaPlanLayout.setVisibility(View.GONE);
 
@@ -1554,6 +1598,14 @@ public class ActivitySiniflandirma extends ActivityBase {
                 FiltreAcKapat();
             }
         });
+
+        ImageView btnDefterAcKapat = v.findViewById(R.id.btnDefterAcKapat);
+        btnDefterAcKapat.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                DefterAcKapat();
+            }
+        });
     }
 
     private void KategoriListele() {
@@ -1609,6 +1661,8 @@ public class ActivitySiniflandirma extends ActivityBase {
         linkCevaplanmayanSorular = findViewById(R.id.linkCevaplanmayanSorular);
         layoutKategori = findViewById(R.id.layoutKategori);
         layoutFilter = findViewById(R.id.layoutFilter);
+        layoutDefter = findViewById(R.id.layoutDefter);
+        edtDefter = findViewById(R.id.edtDefter);
         layoutWhileLoading = findViewById(R.id.layoutWhileLoading);
         arkaPlanLayout = findViewById(R.id.arkaPlanLayout);
         arkaPlanLayoutRelative = findViewById(R.id.arkaPlanLayoutRelative);
@@ -1643,6 +1697,7 @@ public class ActivitySiniflandirma extends ActivityBase {
         soruDatabase = new SoruDatabase(getApplicationContext());
         tesisDatabase = new TesisDatabase(getApplicationContext());
         formDatabase = new FormDatabase(getApplicationContext());
+        kullaniciDatabase = new KullaniciDatabase(getApplicationContext());
 
         arkaPlanLayoutRelative.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1657,6 +1712,12 @@ public class ActivitySiniflandirma extends ActivityBase {
 
                 if(layoutFilter.getVisibility() == View.VISIBLE){
                     layoutFilter.setVisibility(View.GONE);
+                    arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
+                    arkaPlanLayout.setVisibility(View.GONE);
+                }
+
+                if(layoutDefter.getVisibility() == View.VISIBLE){
+                    layoutDefter.setVisibility(View.GONE);
                     arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
                     arkaPlanLayout.setVisibility(View.GONE);
                 }
@@ -1863,6 +1924,10 @@ public class ActivitySiniflandirma extends ActivityBase {
             if(layoutFilter.getVisibility() == View.VISIBLE){
                 layoutFilter.setVisibility(View.GONE);
             }
+
+            if(layoutDefter.getVisibility() == View.VISIBLE){
+                layoutDefter.setVisibility(View.GONE);
+            }
         }
 
     }
@@ -1879,7 +1944,40 @@ public class ActivitySiniflandirma extends ActivityBase {
             listeKategoriIkon.setVisibility(View.VISIBLE);
         }
 
+        if(layoutDefter.getVisibility() == View.VISIBLE){
+            layoutDefter.setVisibility(View.GONE);
+        }
+
         if(layoutFilter.getVisibility() == View.GONE){
+            arkaPlanLayout.setVisibility(View.GONE);
+            arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
+        }
+        else{
+            arkaPlanLayout.setVisibility(View.VISIBLE);
+            arkaPlanLayout.setBackgroundColor(Color.parseColor("#99000000"));
+        }
+
+    }
+
+    public void DefterAcKapat() {
+
+        if(layoutDefter.getVisibility() == View.VISIBLE)
+            layoutDefter.setVisibility(View.GONE);
+        else{
+            layoutDefter.setVisibility(View.VISIBLE);
+            edtDefter.requestFocus();
+        }
+
+        if(layoutKategori.getVisibility() == View.VISIBLE){
+            layoutKategori.setVisibility(View.GONE);
+            listeKategoriIkon.setVisibility(View.VISIBLE);
+        }
+
+        if(layoutFilter.getVisibility() == View.VISIBLE){
+            layoutFilter.setVisibility(View.GONE);
+        }
+
+        if(layoutDefter.getVisibility() == View.GONE){
             arkaPlanLayout.setVisibility(View.GONE);
             arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
         }
@@ -1974,8 +2072,13 @@ public class ActivitySiniflandirma extends ActivityBase {
     }
 
     public void TesislereGit(View view) {
-        if(KapasiteDegerKontrolu())
-            startActivity(new Intent(ActivitySiniflandirma.this, ActivityMainNavigator.class));
+
+        if(KapasiteDegerKontrolu()){
+            Intent intent = new Intent(ActivitySiniflandirma.this, ActivityMainNavigator.class);
+            intent.putExtra("siniflandirma", true);
+            startActivity(intent);
+        }
+
     }
 
     public void DosyayaGit(View view) {
@@ -3643,6 +3746,12 @@ public class ActivitySiniflandirma extends ActivityBase {
         }
         else if(layoutFilter.getVisibility() == View.VISIBLE){
             layoutFilter.setVisibility(View.GONE);
+            arkaPlanLayout.setVisibility(View.GONE);
+            arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
+            return;
+        }
+        else if(layoutDefter.getVisibility() == View.VISIBLE){
+            layoutDefter.setVisibility(View.GONE);
             arkaPlanLayout.setVisibility(View.GONE);
             arkaPlanLayout.setBackgroundColor(Color.TRANSPARENT);
             return;

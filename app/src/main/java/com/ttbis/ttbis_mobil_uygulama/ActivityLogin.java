@@ -9,10 +9,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
+import android.text.InputType;
 import android.util.Base64;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,6 +28,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
+import androidx.core.content.res.ResourcesCompat;
 
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.AuthenticationFunctions;
@@ -266,14 +269,15 @@ public class ActivityLogin extends ActivityBase {
             selectKontrolorGirisi.setBackground(getResources().getDrawable(R.drawable.button_primary_light));
             selectKontrolorGirisi.setTextColor(getResources().getColor(R.color.colorPrimary));
 
-            edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_kullanici_adi));
-            edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_sifre));
+            edtLoginKullaniciAd.setHint("Kullanıcı Adı");
+            edtLoginSifre.setHint("Şifre");
 
-            /*edtLoginKullaniciAd.setText("101");
-            edtLoginSifre.setText("1234");*/
+            edtLoginSifre.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+            Typeface customTypeface = ResourcesCompat.getFont(this, R.font.fontregular);
+            edtLoginSifre.setTypeface(customTypeface);
 
-            edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_user, 0, 0, 0);
-            edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_password, 0, 0, 0);
+            edtLoginKullaniciAd.setText("");
+            edtLoginSifre.setText("");
 
         }
         else if(secimTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
@@ -287,14 +291,15 @@ public class ActivityLogin extends ActivityBase {
             selectKontrolorGirisi.setBackground(getResources().getDrawable(R.drawable.button_passive_light));
             selectKontrolorGirisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
 
-            edtLoginKullaniciAd.setHint(getResources().getString(R.string.actLogin_edittext_mail));
-            edtLoginSifre.setHint(getResources().getString(R.string.actLogin_edittext_tesis_kodu));
+            edtLoginKullaniciAd.setHint("Kullanıcı Adı");
+            edtLoginSifre.setHint("Tesis Kodu");
 
-            /*edtLoginKullaniciAd.setText("a@example.com");
-            edtLoginSifre.setText("193372677");*/
+            edtLoginSifre.setInputType(InputType.TYPE_CLASS_NUMBER);
+            Typeface customTypeface = ResourcesCompat.getFont(this, R.font.fontregular);
+            edtLoginSifre.setTypeface(customTypeface);
 
-            edtLoginKullaniciAd.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_mail, 0, 0, 0);
-            edtLoginSifre.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_input, 0, 0, 0);
+            edtLoginKullaniciAd.setText("00000000001");
+            edtLoginSifre.setText("193372677");
 
         }
 
@@ -720,9 +725,9 @@ public class ActivityLogin extends ActivityBase {
 
     //region Yardımcı Methodlar
     private LoginSektorTemsilcisi_PostModel SektorTemsilcisiBilgileriniEdittexttenCek() {
-        String  emailAdresi = edtLoginKullaniciAd.getText().toString().trim();
+        String kullaniciAdi = edtLoginKullaniciAd.getText().toString().trim();
         String otelKodu = edtLoginSifre.getText().toString().trim();
-        return new LoginSektorTemsilcisi_PostModel(emailAdresi,otelKodu);
+        return new LoginSektorTemsilcisi_PostModel(GeneralHelper.SifreleSha(kullaniciAdi),otelKodu);
 
     }
     //endregion
@@ -745,11 +750,14 @@ public class ActivityLogin extends ActivityBase {
 
         ImageView btnFiltreAcKapat = v.findViewById(R.id.btnFiltreAcKapat);
         btnFiltreAcKapat.setVisibility(View.GONE);
+
+        ImageView btnDefterAcKapat = v.findViewById(R.id.btnDefterAcKapat);
+        btnDefterAcKapat.setVisibility(View.GONE);
     }
 
     @Override
     public void onBackPressed() {
-        this.finishAffinity();
+        return;
     }
 
     /*class UygulamaVersiyonKontroluTask extends AsyncTask<Void, Void, Integer> {
