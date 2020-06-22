@@ -102,7 +102,6 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         }
 
         //GenerateBildirimler();
-
         FragmentManager fragmentManager = getSupportFragmentManager();
         Fragment fragmentToOpen = new FragmentTesisListesi();
         fragmentToOpen.setEnterTransition(new Slide(Gravity.RIGHT));
