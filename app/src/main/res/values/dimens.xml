@@ -4,7 +4,7 @@
     <dimen name="activity_vertical_margin">16sp</dimen>
     <dimen name="nav_header_vertical_spacing">8sp</dimen>
     <dimen name="nav_header_height">176sp</dimen>
-    <dimen name="fab_margin">16sp</dimen>
+    <dimen name="fab_margin">22sp</dimen>
     <dimen name="design_navigation_icon_size" tools:override="true">24sp</dimen>
 
     <dimen name="text_ex_small">12sp</dimen>

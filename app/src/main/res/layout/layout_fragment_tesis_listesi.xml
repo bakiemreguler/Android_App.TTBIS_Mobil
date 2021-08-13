@@ -44,19 +44,6 @@
                 android:gravity="right"
                 android:paddingRight="10sp">
 
-                <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="50sp"
-                    android:id="@+id/btnTesisleriSenkronizeEt"
-                    android:text="Tesisleri Senkronize Et"
-                    android:background="@drawable/button_yellow_bold"
-                    android:textAllCaps="false"
-                    android:paddingLeft="10sp"
-                    android:paddingRight="10sp"
-                    android:textColor="@color/colorWhite"
-                    android:textStyle="bold"
-                    android:textSize="@dimen/text_small"/>
-
             </LinearLayout>
 
         </LinearLayout>
@@ -69,5 +56,17 @@
             android:layout_marginTop="10sp"/>
 
     </RelativeLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabFilter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_margin="@dimen/fab_margin"
+        android:background="@color/colorPrimary"
+        android:backgroundTint="@color/colorPrimary"
+        android:src="@drawable/ic_filter"
+        android:tint="@color/colorWhite"/>
 
 </RelativeLayout>

@@ -12,7 +12,8 @@ public class Enums {
     //region Api Sabitleri
 
     //private static String API_ROOT_URL = "http://ttbistest.turizm.gov.tr:82/api/";
-    private static String API_ROOT_URL = "https://ttbis.kultur.gov.tr:82/api/";
+    //private static String API_ROOT_URL = "https://ttbis.kultur.gov.tr:82/api/";
+    private static String API_ROOT_URL = "http://192.168.1.20:885/api/";
     public static  String AUTHENTICATION_LOGIN_URL = API_ROOT_URL + "Authentication/authentication/login";
     public static  String AUTHENTICATION_LOGIN_SEKTOR_TEMSILCISI_URL = API_ROOT_URL + "Authentication/authentication/loginST";
 
@@ -47,7 +48,8 @@ public class Enums {
         SUCCESSFUL,
         ERROR,
         INTERNAL_ERROR,
-        NO_INTERNET
+        NO_INTERNET,
+        NO_SESSION
     };
 
     //endregion
@@ -109,6 +111,7 @@ public class Enums {
     public static String FOTOGRAF_FILE_PATH = "Dosyalar" + File.separator + "SiniflandirmaFotograflar";
     public static String LOG_FILE_PATH = "Dosyalar" + File.separator + "Logs";
     public static String APK_FILE_PATH = "Dosyalar" + File.separator + "Apps";
+    public static String PDF_FILE_PATH = "Dosyalar" + File.separator + "Ozetler";
     public static String LOG_FILE_NAME_ERRORS = "logs_error.txt";
     public static String LOG_FILE_NAME_INFO = "logs_info.txt";
     public static String CRASH_FILE_NAME = "crashs.txt";

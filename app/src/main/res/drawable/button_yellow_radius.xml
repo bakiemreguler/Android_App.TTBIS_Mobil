@@ -3,7 +3,7 @@
         android:width="1sp"
         android:color="@color/renkKategoriBorder" />
     <solid
-        android:color="@color/renkKategoriKapali"
+        android:color="@color/colorPrimary"
         android:paddingLeft="10sp"
         android:paddingTop="10sp"/>
     <padding

@@ -25,8 +25,19 @@ public class TesisKodu {
     @ColumnInfo(name = "OncelikDurumu")
     private String OncelikDurumu;
 
+    @ColumnInfo(name = "IptalMi")
+    private int IptalMi;
+
     //endregion
 
+
+    public int getIptalMi() {
+        return IptalMi;
+    }
+
+    public void setIptalMi(int iptalMi) {
+        IptalMi = iptalMi;
+    }
 
     public String getOncelikDurumu() {
         return OncelikDurumu;

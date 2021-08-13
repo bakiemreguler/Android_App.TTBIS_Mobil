@@ -152,8 +152,20 @@ public class TesisFunctions {
                     JSONObject jsonObjectOzellik = jsonArrayData.getJSONObject(i);
 
                     TesisOzellik tesisOzellik = new TesisOzellik();
-                    tesisOzellik.setAltTurId(jsonObjectOzellik.getInt("otelAltTuru"));
-                    tesisOzellik.setSinifId(jsonObjectOzellik.getInt("otelSinifi"));
+                    try{
+                        tesisOzellik.setAltTurId(jsonObjectOzellik.getInt("otelAltTuru"));
+                    }
+                    catch (Exception ex){
+                        tesisOzellik.setAltTurId(0);
+                    }
+
+                    try{
+                        tesisOzellik.setSinifId(jsonObjectOzellik.getInt("otelSinifi"));
+                    }
+                    catch (Exception ex){
+                        tesisOzellik.setSinifId(0);
+                    }
+
                     tesisOzellik.setTesisId(jsonObjectOzellik.getInt("otelId"));
                     tesisOzellik.setTurId(jsonObjectOzellik.getInt("otelTuru"));
                     tesisOzellik.setDegisiklikTurId(jsonObjectOzellik.getInt("degisiklikTalepTuru"));
@@ -399,12 +411,20 @@ public class TesisFunctions {
                     tesisKodu.setTesisKoduId(object.getInt("kod"));
                     tesisKodu.setOncelikDurumu(object.getString("oncelikDurumu"));
 
+                    tesisKodu.setIptalMi(0);
+                    if(object.getBoolean("otelKoduIptalMi"))
+                        tesisKodu.setIptalMi(1);
+
                     TesisKoduKullaniciIliski tesisKoduKullaniciIliski = new TesisKoduKullaniciIliski();
 
                     tesisKoduKullaniciIliski.setGorevOnayiEvrakId(object.getInt("varakaIdGorevOnayi"));
                     tesisKoduKullaniciIliski.setKullaniciId(object.getInt("kullanici"));
                     tesisKoduKullaniciIliski.setTesisKoduId(object.getInt("kod"));
                     tesisKoduKullaniciIliski.setGorevDurumu(Enums.durum_siniflandirma_baslamadi);
+
+                    tesisKoduKullaniciIliski.setIptalMi(0);
+                    if(object.getBoolean("otelKoduKullaniciIptalMi"))
+                        tesisKoduKullaniciIliski.setIptalMi(1);
 
                     ModelTesisKodu modelTesisKodu = new ModelTesisKodu();
                     modelTesisKodu.tesisKodu = tesisKodu;

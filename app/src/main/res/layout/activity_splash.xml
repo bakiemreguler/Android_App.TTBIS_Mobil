@@ -5,12 +5,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".ActivitySplash"
-    android:background="@drawable/bg">
+    android:background="@drawable/bga9"
+    android:padding="40sp">
 
     <ImageView
-        android:layout_width="500sp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:src="@drawable/logo_ttbis"
+        android:src="@drawable/yenilogo"
         android:layout_centerHorizontal="true"
         android:layout_centerVertical="true"></ImageView>
 

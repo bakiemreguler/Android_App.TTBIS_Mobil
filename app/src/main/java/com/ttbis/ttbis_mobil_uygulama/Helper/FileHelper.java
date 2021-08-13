@@ -153,6 +153,65 @@ public class FileHelper {
                 finally {
                     origin.close();
                 }
+
+                File dbFile = new File("/data/data/com.ttbis.ttbis_mobil_uygulama/databases/TTBISMOBILDB");
+                File dbFileShm = new File("/data/data/com.ttbis.ttbis_mobil_uygulama/databases/TTBISMOBILDB-shm");
+                File dbFileWal = new File("/data/data/com.ttbis.ttbis_mobil_uygulama/databases/TTBISMOBILDB-wal");
+
+                byte dbFileData[] = new byte[BUFFER_SIZE];
+                byte dbFileShmData[] = new byte[BUFFER_SIZE];
+                byte dbFileWalData[] = new byte[BUFFER_SIZE];
+
+                FileInputStream fiDbFileData = new FileInputStream(dbFile.getAbsolutePath());
+                origin = new BufferedInputStream(fiDbFileData, BUFFER_SIZE);
+                try {
+                    ZipEntry entry = new ZipEntry(dbFile.getAbsolutePath().substring(dbFile.getAbsolutePath().lastIndexOf("/") + 1));
+                    out.putNextEntry(entry);
+                    int count;
+                    while ((count = origin.read(dbFileData, 0, BUFFER_SIZE)) != -1) {
+                        out.write(dbFileData, 0, count);
+                    }
+                }
+                catch (Exception ex){
+                    LogHelper.WriteLog_Exception(context, ex);
+                }
+                finally {
+                    origin.close();
+                }
+
+                FileInputStream fiDbFileShmData = new FileInputStream(dbFileShm.getAbsolutePath());
+                origin = new BufferedInputStream(fiDbFileShmData, BUFFER_SIZE);
+                try {
+                    ZipEntry entry = new ZipEntry(dbFileShm.getAbsolutePath().substring(dbFileShm.getAbsolutePath().lastIndexOf("/") + 1));
+                    out.putNextEntry(entry);
+                    int count;
+                    while ((count = origin.read(dbFileShmData, 0, BUFFER_SIZE)) != -1) {
+                        out.write(dbFileShmData, 0, count);
+                    }
+                }
+                catch (Exception ex){
+                    LogHelper.WriteLog_Exception(context, ex);
+                }
+                finally {
+                    origin.close();
+                }
+
+                FileInputStream fiDbFileWalData = new FileInputStream(dbFileWal.getAbsolutePath());
+                origin = new BufferedInputStream(fiDbFileWalData, BUFFER_SIZE);
+                try {
+                    ZipEntry entry = new ZipEntry(dbFileWal.getAbsolutePath().substring(dbFileWal.getAbsolutePath().lastIndexOf("/") + 1));
+                    out.putNextEntry(entry);
+                    int count;
+                    while ((count = origin.read(dbFileWalData, 0, BUFFER_SIZE)) != -1) {
+                        out.write(dbFileWalData, 0, count);
+                    }
+                }
+                catch (Exception ex){
+                    LogHelper.WriteLog_Exception(context, ex);
+                }
+                finally {
+                    origin.close();
+                }
             }
             catch (Exception ex){
                 LogHelper.WriteLog_Exception(context, ex);
@@ -276,6 +335,19 @@ public class FileHelper {
         }
 
         return null;
+    }
+
+    public static String CreateFolderForPdf(){
+        File folderApp = new File(Environment.getExternalStorageDirectory(), Enums.PDF_FILE_PATH);
+        boolean folderAppCreated = true;
+        if(!folderApp.exists())
+            folderAppCreated = folderApp.mkdirs();
+
+        String path = Environment.getExternalStorageDirectory() + File.separator + Enums.PDF_FILE_PATH + File.separator + StringHelper.GenerateGuid() + ".pdf";
+        if(folderAppCreated)
+            return path;
+
+        return "";
     }
 
 }

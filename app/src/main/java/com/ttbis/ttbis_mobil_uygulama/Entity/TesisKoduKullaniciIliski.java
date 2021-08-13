@@ -25,8 +25,19 @@ public class TesisKoduKullaniciIliski {
     @ColumnInfo(name = "GorevDurumu")
     private int GorevDurumu;
 
+    @ColumnInfo(name = "IptalMi")
+    private int IptalMi;
+
     //endregion
 
+
+    public int getIptalMi() {
+        return IptalMi;
+    }
+
+    public void setIptalMi(int iptalMi) {
+        IptalMi = iptalMi;
+    }
 
     public int getTesisKoduKullaniciIliskiId() {
         return TesisKoduKullaniciIliskiId;

@@ -35,7 +35,7 @@
         android:layout_below="@+id/separator"
         android:layout_alignStart="@+id/btnVerileriGonder"
         android:layout_alignEnd="@+id/btnVerileriGonder"
-        android:layout_marginTop="30sp"
+        android:layout_marginTop="20sp"
         android:textStyle="bold"
         android:text="Sınıflandırma Tarihi:"/>
 
@@ -56,6 +56,41 @@
         android:focusableInTouchMode="false"
         />
 
+    <CheckBox
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Kapasite Verilerim Dikkate Alınsın"
+        android:layout_below="@+id/edtSiniflandirmaTarihi"
+        android:id="@+id/chkVerilerDikkateAlinsin"
+        android:textSize="@dimen/text_small"
+        android:layout_marginTop="20sp"
+        android:layout_alignStart="@+id/btnVerileriGonder"
+        android:layout_marginLeft="-6sp"
+        android:textStyle="bold"
+        android:textColor="@color/cevaplanmisSoruBaslik"
+        android:buttonTint="@color/cevaplanmisSoruBaslik"/>
+
+    <CheckBox
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Kapasite Verilerim Dikkate Alınmasın"
+        android:layout_below="@+id/edtSiniflandirmaTarihi"
+        android:id="@+id/chkVerilerDikkateAlinmasin"
+        android:textSize="@dimen/text_small"
+        android:layout_marginTop="20sp"
+        android:layout_marginLeft="20sp"
+        android:layout_toRightOf="@+id/chkVerilerDikkateAlinsin"
+        android:textStyle="bold"
+        android:textColor="@color/colorRedBold"
+        android:buttonTint="@color/colorRedBold"/>
+
+    <View android:id="@+id/separator2"
+        android:background="@color/colorGraySoft"
+        android:layout_width = "match_parent"
+        android:layout_height="2dip"
+        android:layout_below="@+id/chkVerilerDikkateAlinsin"
+        android:layout_marginTop="20sp"/>
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -63,7 +98,7 @@
         android:id="@+id/txtUyariBaslik"
         android:textSize="@dimen/text_small"
         android:textColor="@color/colorPrimaryDark"
-        android:layout_below="@+id/edtSiniflandirmaTarihi"
+        android:layout_below="@+id/separator2"
         android:layout_marginRight="20sp"
         android:layout_marginLeft="20sp"
         android:layout_marginTop="20sp"

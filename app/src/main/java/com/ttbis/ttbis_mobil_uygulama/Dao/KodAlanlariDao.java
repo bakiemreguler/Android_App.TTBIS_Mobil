@@ -5,6 +5,7 @@ import androidx.room.Insert;
 import androidx.room.Query;
 import androidx.room.Update;
 
+import com.ttbis.ttbis_mobil_uygulama.Entity.KategoriVarsayilanSira;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
@@ -66,8 +67,24 @@ public interface KodAlanlariDao {
     @Insert
     void InsertSinifPuanIliski(List<SinifPuanIliski> data);
 
-    @Query("SELECT * FROM SinifPuanIliski ORDER BY MinPuan ASC")
-    List<SinifPuanIliski> GetAllSinifPuanIliski();
+    @Query("SELECT * FROM SinifPuanIliski WHERE TurId= :turId AND AltTurId =:altTurId ORDER BY MinPuan ASC")
+    List<SinifPuanIliski> GetAllSinifPuanIliski(int turId, int altTurId);
+
+    @Query("DELETE FROM SinifPuanIliski")
+    void DeleteAllSinifPuanIliski();
+
+    //endregion
+
+    //region Kategori Varsayilan Siralama İşlemleri
+
+    @Insert
+    void InsertKategoriVarsayilanSira(List<KategoriVarsayilanSira> data);
+
+    @Query("SELECT * FROM KategoriVarsayilanSira")
+    List<KategoriVarsayilanSira> GetAllKategoriVarsayilanSira();
+
+    @Query("DELETE FROM KategoriVarsayilanSira")
+    void DeleteAllKategoriVarsayilanSira();
 
     //endregion
 

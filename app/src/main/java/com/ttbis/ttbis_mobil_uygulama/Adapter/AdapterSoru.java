@@ -255,6 +255,8 @@ public class AdapterSoru extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
                 imgNotEkle.setVisibility(View.INVISIBLE);
                 imgKamera.setVisibility(View.INVISIBLE);
+                rltNotEkle.setVisibility(View.INVISIBLE);
+                rltKamera.setVisibility(View.INVISIBLE);
             }
 
             int soruTipiId = selectedData.soruTipiId;
@@ -368,12 +370,13 @@ public class AdapterSoru extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 imgSoruAciklamasi.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_info_passive));
             }
             else if(selectedData.soruGorunumu == Enums.SORU_GORUNUMLERI.PASIF){
-                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruTopMenu));
-                txtSoruNumarasi.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruBaslik));
-                rowView.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruBaslik));
-                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruArkaplan));
-                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruArkaplan));
-                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruTopMenu));
+                layoutAciklama.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruTopMenuYeni));
+                txtSoruNumarasi.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruTopMenuYeni));
+                txtSoruNumarasi.setTextColor(context.getResources().getColor(R.color.pasifSoruAcikYeni));
+                rowView.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruBaslikYeni));
+                layoutCevap.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruArkaplanYeni));
+                layoutSoru.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruArkaplanYeni));
+                layoutTop.setBackgroundColor(context.getResources().getColor(R.color.pasifSoruTopMenuYeni));
 
                 imgNotEkle.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_yorum_passive));
                 imgKamera.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_soru_photo_passive));
@@ -384,6 +387,9 @@ public class AdapterSoru extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 imgNotEkle.setVisibility(View.INVISIBLE);
                 imgKamera.setVisibility(View.INVISIBLE);
                 imgSoruAciklamasi.setVisibility(View.INVISIBLE);
+                rltNotEkle.setVisibility(View.INVISIBLE);
+                rltKamera.setVisibility(View.INVISIBLE);
+                rltSoruAciklamasi.setVisibility(View.INVISIBLE);
                 this.imgIsaretle.setVisibility(View.GONE);
                 this.txtIsaretle.setVisibility(View.GONE);
             }

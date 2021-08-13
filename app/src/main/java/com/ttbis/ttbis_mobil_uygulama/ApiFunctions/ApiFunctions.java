@@ -1,8 +1,12 @@
 package com.ttbis.ttbis_mobil_uygulama.ApiFunctions;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.util.Base64;
 
+import com.ttbis.ttbis_mobil_uygulama.ActivityLogin;
+import com.ttbis.ttbis_mobil_uygulama.ActivityMainNavigator;
 import com.ttbis.ttbis_mobil_uygulama.Database.KullaniciDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ApiHelper;
@@ -72,6 +76,10 @@ public class ApiFunctions {
                     httpResponse = httpclient.execute(httpPost);
                     statusCode = httpResponse.getStatusLine().getStatusCode();
                 }
+                else{
+                    KullaniciSifreSifirlaVeLogoutYap(context);
+                    return ApiHelper.GetNoSessionResult(context);
+                }
             }
 
             if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
@@ -123,6 +131,10 @@ public class ApiFunctions {
                     httpResponse = httpclient.execute(httpGet);
                     statusCode = httpResponse.getStatusLine().getStatusCode();
                 }
+                else{
+                    KullaniciSifreSifirlaVeLogoutYap(context);
+                    return ApiHelper.GetNoSessionResult(context);
+                }
             }
 
             if(ApiHelper.IsStatusCodeSuccessful(statusCode)){
@@ -159,6 +171,10 @@ public class ApiFunctions {
                     httpclient = new DefaultHttpClient(httpParams);
                     httpResponse = httpclient.execute(httpPost);
                     statusCode = httpResponse.getStatusLine().getStatusCode();
+                }
+                else{
+                    KullaniciSifreSifirlaVeLogoutYap(context);
+                    return ApiHelper.GetNoSessionResult(context);
                 }
             }
 
@@ -280,6 +296,31 @@ public class ApiFunctions {
 
         return null;
 
+    }
+
+    public static void KullaniciSifreSifirlaVeLogoutYap(Context context){
+        try{
+
+            if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
+                KullaniciDatabase kullaniciDatabase = new KullaniciDatabase(context);
+                kullaniciDatabase.KullaniciSifreGuncelle(SessionUser.kullaniciBilgisi.getKullaniciId(), "", "");
+
+                SharedPreferencesHelper.PutIntegerSharedPreferences(context, Enums.SharedTagKullaniciId, 0);
+                SessionUser.kullaniciTipi = null;
+                SessionUser.sektorTemsilcisiBilgisi = null;
+                SessionUser.sektorTemsilcisiTesisKodu = "";
+                SessionUser.kullaniciBilgisi = null;
+                SessionUser.iv = "";
+                SessionUser.token = "";
+
+                Intent intent = new Intent(context, ActivityLogin.class);
+                context.startActivity(intent);
+            }
+
+        }
+        catch (Exception ex){
+
+        }
     }
 
 }

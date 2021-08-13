@@ -74,8 +74,6 @@ public class ApiHelper {
         return null;
     }
 
-
-
     /**
      Header, Body ve Url Bilgilerini İçeren HttpPost Objesini Alır.
      */
@@ -114,10 +112,10 @@ public class ApiHelper {
         try{
             HttpParams httpParameters = new BasicHttpParams();
 
-            int timeoutConnection = 10000;
+            int timeoutConnection = 30000;
             HttpConnectionParams.setConnectionTimeout(httpParameters, timeoutConnection);
 
-            int timeoutSocket = 14000;
+            int timeoutSocket = 34000;
             HttpConnectionParams.setSoTimeout(httpParameters, timeoutSocket);
 
             return httpParameters;
@@ -202,6 +200,22 @@ public class ApiHelper {
             return null;
         }
 
+    }
+
+    /**
+     Refresh Token Hata Döndürdüğü Zaman Çalışan Metottur.
+     */
+    public static ApiResult GetNoSessionResult(Context context){
+
+        ApiResult apiResult = new ApiResult();
+
+        apiResult.errorMessage = "Şifreniz Değişmiş Olabilir, Tekrar Giriş Yapınız!";
+        apiResult.isSuccess = false;
+        apiResult.jsonObject = null;
+        apiResult.status = 0;
+        apiResult.app_result_code = Enums.APP_RESULT_CODES.NO_SESSION;
+
+        return apiResult;
     }
 
     //endregion

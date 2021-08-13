@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cevaplanmamisSoruArkaplan">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerVertical="true"
+        android:paddingBottom="100sp">
+
+        <ImageView
+            android:layout_width="100sp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:src="@drawable/ic_sync"
+            android:layout_centerHorizontal="true"
+            android:tint="@color/colorPrimary"
+            android:id="@+id/imgAccountIcon"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="@color/colorPrimaryDark"
+            android:gravity="center"
+            android:layout_marginTop="60sp"
+            android:layout_below="@+id/imgAccountIcon"
+            android:id="@+id/txtOnemli"
+            android:textSize="@dimen/text_ex_large"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textColor="@color/colorBlack"
+            android:layout_marginTop="10sp"
+            android:layout_below="@+id/txtOnemli"
+            android:id="@+id/txtAciklama"
+            android:textSize="@dimen/text_ex_large"
+            android:paddingLeft="30sp"
+            android:paddingRight="30sp"
+            android:gravity="center"/>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="80sp"
+            android:background="@drawable/button_primary_bold"
+            android:text="Senkronizasyon İşlemini Başlat"
+            android:textColor="@color/colorWhite"
+            android:id="@+id/btnSenkronizeEt"
+            android:layout_below="@+id/txtAciklama"
+            android:layout_marginTop="60sp"
+            android:layout_marginLeft="30sp"
+            android:layout_marginRight="30sp"
+            android:textSize="@dimen/text_ex_large"
+            android:textStyle="bold"
+            android:textAllCaps="false"/>
+
+    </RelativeLayout>
+
+</RelativeLayout>

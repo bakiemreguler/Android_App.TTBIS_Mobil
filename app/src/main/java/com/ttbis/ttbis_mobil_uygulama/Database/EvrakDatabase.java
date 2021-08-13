@@ -34,7 +34,12 @@ public class EvrakDatabase {
         try{
             evrakListesi = DosyalariSistemeYukle(evrakListesi);
             if(evrakListesi != null){
-                evrakDao.InsertEvrak(evrakListesi);
+                for(Evrak evrak : evrakListesi){
+                    Evrak evrakBilgisi = evrakDao.GetEvrakByEvrakId(evrak.getEvrakId());
+                    if(evrakBilgisi == null)
+                        evrakDao.InsertEvrak(evrak);
+                }
+
                 return true;
             }
             return false;

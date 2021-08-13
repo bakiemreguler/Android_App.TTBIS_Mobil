@@ -2,6 +2,7 @@ package com.ttbis.ttbis_mobil_uygulama.Helper;
 
 import android.content.Context;
 import android.os.Environment;
+import android.util.Base64;
 import android.util.Pair;
 
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
@@ -102,6 +103,18 @@ public class StringHelper {
             return true;
 
         return false;
+    }
+
+    public static String Sifrele(String input, Context context){
+        try{
+            Encryptor encryptor = new Encryptor();
+            byte[] encryptedText = encryptor.encryptText(Enums.KEY_STORE_ALIAS_PASSWORD, input);
+            return Base64.encodeToString(encryptedText, Base64.DEFAULT);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return "";
+        }
     }
 
     //region Tesis İle Alakalı Metotlar

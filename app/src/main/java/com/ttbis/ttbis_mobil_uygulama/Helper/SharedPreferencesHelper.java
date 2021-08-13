@@ -40,4 +40,20 @@ public class SharedPreferencesHelper {
         return sharedPref.getInt(tag,0);
 
     }
+
+    public static void PutFloatSharedPreferences(Context ctx, String tag, Float value){
+
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+        SharedPreferences.Editor editor = sharedPref.edit();
+        editor.putFloat(tag, value);
+        editor.commit();
+
+    }
+
+    public static float GetFloatSharedPreferences(Context ctx, String tag){
+
+        SharedPreferences sharedPref = PreferenceManager.getDefaultSharedPreferences(ctx);
+        return sharedPref.getFloat(tag, 0f);
+
+    }
 }

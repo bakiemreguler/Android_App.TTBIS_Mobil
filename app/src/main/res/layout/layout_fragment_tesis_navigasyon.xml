@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cevaplanmamisSoruArkaplan">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/mainLayoutButtons"
+        android:visibility="visible">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:weightSum="4">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/background_durum_siniflandirma_baslamadi"
+                android:gravity="center"
+                android:weightSum="1"
+                android:orientation="vertical"
+                android:id="@+id/LinkLayoutSiniflandirmayaBaslanmamisListe">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.85"
+                    android:weightSum="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.22"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#1A000000"
+                            android:textStyle="bold"
+                            android:text=""
+                            android:textSize="100sp"
+                            android:id="@+id/txtSiniflandirmayaBaslanmamisTesisSayisi"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.56"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorWhite"
+                            android:textStyle="bold"
+                            android:text="Sınıflandırmasına Başlanmamış Görevler"
+                            android:textSize="20sp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.22"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="100sp"
+                            android:layout_height="100sp"
+                            android:textColor="@color/colorWhite"
+                            android:background="@drawable/background_textbox_siniflandirmaya_baslanmadi"
+                            android:gravity="center"
+                            android:src="@drawable/ic_arrow_right"
+                            android:tint="@color/durumSiniflandirmayaBaslanmamisKoyu"
+                            android:id="@+id/imgArrowSiniflandirmayaBaslanmamis"
+                            />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.15"
+                    android:background="#0D000000">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="left|center"
+                        android:textColor="@color/colorWhite"
+                        android:textStyle="bold"
+                        android:textSize="@dimen/text_small"
+                        android:paddingLeft="20sp"
+                        android:text="Görev onayları tablete indirilmiş fakat henüz formundaki soruların cevaplanmadığı görevlerdir."/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/background_durum_siniflandirma_asamasinda"
+                android:gravity="center"
+                android:weightSum="1"
+                android:orientation="vertical"
+                android:id="@+id/LinkLayoutSiniflandirmaAsamasindaListe">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.85"
+                    android:weightSum="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.22"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#1A000000"
+                            android:textStyle="bold"
+                            android:text=""
+                            android:textSize="100sp"
+                            android:id="@+id/txtSiniflandirmaAsamasindaTesisSayisi"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.56"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorWhite"
+                            android:textStyle="bold"
+                            android:text="Sınıflandırma Aşamasında Olan Görevler"
+                            android:textSize="20sp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.22"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="100sp"
+                            android:layout_height="100sp"
+                            android:textColor="@color/colorWhite"
+                            android:background="@drawable/background_textbox_siniflandirma_asamasinda"
+                            android:gravity="center"
+                            android:src="@drawable/ic_arrow_right"
+                            android:tint="@color/durumSiniflandirmaAsamasindaKoyu"
+                            android:id="@+id/imgArrowSiniflandirmaAsamasinda"
+                            />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.15"
+                    android:background="#0D000000">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="left|center"
+                        android:textColor="@color/colorWhite"
+                        android:textStyle="bold"
+                        android:paddingLeft="20sp"
+                        android:textSize="@dimen/text_small"
+                        android:text="Görev onayları tablete indirilmiş ve sınıflandırma işleminin devam ettiği görevlerdir."/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/background_durum_veriler_gonderildi"
+                android:gravity="center"
+                android:weightSum="1"
+                android:orientation="vertical"
+                android:id="@+id/LinkLayoutCevaplarGonderildi">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.85"
+                    android:weightSum="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.22"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#1A000000"
+                            android:textStyle="bold"
+                            android:text=""
+                            android:textSize="100sp"
+                            android:id="@+id/txtCevaplariGonderilenTesisSayisi"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.56"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorWhite"
+                            android:textStyle="bold"
+                            android:text="Sınıflandırma Verileri Gönderilen Görevler"
+                            android:textSize="20sp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.22"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="100sp"
+                            android:layout_height="100sp"
+                            android:textColor="@color/colorWhite"
+                            android:background="@drawable/background_textbox_veriler_gonderildi"
+                            android:gravity="center"
+                            android:src="@drawable/ic_arrow_right"
+                            android:tint="@color/durumCevaplarGonderildiKoyu"
+                            android:id="@+id/imgArrowCevaplarGonderildi"
+                            />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.15"
+                    android:background="#0D000000">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="left|center"
+                        android:textColor="@color/colorWhite"
+                        android:textStyle="bold"
+                        android:paddingLeft="20sp"
+                        android:textSize="@dimen/text_small"
+                        android:text="Sınıflandırmasına ait soru-cevap verileri TTBİS platformuna gönderilmiş görevlerdir."/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/background_durum_rapor_yazildi"
+                android:gravity="center"
+                android:weightSum="1"
+                android:orientation="vertical"
+                android:id="@+id/LinkLayoutRaporYazildi">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.85"
+                    android:weightSum="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.22"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#1A000000"
+                            android:textStyle="bold"
+                            android:text=""
+                            android:textSize="100sp"
+                            android:id="@+id/txtRaporYazilanTesisSayisi"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.56"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/colorWhite"
+                            android:textStyle="bold"
+                            android:text="Sınıflandırması Tamamlanan Görevler"
+                            android:textSize="20sp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_centerVertical="true"/>
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="0.22"
+                        android:gravity="center">
+
+                        <ImageView
+                            android:layout_width="100sp"
+                            android:layout_height="100sp"
+                            android:textColor="@color/colorWhite"
+                            android:background="@drawable/background_textbox_rapor_yazildi"
+                            android:gravity="center"
+                            android:src="@drawable/ic_arrow_right"
+                            android:tint="@color/durumRaporYazildiKoyu"
+                            android:id="@+id/imgArrowRaporYazildi"
+                            />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.15"
+                    android:background="#0D000000">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="left|center"
+                        android:textColor="@color/colorWhite"
+                        android:textStyle="bold"
+                        android:paddingLeft="20sp"
+                        android:textSize="@dimen/text_small"
+                        android:text="Sınıflandırmasına ait soru-cevap verileri gönderilmiş ve raporu yazılmış görevlerdir."/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+</RelativeLayout>

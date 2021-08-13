@@ -23,9 +23,13 @@ import com.ttbis.ttbis_mobil_uygulama.Helper.FileHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.GeneralHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
 import com.ttbis.ttbis_mobil_uygulama.Helper.ValidationHelper;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
+import java.io.BufferedInputStream;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Properties;
 
 import javax.activation.DataHandler;
@@ -132,7 +136,16 @@ public class FragmentYardim extends Fragment {
                 String filename = logZipFile.getAbsolutePath();
                 DataSource source = new FileDataSource(filename);
                 messageBodyPart.setDataHandler(new DataHandler(source));
-                messageBodyPart.setFileName("logs.zip");
+
+                String adSoyadKullanici = "";
+                if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR)
+                    adSoyadKullanici = SessionUser.kullaniciBilgisi.getAd().trim() + "_" + SessionUser.kullaniciBilgisi.getSoyad().trim();
+                else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI)
+                    adSoyadKullanici = SessionUser.sektorTemsilcisiBilgisi.getAd().trim() + "_" + SessionUser.sektorTemsilcisiBilgisi.getSoyad().trim();
+
+                String fileNameSet = "mobil_logs_" + adSoyadKullanici + ".zip";
+
+                messageBodyPart.setFileName(fileNameSet);
                 multipart.addBodyPart(messageBodyPart);
 
                 message.setContent(multipart);

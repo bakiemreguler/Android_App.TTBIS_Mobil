@@ -18,6 +18,9 @@ public interface KullaniciDao {
     @Insert
     void InsertKullanici(Kullanici data);
 
+    @Update
+    void UpdateKullanici(Kullanici data);
+
     @Query("SELECT * FROM Kullanici ORDER BY KullaniciId")
     List<Kullanici> GetAllKullanicilar();
 

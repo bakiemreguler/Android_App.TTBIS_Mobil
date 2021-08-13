@@ -71,6 +71,36 @@ public interface TesisDao {
     @Query("DELETE FROM TesisRuhsatBilgileri")
     void DeleteAllTesisRuhsatBilgileri();
 
+    @Query("DELETE FROM Tesis WHERE TesisId =:tesisId")
+    void DeleteAllTesisByTesisId(int tesisId);
+
+    @Query("DELETE FROM TesisAltIsletici WHERE TesisId =:tesisId")
+    void DeleteAllTesisAltIsleticiByTesisId(int tesisId);
+
+    @Query("DELETE FROM TesisBelgeSahibi WHERE TesisId =:tesisId")
+    void DeleteAllTesisBelgeSahibiByTesisId(int tesisId);
+
+    @Query("DELETE FROM TesisEkOzellik WHERE TesisId =:tesisId")
+    void DeleteAllTesisEkOzellikByTesisId(int tesisId);
+
+    @Query("DELETE FROM TesisOzellik WHERE TesisId =:tesisId")
+    void DeleteAllTesisOzellikByTesisId(int tesisId);
+
+    @Query("DELETE FROM TesisKapasite WHERE TesisId =:tesisId")
+    void DeleteAllTesisKapasiteByTesisId(int tesisId);
+
+    @Query("DELETE FROM TesisKoduKullaniciIliski WHERE TesisKoduId =:tesisKoduId")
+    void DeleteAllTesisKoduKullaniciIliskiByTesisId(int tesisKoduId);
+
+    @Query("DELETE FROM TesisKodu WHERE TesisId =:tesisId")
+    void DeleteAllTesisKoduByTesisId(int tesisId);
+
+    @Query("DELETE FROM TesisMalSahibi WHERE TesisId =:tesisId")
+    void DeleteAllTesisMalSahibiByTesisId(int tesisId);
+
+    @Query("DELETE FROM TesisRuhsatBilgileri WHERE TesisId =:tesisId")
+    void DeleteAllTesisRuhsatBilgileriByTesisId(int tesisId);
+
     //endregion
 
     //region Tesis Alt Tabloları İçin Insert İşlemleri
@@ -336,7 +366,10 @@ public interface TesisDao {
     @Query("SELECT * FROM TesisKodu WHERE TesisKoduId =:tesisKoduId")
     TesisKodu GetTesisKoduBilgisi(int tesisKoduId);
 
-    @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, ki.GorevOnayiEvrakId as GorevOnayiId, ki.KullaniciId as KullaniciId, 0 as SektorTemsilcisiId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi, tk.OncelikDurumu as OncelikDurumu, k2.KodAlanlariAd as BelgeDurumu, ki.GorevDurumu as GorevDurumu, 0 as SektorApiyeAktardiMi FROM TesisKodu tk JOIN TesisKoduKullaniciIliski ki ON tk.TesisKoduId = ki.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId JOIN KodAlanlari k2 ON t.BelgeDurumId = k2.KodAlanlariId WHERE ki.KullaniciId =:kullaniciId ORDER BY ki.GorevDurumu")
+    @Query("SELECT * FROM TesisKodu WHERE TesisId =:tesisId")
+    TesisKodu GetTesisKoduBilgisiByTesisId(int tesisId);
+
+    @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, ki.GorevOnayiEvrakId as GorevOnayiId, ki.KullaniciId as KullaniciId, 0 as SektorTemsilcisiId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi, tk.OncelikDurumu as OncelikDurumu, k2.KodAlanlariAd as BelgeDurumu, ki.GorevDurumu as GorevDurumu, 0 as SektorApiyeAktardiMi FROM TesisKodu tk JOIN TesisKoduKullaniciIliski ki ON tk.TesisKoduId = ki.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId JOIN KodAlanlari k2 ON t.BelgeDurumId = k2.KodAlanlariId WHERE ki.KullaniciId =:kullaniciId AND ki.IptalMi == 0 ORDER BY ki.GorevDurumu")
     List<GorevDTO> SelectGorevDTOListesi(int kullaniciId);
 
     @Query("SELECT tk.TesisKoduId as TesisKoduId, tk.GorevYazisiEvrakId as GorevYazisiId, 0 as GorevOnayiId, 0 as KullaniciId, si.SektorTemsilcisiId as SektorTemsilcisiId, tk.TesisKodu as TesisKodu, t.TesisId as TesisId, t.BelgeNo as BelgeNo, t.TesisAdi as TesisAdi, t.IlAdi as Il, t.IlceAdi as Ilce, k.KodAlanlariAd as DosyaTuru, t.DosyaTurId as DosyaTurId, t.BelgeTarihi as BelgeTarihi, tk.OncelikDurumu as OncelikDurumu, k2.KodAlanlariAd as BelgeDurumu, 1 as GorevDurumu, si.ApiyeAktarildiMi as SektorApiyeAktardiMi FROM TesisKodu tk JOIN SektorTemsilcisiTesisIliski si ON tk.TesisKoduId = si.TesisKoduId JOIN Tesis t ON tk.TesisId = t.TesisId JOIN KodAlanlari k ON t.DosyaTurId = k.KodAlanlariId JOIN KodAlanlari k2 ON t.BelgeDurumId = k2.KodAlanlariId WHERE si.SektorTemsilcisiId =:sektorTemsilcisiId")

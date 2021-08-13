@@ -323,6 +323,32 @@ public class TesisDatabase {
         }
     }
 
+    public boolean TesisKoduKullaniciIliskiAktifYap(TesisKoduKullaniciIliski data){
+
+        try{
+            tesisDao.InsertTesisKoduKullaniciIliski(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean TesisKoduKullaniciIliskiPasifYap(TesisKoduKullaniciIliski data){
+
+        try{
+            tesisDao.InsertTesisKoduKullaniciIliski(data);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
     //endregion
 
     //region Tesis Ruhsat Bilgileri Tablosu İle Alakalı İşlemler
@@ -1166,6 +1192,26 @@ public class TesisDatabase {
         kullaniciFiltresiModel.olusturanSektorTemsilcisiIdFiltresi = olusturanSektorTemsilcisiFiltresi;
 
         return kullaniciFiltresiModel;
+    }
+
+    public void TesisleIlgiliVerileriSil(int tesisId){
+        try{
+            tesisDao.DeleteAllTesisByTesisId(tesisId);
+            tesisDao.DeleteAllTesisAltIsleticiByTesisId(tesisId);
+            tesisDao.DeleteAllTesisBelgeSahibiByTesisId(tesisId);
+            tesisDao.DeleteAllTesisEkOzellikByTesisId(tesisId);
+            tesisDao.DeleteAllTesisKapasiteByTesisId(tesisId);
+            tesisDao.DeleteAllTesisKoduByTesisId(tesisId);
+            tesisDao.DeleteAllTesisMalSahibiByTesisId(tesisId);
+            tesisDao.DeleteAllTesisOzellikByTesisId(tesisId);
+            tesisDao.DeleteAllTesisRuhsatBilgileriByTesisId(tesisId);
+
+            int tesisKoduId = tesisDao.GetTesisKoduBilgisiByTesisId(tesisId).getTesisKoduId();
+            tesisDao.DeleteAllTesisKoduKullaniciIliskiByTesisId(tesisKoduId);
+        }
+        catch (Exception ex){
+
+        }
     }
 
 }

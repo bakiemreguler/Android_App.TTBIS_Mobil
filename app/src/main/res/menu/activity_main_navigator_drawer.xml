@@ -20,6 +20,11 @@
             android:id="@+id/nav_ayarlar"
             android:icon="@drawable/ic_nav_menu_ayarlar"
             android:title="Ayarlar" />
+        <item
+            android:id="@+id/nav_senkronizasyon"
+            android:icon="@drawable/ic_sync"
+            android:iconTint="@color/colorBlack"
+            android:title="Senkronizasyon" />
     </group>
 
     <item android:title="Bilgilendirme">

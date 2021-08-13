@@ -69,14 +69,18 @@ import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.EvrakFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.TesisFunctions;
 import com.ttbis.ttbis_mobil_uygulama.Database.EvrakDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Database.FormDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.SoruDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Dto.CevapDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.EvrakDTO;
 import com.ttbis.ttbis_mobil_uygulama.Dto.KapasiteDTO;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Evrak;
+import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
+import com.ttbis.ttbis_mobil_uygulama.Entity.Soru;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Tesis;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisBelgeSahibi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.TesisEkOzellik;
@@ -276,9 +280,6 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
 
         ImageView btnFiltreAcKapat = v.findViewById(R.id.btnFiltreAcKapat);
         btnFiltreAcKapat.setVisibility(View.GONE);
-
-        ImageView btnDefterAcKapat = v.findViewById(R.id.btnDefterAcKapat);
-        btnDefterAcKapat.setVisibility(View.GONE);
     }
 
     private void InitializeComponents(){
@@ -303,7 +304,7 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
         layoutYatiriminTamamlanmaSuresi = findViewById(R.id.layoutYatiriminTamamlanmaSuresi);
         layoutYatiriminTamamlanmaSuresiBaslik = findViewById(R.id.layoutYatiriminTamamlanmaSuresiBaslik);
         layoutIsletmeciBaslik = findViewById(R.id.layoutIsletmeciBaslik);
-        currentTab = layoutTabKunyeBilgileri;
+       // currentTab = layoutTabKunyeBilgileri;
         edtAd = findViewById(R.id.edtAd);
         edtAdres = findViewById(R.id.edtAdres);
         edtIsletmeci = findViewById(R.id.edtIsletmeci);
@@ -449,8 +450,10 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
             if(getIntent().getIntExtra("baslangic", 0) == 3){
                 TabDegistir(layoutTabDosyaArsivi);
             }
+            else{
+                TabDegistir(layoutTabKunyeBilgileri);
+            }
             SektorTemsilcisiIcinKisitla();
-
             Handler handler = new Handler();
             handler.postDelayed(new Runnable(){
                 @Override
@@ -477,6 +480,8 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
             LinearLayout.LayoutParams paramsKunye = (LinearLayout.LayoutParams) layoutTabKunyeBilgileri.getLayoutParams();
             paramsKunye.weight = 1.5f;
             layoutTabKunyeBilgileri.setLayoutParams(paramsKunye);
+
+            fabSenkronizeEt.setVisibility(View.GONE);
         }
     }
 
@@ -1596,6 +1601,7 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
             }
 
             LoadingEnd();
+            KontrolSession();
 
         }
 
@@ -1650,13 +1656,16 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
 
                 }
                 else{
-                    GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.aktarim_hatasi), ActivityTesisDetayYeni.this);
+                    if(!KontrolSession())
+                        GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.aktarim_hatasi), ActivityTesisDetayYeni.this);
                 }
 
             }
             catch (Exception ex){
-                LogHelper.WriteLog_Exception(getApplicationContext(), ex);
-                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.aktarim_hatasi), ActivityTesisDetayYeni.this);
+                if(!KontrolSession()){
+                    LogHelper.WriteLog_Exception(getApplicationContext(), ex);
+                    GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.aktarim_hatasi), ActivityTesisDetayYeni.this);
+                }
             }
             finally {
                 LoadingEnd();
@@ -1909,6 +1918,8 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
 
         @Override
         protected void onPostExecute(Boolean isSuccess) {
+
+            KontrolSession();
 
             if(isSuccess){
                 DegerleriAta();
@@ -2201,23 +2212,32 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
     }
 
     public void SiniflandirmayaGitBilesikTesis(TesisOzellik ozellik){
-        int ozellikId = ozellik.getTesisOzellikId();
 
         if(dialogBilesikTesisSecimIslemi != null)
             dialogBilesikTesisSecimIslemi.dismiss();
 
-        Intent intent = new Intent(ActivityTesisDetayYeni.this, ActivitySiniflandirma.class);
-        intent.putExtra("tesisId", tesisBilgisi.getTesisId());
-        intent.putExtra("tesisKoduId", tesisKoduId);
-        intent.putExtra("ozellikId", ozellikId);
-        startActivity(intent);
+        FormBilgileri acilacakFormBilgisi = OzelligeGoreFormBilgisiAl(ozellik);
+        if(acilacakFormBilgisi == null || acilacakFormBilgisi.getFormBilgileriId() <= 0){
+            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.WARNING, "Uygulamada Girdiğiniz Tür/Sınıf Verisine Karşılık Gelen Sınıflandırma Formu Mevcut Değil!", ActivityTesisDetayYeni.this);
+        }
+        else{
+            Intent intent = new Intent(ActivityTesisDetayYeni.this, ActivitySiniflandirmaGecis.class);
+            intent.putExtra("tesisId", tesisBilgisi.getTesisId());
+            intent.putExtra("tesisKoduId", tesisKoduId);
+            intent.putExtra("ozellikId", ozellik.getTesisOzellikId());
+            intent.putExtra("formBilgileriId", acilacakFormBilgisi.getFormBilgileriId());
+            startActivity(intent);
+        }
+
     }
 
     public void SiniflandirmayaGit() {
 
         List<TesisOzellik> uygulamadaOzellikBilgileri = tesisDatabase.GetTesisOzellikListesi(tesisBilgisi.getTesisId(), Enums.KOD_ALANLARI_DEGISIKLIK_TURU_UYGULAMADA);
-        int ozellikId = 0;
-        if(uygulamadaOzellikBilgileri.size() > 1){
+        if(uygulamadaOzellikBilgileri == null || uygulamadaOzellikBilgileri.size() == 0){
+            GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.WARNING, "Lütfen Uygulamada Tür/Sınıf Verisi Giriniz!", ActivityTesisDetayYeni.this);
+        }
+        else if(uygulamadaOzellikBilgileri.size() > 1){
             dialogBilesikTesisSecimIslemi = new AlertDialog.Builder(this).create();
             dialogViewBilesikTesisSecimIslemi = getLayoutInflater().inflate(R.layout.layout_dialog_bilesik_tesis_secimi, null);
             listBilesikTesisSecimi = dialogViewBilesikTesisSecimIslemi.findViewById(R.id.listBilesikTesisSecimi);
@@ -2229,13 +2249,46 @@ public class ActivityTesisDetayYeni extends ActivityBase implements GoogleApiCli
             dialogBilesikTesisSecimIslemi.show();
         }
         else{
-            ozellikId = uygulamadaOzellikBilgileri.get(0).getTesisOzellikId();
+            FormBilgileri acilacakFormBilgisi = OzelligeGoreFormBilgisiAl(uygulamadaOzellikBilgileri.get(0));
+            if(acilacakFormBilgisi == null || acilacakFormBilgisi.getFormBilgileriId() <= 0){
+                GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.WARNING, "Uygulamada Girdiğiniz Tür/Sınıf Verisine Karşılık Gelen Sınıflandırma Formu Mevcut Değil!", ActivityTesisDetayYeni.this);
+            }
+            else{
+                Intent intent = new Intent(ActivityTesisDetayYeni.this, ActivitySiniflandirmaGecis.class);
+                intent.putExtra("tesisId", tesisBilgisi.getTesisId());
+                intent.putExtra("tesisKoduId", tesisKoduId);
+                intent.putExtra("ozellikId", uygulamadaOzellikBilgileri.get(0).getTesisOzellikId());
+                intent.putExtra("formBilgileriId", acilacakFormBilgisi.getFormBilgileriId());
+                startActivity(intent);
+            }
+        }
 
-            Intent intent = new Intent(ActivityTesisDetayYeni.this, ActivitySiniflandirma.class);
-            intent.putExtra("tesisId", tesisBilgisi.getTesisId());
-            intent.putExtra("tesisKoduId", tesisKoduId);
-            intent.putExtra("ozellikId", ozellikId);
-            startActivity(intent);
+    }
+
+    private FormBilgileri OzelligeGoreFormBilgisiAl(TesisOzellik uygulamaOzellik){
+
+        FormBilgileri formBilgileri = null;
+
+        try{
+            SoruDatabase soruDatabase = new SoruDatabase(getApplicationContext());
+            FormDatabase formDatabase = new FormDatabase(getApplicationContext());
+
+            List<CevapDTO> kullanicininVerdigiCevaplar = soruDatabase.KullaniciyaAitCevaplariGetir(tesisKoduId, uygulamaOzellik.getTesisOzellikId());
+            kullanicininVerdigiCevaplar = kullanicininVerdigiCevaplar.stream().filter(a->a.soruTipiId == Enums.KOD_ALANLARI_SORU_TIPI_COKTAN_SECMELI).collect(Collectors.toList());
+            int cevapladigiFormId = 0;
+            if(kullanicininVerdigiCevaplar.size() > 0){
+                cevapladigiFormId = soruDatabase.GetFormBilgileriIdBySoruId(kullanicininVerdigiCevaplar.get(0).soruId);
+                formBilgileri = formDatabase.SelectFormBilgileri(cevapladigiFormId);
+            }
+
+            if(formBilgileri == null){
+                formBilgileri = formDatabase.SelectFormBilgileriByTesisTurId(uygulamaOzellik.getAltTurId());
+            }
+
+            return formBilgileri;
+        }
+        catch (Exception ex){
+            return null;
         }
 
     }

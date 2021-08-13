@@ -21,6 +21,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -260,14 +261,14 @@ public class ActivityLogin extends ActivityBase {
 
         if(secimTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
 
-            selectSektorTemsilcisiGirisi.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_radio_passive, 0, 0, 0);
+            selectSektorTemsilcisiGirisi.setCompoundDrawablesWithIntrinsicBounds( 0, 0, R.drawable.ic_icon_radio_passive, 0);
             selectKontrolorGirisi.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_radio_active, 0, 0, 0);
-
+/*
             selectSektorTemsilcisiGirisi.setBackground(getResources().getDrawable(R.drawable.button_passive_light));
             selectSektorTemsilcisiGirisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
 
             selectKontrolorGirisi.setBackground(getResources().getDrawable(R.drawable.button_primary_light));
-            selectKontrolorGirisi.setTextColor(getResources().getColor(R.color.colorPrimary));
+            selectKontrolorGirisi.setTextColor(getResources().getColor(R.color.colorPrimary));*/
 
             edtLoginKullaniciAd.setHint("Kullanıcı Adı");
             edtLoginSifre.setHint("Şifre");
@@ -282,24 +283,24 @@ public class ActivityLogin extends ActivityBase {
         }
         else if(secimTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
 
-            selectSektorTemsilcisiGirisi.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_radio_active, 0, 0, 0);
+            selectSektorTemsilcisiGirisi.setCompoundDrawablesWithIntrinsicBounds( 0, 0, R.drawable.ic_icon_radio_active, 0);
             selectKontrolorGirisi.setCompoundDrawablesWithIntrinsicBounds( R.drawable.ic_icon_radio_passive, 0, 0, 0);
 
-            selectSektorTemsilcisiGirisi.setBackground(getResources().getDrawable(R.drawable.button_primary_light));
+            /*selectSektorTemsilcisiGirisi.setBackground(getResources().getDrawable(R.drawable.button_primary_light));
             selectSektorTemsilcisiGirisi.setTextColor(getResources().getColor(R.color.colorPrimary));
 
             selectKontrolorGirisi.setBackground(getResources().getDrawable(R.drawable.button_passive_light));
-            selectKontrolorGirisi.setTextColor(getResources().getColor(R.color.colorGrayBold));
+            selectKontrolorGirisi.setTextColor(getResources().getColor(R.color.colorGrayBold));*/
 
-            edtLoginKullaniciAd.setHint("Kullanıcı Adı");
-            edtLoginSifre.setHint("Tesis Kodu");
+            edtLoginKullaniciAd.setHint("T.C. Kimlik Numarası");
+            edtLoginSifre.setHint("Giriş Şifresi");
 
             edtLoginSifre.setInputType(InputType.TYPE_CLASS_NUMBER);
             Typeface customTypeface = ResourcesCompat.getFont(this, R.font.fontregular);
             edtLoginSifre.setTypeface(customTypeface);
 
-            edtLoginKullaniciAd.setText("00000000001");
-            edtLoginSifre.setText("193372677");
+            /*edtLoginKullaniciAd.setText("00000000001");
+            edtLoginSifre.setText("193372677");*/
 
         }
 
@@ -368,14 +369,28 @@ public class ActivityLogin extends ActivityBase {
                     SessionUser.kullaniciBilgisi = kullaniciBilgisi;
                     SessionUser.kullaniciTipi = Enums.GIRIS_TIPLERI.KONTROLOR;
                     kullaniciBilgisi.setKullaniciAd(edtLoginKullaniciAd.getText().toString());
-                    kullaniciBilgisi.setSifre(Sifrele(edtLoginSifre.getText().toString()));
+                    kullaniciBilgisi.setSifre(StringHelper.Sifrele(edtLoginSifre.getText().toString(), getApplicationContext()));
                     kullaniciBilgisi.setSifreIv(SessionUser.iv);
-                    if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
-                        IlgiliSayfayaYonlendir();
+
+                    Kullanici mevcutKullanici = kullaniciDatabase.KullaniciBilgisiAl(kullaniciBilgisi.getKullaniciId());
+
+                    if(mevcutKullanici == null){
+                        if(kullaniciDatabase.KullaniciEkle(kullaniciBilgisi)){
+                            IlgiliSayfayaYonlendir();
+                        }
+                        else{
+                            GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+                        }
                     }
                     else{
-                        GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+                        if(kullaniciDatabase.KullaniciSifreGuncelle(kullaniciBilgisi.getKullaniciId(), kullaniciBilgisi.getSifre(), kullaniciBilgisi.getSifreIv())){
+                            IlgiliSayfayaYonlendir();
+                        }
+                        else{
+                            GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
+                        }
                     }
+
                 }
                 else{
                     GeneralHelper.ApiExceptionOperations(apiResult, getResources().getString(R.string.kullanici_bilgileri_hatali), ActivityLogin.this);
@@ -392,18 +407,6 @@ public class ActivityLogin extends ActivityBase {
 
         }
 
-    }
-
-    public String Sifrele(String input){
-        try{
-            Encryptor encryptor = new Encryptor();
-            byte[] encryptedText = encryptor.encryptText(Enums.KEY_STORE_ALIAS_PASSWORD, input);
-            return Base64.encodeToString(encryptedText, Base64.DEFAULT);
-        }
-        catch (Exception ex){
-            LogHelper.WriteLog_Exception(getApplicationContext(), ex);
-            return "";
-        }
     }
 
     public void KontrolorLoginOffline(String kullaniciAdi, String sifre){
@@ -424,9 +427,13 @@ public class ActivityLogin extends ActivityBase {
             }
             else{
                 Decryptor decryptor = new Decryptor();
-                String decryptedPassword = decryptor.decryptData(Enums.KEY_STORE_ALIAS_PASSWORD, Base64.decode(kullanici.getSifre(), 0), Base64.decode(kullanici.getSifreIv(), 0));
+                String decryptedPassword = "";
 
-                if(decryptedPassword.equals(sifre)){
+                if(StringHelper.IsStringValid(kullanici.getSifre()) && StringHelper.IsStringValid(kullanici.getSifreIv())){
+                    decryptedPassword = decryptor.decryptData(Enums.KEY_STORE_ALIAS_PASSWORD, Base64.decode(kullanici.getSifre(), 0), Base64.decode(kullanici.getSifreIv(), 0));
+                }
+
+                if(StringHelper.IsStringValid(decryptedPassword) && decryptedPassword.equals(sifre)){
                     LogHelper.WriteLog_Information(getApplicationContext(), "Kullanıcı ile Offline Başarılı Giriş Yapıldı. Kullanıcı Adı: " + kullaniciAdi);
 
                     SessionUser.token = "";
@@ -751,8 +758,7 @@ public class ActivityLogin extends ActivityBase {
         ImageView btnFiltreAcKapat = v.findViewById(R.id.btnFiltreAcKapat);
         btnFiltreAcKapat.setVisibility(View.GONE);
 
-        ImageView btnDefterAcKapat = v.findViewById(R.id.btnDefterAcKapat);
-        btnDefterAcKapat.setVisibility(View.GONE);
+        actionBar.hide();
     }
 
     @Override

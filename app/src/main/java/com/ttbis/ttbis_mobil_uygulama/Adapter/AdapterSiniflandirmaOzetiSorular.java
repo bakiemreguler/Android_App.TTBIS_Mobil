@@ -1,6 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama.Adapter;
 
 import android.content.Context;
+import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.ttbis.ttbis_mobil_uygulama.Dto.SoruOzetDTO;
 import com.ttbis.ttbis_mobil_uygulama.R;
+
+import org.apache.commons.text.WordUtils;
 
 import java.util.List;
 import java.util.Map;
@@ -58,7 +61,7 @@ public class AdapterSiniflandirmaOzetiSorular extends RecyclerView.Adapter<Adapt
             AdapterSiniflandirmaOzetiSorularItem adapter = new AdapterSiniflandirmaOzetiSorularItem(sorular,context);
             holder.itemRecyclerView.setAdapter(adapter);
 
-            holder.tvKategori.setText(kategori);
+            holder.tvKategori.setText(Html.fromHtml("<b>" + WordUtils.capitalizeFully(kategori) + "</b>"));
 
 
 

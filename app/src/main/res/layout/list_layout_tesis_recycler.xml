@@ -18,12 +18,12 @@
         <FrameLayout
             android:background="@color/cevaplanmamisSoruBaslik"
             android:layout_width="4dp"
-            android:layout_height="100dp"
+            android:layout_height="140dp"
             android:id="@+id/cardLeftBorder"/>
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="140dp"
             android:paddingLeft="4dp"
             android:orientation="vertical"
             android:weightSum="3"
@@ -118,6 +118,50 @@
                 android:gravity="left|center"
                 android:weightSum="1"
                 android:orientation="horizontal"
+                android:paddingRight="10dp"
+                android:background="@color/colorWhite">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.5"
+                    android:gravity="left|center"
+                    android:orientation="horizontal"
+                    >
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sektör Temsilcisi Giriş Şifresi"
+                        android:textColor="@color/colorBlack"
+                        android:textStyle="bold"
+                        android:layout_marginLeft="10dp"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="0.5"
+                    android:gravity="right|center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/colorBlack"
+                        android:id="@+id/txtTesisKodu"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:gravity="left|center"
+                android:weightSum="1"
+                android:orientation="horizontal"
                 android:paddingLeft="10dp"
                 android:paddingRight="10dp"
                 android:background="@color/colorGrayLight">
@@ -125,7 +169,7 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_weight="0.5"
+                    android:layout_weight="1"
                     android:gravity="left|center"
                     android:orientation="horizontal"
                     >
@@ -148,22 +192,9 @@
 
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="0.5"
-                    android:gravity="right|center">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text=""
-                        android:textColor="@color/colorBlack"
-                        android:id="@+id/txtTesisKodu"/>
-
-                </LinearLayout>
-
             </LinearLayout>
+
+
 
         </LinearLayout>
 

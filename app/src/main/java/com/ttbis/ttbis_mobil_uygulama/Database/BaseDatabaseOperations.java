@@ -24,6 +24,8 @@ public class BaseDatabaseOperations {
 
             kodAlanlariDao.DeleteAllKodAlanlari();
             kodAlanlariDao.DeleteAllKodKategori();
+            kodAlanlariDao.DeleteAllSinifPuanIliski();
+            kodAlanlariDao.DeleteAllKategoriVarsayilanSira();
             evrakDao.DeleteAllEvrak();
             formDao.DeleteAllFormBilgileri();
             formDao.DeleteAllFormKategoriIliski();
@@ -39,6 +41,24 @@ public class BaseDatabaseOperations {
             tesisDao.DeleteAllTesisMalSahibi();
             tesisDao.DeleteAllTesisOzellik();
             tesisDao.DeleteAllTesisRuhsatBilgileri();
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+        }
+
+    }
+
+    public static void AktarimHatasindaVerileriTemizleSenkronizasyon(Context context){
+
+        try{
+            DatabaseContext dbContext = DatabaseContext.getInstance(context);
+
+            KodAlanlariDao kodAlanlariDao = dbContext.kodAlanlariDao();
+
+            kodAlanlariDao.DeleteAllKodAlanlari();
+            kodAlanlariDao.DeleteAllKodKategori();
+            kodAlanlariDao.DeleteAllSinifPuanIliski();
+            kodAlanlariDao.DeleteAllKategoriVarsayilanSira();
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context, ex);

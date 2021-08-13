@@ -7,6 +7,12 @@
             android:title="@string/category_icon_appearance"
             android:summary="@string/category_icon_appearance_summary"
             android:icon="@drawable/ic_kategori_serit"/>
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="not_defteri_preference"
+            android:title="Not Defterim"
+            android:summary="Sınıflandırma sayfasında not defteri butonunu gösterir/gizler."
+            android:icon="@drawable/ic_ayarlar_note"/>
         <com.ttbis.ttbis_mobil_uygulama.Preferences.TextSizePreference
             android:key="text_size"
             android:title="Yazı boyutu"

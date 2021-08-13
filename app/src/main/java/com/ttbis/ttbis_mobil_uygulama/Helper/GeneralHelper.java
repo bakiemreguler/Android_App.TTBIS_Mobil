@@ -158,6 +158,9 @@ public class GeneralHelper {
             case INTERNAL_ERROR:
                 ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, apiResult.errorMessage, activity);
                 break;
+            case NO_SESSION:
+                ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, message, activity);
+                break;
             default:
                 ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, activity.getResources().getString(R.string.bir_hata_olustu), activity);
                 break;

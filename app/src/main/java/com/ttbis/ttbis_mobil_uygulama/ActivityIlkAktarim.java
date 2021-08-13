@@ -34,6 +34,7 @@ import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Evrak;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KategoriVarsayilanSira;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
@@ -261,6 +262,7 @@ public class ActivityIlkAktarim extends Activity {
                 if(apiResult.app_result_code == Enums.APP_RESULT_CODES.SUCCESSFUL){
                     List<KodAlanlari> kodAlanlariList = KodYonetimFunctions.GetKodAlanlariListFromJson(getApplicationContext(), apiResult.jsonObject);
                     if(kodAlanlariDatabase.KodAlanlariEkle(kodAlanlariList)){
+                        VarsayilanKategoriSirasiniKaydet(kodAlanlariList);
                         new GetKodAlanlariKapasiteTask().execute();
                     }
                     else{
@@ -282,6 +284,25 @@ public class ActivityIlkAktarim extends Activity {
 
             }
 
+        }
+
+        public void VarsayilanKategoriSirasiniKaydet(List<KodAlanlari> kodAlanlariList){
+            try{
+                List<KategoriVarsayilanSira> kategoriVarsayilanSiras = new ArrayList<>();
+                List<KodAlanlari> kategoriListesi = kodAlanlariList.stream().filter(a->a.getKodKategoriId() == Enums.KOD_KATEGORI_SORU_KATEGORILERI).collect(Collectors.toList());
+                for(KodAlanlari kategori : kategoriListesi){
+                    KategoriVarsayilanSira item = new KategoriVarsayilanSira();
+                    item.setKategoriKodAlaniId(kategori.getKodAlanlariId());
+                    item.setSira(kategori.getKodAlanlariOrderBy());
+
+                    kategoriVarsayilanSiras.add(item);
+                }
+
+                kodAlanlariDatabase.KategoriVarsayilanSiraEkle(kategoriVarsayilanSiras);
+            }
+            catch (Exception ex){
+
+            }
         }
 
     }
@@ -532,7 +553,7 @@ public class ActivityIlkAktarim extends Activity {
         protected void onPostExecute(Boolean isSuccess) {
 
             if(isSuccess){
-                new GetTesisDosyalariTask().execute();
+                new GetFormVersiyonlariTask().execute();
             }
             else{
                 AktarimiDurdur();

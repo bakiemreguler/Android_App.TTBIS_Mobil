@@ -215,6 +215,13 @@ public class FormFunctions {
 
         try{
             if(jsonObject.getBoolean("isSuccess")){
+
+                if(jsonObject.getJSONObject("sonuc").isNull("data")){
+                    CevapTaslakDTO cevapTaslakDTOEmpty = new CevapTaslakDTO();
+                    cevapTaslakDTOEmpty.cevapTaslakId = -1;
+                    return cevapTaslakDTOEmpty;
+                }
+
                 JSONObject jsonObjectCevapTaslak = jsonObject.getJSONObject("sonuc").getJSONObject("data");
 
                 Gson gson = new Gson();

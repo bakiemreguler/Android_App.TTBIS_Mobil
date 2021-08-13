@@ -25,7 +25,7 @@ import java.util.List;
 
 public class AdapterKategoriIkon extends RecyclerView.Adapter<AdapterKategoriIkon.MyViewHolder> {
 
-    List<KategoriDTO> kategoriListesi;
+    public List<KategoriDTO> kategoriListesi;
     LayoutInflater inflater;
     Context context;
     ActivitySiniflandirma activitySiniflandirma;
@@ -117,6 +117,14 @@ public class AdapterKategoriIkon extends RecyclerView.Adapter<AdapterKategoriIko
             }*/
 
             holder.rowView.setBackgroundColor(context.getResources().getColor(R.color.renkKategoriAcik));
+
+            if(selectedKategori.kategoriId == -2){
+                holder.rowView.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+            }
+
+            if(selectedKategori.kategoriId == -3){
+                holder.rowView.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+            }
 
             rowView.setOnClickListener(new View.OnClickListener() {
                 @Override

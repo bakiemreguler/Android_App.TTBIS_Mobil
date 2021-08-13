@@ -77,4 +77,25 @@
     <color name="aramaSoruBaslikYeni">#b7252a</color>
     <color name="aramaSoruAcikYeni">#f9e2e2</color>
 
+    <color name="pasifSoruArkaplanYeni">#c5cdd1</color>
+    <color name="pasifSoruTopMenuYeni">#95a4ac</color>
+    <color name="pasifSoruBaslikYeni">#60727b</color>
+    <color name="pasifSoruAcikYeni">#d8dde0</color>
+
+    <color name="durumSiniflandirmaAsamasinda">#cb6168</color>
+    <color name="durumSiniflandirmaAsamasindaKoyu">#c34750</color>
+    <color name="durumSiniflandirmaAsamasindaAcik">#d37b80</color>
+
+    <color name="durumSiniflandirmayaBaslanmamis">#3B93CF</color>
+    <color name="durumSiniflandirmayaBaslanmamisKoyu">#2e81ba</color>
+    <color name="durumSiniflandirmayaBaslanmamisAcik">#56a2d6</color>
+
+    <color name="durumCevaplarGonderildi">#5db6a4</color>
+    <color name="durumCevaplarGonderildiKoyu">#4ba694</color>
+    <color name="durumCevaplarGonderildiAcik">#74c1b1</color>
+
+    <color name="durumRaporYazildi">#AAAAAA</color>
+    <color name="durumRaporYazildiKoyu">#999</color>
+    <color name="durumRaporYazildiAcik">#bbb</color>
+
 </resources>

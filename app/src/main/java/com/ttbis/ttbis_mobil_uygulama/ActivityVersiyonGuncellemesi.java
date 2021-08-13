@@ -71,9 +71,6 @@ public class ActivityVersiyonGuncellemesi extends ActivityBase {
 
         ImageView btnFiltreAcKapat = v.findViewById(R.id.btnFiltreAcKapat);
         btnFiltreAcKapat.setVisibility(View.GONE);
-
-        ImageView btnDefterAcKapat = v.findViewById(R.id.btnDefterAcKapat);
-        btnDefterAcKapat.setVisibility(View.GONE);
     }
 
     public void VersiyonGuncellemesiniIndir(View view) {
@@ -135,8 +132,7 @@ public class ActivityVersiyonGuncellemesi extends ActivityBase {
                 case PackageInstaller.STATUS_FAILURE_INCOMPATIBLE:
                 case PackageInstaller.STATUS_FAILURE_INVALID:
                 case PackageInstaller.STATUS_FAILURE_STORAGE:
-                    Toast.makeText(this, "Hata Oluştu! " + status + ", " + message,
-                            Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Hata Oluştu! " + status + ", " + message, Toast.LENGTH_SHORT).show();
                     break;
                 default:
                     Toast.makeText(this, "Hata Oluştu: " + status,
@@ -179,10 +175,11 @@ public class ActivityVersiyonGuncellemesi extends ActivityBase {
         protected void onPostExecute(File result) {
             if(result != null)
                 DosyayiAc(result);
-            else
+            else{
                 GeneralHelper.ShowSnackDialog(Enums.DIALOG_MESSAGE_TYPES.ERROR, getResources().getString(R.string.bir_hata_olustu), ActivityVersiyonGuncellemesi.this);
+                LoadingEnd();
+            }
 
-            LoadingEnd();
         }
 
     }

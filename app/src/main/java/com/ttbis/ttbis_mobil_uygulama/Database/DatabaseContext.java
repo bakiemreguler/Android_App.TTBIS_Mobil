@@ -22,6 +22,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.Evrak;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormBilgileri;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormIsaretliSorular;
 import com.ttbis.ttbis_mobil_uygulama.Entity.FormKategoriIliski;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KategoriVarsayilanSira;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Kullanici;
@@ -70,8 +71,9 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.TesisUygulamaVerileri;
         SektorTemsilcisi.class,
         SektorTemsilcisiTesisIliski.class,
         Bildirim.class,
-        KullaniciNot.class}
-        , version = 2, exportSchema = false)
+        KullaniciNot.class,
+        KategoriVarsayilanSira.class}
+        , version = 4, exportSchema = false)
 
 public abstract class DatabaseContext extends RoomDatabase {
 
@@ -93,6 +95,8 @@ public abstract class DatabaseContext extends RoomDatabase {
                             DatabaseContext.class, "TTBISMOBILDB")
                             .allowMainThreadQueries()
                             .addMigrations(MIGRATION_1_2)
+                            .addMigrations(MIGRATION_2_3)
+                            .addMigrations(MIGRATION_3_4)
                             .build();
                 }
             }
@@ -104,6 +108,21 @@ public abstract class DatabaseContext extends RoomDatabase {
         @Override
         public void migrate(SupportSQLiteDatabase database) {
             database.execSQL("CREATE TABLE KullaniciNot (KullaniciNotId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, KullaniciId INTEGER NOT NULL DEFAULT 0, TesisKoduId INTEGER NOT NULL DEFAULT 0, Metin TEXT)");
+        }
+    };
+
+    static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE KategoriVarsayilanSira (KategoriVarsayilanSiraId INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, KategoriKodAlaniId INTEGER NOT NULL DEFAULT 0, Sira INTEGER NOT NULL DEFAULT 0)");
+        }
+    };
+
+    static final Migration MIGRATION_3_4 = new Migration(3, 4) {
+        @Override
+        public void migrate(SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE TesisKodu ADD COLUMN IptalMi INTEGER NOT NULL DEFAULT 0");
+            database.execSQL("ALTER TABLE TesisKoduKullaniciIliski ADD COLUMN IptalMi INTEGER NOT NULL DEFAULT 0");
         }
     };
 

@@ -7,7 +7,8 @@
         android:weightSum="5.5"
         android:paddingTop="8sp"
         android:paddingBottom="8sp"
-        android:baselineAligned="true">
+        android:baselineAligned="true"
+        android:id="@+id/layoutSoruListesi">
 
 
         <LinearLayout
@@ -25,9 +26,11 @@
                 android:id="@+id/tvSoruSiniflandirmaOzetiSorular"
                 android:paddingBottom="2sp"
                 android:paddingTop="2sp"
-                android:textStyle="bold"
-                android:textSize="@dimen/text_medium"
-
+                android:textSize="@dimen/text_small"
+                android:textColor="@color/colorBlack"
+                android:fontFamily="@font/fontregular"
+                android:paddingLeft="15sp"
+                android:paddingRight="15sp"
                 />
 
         </LinearLayout>
@@ -45,9 +48,10 @@
                 android:layout_height="wrap_content"
                 android:paddingBottom="2sp"
                 android:paddingTop="2sp"
-                android:textSize="@dimen/text_medium"
-                android:textStyle="bold"
+                android:textSize="@dimen/text_small"
+                android:textColor="@color/colorBlack"
                 android:id="@+id/tvPuanSiniflandirmaOzetiSorular"
+                android:fontFamily="@font/fontregular"
                 />
 
         </LinearLayout>

@@ -1,6 +1,7 @@
 package com.ttbis.ttbis_mobil_uygulama.Fragment;
 
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.view.LayoutInflater;
@@ -9,6 +10,8 @@ import android.widget.TextView;
 
 import androidx.fragment.app.Fragment;
 
+import com.ttbis.ttbis_mobil_uygulama.ActivityLogin;
+import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 import com.ttbis.ttbis_mobil_uygulama.R;
 
 public class FragmentBase extends Fragment {
@@ -36,6 +39,21 @@ public class FragmentBase extends Fragment {
     public void LoadingEnd(){
         if(progressView != null){
             dialogLoading.dismiss();
+        }
+    }
+
+    public boolean KontrolSession(){
+
+        try{
+            if(SessionUser.kullaniciTipi == null){
+                startActivity(new Intent(getActivity(), ActivityLogin.class));
+                return true;
+            }
+
+            return false;
+        }
+        catch (Exception ex){
+            return false;
         }
     }
 

@@ -15,6 +15,12 @@ public interface FormDao {
 
     @Insert
     void InsertFormBilgileri(FormBilgileri data);
+/*
+    @Query("UPDATE FormBilgileri SET FormBilgileriId = 6 WHERE FormBilgileriId = 8")
+    void FormBilgileriEskiyeAl();
+
+    @Query("UPDATE FormKategoriIliski SET FormBilgileriId = 6 WHERE FormBilgileriId = 8")
+    void FormBilgileriEskiyeAl2();*/
 
     @Insert
     void InsertFormKategoriBilgileri(List<FormKategoriIliski> data);
@@ -22,8 +28,8 @@ public interface FormDao {
     @Insert
     void InsertSoruKapasiteBilgileri(List<SoruKapasite> data);
 
-    @Query("SELECT * FROM FormBilgileri WHERE TesisTurId =:tesisTurId ORDER BY FormBilgileriId DESC")
-    List<FormBilgileri> GetFormBilgileriByTesisTurId(int tesisTurId);
+    @Query("SELECT * FROM FormBilgileri WHERE TesisTurId =:tesisAltTurId ORDER BY FormBilgileriId DESC")
+    List<FormBilgileri> GetFormBilgileriByTesisTurId(int tesisAltTurId);
 
     @Query("SELECT * FROM FormBilgileri WHERE FormBilgileriId =:formBilgileriId")
     FormBilgileri GetFormBilgileri(int formBilgileriId);

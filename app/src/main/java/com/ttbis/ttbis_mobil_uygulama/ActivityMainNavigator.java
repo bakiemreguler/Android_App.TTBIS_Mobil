@@ -24,13 +24,16 @@ import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.ApiFunctions;
 import com.ttbis.ttbis_mobil_uygulama.ApiFunctions.KodYonetimFunctions;
 import com.ttbis.ttbis_mobil_uygulama.Database.BildirimDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Database.KodAlanlariDatabase;
+import com.ttbis.ttbis_mobil_uygulama.Database.TesisDatabase;
 import com.ttbis.ttbis_mobil_uygulama.Entity.Bildirim;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentAyarlar;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentBildirimler;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentButunNotlar;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentHakkinda;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentKilavuz;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentSenkronizasyon;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisListesi;
+import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentTesisNavigasyon;
 import com.ttbis.ttbis_mobil_uygulama.Fragment.FragmentYardim;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
@@ -90,26 +93,31 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         MenuItem menuItemBildirimler = menu.findItem(R.id.nav_bildirimler);
         MenuItem menuItemNotlar = menu.findItem(R.id.nav_notlar);
 
+        Fragment fragmentToOpen = null;
+
         if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
             txtAdSoyad.setText(SessionUser.kullaniciBilgisi.getAd() + " " + SessionUser.kullaniciBilgisi.getSoyad().toUpperCase());
             txtUnvan.setText(kodAlanlariDatabase.GetKodAlanlariById(SessionUser.kullaniciBilgisi.getUnvanId()).getKodAlanlariAd());
+            fragmentToOpen = new FragmentTesisNavigasyon();
         }
         else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
             txtAdSoyad.setText(SessionUser.sektorTemsilcisiBilgisi.getAd() + " " + SessionUser.sektorTemsilcisiBilgisi.getSoyad().toUpperCase());
             txtUnvan.setText("Sektör Temsilcisi");
             menuItemBildirimler.setVisible(false);
             menuItemNotlar.setVisible(false);
+            fragmentToOpen = new FragmentTesisListesi();
         }
 
         //GenerateBildirimler();
         FragmentManager fragmentManager = getSupportFragmentManager();
-        Fragment fragmentToOpen = new FragmentTesisListesi();
         fragmentToOpen.setEnterTransition(new Slide(Gravity.RIGHT));
         fragmentToOpen.setExitTransition(new Slide(Gravity.LEFT));
 
         fragmentManager.beginTransaction().replace(R.id.content_frame, fragmentToOpen, "").commit();
 
         new UygulamaVersiyonKontroluTask().execute();
+
+
     }
 
     public void InitilizeService_NotificationService() {
@@ -160,7 +168,7 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         FragmentManager fragmentManager = getSupportFragmentManager();
 
         if (id == R.id.nav_tesisler) {
-            fragmentToOpen = new FragmentTesisListesi();
+            fragmentToOpen = new FragmentTesisNavigasyon();
         }
         else if (id == R.id.nav_yardim) {
             fragmentToOpen = new FragmentYardim();
@@ -179,6 +187,9 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
         }
         else if(id==R.id.nav_kilavuz){
             fragmentToOpen = new FragmentKilavuz();
+        }
+        else if(id==R.id.nav_senkronizasyon){
+            fragmentToOpen = new FragmentSenkronizasyon();
         }
         else if(id== R.id.nav_cikis_yap){
             SharedPreferencesHelper.PutIntegerSharedPreferences(getApplicationContext(), Enums.SharedTagKullaniciId, 0);
@@ -237,6 +248,8 @@ public class ActivityMainNavigator extends ActivityBase implements NavigationVie
             if(result > 0){
                 startActivity(new Intent(ActivityMainNavigator.this, ActivityVersiyonGuncellemesi.class));
             }
+
+            KontrolSession();
 
         }
 

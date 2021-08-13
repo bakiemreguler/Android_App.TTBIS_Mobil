@@ -3,6 +3,7 @@ package com.ttbis.ttbis_mobil_uygulama.Database;
 import android.content.Context;
 
 import com.ttbis.ttbis_mobil_uygulama.Dao.KodAlanlariDao;
+import com.ttbis.ttbis_mobil_uygulama.Entity.KategoriVarsayilanSira;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodAlanlari;
 import com.ttbis.ttbis_mobil_uygulama.Entity.KodKategori;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SinifPuanIliski;
@@ -61,9 +62,33 @@ public class KodAlanlariDatabase {
 
     }
 
-    public List<SinifPuanIliski> GetAllSinifPuanIliski(){
+    public List<SinifPuanIliski> GetAllSinifPuanIliski(int turId, int altTurId){
         try{
-            List<SinifPuanIliski> data = kodAlanlariDao.GetAllSinifPuanIliski();
+            List<SinifPuanIliski> data = kodAlanlariDao.GetAllSinifPuanIliski(turId, altTurId);
+            return data;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+    }
+
+    public boolean KategoriVarsayilanSiraEkle(List<KategoriVarsayilanSira> kategoriVarsayilanSiraListesi){
+
+        try{
+            kodAlanlariDao.InsertKategoriVarsayilanSira(kategoriVarsayilanSiraListesi);
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public List<KategoriVarsayilanSira> GetAllKategoriVarsayilanSira(){
+        try{
+            List<KategoriVarsayilanSira> data = kodAlanlariDao.GetAllKategoriVarsayilanSira();
             return data;
         }
         catch (Exception ex){
@@ -166,6 +191,18 @@ public class KodAlanlariDatabase {
 
             kodAlanlariDao.UpdateKodAlanlari(fromKodAlanlari);
             kodAlanlariDao.UpdateKodAlanlari(toKodAlanlari);
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context,ex);
+        }
+    }
+
+    public void OrderByGuncelle(int kodAlanlariId, int sira){
+        try {
+            KodAlanlari kodAlanlari = GetKodAlanlariById(kodAlanlariId);
+            kodAlanlari.setKodAlanlariOrderBy(sira);
+
+            kodAlanlariDao.UpdateKodAlanlari(kodAlanlari);
         }
         catch (Exception ex){
             LogHelper.WriteLog_Exception(context,ex);

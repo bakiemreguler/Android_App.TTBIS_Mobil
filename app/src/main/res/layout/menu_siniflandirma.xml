@@ -67,18 +67,6 @@
         </LinearLayout>
 
         <ImageView
-            android:id="@+id/btnDefterAcKapat"
-            android:layout_width="60dp"
-            android:layout_height="52dp"
-            android:adjustViewBounds="true"
-            android:background="@color/renkKategoriBorder"
-            android:padding="13dp"
-            android:src="@drawable/ic_defter"
-            android:fitsSystemWindows="true"
-            android:layout_marginRight="20sp"
-            android:layout_toLeftOf="@+id/btnFiltreAcKapat"/>
-
-        <ImageView
             android:id="@+id/btnFiltreAcKapat"
             android:layout_width="60dp"
             android:layout_height="52dp"

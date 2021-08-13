@@ -104,35 +104,35 @@ public class AdapterTesisListesi extends RecyclerView.Adapter<AdapterTesisListes
 
             if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.KONTROLOR){
                 if(gorevDTO.GorevDurumu == Enums.durum_siniflandirma_baslamadi){
-                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
-                    imgDurum.setColorFilter(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik), android.graphics.PorterDuff.Mode.SRC_IN);
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.durumSiniflandirmayaBaslanmamis));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.durumSiniflandirmayaBaslanmamis), android.graphics.PorterDuff.Mode.SRC_IN);
                     txtDurum.setText(context.getResources().getString(R.string.siniflandirma_baslamadi));
                 }
                 else if(gorevDTO.GorevDurumu == Enums.durum_siniflandirma_asamasinda){
-                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorWarningText));
-                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorWarningText), android.graphics.PorterDuff.Mode.SRC_IN);
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.durumSiniflandirmaAsamasinda));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.durumSiniflandirmaAsamasinda), android.graphics.PorterDuff.Mode.SRC_IN);
                     txtDurum.setText(context.getResources().getString(R.string.siniflandirma_asamasinda));
                 }
                 else if(gorevDTO.GorevDurumu == Enums.durum_veriler_gonderildi){
-                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorYellow));
-                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorYellow), android.graphics.PorterDuff.Mode.SRC_IN);
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.durumCevaplarGonderildi));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.durumCevaplarGonderildi), android.graphics.PorterDuff.Mode.SRC_IN);
                     txtDurum.setText(context.getResources().getString(R.string.veriler_gonderildi));
                 }
                 else if(gorevDTO.GorevDurumu == Enums.durum_gecmis_gorev){
-                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorGrayBold));
-                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorGrayBold), android.graphics.PorterDuff.Mode.SRC_IN);
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.durumRaporYazildi));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.durumRaporYazildi), android.graphics.PorterDuff.Mode.SRC_IN);
                     txtDurum.setText(context.getResources().getString(R.string.gecmis_gorev));
                 }
             }
             else if(SessionUser.kullaniciTipi == Enums.GIRIS_TIPLERI.SEKTOR_TEMSILCISI){
                 if(gorevDTO.SektorApiyeAktardiMi){
-                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorGrayBold));
-                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorGrayBold), android.graphics.PorterDuff.Mode.SRC_IN);
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.durumRaporYazildi));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.durumRaporYazildi), android.graphics.PorterDuff.Mode.SRC_IN);
                     txtDurum.setText("Sınıflandırma Tamamlandı.");
                 }
                 else {
-                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.colorWarningText));
-                    imgDurum.setColorFilter(context.getResources().getColor(R.color.colorWarningText), android.graphics.PorterDuff.Mode.SRC_IN);
+                    cardLeftBorder.setBackgroundColor(context.getResources().getColor(R.color.durumSiniflandirmaAsamasinda));
+                    imgDurum.setColorFilter(context.getResources().getColor(R.color.durumSiniflandirmaAsamasinda), android.graphics.PorterDuff.Mode.SRC_IN);
                     txtDurum.setText(context.getResources().getString(R.string.siniflandirma_asamasinda));
                 }
             }

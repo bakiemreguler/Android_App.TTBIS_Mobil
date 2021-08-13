@@ -465,6 +465,24 @@ public class SoruDatabase {
 
     }
 
+    public List<Soru> CevaplanmayanTumSorulariGetir(int formBilgileriId, int tesisKoduId, int ozellikId){
+
+        try{
+
+            if(aktifKullaniciId > 0)
+                return soruDao.CevaplanmayanTumSorulariGetir(formBilgileriId, tesisKoduId, ozellikId, aktifKullaniciId);
+            else if(aktifSektorTemsilcisiId > 0)
+                return soruDao.CevaplanmayanTumSorulariGetir(formBilgileriId, tesisKoduId, ozellikId, aktifSektorTemsilcisiId);
+
+            return null;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return null;
+        }
+
+    }
+
     public int GetKategoriIdBySoruId(int soruId){
         try{
             int kategoriId = soruDao.GetKategoriIdBySoruId(soruId);

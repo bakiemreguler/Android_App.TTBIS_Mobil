@@ -1,0 +1,10 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <stroke
+        android:width="2sp"
+        android:color="@color/durumCevaplarGonderildiKoyu" />
+    <solid
+        android:color="@color/durumCevaplarGonderildi" />
+
+    <corners android:radius="0sp" />
+
+</shape>

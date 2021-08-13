@@ -9,6 +9,7 @@ import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisi;
 import com.ttbis.ttbis_mobil_uygulama.Entity.SektorTemsilcisiTesisIliski;
 import com.ttbis.ttbis_mobil_uygulama.Helper.Enums;
 import com.ttbis.ttbis_mobil_uygulama.Helper.LogHelper;
+import com.ttbis.ttbis_mobil_uygulama.Helper.StringHelper;
 import com.ttbis.ttbis_mobil_uygulama.Model.SessionUser;
 
 import java.util.List;
@@ -35,6 +36,24 @@ public class KullaniciDatabase {
             List<Kullanici> kullaniciBilgisi = kullaniciDao.GetKullaniciById(kullanici.getKullaniciId());
             if(kullaniciBilgisi == null || kullaniciBilgisi.size() == 0){
                 kullaniciDao.InsertKullanici(kullanici);
+            }
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }
+
+    public boolean KullaniciSifreGuncelle(int kullaniciId, String yeniSifre, String yeniSifreIv){
+
+        try{
+            Kullanici kullaniciBilgisi = kullaniciDao.GetKullaniciById(kullaniciId).get(0);
+            if(kullaniciBilgisi != null){
+                kullaniciBilgisi.setSifre(yeniSifre);
+                kullaniciBilgisi.setSifreIv(yeniSifreIv);
+                kullaniciDao.UpdateKullanici(kullaniciBilgisi);
             }
             return true;
         }

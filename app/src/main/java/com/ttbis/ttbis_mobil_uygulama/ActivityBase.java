@@ -2,6 +2,7 @@ package com.ttbis.ttbis_mobil_uygulama;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Color;
@@ -166,5 +167,21 @@ public class ActivityBase extends AppCompatActivity {
         wm.getDefaultDisplay().getMetrics(metrics);
         metrics.scaledDensity = configuration.fontScale * metrics.density;
         getBaseContext().getResources().updateConfiguration(configuration, metrics);
+    }
+
+    public boolean KontrolSession(){
+
+        try{
+            if(SessionUser.kullaniciTipi == null){
+                startActivity(new Intent(this, ActivityLogin.class));
+                return true;
+            }
+
+            return false;
+        }
+        catch (Exception ex){
+            return false;
+        }
+
     }
 }

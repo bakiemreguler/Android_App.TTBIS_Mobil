@@ -1,289 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cevaplanmamisSoruArkaplan"
+    android:background="@drawable/bga9"
+    android:id="@+id/layoutMainContainer"
+    android:orientation="horizontal"
     tools:context=".ActivityLogin">
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:weightSum="5">
+        android:padding="20sp">
 
-        <LinearLayout
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="0dip"
-            android:layout_weight="0.5" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dip"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            android:weightSum="3">
-
-            <LinearLayout
-                android:layout_width="0dip"
-                android:layout_height="match_parent"
-                android:layout_weight="1.2"
-                tools:ignore="NestedWeights" />
-
-            <LinearLayout
-                android:layout_width="0dip"
-                android:layout_height="match_parent"
-                android:layout_weight="0.6"
-                android:gravity="bottom">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/logo_ttbis" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dip"
-                android:layout_height="match_parent"
-                android:layout_weight="1.2"
-                tools:ignore="NestedWeights" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dip"
-            android:layout_weight="3.5"
-            android:paddingTop="10sp">
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true">
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content"
+                android:background="@drawable/background_login_2"
+                android:id="@+id/layoutLoginBody"
+                android:layout_marginTop="10sp"
+                android:paddingLeft="10sp"
+                android:paddingRight="10sp"
+                android:paddingTop="20sp"
+                android:paddingBottom="20sp">
 
-                <LinearLayout
-                    android:weightSum="7"
-                    android:orientation="horizontal"
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="100sp"
-                    android:id="@+id/layoutGirisSecenekleri">
+                    android:id="@+id/layoutLoginBodySecenekler">
 
                     <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5"
-                        android:gravity="right">
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="100sp"
-                        android:layout_weight="2.5"
-                        android:gravity="center|right">
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentBottom="true"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
 
                         <Button
-                            android:layout_width="match_parent"
-                            android:layout_height="40sp"
+                            android:layout_width="0dp"
+                            android:layout_height="30sp"
+                            android:layout_weight="0.9"
                             android:text="@string/actLogin_secenek_kontrolor"
-                            android:background="@drawable/button_primary_light"
-                            android:textColor="@color/colorPrimary"
+                            android:background="@drawable/button_primary_bold"
+                            android:textColor="@color/colorWhite"
                             android:textStyle="bold"
-                            android:layout_marginRight="5sp"
                             android:id="@+id/selectKontrolorGirisi"
                             android:onClick="KontrolorSecimi"
                             android:drawableLeft="@drawable/ic_icon_radio_active"
                             android:paddingLeft="10sp"
                             android:paddingRight="10sp"
+                            android:layout_marginBottom="4sp"
+                            android:textSize="10sp"
                             />
 
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="right">
-
-                        <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="100sp"
-                            android:src="@drawable/kulturlogo"></ImageView>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="100sp"
-                        android:layout_weight="2.5"
-                        android:gravity="center|left">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="30sp"
+                            android:layout_weight="0.2"
+                            android:background="@color/colorPrimary"/>
 
                         <Button
-                            android:layout_width="match_parent"
-                            android:layout_height="40sp"
-                            android:text="@string/actLogin_secenek_sektor_temsilcisi"
-                            android:background="@drawable/button_passive_light"
-                            android:textColor="@color/colorGrayBold"
+                            android:layout_width="0dp"
+                            android:layout_height="30sp"
+                            android:layout_weight="0.9"
+                            android:text="S. Temsilcisi"
+                            android:background="@drawable/button_primary_bold"
+                            android:textColor="@color/colorWhite"
                             android:textStyle="bold"
-                            android:layout_marginLeft="5sp"
                             android:id="@+id/selectSektorTemsilcisiGirisi"
                             android:onClick="SektorTemsilcisiSecimi"
-                            android:drawableLeft="@drawable/ic_icon_radio_passive"
+                            android:drawableRight="@drawable/ic_icon_radio_passive"
                             android:paddingLeft="10sp"
                             android:paddingRight="10sp"
+                            android:layout_marginBottom="4sp"
+                            android:textSize="10sp"
                             />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="0.5"
-                        android:gravity="right">
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:weightSum="6"
-                    android:orientation="horizontal"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/layoutGirisSecenekleri"
-                    android:layout_marginTop="10sp"
-                    android:id="@+id/layoutLogin">
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="right">
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="4"
-                        android:gravity="right">
-
-                        <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:descendantFocusability="beforeDescendants"
-                            android:focusableInTouchMode="true">
-
-                            <EditText
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/edtLoginKullaniciAd"
-                                android:hint="@string/actLogin_edittext_kullanici_adi"
-                                android:text=""
-                                android:paddingLeft="5sp"
-                                android:paddingRight="5sp"
-                                android:layout_marginTop="20sp"
-                                android:background="@drawable/edittext_bordered"
-                                android:drawableLeft="@drawable/ic_icon_user"
-                                android:drawablePadding="12dip"
-                                android:textColor="@color/colorBlack"
-                                />
-
-                            <EditText
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:id="@+id/edtLoginSifre"
-                                android:hint="@string/actLogin_edittext_sifre"
-                                android:text=""
-                                android:paddingLeft="5sp"
-                                android:paddingRight="5sp"
-                                android:layout_marginTop="10sp"
-                                android:background="@drawable/edittext_bordered"
-                                android:drawableLeft="@drawable/ic_icon_password"
-                                android:drawablePadding="12dip"
-                                android:inputType="textPassword"
-                                android:layout_below="@id/edtLoginKullaniciAd"
-                                android:textColor="@color/colorBlack"
-                                />
-
-                            <Button
-                                android:layout_width="match_parent"
-                                android:layout_height="50sp"
-                                android:text="@string/actLogin_button_giris_yap"
-                                android:background="@drawable/button_primary_bold"
-                                android:textColor="@color/colorWhite"
-                                android:textStyle="bold"
-                                android:layout_marginTop="10sp"
-                                android:id="@+id/btnGirisYap"
-                                android:layout_below="@+id/edtLoginSifre"
-                                android:onClick="GirisYap"
-                                />
-
-                        </RelativeLayout>
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dip"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="right">
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
-                <RelativeLayout
-                    android:layout_alignParentBottom="true"
-                    android:layout_marginBottom="20sp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <LinearLayout
-                        android:weightSum="6"
-                        android:orientation="horizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <LinearLayout
-                            android:layout_width="0dip"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:gravity="right">
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dip"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="4"
-                            android:gravity="center">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/actLogin_bottom_aciklama"
-                                android:textColor="@color/colorBlack" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dip"
-                            android:layout_height="match_parent"
-                            android:layout_weight="1"
-                            android:gravity="right">
-
-                        </LinearLayout>
 
                     </LinearLayout>
 
                 </RelativeLayout>
 
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="100sp"
+                    android:src="@drawable/yenilogo"/>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="20sp"
+                    android:paddingRight="20sp"
+                    android:layout_below="@id/layoutLoginBodySecenekler">
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/edtLoginKullaniciAd"
+                        android:hint="@string/actLogin_edittext_kullanici_adi"
+                        android:text=""
+                        android:paddingLeft="15sp"
+                        android:paddingRight="5sp"
+                        android:layout_marginTop="20sp"
+                        android:background="@drawable/background_aciklama"
+                        android:textColor="@color/colorBlack"
+                        android:textSize="11sp"
+                        />
+
+                    <EditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/edtLoginSifre"
+                        android:hint="@string/actLogin_edittext_sifre"
+                        android:text=""
+                        android:paddingLeft="15sp"
+                        android:paddingRight="5sp"
+                        android:layout_marginTop="10sp"
+                        android:background="@drawable/background_aciklama"
+                        android:inputType="textPassword"
+                        android:layout_below="@id/edtLoginKullaniciAd"
+                        android:textColor="@color/colorBlack"
+                        android:textSize="11sp"
+                        />
+
+                    <Button
+                        android:layout_width="match_parent"
+                        android:layout_height="30sp"
+                        android:text="@string/actLogin_button_giris_yap"
+                        android:background="@drawable/button_yellow_radius"
+                        android:textColor="@color/colorWhite"
+                        android:textStyle="bold"
+                        android:layout_marginTop="10sp"
+                        android:id="@+id/btnGirisYap"
+                        android:layout_below="@+id/edtLoginSifre"
+                        android:onClick="GirisYap"
+                        android:textSize="10sp"
+                        />
+
+                </RelativeLayout>
+
             </RelativeLayout>
 
-        </LinearLayout>
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="140sp"
+                android:layout_below="@+id/layoutLoginBody"/>
 
-    </LinearLayout>
+        </RelativeLayout>
 
-</RelativeLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/actLogin_bottom_aciklama"
+            android:textStyle="bold"
+            android:textColor="@color/colorWhite"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:textSize="8sp"/>
+
+    </RelativeLayout>
+
+</LinearLayout>

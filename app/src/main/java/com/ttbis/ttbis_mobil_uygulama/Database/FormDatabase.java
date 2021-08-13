@@ -35,6 +35,20 @@ public class FormDatabase {
 
     }
 
+    /*public boolean FormBilgileriEskiyeAl(){
+
+        try{
+            formDao.FormBilgileriEskiyeAl();
+            formDao.FormBilgileriEskiyeAl2();
+            return true;
+        }
+        catch (Exception ex){
+            LogHelper.WriteLog_Exception(context, ex);
+            return false;
+        }
+
+    }*/
+
     public boolean FormKategoriBilgileriEkle(List<FormKategoriIliski> data){
 
         try{
@@ -48,9 +62,9 @@ public class FormDatabase {
 
     }
 
-    public FormBilgileri SelectFormBilgileriByTesisTurId(int tesisTurId){
+    public FormBilgileri SelectFormBilgileriByTesisTurId(int tesisAltTurId){
         try{
-            FormBilgileri formBilgileri = formDao.GetFormBilgileriByTesisTurId(tesisTurId).get(0);
+            FormBilgileri formBilgileri = formDao.GetFormBilgileriByTesisTurId(tesisAltTurId).get(0);
             return formBilgileri;
         }
         catch (Exception ex){

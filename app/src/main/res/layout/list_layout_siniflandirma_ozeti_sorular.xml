@@ -8,17 +8,19 @@
         android:id="@+id/tvKategori"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="2sp"
-        android:paddingTop="2sp"
-        android:textColor="@color/colorPrimaryDark"
+        android:paddingBottom="10sp"
+        android:paddingTop="10sp"
+        android:textColor="@color/colorWhite"
         android:textStyle="bold"
-        android:textSize="@dimen/text_large"
-
+        android:textSize="@dimen/text_medium"
+        android:fontFamily="@font/fontregular"
+        android:background="@color/cevaplanmamisSoruTopMenuYeni"
+        android:paddingLeft="10sp"
+        android:paddingRight="10sp"
         />
     <androidx.recyclerview.widget.RecyclerView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:id="@+id/rvSoruOzet"/>
-
 
 </LinearLayout>

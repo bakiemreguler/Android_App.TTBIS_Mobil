@@ -17,6 +17,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ttbis.ttbis_mobil_uygulama.ActivitySiniflandirma;
@@ -115,6 +116,7 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
         LinearLayout layoutBackgroundKategori;
         LinearLayout rowBGKategori;
         TextView txtIsaretle;
+        CardView cardViewNot;
 
         public MyViewHolder(View itemView) {
 
@@ -128,6 +130,7 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
             layoutBackgroundKategori = (LinearLayout) itemView.findViewById(R.id.layoutBackgroundKategori);
             rowBGKategori = (LinearLayout) itemView.findViewById(R.id.rowBGKategori);
             txtIsaretle = (TextView) itemView.findViewById(R.id.txtIsaretle);
+            cardViewNot = (CardView) itemView.findViewById(R.id.cardViewNot);
             rowView = itemView;
 
             kategoriAciklama.setTextSize((kategoriAciklama.getTextSize() / context.getResources().getDisplayMetrics().scaledDensity) * scale);
@@ -180,7 +183,17 @@ public class AdapterKategori extends RecyclerView.Adapter<AdapterKategori.MyView
                 this.kategoriAlinanPuan.setText("");
                 this.kategoriAdi.setTextColor(context.getResources().getColor(R.color.colorWhite));
                 this.kategoriAciklama.setTextColor(context.getResources().getColor(R.color.colorWhite));
-                this.layoutLogo.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+                layoutBackgroundKategori.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+                cardViewNot.setCardBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslikYeni));
+            }
+
+            if(selectedKategori.kategoriId == -3){
+                this.kategoriAciklama.setText("Cevaplamadığınız Tüm Soruları Burada Görebilirsiniz.");
+                this.kategoriAlinanPuan.setText("");
+                this.kategoriAdi.setTextColor(context.getResources().getColor(R.color.colorWhite));
+                this.kategoriAciklama.setTextColor(context.getResources().getColor(R.color.colorWhite));
+                layoutBackgroundKategori.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslik));
+                cardViewNot.setCardBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruBaslikYeni));
             }
 
         }

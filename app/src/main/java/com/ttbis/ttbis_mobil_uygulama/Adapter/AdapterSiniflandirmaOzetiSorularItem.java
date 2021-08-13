@@ -5,6 +5,7 @@ import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -35,8 +36,14 @@ public class AdapterSiniflandirmaOzetiSorularItem extends RecyclerView.Adapter<A
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         SoruOzetDTO soru  = sorular.get(position);
-        holder.tvSoru.setText(soru.getSoruNo()+". "+ Html.fromHtml(soru.getSoruAdi(), HtmlCompat.FROM_HTML_MODE_LEGACY));
-        holder.tvPuan.setText(String.valueOf(soru.getPuan()));
+        holder.tvSoru.setText(Html.fromHtml("<b>" + String.valueOf(soru.getSoruNo()) + ".</b>" + soru.getSoruAdi(), HtmlCompat.FROM_HTML_MODE_LEGACY));
+        holder.tvPuan.setText(Html.fromHtml("<b>" + String.valueOf(soru.getPuan()) + "</b>"));
+        if(position % 2 == 0){
+            holder.layoutSoruListesi.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruArkaplan));
+        }
+        else{
+            holder.layoutSoruListesi.setBackgroundColor(context.getResources().getColor(R.color.cevaplanmamisSoruAcikYeni));
+        }
     }
 
     @Override
@@ -47,10 +54,12 @@ public class AdapterSiniflandirmaOzetiSorularItem extends RecyclerView.Adapter<A
     class ViewHolder extends RecyclerView.ViewHolder{
         TextView tvSoru;
         TextView tvPuan;
+        LinearLayout layoutSoruListesi;
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvSoru = itemView.findViewById(R.id.tvSoruSiniflandirmaOzetiSorular);
             tvPuan = itemView.findViewById(R.id.tvPuanSiniflandirmaOzetiSorular);
+            layoutSoruListesi = itemView.findViewById(R.id.layoutSoruListesi);
         }
     }
 
