@@ -89,7 +89,6 @@ public class FragmentTesisNavigasyon extends FragmentBase {
         LinkLayoutSiniflandirmaAsamasindaListe.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                SessionUser.token = "";
                 TesisListesiFragmentAc(Enums.durum_siniflandirma_asamasinda);
             }
         });
